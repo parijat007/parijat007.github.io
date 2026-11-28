@@ -8,9 +8,12 @@ Description: >-
 Parameters:
   GitHubRepo:
     Type: String
-    Default: parijat007/parijat007.github.io
-    AllowedPattern: "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
-    Description: owner/repository allowed to write backups
+    Default: parijat007@41657621/parijat007.github.io@1466759408
+    AllowedPattern: "^[A-Za-z0-9_.-]+(@[0-9]+)?/[A-Za-z0-9_.-]+(@[0-9]+)?$"
+    Description: >-
+      Repository as GitHub names it in the OIDC subject. GitHub now adds the owner and repository IDs
+      (owner@ownerId/repo@repoId), so a deleted and re-created repository with the same name cannot assume
+      the role. The backup workflow prints the exact subject before it signs in.
   RetentionDays:
     Type: Number
     Default: 90

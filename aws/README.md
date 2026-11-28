@@ -6,7 +6,8 @@
   root user, can delete or overwrite a locked backup before the lock ends; versioning on, public access
   blocked, encryption on, HTTPS only, and copies expire 120 days after upload so cost stays bounded
 - GitHub's **OIDC identity provider**, so GitHub Actions gets short-lived AWS credentials and no AWS keys are stored
-- an **IAM role** that only the `main` branch of this repository can assume, allowed to write new backups and read
+- an **IAM role** that only the `main` branch of this repository can assume (GitHub's subject includes the
+  owner and repository ID numbers, so a re-created repository with the same name cannot use it), allowed to write new backups and read
   their lock status: it cannot read, list or delete anything
 
 ## Deploy (about 10 minutes)
@@ -21,6 +22,13 @@
    `AWS_BACKUP_ROLE_ARN` = RoleArn, `AWS_BACKUP_BUCKET` = BucketName.
    (Another region than us-east-1: also add a repository **variable** `AWS_BACKUP_REGION`.)
 7. Actions → **Weekly backup** → Run workflow. The run summary should say the S3 copy is locked and that delete was refused.
+
+## Update an existing stack
+
+CloudFormation → **watchfloor-backup** → **Update** → **Replace existing template** → upload the new
+`aws/backup-bucket.yaml` → Next → check that **GitHubRepo** shows the new default (with `@` and ID numbers; if it
+still shows the old value, type the new one) → Next → Next → tick the IAM acknowledgement → **Submit**. Only the
+role's trust policy changes; the bucket and its backups are untouched.
 
 ## Good to know
 
