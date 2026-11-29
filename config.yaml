@@ -67,14 +67,16 @@ llm:
                     # (inputs are public threat data). Key: build.nvidia.com -> API key (Keychain nvidia-apikey,
                     # GitHub secret NVIDIA_API_KEY). Not in verify.chain until a self-test shows it judges well.
       base_url: https://integrate.api.nvidia.com/v1
-      models: [nvidia/nemotron-3-ultra-550b-a55b, mistralai/mistral-large-4-1t-a52b, z-ai/glm-5.3-flash]
+      # Smaller, faster models first: on 29 Nov the 550B and 1T models passed a ping but timed out at 150 s on a
+      # full brief. Fewer items keep the request short.
+      models: [nvidia/nemotron-3.5-lightning-30b-a3b, nvidia/nemotron-3.5-super-vl-120b-a12b, mistralai/mistral-large-4-1t-a52b]
       label: NVIDIA API Catalog (free trial)
       api_key_env: [NVIDIA_API_KEY]
       json: object
-      max_items: 30
-      max_text_chars: 300
-      max_output_tokens: 6000
-      timeout_seconds: 150
+      max_items: 20
+      max_text_chars: 250
+      max_output_tokens: 4000
+      timeout_seconds: 180
     groq:           # Groq free tier (no card). Key: console.groq.com/keys. ~8K tokens/min, so a smaller input
       base_url: https://api.groq.com/openai/v1
       models: [openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b]   # each has its own daily limit (1K requests, 200K tokens)
