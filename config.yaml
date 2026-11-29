@@ -73,6 +73,7 @@ llm:
       label: NVIDIA API Catalog (free trial)
       api_key_env: [NVIDIA_API_KEY]
       json: object
+      no_think: true              # Nemotron reasons by default and spent the whole budget on it (0 chars, 29 Nov)
       max_items: 20
       max_text_chars: 250
       max_output_tokens: 4000
