@@ -1587,3 +1587,49 @@ def test_mac_logs_carry_timestamps():
         assert "%(asctime)s" in (ROOT / "digest" / f"{mod}.py").read_text()
     sh = (ROOT / "mac/run_brief.sh").read_text()
     assert "say()" in sh and 'say "llama-server ready"' in sh and 'say "brief: starting the writer' in sh
+
+
+def _usage(tmp_path, rows):
+    (tmp_path / "llm_usage.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+
+
+def test_daily_caps_count_ok_calls_since_reset(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    now = datetime.now(timezone.utc)
+    t = lambda h: (now - timedelta(hours=h)).isoformat(timespec="seconds")  # noqa: E731
+    pc = {"daily_cap": 2, "quota_reset_tz": "UTC"}
+    since_reset = (now - llm._next_reset(pc) + timedelta(days=1)).total_seconds() / 3600   # hours since last reset
+    _usage(tmp_path, [
+        {"t": t(0), "provider": "gemini", "model": "m", "status": "ok", "in": 10, "out": 5},
+        {"t": t(0), "provider": "gemini", "model": "m", "status": "HTTP 503", "in": 0, "out": 0},   # failed: not counted
+        {"t": t(0), "provider": "groq", "model": "m", "status": "ok", "in": 900, "out": 100},       # other provider
+        {"t": t(since_reset + 1), "provider": "gemini", "model": "m", "status": "ok", "in": 1, "out": 1},  # before reset
+    ])
+    assert llm.used_today("gemini", pc) == (1, 15)
+    assert llm.over_cap("gemini", pc) is None
+    _usage(tmp_path, [{"t": t(0), "provider": "gemini", "model": "m", "status": "ok", "in": 1, "out": 1}] * 2)
+    assert llm.over_cap("gemini", pc) == "2 of 2 calls"
+    assert llm.over_cap("groq", {"daily_token_cap": 1000}) is None          # groq rows gone from this log
+    _usage(tmp_path, [{"t": t(0), "provider": "groq", "model": "m", "status": "ok", "in": 900, "out": 100}])
+    assert llm.over_cap("groq", {"daily_token_cap": 1000}) == "1,000 of 1,000 tokens"
+    assert llm.over_cap("zai", {}) is None                                  # no cap configured
+
+
+def test_capped_provider_is_not_called(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    _usage(tmp_path, [{"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "provider": "gemini",
+                       "model": "m", "status": "ok", "in": 1, "out": 1}])
+    called = []
+    monkeypatch.setattr(llm, "_openai_compat", lambda *a: called.append(a) or ("{}", {}))
+    cfg = {"providers": {"gemini": {"models": ["m"], "daily_cap": 1}}}
+    with pytest.raises(RuntimeError, match="skipped until it resets"):
+        llm.complete("gemini", cfg, "s", "u")
+    assert not called
+
+
+def test_malformed_quota_file_is_ignored(tmp_path, monkeypatch):
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    (tmp_path / "llm_quota.json").write_text('{"gemini/m": "not a date"}')
+    assert llm._quota() == {}

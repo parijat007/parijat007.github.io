@@ -157,7 +157,7 @@ def call_llm(cfg: dict, items: list[dict], ctx: dict) -> tuple[str, str]:
                 if isinstance(e, ValueError) and "text" in locals():
                     log.warning("provider %s returned (first 300 chars): %r", name, text[:300])
                 errors.append(f"{name}: {type(e).__name__}")
-                if "no API key" in str(e) or "Connection" in type(e).__name__:
+                if "no API key" in str(e) or "skipped until" in str(e) or "Connection" in type(e).__name__:
                     break
                 if "under-reported" in str(e):
                     # one corrective retry: name what was left out
