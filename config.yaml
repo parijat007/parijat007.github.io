@@ -30,6 +30,7 @@ llm:
       models: [gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-flash-latest]
       label: Gemini Flash (free tier)
       reserve: true               # background jobs try it last: its 20 requests/model/day are kept for the brief
+      daily_cap: 4                # our own budget (29 Nov review), well under 20 per model; counted per machine
       quota_reset_tz: America/Los_Angeles   # free-tier quotas reset at midnight Pacific
       api_key_env: [GEMINI_API_KEY]
       json: object
@@ -55,6 +56,7 @@ llm:
       base_url: https://api.z.ai/api/paas/v4
       models: [glm-4.7-flash, glm-4.5-flash]
       label: Z.ai GLM Flash (free)
+      daily_cap: 5                # our own budget (29 Nov review); Z.ai publishes no limit
       api_key_env: [ZAI_API_KEY]
       json: object
       max_items: 30
@@ -82,6 +84,7 @@ llm:
       base_url: https://api.groq.com/openai/v1
       models: [openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b]   # each has its own daily limit (1K requests, 200K tokens)
       label: gpt-oss-120b (Groq free tier)
+      daily_token_cap: 60000      # our own budget (29 Nov review), under 200K tokens per model per day
       api_key_env: [GROQ_API_KEY]
       json: object
       max_items: 12
@@ -105,6 +108,7 @@ llm:
       models: [openrouter/free]          # last resort; discovered free models are tried first
       discover_free: true                # pick current :free models with JSON output and no hidden reasoning
       label: OpenRouter free router
+      daily_cap: 10               # our own budget (29 Nov review), under about 50 requests per day
       api_key_env: [OPENROUTER_API_KEY]
       json: object
       max_items: 30

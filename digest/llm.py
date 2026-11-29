@@ -156,12 +156,12 @@ def _next_reset(pc: dict):
 def _quota() -> dict:
     import json  # noqa: PLC0415
     from datetime import datetime, timezone  # noqa: PLC0415
-    try:
-        data = json.loads((_state_dir() / "llm_quota.json").read_text())
-    except (OSError, ValueError):
-        return {}
     now = datetime.now(timezone.utc)
-    return {k: v for k, v in data.items() if isinstance(v, str) and datetime.fromisoformat(v) > now}
+    try:   # the file can come from the Actions cache: a malformed one is ignored, never fatal
+        data = json.loads((_state_dir() / "llm_quota.json").read_text())
+        return {k: v for k, v in data.items() if isinstance(v, str) and datetime.fromisoformat(v) > now}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
 
 
 def is_exhausted(name: str, model: str) -> bool:
@@ -200,6 +200,41 @@ def record(name: str, model: str, status: str, usage: dict | None, seconds: floa
             fh.write(json.dumps(row) + "\n")
     except OSError:
         pass
+
+
+def used_today(name: str, pc: dict) -> tuple[int, int]:
+    """Successful calls and tokens for a provider since its quota last reset, from this machine's usage log."""
+    import json  # noqa: PLC0415
+    from datetime import datetime, timedelta  # noqa: PLC0415
+    since = _next_reset(pc) - timedelta(days=1)
+    calls = tokens = 0
+    try:
+        lines = (_state_dir() / "llm_usage.jsonl").read_text().splitlines()
+    except OSError:
+        return 0, 0
+    for ln in lines:
+        try:
+            r = json.loads(ln)
+            if r.get("provider") != name or r.get("status") != "ok" or datetime.fromisoformat(r["t"]) < since:
+                continue
+        except (ValueError, KeyError, TypeError):
+            continue
+        calls += 1
+        tokens += r.get("in", 0) + r.get("out", 0)
+    return calls, tokens
+
+
+def over_cap(name: str, pc: dict) -> str | None:
+    """Our own daily budget per provider (config daily_cap / daily_token_cap), kept below the provider's limit.
+    shortcut: counts only calls logged on this machine (cloud runs share it through the Actions cache)."""
+    if not (pc.get("daily_cap") or pc.get("daily_token_cap")):
+        return None
+    calls, tokens = used_today(name, pc)
+    if pc.get("daily_cap") and calls >= pc["daily_cap"]:
+        return f"{calls} of {pc['daily_cap']} calls"
+    if pc.get("daily_token_cap") and tokens >= pc["daily_token_cap"]:
+        return f"{tokens:,} of {pc['daily_token_cap']:,} tokens"
+    return None
 
 
 def usage_summary(days: int = 1) -> str:
@@ -306,6 +341,8 @@ def discover_free_models(pc: dict, limit: int = 4) -> list[str]:
 
 def complete(name: str, cfg: dict, system: str, user: str) -> str:
     pc = cfg["providers"][name]
+    if (cap := over_cap(name, pc)):
+        raise RuntimeError(f"{name}: internal daily cap reached ({cap}); skipped until it resets")
     fn = _anthropic if pc.get("kind") == "anthropic" else _openai_compat
     models = pc.get("models") or [pc.get("model", "local")]
     if pc.get("discover_free"):
