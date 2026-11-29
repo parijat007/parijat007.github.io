@@ -9,7 +9,7 @@ max_items_to_llm: 40        # pre-ranked cap on items sent to the model (token c
 # Analyst model chain. First provider that answers wins; if all fail, a facts-only brief is published.
 # On the Mac: local -> gemini -> groq -> openrouter.  In GitHub Actions: WF_LLM_CHAIN=gemini,groq,openrouter
 llm:
-  chain: [local, gemini, groq, cloudflare, zai, nvidia, openrouter]
+  chain: [local, gemini, groq, cloudflare, zai, openrouter]   # nvidia: self-test and eval only (trial terms)
   providers:
     local:          # llama.cpp llama-server on the M1 Max. $0, nothing leaves the machine.
       base_url: http://127.0.0.1:8080/v1
@@ -63,9 +63,9 @@ llm:
       extra_body: {thinking: {type: disabled}}   # answer directly; hidden reasoning would eat the output budget
       timeout_seconds: 150
     nvidia:         # NVIDIA API Catalog (build.nvidia.com), no card, about 40 requests/min. Trial terms: for testing
-                    # and evaluation, and prompts may be used to improve NVIDIA products, so it stays a late fallback
+                    # and evaluation, and prompts may be used to improve NVIDIA products, so it is used for testing only
                     # (inputs are public threat data). Key: build.nvidia.com -> API key (Keychain nvidia-apikey,
-                    # GitHub secret NVIDIA_API_KEY). Not in verify.chain until a self-test shows it judges well.
+                    # GitHub secret NVIDIA_API_KEY). Self-test and eval only: out of production chains until the terms allow it.
       base_url: https://integrate.api.nvidia.com/v1
       # Smaller, faster models first: on 29 Nov the 550B and 1T models passed a ping but timed out at 150 s on a
       # full brief. Fewer items keep the request short.

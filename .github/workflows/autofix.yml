@@ -45,7 +45,7 @@ jobs:
           WF_JOB:             fixer
           WF_JOB_PRIORITY:    background   # Gemini last: its daily quota is kept for the brief
           DRY:                ${{ (inputs.dry_run || (inputs.ref && inputs.ref != 'main')) && '1' || '' }}
-          WF_LLM_CHAIN:       gemini,groq,zai,nvidia,openrouter,cloudflare
+          WF_LLM_CHAIN:       gemini,groq,zai,openrouter,cloudflare
           GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
