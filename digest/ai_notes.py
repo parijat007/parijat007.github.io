@@ -335,7 +335,7 @@ def publish(slug: str) -> str:
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["auto", "daily", "weekly", "publish"])
     ap.add_argument("id", nargs="?")

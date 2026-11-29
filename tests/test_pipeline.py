@@ -1578,3 +1578,11 @@ def test_nvidia_provider_is_a_late_fallback():
     assert "nvidia" not in cfg["verify"]["chain"]          # not a judge until a self-test shows it judges well
     for wf in ("brief", "selftest", "autofix", "eval"):
         assert "secrets.NVIDIA_API_KEY" in (ROOT / f".github/workflows/{wf}.yml").read_text()
+
+
+def test_mac_logs_carry_timestamps():
+    # The 28-29 Nov Mac briefs took 1-5 hours and the log could not show which step stalled.
+    for mod in ("main", "ai_notes", "ai_topics", "linkedin"):
+        assert "%(asctime)s" in (ROOT / "digest" / f"{mod}.py").read_text()
+    sh = (ROOT / "mac/run_brief.sh").read_text()
+    assert "say()" in sh and 'say "llama-server ready"' in sh and 'say "brief: starting the writer' in sh
