@@ -1633,3 +1633,30 @@ def test_malformed_quota_file_is_ignored(tmp_path, monkeypatch):
     monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
     (tmp_path / "llm_quota.json").write_text('{"gemini/m": "not a date"}')
     assert llm._quota() == {}
+
+
+def test_chain_follows_the_job(monkeypatch):
+    cfg = {"chain": ["local", "groq"], "jobs": {"notes": ["local", "zai"]}, "providers": {}}
+    monkeypatch.delenv("WF_LLM_CHAIN", raising=False)
+    monkeypatch.delenv("WF_SKIP_PROVIDERS", raising=False)
+    monkeypatch.setenv("WF_JOB", "notes")
+    assert llm.chain(cfg) == ["local", "zai"]
+    monkeypatch.setenv("WF_SKIP_PROVIDERS", "local")                   # local model busy (e.g. SEC545 batch)
+    assert llm.chain(cfg) == ["zai"]
+    monkeypatch.setenv("WF_JOB", "brief")                              # no job entry: default chain
+    assert llm.chain(cfg) == ["groq"]
+    monkeypatch.setenv("WF_LLM_CHAIN", "openrouter,local")             # self-tests: explicit chain wins, skip still applies
+    assert llm.chain(cfg) == ["openrouter"]
+
+
+def test_gemini_is_kept_for_the_brief():
+    # 29 Nov review: notes, LinkedIn, the fixer and verification never use Gemini; the cloud has no local model.
+    from digest.config import load_config
+    cfg = load_config()
+    jobs = cfg["llm"]["jobs"]
+    for job in ("notes", "linkedin", "fixer"):
+        assert "gemini" not in jobs[job]
+    assert "gemini" not in cfg["verify"]["chain"]
+    assert "local" not in jobs["cloud-brief"] and "gemini" in jobs["cloud-brief"]
+    assert all(n in cfg["llm"]["providers"] for order in jobs.values() for n in order)
+    assert "WF_LLM_CHAIN" not in (ROOT / ".github/workflows/brief.yml").read_text()

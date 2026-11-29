@@ -288,9 +288,15 @@ def _anthropic(name: str, pc: dict, system: str, user: str) -> tuple[str, dict]:
 
 
 def chain(cfg: dict) -> list[str]:
+    """WF_LLM_CHAIN wins; else the job's own order (config llm.jobs[WF_JOB]); else llm.chain.
+    WF_SKIP_PROVIDERS drops providers that are down, e.g. local while another model holds the Mac's GPU."""
     env = os.environ.get("WF_LLM_CHAIN")
-    names = [c.strip() for c in env.split(",") if c.strip()] if env else cfg.get("chain", ["local"])
-    return prioritise(names, cfg)
+    if env:
+        names = [c.strip() for c in env.split(",") if c.strip()]
+    else:
+        names = (cfg.get("jobs") or {}).get(os.environ.get("WF_JOB", "")) or cfg.get("chain", ["local"])
+    skip = {c.strip() for c in os.environ.get("WF_SKIP_PROVIDERS", "").split(",") if c.strip()}
+    return prioritise([n for n in names if n not in skip], cfg)
 
 
 RETRYABLE = ("HTTP 413", "tokens_limit_reached", "HTTP 404", "HTTP 400", "HTTP 410", "deprecated", "not found", "does not exist", "HTTP 429", "HTTP 500", "HTTP 502",
