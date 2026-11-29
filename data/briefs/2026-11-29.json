@@ -1,0 +1,121 @@
+{
+ "run_date": "2026-11-29",
+ "quiet_day": false,
+ "executive_pulse": "Trojanized downloads of Windows utilities Q-Dir and DesktopOK are pushing Python-based RATs via official distribution channels. Meanwhile, open-source offensive AI tooling for Claude Code has emerged alongside updated consumer device CVE disclosures.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Q-Dir and DesktopOK Windows Utilities Compromised to Deliver Python RAT",
+   "category": "SUPPLY_CHAIN",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Q-Dir / DesktopOK distribution channels",
+   "identifiers": [
+    "T1195.001"
+   ],
+   "kev_due_date": null,
+   "summary": "Official distribution channels for popular Windows utilities Q-Dir and DesktopOK were compromised to serve trojanized installers that execute Python-based remote access malware.",
+   "action": "Audit endpoints for recent installations or updates of Q-Dir and DesktopOK; isolate affected systems and hunt for unusual Python execution.",
+   "hunt": "Process creation logs: child Python (python.exe / pythonw.exe) execution spawned from Q-Dir or DesktopOK installer directory structures.",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 2,
+   "headline": "sresarehumantoo/ARTEX-CC: Autonomous Pentesting Platform for Claude Code",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Model Context Protocol / Claude Code environments",
+   "identifiers": [
+    "sresarehumantoo/ARTEX-CC"
+   ],
+   "kev_due_date": null,
+   "summary": "An open-source autonomous penetration testing framework designed for Claude Code, implementing 65 MCP tools, multi-instance orchestration, dual-graph execution, and evidence collection.",
+   "action": "Evaluate in isolated lab environments to analyze autonomous agent telemetry, MCP function-calling payloads, and dual-graph orchestration patterns.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/sresarehumantoo/ARTEX-CC",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-11-29T11:25:20+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Gemini Flash (free tier)",
+  "provider": "gemini",
+  "window_start": "2026-11-28 05:25 UTC",
+  "window_end": "2026-11-29 11:25 UTC",
+  "items_screened": 18,
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (8)",
+   "GitHub Advisory": "ok (0)",
+   "GitHub": "ok (6)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (0)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (2)",
+   "The Hacker News": "ok (1)",
+   "SecurityWeek": "ok (1)",
+   "The Record": "ok (0)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 2,
+   "flagged": []
+  },
+  "perf": {
+   "collect_s": 12.2,
+   "llm_s": 86.0,
+   "total_s": 98.1,
+   "attempts": [
+    {
+     "provider": "gemini",
+     "model": "gemini-3.6-flash",
+     "attempt": 1,
+     "seconds": 85.2,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
