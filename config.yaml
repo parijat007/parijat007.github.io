@@ -9,7 +9,14 @@ max_items_to_llm: 40        # pre-ranked cap on items sent to the model (token c
 # Analyst model chain. First provider that answers wins; if all fail, a facts-only brief is published.
 # On the Mac: local -> gemini -> groq -> openrouter.  In GitHub Actions: WF_LLM_CHAIN=gemini,groq,openrouter
 llm:
-  chain: [local, gemini, groq, cloudflare, zai, openrouter]   # nvidia: self-test and eval only (trial terms)
+  chain: [local, groq, cloudflare, gemini, zai, openrouter]   # Mac brief. nvidia: self-test and eval only (trial terms)
+  # Each job's own order (29 Nov review), picked by WF_JOB. Gemini is kept for the brief: notes, LinkedIn and the
+  # fixer never use it. WF_LLM_CHAIN (self-tests) overrides these.
+  jobs:
+    cloud-brief: [groq, cloudflare, gemini, zai, openrouter]
+    notes: [local, zai, groq, openrouter]
+    linkedin: [local, zai, groq, openrouter]
+    fixer: [groq, zai, openrouter]
   providers:
     local:          # llama.cpp llama-server on the M1 Max. $0, nothing leaves the machine.
       base_url: http://127.0.0.1:8080/v1
@@ -121,7 +128,7 @@ llm:
 # Second-model checks (brief verification and the LinkedIn judge) use only these, first one with a key that is not
 # the writer. Z.ai is left out: in the 27 Nov self-test it failed a correct, revised draft (too strict to judge).
 verify:
-  chain: [local, gemini, groq, cloudflare, openrouter]
+  chain: [local, groq, cloudflare, openrouter]   # Gemini left for the brief (29 Nov review)
 
 site:
   url: "https://theparijat.com"

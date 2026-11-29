@@ -56,12 +56,12 @@ trap cleanup EXIT
 if pgrep -x llama-server >/dev/null && ! curl -fsS -m 3 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1; then
   # Another model is loaded (e.g. SEC545 generator or 70B judge). Two models can exceed 64 GB: use cloud.
   say "another llama-server is running; not loading a second model. Using free cloud models."
-  export WF_LLM_CHAIN="gemini,groq,cloudflare,zai,openrouter"
+  export WF_SKIP_PROVIDERS=local   # each job keeps its own order, minus local
 elif curl -fsS -m 3 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1; then
   # Something is already serving (e.g. an overnight SEC545 batch). Don't hijack it.
   if ! curl -fsS -m 3 "http://127.0.0.1:${LLAMA_PORT}/v1/models" | grep -qi "$(basename "$MODEL_PATH" .gguf)"; then
     say "port ${LLAMA_PORT} busy with another model (e.g. SEC545 batch); using free cloud models instead"
-    export WF_LLM_CHAIN="gemini,groq,cloudflare,zai,openrouter"
+    export WF_SKIP_PROVIDERS=local   # each job keeps its own order, minus local
   fi
 else
   say "starting llama-server"
@@ -71,7 +71,7 @@ else
   LLAMA_PID=$!; STARTED=1
   for i in {1..90}; do curl -fsS -m 2 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1 && break; sleep 2; done
   curl -fsS -m 2 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1 && say "llama-server ready"
-  curl -fsS -m 2 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1 || { say "llama-server failed to start; using cloud models"; export WF_LLM_CHAIN="gemini,groq,cloudflare,zai,openrouter"; }
+  curl -fsS -m 2 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1 || { say "llama-server failed to start; using cloud models"; export WF_SKIP_PROVIDERS=local; }
 fi
 
 # Dependencies: reinstall from the hash-locked file only when it changed. A package whose fingerprint does not
@@ -86,7 +86,7 @@ fi
 
 # caffeinate keeps the Mac awake for the duration of the run only
 export WF_BRIEF_WINDOW_UTC="9-17"    # 4 AM-noon EST / 5 AM-1 PM EDT: covers the Mac's 5:45 AM run all year
-say "brief: starting the writer (chain ${WF_LLM_CHAIN:-config default})"
+say "brief: starting the writer${WF_SKIP_PROVIDERS:+ (skipping $WF_SKIP_PROVIDERS)}"
 caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.main --skip-if-exists
 say "brief: writer finished; publishing"
 
@@ -103,10 +103,10 @@ echo "=== $(date '+%F %T') brief run done ==="
 # AI Security note (daily; the weekly Spotlight on Wednesdays) while the local model is still loaded. It is only
 # a draft: it goes to Telegram and is published when you reply /note ok <id>. Never blocks the brief.
 say "AI note: starting"
-caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.ai_notes auto || echo "AI note draft failed (the brief is unaffected)"
+WF_JOB=notes caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.ai_notes auto || echo "AI note draft failed (the brief is unaffected)"
 # AI Security Topics explainer (weekdays), from the next topic's official OWASP or MITRE ATLAS text. Also a draft.
 say "AI topic: starting"
-caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.ai_topics || echo "AI topic draft failed (the brief is unaffected)"
+WF_JOB=notes caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.ai_topics || echo "AI topic draft failed (the brief is unaffected)"
 
 # Sundays: a full git bundle outside GitHub (an off-site copy if the repo or account is ever lost). Keeps 8.
 if [[ "$(date +%u)" == "7" ]]; then
