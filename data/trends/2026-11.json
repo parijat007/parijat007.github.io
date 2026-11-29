@@ -1,8 +1,8 @@
 {
  "month": "2026-11",
  "partial": true,
- "through": "2026-11-28",
- "generated_at": "2026-11-28T15:49:28+00:00",
+ "through": "2026-11-29",
+ "generated_at": "2026-11-29T15:51:22+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 42,
  "previous_month": 36,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "13 of this month's entries reach their federal due date within a week (first: CVE-2023-25914, Danfoss AK-SM 800A Series, due 2026-11-28)."
+   "text": "5 of this month's entries reach their federal due date within a week (first: CVE-2026-120705, OSGeo GeoServer, due 2026-11-30)."
   },
   {
    "verb": "Inventory",
