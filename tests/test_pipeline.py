@@ -1565,4 +1565,16 @@ def test_selftest_pull_requests_leave_gemini_out():
     # PR self-tests pinged every Gemini model and fell back to it, spending the brief's daily quota (26 Nov).
     text = (ROOT / ".github/workflows/selftest.yml").read_text()
     assert "'zai,groq,cloudflare,openrouter,gemini'" not in text
-    assert text.count("github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter')") == 5
+    assert text.count("github.event_name == 'pull_request' && 'zai,groq,cloudflare,nvidia,openrouter')") == 5
+
+
+def test_nvidia_provider_is_a_late_fallback():
+    from digest.config import load_config
+    cfg = load_config()
+    pr = cfg["llm"]["providers"]["nvidia"]
+    assert pr["api_key_env"] == ["NVIDIA_API_KEY"] and pr["base_url"] == "https://integrate.api.nvidia.com/v1"
+    chain = cfg["llm"]["chain"]
+    assert chain.index("nvidia") > chain.index("zai") and chain.index("nvidia") < chain.index("openrouter")
+    assert "nvidia" not in cfg["verify"]["chain"]          # not a judge until a self-test shows it judges well
+    for wf in ("brief", "selftest", "autofix", "eval"):
+        assert "secrets.NVIDIA_API_KEY" in (ROOT / f".github/workflows/{wf}.yml").read_text()

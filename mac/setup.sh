@@ -22,6 +22,7 @@ store groq-apikey         "Groq API key from console.groq.com/keys (optional bac
 store openrouter-apikey   "OpenRouter API key from openrouter.ai/keys (optional backup)"
 store cloudflare-account  "Cloudflare account ID (optional backup)"
 store cloudflare-token    "Cloudflare API token with Workers AI read (optional backup)"
+store nvidia-apikey       "NVIDIA API key from build.nvidia.com (optional backup)"
 store telegram-bot-token  "Telegram bot token from @BotFather (optional)"
 store telegram-chat-id    "Telegram chat id (optional)"
 store teams-webhook-url   "Teams Workflows webhook URL (optional)"
