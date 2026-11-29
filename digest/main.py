@@ -132,9 +132,10 @@ def call_llm(cfg: dict, items: list[dict], ctx: dict) -> tuple[str, str]:
             continue
         # Free cloud tiers cap tokens per request: send fewer, shorter items to them
         n, chars = pc.get("max_items", 40), pc.get("max_text_chars", 400)
+        # empty fields and JSON spacing cost tokens on every item and tell the model nothing
         slim = [{k: (v[:chars] if k == "text" and isinstance(v, str) else v)
-                 for k, v in it.items() if k not in ("source_tier",)} for it in items[:n]]
-        payload = json.dumps(slim, ensure_ascii=False).replace("</", "<\\/")   # no way to close the data block
+                 for k, v in it.items() if k not in ("source_tier",) and v not in ("", None, [], {})} for it in items[:n]]
+        payload = json.dumps(slim, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")   # no way to close the data block
         user = ("<untrusted_items>\n" + payload +
                 "\n</untrusted_items>\n\nProduce today's digest JSON.")
         required = must_report(items[:n])

@@ -1660,3 +1660,33 @@ def test_gemini_is_kept_for_the_brief():
     assert "local" not in jobs["cloud-brief"] and "gemini" in jobs["cloud-brief"]
     assert all(n in cfg["llm"]["providers"] for order in jobs.values() for n in order)
     assert "WF_LLM_CHAIN" not in (ROOT / ".github/workflows/brief.yml").read_text()
+
+
+def test_writer_prompt_drops_empty_fields(monkeypatch):
+    from digest import llm as L, main as M
+    seen = []
+    monkeypatch.setenv("WF_LLM_CHAIN", "groq")
+    monkeypatch.setattr(L, "complete", lambda name, cfg, system, user, **k: seen.append(user) or '{"items": []}')
+    cfg = {"llm": {"providers": {"groq": {"max_items": 5, "max_text_chars": 10}}}}
+    items = [{"id": "a", "title": "T", "text": "x" * 50, "url": "https://e.x/a", "refs": [], "cves": [], "stack_match": [],
+              "kev": False, "source_tier": 1}]
+    try:
+        M.call_llm(cfg, items, {})
+    except Exception:  # noqa: BLE001 - only the prompt matters here
+        pass
+    assert seen, "writer was not called"
+    payload = seen[0].split("<untrusted_items>\n")[1].split("\n</untrusted_items>")[0]
+    assert json.loads(payload) == [{"id": "a", "title": "T", "text": "x" * 10, "url": "https://e.x/a", "kev": False}]
+    assert ", " not in payload and '": ' not in payload
+
+
+def test_verifier_sees_only_what_the_writer_saw(monkeypatch):
+    from digest import llm as L, verify as V
+    seen = []
+    monkeypatch.setattr(L, "complete", lambda name, cfg, system, user, **k: seen.append(user) or '{"items": []}')
+    monkeypatch.setattr(V, "pick_verifier", lambda cfg, writer: "cloudflare")
+    cfg = {"llm": {"providers": {"groq": {"max_text_chars": 20}, "cloudflare": {}}}, "verify": {}}
+    digest = {"items": [{"rank": 1, "headline": "H", "primary_source": "https://e.x/a"}]}
+    items = [{"id": "a", "url": "https://e.x/a", "source_name": "S", "title": "T", "text": "y" * 500}]
+    V.verify(digest, items, cfg, "groq+openai/gpt-oss-120b")
+    assert seen and ("y" * 20) in seen[0] and ("y" * 21) not in seen[0]

@@ -60,7 +60,7 @@ def build_user(digest: dict, items: list[dict], chars: int = 1200) -> str:
                 for u in urls if u for it in by_url.get(u, [])}
         rows.append({"rank": e.get("rank"), "claim": {k: e.get(k) for k in ("headline", "summary", "action", "fixed_versions", "exploitation")},
                      "sources": list(srcs.values())})
-    return ("<sources>\n" + json.dumps(rows, ensure_ascii=False).replace("</", "<\\/") + "\n</sources>\n\n"
+    return ("<sources>\n" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "\n</sources>\n\n"
             "Check every item.")
 
 
@@ -90,7 +90,9 @@ def verify(digest: dict, items: list[dict], cfg: dict, writer: str | None) -> di
     from .llm import complete  # noqa: PLC0415
     from .render import parse_json  # noqa: PLC0415
     try:
-        answer = parse_json(complete(name, cfg["llm"], SYSTEM, build_user(digest, items)))
+        # the writer saw only max_text_chars of each source, so the check needs no more than that
+        wpc = cfg["llm"]["providers"].get((writer or "").split("+")[0], {})
+        answer = parse_json(complete(name, cfg["llm"], SYSTEM, build_user(digest, items, wpc.get("max_text_chars", 400))))
     except Exception as e:  # noqa: BLE001
         log.warning("verify: %s failed (%s); brief left as written", name, str(e)[:160])
         return {"verifier": name, "status": "error"}
