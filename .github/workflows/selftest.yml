@@ -4,6 +4,8 @@ name: Self-test (all models, no publishing)
 # full brief per provider in memory and validates it, and checks Telegram credentials.
 # Sends no messages and commits nothing. The report is on the run's Summary page.
 on:
+  # Pull requests leave Gemini out: its free tier is 20 requests per model per day, and PR self-tests
+  # (5 pings plus fallbacks each) used the day's quota on 26 Nov. Gemini is still tested by hand and weekly.
   pull_request:
     paths: ["digest/post_judge.py", "tests/judge_cases.json", "digest/linkedin.py", "digest/linkedin_example.txt", "digest/ai_notes.py", "digest/ai_topics.py"]
   workflow_dispatch:
@@ -48,7 +50,7 @@ jobs:
       - name: Self-test
         if: ${{ !inputs.channel_welcome }}
         env:
-          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter,gemini') || 'gemini,groq,cloudflare,zai,openrouter' }}
+          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter') || 'gemini,groq,cloudflare,zai,openrouter' }}
           GITHUB_TOKEN:       ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
@@ -68,7 +70,7 @@ jobs:
       - name: Second-model check (sample brief, live model)
         if: ${{ !inputs.channel_welcome }}
         env:
-          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter,gemini') || 'gemini,groq,cloudflare,zai,openrouter' }}
+          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter') || 'gemini,groq,cloudflare,zai,openrouter' }}
           WF_VERIFY_AS_WRITER: gemini
           GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
@@ -80,7 +82,7 @@ jobs:
       - name: LinkedIn judge (three real drafts with known verdicts, live model)
         if: ${{ !inputs.channel_welcome }}
         env:
-          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter,gemini') || 'gemini,groq,cloudflare,zai,openrouter' }}
+          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter') || 'gemini,groq,cloudflare,zai,openrouter' }}
           GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -91,7 +93,7 @@ jobs:
       - name: LinkedIn draft from the latest note (live models, nothing posted or sent)
         if: ${{ !inputs.channel_welcome }}
         env:
-          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter,gemini') || 'gemini,groq,cloudflare,zai,openrouter' }}
+          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter') || 'gemini,groq,cloudflare,zai,openrouter' }}
           WF_LINKEDIN_DIR:    ${{ runner.temp }}/linkedin
           GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
@@ -103,7 +105,7 @@ jobs:
       - name: AI Security note from the saved inputs (live models, dry run, nothing sent)
         if: ${{ !inputs.channel_welcome }}
         env:
-          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter,gemini') || 'gemini,groq,cloudflare,zai,openrouter' }}
+          WF_LLM_CHAIN:       ${{ inputs.providers || (github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter') || 'gemini,groq,cloudflare,zai,openrouter' }}
           WF_NOTES_DIR:       ${{ runner.temp }}/notes
           GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
