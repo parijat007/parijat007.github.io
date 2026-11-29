@@ -1559,3 +1559,10 @@ def test_trends_workflow_has_own_queue():
     assert wf["concurrency"]["group"] != "data-writer"
     assert wf["concurrency"]["cancel-in-progress"] is False
     assert "-le 3" in (ROOT / ".github/workflows/trends.yml").read_text()
+
+
+def test_selftest_pull_requests_leave_gemini_out():
+    # PR self-tests pinged every Gemini model and fell back to it, spending the brief's daily quota (26 Nov).
+    text = (ROOT / ".github/workflows/selftest.yml").read_text()
+    assert "'zai,groq,cloudflare,openrouter,gemini'" not in text
+    assert text.count("github.event_name == 'pull_request' && 'zai,groq,cloudflare,openrouter')") == 6
