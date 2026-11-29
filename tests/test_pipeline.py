@@ -1550,3 +1550,12 @@ def test_quota_memory_usage_log_and_background_priority(monkeypatch):
     s = llm.usage_summary()
     assert "gemini/g2" in s and "ok   2" in s and "gemini/g1" in s and "until" in s
     llm._EXHAUSTED.clear()
+
+
+def test_trends_workflow_has_own_queue():
+    # A shared concurrency group keeps one waiting run; the watch replaced queued trends runs (27 Nov).
+    import yaml
+    wf = yaml.safe_load((ROOT / ".github/workflows/trends.yml").read_text())
+    assert wf["concurrency"]["group"] != "data-writer"
+    assert wf["concurrency"]["cancel-in-progress"] is False
+    assert "-le 3" in (ROOT / ".github/workflows/trends.yml").read_text()

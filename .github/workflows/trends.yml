@@ -1,6 +1,6 @@
 name: KEV trends
 
-# Daily: this month to date. On the 1st (and 2nd, in case the schedule is late): the month that just ended.
+# Daily: this month to date. On the 1st to the 3rd (the schedule can run hours late; matches the LinkedIn draft window): the month that just ended.
 # Every figure is counted from the CISA KEV catalog (digest/kev_trends.py). The site picks the file up on
 # its next deploy (the hourly watch deploys every hour).
 on:
@@ -16,8 +16,11 @@ on:
 permissions:
   contents: read
 
+# Own queue, not data-writer: a group keeps only one waiting run, so the twice-hourly watch kept
+# replacing a queued trends run and GitHub cancelled it (27 Nov). tools/publish.sh rebases and retries
+# if another job pushed first, and this job only writes data/trends/.
 concurrency:
-  group: data-writer
+  group: kev-trends
   cancel-in-progress: false
 
 jobs:
@@ -38,6 +41,6 @@ jobs:
         run: |
           if [ -n "$MONTH" ]; then python -m digest.kev_trends "$MONTH"; exit 0; fi
           python -m digest.kev_trends
-          [ "$(date -u +%d)" -le 2 ] && python -m digest.kev_trends --last || true
+          [ "$(date -u +%d)" -le 3 ] && python -m digest.kev_trends --last || true
       - name: Commit
         run: tools/publish.sh "kev trends $(date -u +%F)"
