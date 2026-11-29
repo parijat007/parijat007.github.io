@@ -9,7 +9,7 @@ max_items_to_llm: 40        # pre-ranked cap on items sent to the model (token c
 # Analyst model chain. First provider that answers wins; if all fail, a facts-only brief is published.
 # On the Mac: local -> gemini -> groq -> openrouter.  In GitHub Actions: WF_LLM_CHAIN=gemini,groq,openrouter
 llm:
-  chain: [local, gemini, groq, cloudflare, zai, nvidia, openrouter]
+  chain: [local, gemini, groq, cloudflare, zai, openrouter]   # nvidia: self-test and eval only (trial terms)
   providers:
     local:          # llama.cpp llama-server on the M1 Max. $0, nothing leaves the machine.
       base_url: http://127.0.0.1:8080/v1
@@ -63,18 +63,21 @@ llm:
       extra_body: {thinking: {type: disabled}}   # answer directly; hidden reasoning would eat the output budget
       timeout_seconds: 150
     nvidia:         # NVIDIA API Catalog (build.nvidia.com), no card, about 40 requests/min. Trial terms: for testing
-                    # and evaluation, and prompts may be used to improve NVIDIA products, so it stays a late fallback
+                    # and evaluation, and prompts may be used to improve NVIDIA products, so it is used for testing only
                     # (inputs are public threat data). Key: build.nvidia.com -> API key (Keychain nvidia-apikey,
-                    # GitHub secret NVIDIA_API_KEY). Not in verify.chain until a self-test shows it judges well.
+                    # GitHub secret NVIDIA_API_KEY). Self-test and eval only: out of production chains until the terms allow it.
       base_url: https://integrate.api.nvidia.com/v1
-      models: [nvidia/nemotron-3-ultra-550b-a55b, mistralai/mistral-large-4-1t-a52b, z-ai/glm-5.3-flash]
+      # Smaller, faster models first: on 29 Nov the 550B and 1T models passed a ping but timed out at 150 s on a
+      # full brief. Fewer items keep the request short.
+      models: [nvidia/nemotron-3.5-lightning-30b-a3b, nvidia/nemotron-3.5-super-vl-120b-a12b, mistralai/mistral-large-4-1t-a52b]
       label: NVIDIA API Catalog (free trial)
       api_key_env: [NVIDIA_API_KEY]
       json: object
-      max_items: 30
-      max_text_chars: 300
-      max_output_tokens: 6000
-      timeout_seconds: 150
+      no_think: true              # Nemotron reasons by default and spent the whole budget on it (0 chars, 29 Nov)
+      max_items: 20
+      max_text_chars: 250
+      max_output_tokens: 4000
+      timeout_seconds: 180
     groq:           # Groq free tier (no card). Key: console.groq.com/keys. ~8K tokens/min, so a smaller input
       base_url: https://api.groq.com/openai/v1
       models: [openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b]   # each has its own daily limit (1K requests, 200K tokens)

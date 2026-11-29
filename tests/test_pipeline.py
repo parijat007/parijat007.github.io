@@ -1568,13 +1568,14 @@ def test_selftest_pull_requests_leave_gemini_out():
     assert text.count("github.event_name == 'pull_request' && 'zai,groq,cloudflare,nvidia,openrouter')") == 5
 
 
-def test_nvidia_provider_is_a_late_fallback():
+def test_nvidia_is_for_testing_only():
     from digest.config import load_config
     cfg = load_config()
     pr = cfg["llm"]["providers"]["nvidia"]
     assert pr["api_key_env"] == ["NVIDIA_API_KEY"] and pr["base_url"] == "https://integrate.api.nvidia.com/v1"
-    chain = cfg["llm"]["chain"]
-    assert chain.index("nvidia") > chain.index("zai") and chain.index("nvidia") < chain.index("openrouter")
+    assert "nvidia" not in cfg["llm"]["chain"]              # trial terms: testing and evaluation, not production
+    for wf in ("brief", "autofix"):
+        assert "zai,nvidia" not in (ROOT / f".github/workflows/{wf}.yml").read_text()
     assert "nvidia" not in cfg["verify"]["chain"]          # not a judge until a self-test shows it judges well
     for wf in ("brief", "selftest", "autofix", "eval"):
         assert "secrets.NVIDIA_API_KEY" in (ROOT / f".github/workflows/{wf}.yml").read_text()
