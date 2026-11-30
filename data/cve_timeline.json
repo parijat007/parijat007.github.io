@@ -3442,7 +3442,8 @@
    },
    "epss": [],
    "briefs": [
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-30"
    ],
    "detections": [],
    "title": "OSGeo GeoServer XML Injection Vulnerability"
@@ -3476,7 +3477,8 @@
    },
    "epss": [],
    "briefs": [
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-30"
    ],
    "detections": [
     {
@@ -3533,7 +3535,8 @@
     }
    ],
    "briefs": [
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-30"
    ],
    "detections": [],
    "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability"
@@ -3564,12 +3567,13 @@
     }
    ],
    "briefs": [
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-30"
    ],
    "detections": [],
    "title": "ToolJet Release Workflow Pull Request Title Command Injection"
   }
  },
  "detections_checked": "2026-11-30",
- "updated": "2026-11-30T10:20:22+00:00"
+ "updated": "2026-11-30T11:20:24+00:00"
 }
