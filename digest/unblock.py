@@ -5,7 +5,7 @@
 2. Merge queue: an open PR from this repo, opened by the owner, not a draft, with every check green, gets a
    comment "auto-merge at HH:MM UTC" and a Telegram notice. One hour later it is merged and the site is
    deployed, unless the PR has the `hold` label or a comment that says "hold". Excluded: forks, Dependabot,
-   other authors, and PRs that change workflow files (GitHub lets only you merge those; you get a notice).
+   other authors, PRs opened from a Claude session (they wait for the owner's "merge N"), and PRs that change workflow files (GitHub lets only you merge those; you get a notice).
 3. Owner to-do: checks what it can see for itself (DNSSEC, DMARC policy, rulesets, ORCID works, secrets
    present) and sends one Telegram list on Mondays, plus a reminder three days before a dated item is due.
    Items that turn green drop off on their own.
@@ -89,6 +89,8 @@ def merge_decision(pr: dict, checks: list[dict], files: list[str], comments: lis
         return "skip", f"opened by {pr['user']['login']}"
     if any(lb["name"].lower() == "hold" for lb in pr.get("labels", [])):
         return "skip", "hold label"
+    if "Generated with [Claude Code]" in (pr.get("body") or ""):   # Claude's PRs wait for the owner's "merge N"
+        return "skip", "opened from a Claude session"
     if not checks or any(c.get("status") != "completed" for c in checks):
         return "wait", "checks still running"
     if any(c.get("conclusion") not in ("success", "skipped", "neutral") for c in checks):

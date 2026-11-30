@@ -1084,6 +1084,8 @@ def test_unblock_merge_rules():
     assert d(comments=[late, {"body": "hold please", "created_at": "2026-11-26T14:00:00Z"}]) == "skip"
     assert d(comments=[{**late, "body": f"{MARKER} sha=old"}]) == "announce"   # new commits restart the hour
     assert d(pr={"labels": [{"name": "hold"}]}, comments=[late]) == "skip"
+    assert d(pr={"body": "Change.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"}, comments=[late]) == "skip"
+    assert d(pr={"body": None}, comments=[late]) == "merge"
     assert d(pr={"user": {"login": "dependabot[bot]"}}, comments=[late]) == "skip"
     assert d(pr={"head": {"sha": "abc", "repo": {"full_name": "evil/site"}}}, comments=[late]) == "skip"
     assert d(checks=[{"status": "in_progress"}]) == "wait"
