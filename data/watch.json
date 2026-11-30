@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T17:20:23+00:00",
+ "updated": "2026-11-30T18:19:16+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,42 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-vx8c-f5hh-c8pf",
+   "kind": "GHSA",
+   "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
+   "summary": "Packages: go:github.com/tinyauthapp/tinyauth. **Summary** Tinyauth's Nginx forward-auth endpoint trusts the client-supplied `X-Original-URL` header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing ano",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
+   "published": "2026-11-30T18:03:20Z",
+   "cves": [
+    "CVE-2026-137182"
+   ],
+   "cvss": 9.1,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-11-30T18:19:16+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/tinyauthapp/tinyauth"
+    }
+   ]
+  },
   {
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
    "kind": "ADVISORY",
@@ -2136,47 +2172,6 @@
      "category": "itops",
      "label": "IT management & backup",
      "product": "N-able MailAssure"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-2r3w-c2vx-fv5g",
-   "kind": "GHSA",
-   "title": "Xen Orchestra: Empty-object login token",
-   "summary": "Packages: npm:xo-server. ### Summary REST cookie parsing turns `authenticationToken=j:%7B%7D` into `{}`. REST authentication passes that object to the XO token provider without requiring a string. The token collection treats `{}` as an unfiltered lookup and returns its first toke",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-2r3w-c2vx-fv5g",
-   "published": "2026-11-23T17:29:29Z",
-   "cves": [
-    "CVE-2026-133469"
-   ],
-   "cvss": 9.8,
-   "epss": {
-    "score": 0.011,
-    "percentile": 0.653
-   },
-   "poc": 1,
-   "kev_due": "2026-11-28",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "npm"
-   ],
-   "first_seen": "2026-11-23T17:30:25+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "virtual",
-     "label": "Virtualisation & containers",
-     "product": "Vates Xen Orchestra"
     }
    ]
   }
