@@ -1,0 +1,220 @@
+{
+ "run_date": "2026-11-30",
+ "quiet_day": false,
+ "executive_pulse": "CISA added three KEV entries for GeoServer and Drupal. Cisco PSIRT flagged nginx vulnerabilities affecting their products. ToolJet GitHub Actions workflow injection and LLM supply-chain tooling updates require immediate attention.",
+ "notes": "Multiple low-end router CVEs (D-Link, Tenda, TRENDnet) reported with public exploits; excluded due to low enterprise relevance and high noise-to-signal ratio. CVE-2026-137964 (ToolJet) is a new finding not in the exclusion list.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV: GeoServer XML Injection & Drupal Installer Takeover",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "OSGeo GeoServer / Drupal Core",
+   "identifiers": [
+    "CVE-2026-120705",
+    "CVE-2026-129243",
+    "CVE-2026-136716"
+   ],
+   "kev_due_date": "2026-11-30",
+   "summary": "CISA added three KEV entries. GeoServer XML injection (CVE-2026-120705) and authorization bypass (CVE-2026-129243) allow unauthenticated RCE. Drupal installer state check failure (CVE-2026-136716) allows site takeover. Due date is 2026-11-30.",
+   "action": "Patch GeoServer and Drupal Core immediately. Apply BOD 26-04 guidance for cloud services.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://www.drupal.org/sa-core-2026-019"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "ToolJet GitHub Actions Workflow Command Injection",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "GitHub Actions"
+   ],
+   "target": "ToolJet < 3.21.96-LTS",
+   "identifiers": [
+    "CVE-2026-137964"
+   ],
+   "kev_due_date": null,
+   "summary": "ToolJet release workflow interpolates PR title into shell run block. Attackers can inject commands via PR title on release branch, executing with cross-repository GITHUB_TOKEN.",
+   "action": "Upgrade ToolJet to >= 3.21.96-LTS. Restrict PR title injection in CI/CD workflows.",
+   "hunt": "GitHub Actions logs: shell run block containing PR title variables",
+   "fixed_versions": "3.21.96-LTS",
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-137964",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": "3.21.96-LTS"
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "Root0ne/gguf-radar: LLM Model Malware Scanner",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "GGUF / LLM Models",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Python tool for checking LLM model files for hidden malware and poisoned chat templates without execution. Builds clean copies of GGUF files. MIT license, recent activity.",
+   "action": "Evaluate for integration into LLM supply chain scanning pipeline.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null,
+   "verify_flags": 2
+  },
+  {
+   "rank": 4,
+   "headline": "ThreatDefence/agentic-attack-detections: AI Agent IOCs",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk",
+    "LLM"
+   ],
+   "target": "AI Agent Frameworks",
+   "identifiers": [
+    "ThreatDefence/agentic-attack-detections"
+   ],
+   "kev_due_date": null,
+   "summary": "Detection rules and IOCs for AI agent attack frameworks (ARTEX, Cairn, PentAGI, etc.). Includes KQL hunts for Microsoft Sentinel/Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic.",
+   "action": "Review KQL hunts for Microsoft Sentinel and Defender XDR. Deploy relevant Sigma rules.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-11-30T10:46:53+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-11-27 04:46 UTC",
+  "window_end": "2026-11-30 10:46 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "dropped (URL not in input): Cisco PSIRT: nginx RCE Vulnerabilities Affecting Cisco Produ",
+   "PoC label removed (no PoC evidence in sources): ToolJet GitHub Actions Workflow Command Injection"
+  ],
+  "sources": {
+   "CISA KEV": "ok (3 new)",
+   "NVD": "ok (39)",
+   "GitHub Advisory": "ok (0)",
+   "GitHub": "ok (7)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (1)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (1)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (9)",
+   "SecurityWeek": "ok (7)",
+   "The Record": "ok (2)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 4,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CISA KEV: GeoServer XML Injection & Drupal Installer Takeover",
+     "unsupported": [
+      "allow unauthenticated RCE",
+      "Due date is 2026-11-30"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Root0ne/gguf-radar: LLM Model Malware Scanner",
+     "unsupported": [
+      "MIT license",
+      "recent activity"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 50.6,
+   "llm_s": 71.8,
+   "total_s": 122.4,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 70.5,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
