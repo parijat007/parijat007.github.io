@@ -1,16 +1,166 @@
 {
- "updated": "2026-11-30T21:20:22+00:00",
+ "updated": "2026-11-30T22:11:24+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (1)",
+  "CISA Advisories": "ok (2)",
   "Microsoft MSRC": "ok (0)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (1)",
+  "Cisco PSIRT": "ok (2)",
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-7c2r-jhm9-43vf",
+   "kind": "GHSA",
+   "title": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
+   "summary": "Packages: go:github.com/pion/dtls/v3, go:github.com/pion/dtls/v2. ### Summary Pion DTLS did not consistently validate that a handshake signature scheme matched the certificate's public key type and required hash algorithm. An attacker could exploit this mismatch to bypass proof o",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-7c2r-jhm9-43vf",
+   "published": "2026-11-30T21:51:12Z",
+   "cves": [
+    "CVE-2026-135388"
+   ],
+   "cvss": 9.1,
+   "epss": {
+    "score": 0.0035,
+    "percentile": 0.206
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-11-30T22:11:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/pion/dtls/v3"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3r7g-mq96-7hhc",
+   "kind": "GHSA",
+   "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
+   "summary": "Packages: pip:tables. ### Summary PyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a ",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+   "published": "2026-11-30T21:47:58Z",
+   "cves": [
+    "CVE-2026-134019"
+   ],
+   "cvss": 9.8,
+   "epss": {
+    "score": 0.0085,
+    "percentile": 0.557
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-11-30T22:11:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Unsafe deserialization",
+    "compensating_controls": [
+     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
+     "Run the service with least privilege and no outbound internet access where possible"
+    ],
+    "verify": "Hunt for unexpected child processes spawned by the application server process"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "tables"
+    }
+   ]
+  },
+  {
+   "id": "/node/25839",
+   "kind": "ADVISORY",
+   "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+   "summary": "Purpose CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+   "published": "2026-11-30T12:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "LLM"
+   ],
+   "first_seen": "2026-11-30T22:11:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
+   "kind": "ADVISORY",
+   "title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
+   "summary": "On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded conte",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
+   "published": "2026-11-30T21:31:10+00:00",
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.7254,
+    "percentile": 0.996
+   },
+   "poc": 86,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-11-30T22:11:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-125160",
    "kind": "KEV",
@@ -1893,439 +2043,6 @@
     {
      "category": "dev",
      "label": "Code & CI/CD"
-    }
-   ]
-  },
-  {
-   "id": "/node/25838",
-   "kind": "ADVISORY",
-   "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-   "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133968 Project MONAI MONAI Label Path Traversal Vulnerability CVE-2026-134624 N-able Mail Assure (SpamExperts) Server-Side Request Forg",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/11/23/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-   "published": "2026-11-23T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-133968",
-    "CVE-2026-134624"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.498,
-    "percentile": 0.989
-   },
-   "poc": 3,
-   "kev_due": "2026-11-26",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Path traversal",
-    "compensating_controls": [
-     "Block requests containing traversal sequences at the WAF or reverse proxy",
-     "Restrict the service account's file system permissions"
-    ],
-    "verify": "Search web logs for '../' and encoded variants against the affected paths"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Project MONAI MONAI Label"
-    },
-    {
-     "category": "itops",
-     "label": "IT management & backup",
-     "product": "N-able MailAssure"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-69291",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-69291 Windows Volume Manager Extension Driver Remote Code Execution Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69291",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-69291"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0082,
-    "percentile": 0.542
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "platforms": [
-      "Windows"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-78462",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-78462 Visual Studio Code Security Feature Bypass Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78462",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-78462"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0076,
-    "percentile": 0.514
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-72965",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-72965 Windows WebClient Service Elevation of Privilege Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72965",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-72965"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0033,
-    "percentile": 0.191
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "platforms": [
-      "Windows"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-87697",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-87697 .NET Remote Code Execution Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87697",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-87697"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0132,
-    "percentile": 0.709
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-70175",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-70175 ASP.NET Core Elevation of Privilege Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70175",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-70175"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0073,
-    "percentile": 0.501
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-70197",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-70197 .NET and Visual Studio Remote Code Execution Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70197",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-70197"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0072,
-    "percentile": 0.499
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-96225",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-96225 .NET Elevation of Privilege Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96225",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-96225"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0038,
-    "percentile": 0.238
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-96233",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-96233 ASP.NET Core Denial of Service Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96233",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-96233"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.012,
-    "percentile": 0.681
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-109481",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-109481 ASP.NET Core Elevation of Privilege Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109481",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-109481"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0029,
-    "percentile": 0.139
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-119848",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-119848 Windows Message Queuing Denial of Service Vulnerability",
-   "summary": "Updated an acknowledgement. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119848",
-   "published": "2026-11-23T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-119848"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0082,
-    "percentile": 0.581
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-23T22:03:51+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "platforms": [
-      "Windows"
-     ]
     }
    ]
   }
