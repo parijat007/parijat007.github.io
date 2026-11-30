@@ -1,8 +1,8 @@
 {
  "month": "2026-11",
  "partial": true,
- "through": "2026-11-29",
- "generated_at": "2026-11-29T15:51:22+00:00",
+ "through": "2026-11-30",
+ "generated_at": "2026-11-30T19:43:26+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 42,
  "previous_month": 36,
