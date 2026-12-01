@@ -1,16 +1,127 @@
 {
- "updated": "2026-12-01T07:20:22+00:00",
+ "updated": "2026-12-01T08:20:25+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (2)",
-  "Microsoft MSRC": "ok (0)",
+  "Microsoft MSRC": "ok (3)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (2)",
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-87564",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-87564: Type confusion in V8",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87564",
+   "published": "2026-12-01T09:30:30+00:00",
+   "cves": [
+    "CVE-2026-87564"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0028,
+    "percentile": 0.133
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-01T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-35737",
+   "kind": "ADVISORY",
+   "title": "CVE-2022-35737 MITRE: CVE-2022-35737 SQLite allows an array-bounds overflow",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-35737",
+   "published": "2026-12-01T09:06:39+00:00",
+   "cves": [
+    "CVE-2022-35737"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.193,
+    "percentile": 0.979
+   },
+   "poc": 2,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-01T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "database",
+     "label": "Database"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-35373",
+   "kind": "ADVISORY",
+   "title": "CVE-2023-35373 Mono Authenticode Validation Spoofing Vulnerability",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-35373",
+   "published": "2026-12-01T09:12:07+00:00",
+   "cves": [
+    "CVE-2023-35373"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0094,
+    "percentile": 0.592
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-01T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
   {
    "id": "GHSA-ghv9-86vm-4v8m",
    "kind": "GHSA",
@@ -256,7 +367,7 @@
     "score": 0.0227,
     "percentile": 0.838
    },
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-03",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -406,7 +517,7 @@
     "score": 0.0227,
     "percentile": 0.838
    },
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-14",
    "ransomware": "Unknown",
    "stack_match": [],

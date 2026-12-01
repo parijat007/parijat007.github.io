@@ -4039,8 +4039,91 @@
    "briefs": [],
    "detections": [],
    "title": "cross-spawn: Command injection on Windows when spawning batch files"
+  },
+  "CVE-2026-87564": {
+   "cve": "CVE-2026-87564",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87564"
+    },
+    "published": {
+     "date": "2026-09-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87564"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0028
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-87564: Type confusion in V8"
+  },
+  "CVE-2022-35737": {
+   "cve": "CVE-2022-35737",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-35737"
+    },
+    "poc_first_seen": {
+     "date": "2022-10-24",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2022/CVE-2022-35737.json"
+    },
+    "published": {
+     "date": "2022-08-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-35737"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.193
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2022-35737 MITRE: CVE-2022-35737 SQLite allows an array-bounds overflow"
+  },
+  "CVE-2023-35373": {
+   "cve": "CVE-2023-35373",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-35373"
+    },
+    "published": {
+     "date": "2023-07-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-35373"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0094
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2023-35373 Mono Authenticode Validation Spoofing Vulnerability"
   }
  },
  "detections_checked": "2026-12-01",
- "updated": "2026-12-01T07:20:22+00:00"
+ "updated": "2026-12-01T08:20:25+00:00"
 }
