@@ -87,12 +87,12 @@ def verify(digest: dict, items: list[dict], cfg: dict, writer: str | None) -> di
     if not name:
         log.info("verify: no second provider available")
         return None
-    from .llm import complete  # noqa: PLC0415
+    from .llm import any_json, complete  # noqa: PLC0415
     from .render import parse_json  # noqa: PLC0415
     try:
         # the writer saw only max_text_chars of each source, so the check needs no more than that
         wpc = cfg["llm"]["providers"].get((writer or "").split("+")[0], {})
-        answer = parse_json(complete(name, cfg["llm"], SYSTEM, build_user(digest, items, wpc.get("max_text_chars", 400))))
+        answer = parse_json(complete(name, any_json(cfg["llm"]), SYSTEM, build_user(digest, items, wpc.get("max_text_chars", 400))))
     except Exception as e:  # noqa: BLE001
         log.warning("verify: %s failed (%s); brief left as written", name, str(e)[:160])
         return {"verifier": name, "status": "error"}

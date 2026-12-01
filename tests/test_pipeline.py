@@ -1717,3 +1717,40 @@ def test_linkedin_autopilot_on_the_1st_tolerates_drafts_without_source(tmp_path,
     monkeypatch.setattr(L, "notify_draft", lambda d: None)
     L.autopilot({})
     assert drafted == ["https://theparijat.com/trends/2026-11/"]
+
+
+def test_local_model_is_not_forced_into_the_brief_schema_for_notes(monkeypatch):
+    # 28 Nov - 1 Dec: every local call carried the brief's JSON schema, so notes and topics came back empty.
+    cfg = {"providers": {"local": {"json": "schema", "base_url": "http://127.0.0.1:1/v1", "model": "local"},
+                         "groq": {"json": "object"}, "zai": {}}}
+    loose = llm.any_json(cfg)
+    assert loose["providers"]["local"]["json"] == "object" and cfg["providers"]["local"]["json"] == "schema"
+    assert loose["providers"]["groq"] == cfg["providers"]["groq"] and loose["providers"]["zai"] == {}
+    sent = []
+
+    class R:
+        status_code = 200
+        headers = {}
+        def json(self):
+            return {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}], "usage": {}}
+    monkeypatch.setattr(llm.requests, "post", lambda url, json, **k: sent.append(json) or R())
+    llm._openai_compat("local", loose["providers"]["local"], "s", "u")
+    assert sent[0]["response_format"] == {"type": "json_object"}
+
+
+def test_empty_note_falls_through_to_the_next_model(monkeypatch):
+    from digest import ai_notes as A
+    monkeypatch.setenv("WF_LLM_CHAIN", "local,groq")
+    monkeypatch.delenv("WF_SKIP_PROVIDERS", raising=False)
+    monkeypatch.setattr(llm, "local_up", lambda cfg: True)
+    calls = []
+    good = {"title": "AI Security Daily: Agents", "summary": "Agents call tools.", "body": "Agents call tools.",
+            "sources": [{"title": "T", "url": "https://e.x/a"}]}
+    def fake(name, cfg, system, user):
+        calls.append(name)
+        return json.dumps({"items": []} if name == "local" else good)   # local: brief-shaped, no note fields
+    monkeypatch.setattr(llm, "complete", fake)
+    items = [{"title": "Agents call tools", "url": "https://e.x/a", "text": "Agents call tools.", "source_name": "S"}]
+    note, provider = A.draft("daily", items, {"llm": {"providers": {"local": {}, "groq": {}}}})
+    assert provider == "groq" and note["body"]
+    assert calls == ["local", "local", "local", "groq"]          # draft + 2 editor retries, then the next model

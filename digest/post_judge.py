@@ -81,7 +81,7 @@ def fact_check(post: str, image_text: str, source: str) -> list[str]:
 
 
 def review(post: str, image_text: str, source: str, cfg: dict, writer: str | None) -> dict:
-    from .llm import complete  # noqa: PLC0415
+    from .llm import any_json, complete  # noqa: PLC0415
     from .render import parse_json  # noqa: PLC0415
     from .verify import pick_verifier  # noqa: PLC0415
     name = pick_verifier(cfg, (writer or "").split("+")[0] or None)
@@ -90,7 +90,7 @@ def review(post: str, image_text: str, source: str, cfg: dict, writer: str | Non
     user = ("<source>\n" + source[:12000].replace("</", "<\\/") + "\n</source>\n\n<post>\n" + post +
             "\n</post>\n\n<image_text>\n" + (image_text or "(no image)") + "\n</image_text>\n\nReview the post.")
     try:
-        ans = parse_json(complete(name, cfg["llm"], SYSTEM, user))
+        ans = parse_json(complete(name, any_json(cfg["llm"]), SYSTEM, user))
     except Exception as e:  # noqa: BLE001
         log.warning("judge: %s failed (%s)", name, str(e)[:160])
         return {"verdict": "unavailable", "judge": name, "issues": [], "error": str(e)[:160]}
