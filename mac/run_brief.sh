@@ -51,30 +51,14 @@ fi
 # Pre-flight checks (keys present, model file, repo up to date, disk). Problems go to Telegram; the brief still runs.
 "$REPO_DIR/.venv/bin/python" -m digest.run doctor --notify || say "doctor found problems (listed above; sent to Telegram)"
 
-STARTED=0
-cleanup() { if [[ $STARTED == 1 ]]; then kill "$LLAMA_PID" 2>/dev/null || true; echo "llama-server stopped"; fi; }
+# The local model: one manager for every job (digest/localmodel.py). It uses our model if it is already serving,
+# never touches another model (e.g. a SEC545 batch), logs why a start failed, and at the end stops the model
+# only if this run started it.
+cleanup() { "$REPO_DIR/.venv/bin/python" -m digest.run model down || true; }
 trap cleanup EXIT
-
-if pgrep -x llama-server >/dev/null && ! curl -fsS -m 3 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1; then
-  # Another model is loaded (e.g. SEC545 generator or 70B judge). Two models can exceed 64 GB: use cloud.
-  say "another llama-server is running; not loading a second model. Using free cloud models."
-  export WF_SKIP_PROVIDERS=local   # each job keeps its own order, minus local
-elif curl -fsS -m 3 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1; then
-  # Something is already serving (e.g. an overnight SEC545 batch). Don't hijack it.
-  if ! curl -fsS -m 3 "http://127.0.0.1:${LLAMA_PORT}/v1/models" | grep -qi "$(basename "$MODEL_PATH" .gguf)"; then
-    say "port ${LLAMA_PORT} busy with another model (e.g. SEC545 batch); using free cloud models instead"
-    export WF_SKIP_PROVIDERS=local   # each job keeps its own order, minus local
-  fi
-else
-  say "starting llama-server"
-  # Same tuning as your existing setup: FlashAttention, Q8_0 KV cache, Jinja chat template (needed for JSON schema + no-think)
-  "$LLAMA_SERVER" -m "$MODEL_PATH" --port "$LLAMA_PORT" -c "$LLAMA_CTX" -ngl 99 -fa on \
-    -ctk q8_0 -ctv q8_0 --jinja --host 127.0.0.1 >>"$HOME/Library/Logs/watchfloor-llama.log" 2>&1 &
-  LLAMA_PID=$!; STARTED=1
-  for i in {1..90}; do curl -fsS -m 2 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1 && break; sleep 2; done
-  curl -fsS -m 2 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1 && say "llama-server ready"
-  curl -fsS -m 2 "http://127.0.0.1:${LLAMA_PORT}/health" >/dev/null 2>&1 || { say "llama-server failed to start; using cloud models"; export WF_SKIP_PROVIDERS=local; }
-fi
+MODEL_STATE="$("$REPO_DIR/.venv/bin/python" -m digest.run model up | tail -1)" || MODEL_STATE=unavailable
+say "local model: ${MODEL_STATE}"
+[[ "$MODEL_STATE" == ready ]] || export WF_SKIP_PROVIDERS=local   # each job keeps its own order, minus local
 
 # Dependencies: reinstall from the hash-locked file only when it changed. A package whose fingerprint does not
 # match is refused; if that happens the run keeps the existing environment rather than missing the brief.

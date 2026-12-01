@@ -5,6 +5,7 @@
     python -m digest.run linkedin <args>                         # LinkedIn agent: autopilot, draft, publish, ...
     python -m digest.run linkedin-mcp                            # LinkedIn MCP server (stdio; logs go to stderr)
     python -m digest.run doctor [--notify]                       # pre-flight checks (digest/doctor.py)
+    python -m digest.run model up|down                           # the local model (digest/localmodel.py)
 
 It reads mac/brief.env (without overriding what is already set), loads from the Keychain only the keys the job's
 models need (never printed or written anywhere), sets the job's model order (WF_JOB), and for drafting jobs starts
@@ -20,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import llm
+from . import llm, localmodel
 from .config import load_config
 
 log = logging.getLogger("digest.run")
@@ -99,18 +100,31 @@ def run(job: str, args: list[str]) -> None:
     missing = load_keys(keys_for(cfg["llm"], cfg.get("verify", {}).get("chain", [])))
     if missing:
         log.info("run %s: not set: %s (those providers are skipped)", job, ", ".join(missing))
-    skip_local = "local" in os.environ.get("WF_SKIP_PROVIDERS", "")
-    proc = llm.ensure_local(cfg["llm"]) if spec["model"] and not skip_local else None
-    try:
-        sys.argv = [spec["module"], *(args or spec["args"])]
+    sys.argv = [spec["module"], *(args or spec["args"])]
+    if not spec["model"] or "local" in os.environ.get("WF_SKIP_PROVIDERS", ""):
         runpy.run_module(spec["module"], run_name="__main__", alter_sys=True)
-    finally:
-        llm.stop_local(proc)
+        return
+    with localmodel.lease(cfg["llm"]) as state:
+        if state != "ready":
+            log.info("run %s: local model %s; using the job's other providers", job, state)
+            llm.skip_local()
+        runpy.run_module(spec["module"], run_name="__main__", alter_sys=True)
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S")   # stderr: stdout stays clean for the MCP server
+    if len(sys.argv) >= 3 and sys.argv[1] == "model" and sys.argv[2] in ("up", "down"):
+        os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
+        load_env_file(REPO / "mac" / "brief.env")
+        if os.environ.get("LLAMA_PORT"):
+            os.environ.setdefault("WF_LOCAL_BASE_URL", f"http://127.0.0.1:{os.environ['LLAMA_PORT']}/v1")
+        llm_cfg = load_config()["llm"]
+        if sys.argv[2] == "up":
+            print(localmodel.up(llm_cfg))          # the one stdout line run_brief.sh reads
+        else:
+            localmodel.down()
+        return
     if len(sys.argv) >= 2 and sys.argv[1] == "doctor":
         from . import doctor  # noqa: PLC0415
         os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")

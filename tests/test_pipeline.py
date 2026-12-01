@@ -1516,10 +1516,13 @@ def test_note_actions_accept_any_model_shape():
 
 
 def test_local_model_on_demand_is_a_no_op_without_a_mac_setup(monkeypatch):
-    from digest import llm
+    from digest import llm, localmodel
     monkeypatch.delenv("LLAMA_SERVER", raising=False)
-    monkeypatch.setattr(llm, "local_up", lambda cfg: False)
+    monkeypatch.setenv("WF_SKIP_PROVIDERS", "")                 # ensure_local marks local as skipped: keep it local
+    monkeypatch.setattr(localmodel, "_healthy", lambda cfg: False)
+    monkeypatch.setattr(localmodel, "_other_server_running", lambda: False)
     assert llm.ensure_local({"providers": {}}) is None
+    assert "local" in os.environ["WF_SKIP_PROVIDERS"]            # no model here: the job must not call local
     monkeypatch.setenv("WF_LOCAL_ONDEMAND", "0")
     assert llm.ensure_local({"providers": {}}) is None
     llm.stop_local(None)
@@ -1596,7 +1599,7 @@ def test_mac_logs_carry_timestamps():
     for mod in ("main", "ai_notes", "ai_topics", "linkedin"):
         assert "%(asctime)s" in (ROOT / "digest" / f"{mod}.py").read_text()
     sh = (ROOT / "mac/run_brief.sh").read_text()
-    assert "say()" in sh and 'say "llama-server ready"' in sh and 'say "brief: starting the writer' in sh
+    assert "say()" in sh and 'say "local model: ${MODEL_STATE}"' in sh and 'say "brief: starting the writer' in sh
 
 
 def _usage(tmp_path, rows):
@@ -1827,9 +1830,16 @@ def test_run_starts_and_stops_the_model_for_drafting_jobs(monkeypatch):
     seen, stopped = [], []
     monkeypatch.setattr(R, "load_env_file", lambda p: None)
     monkeypatch.setattr(R, "load_keys", lambda names: [])
-    monkeypatch.delenv("WF_SKIP_PROVIDERS", raising=False)
-    monkeypatch.setattr(L, "ensure_local", lambda cfg: "proc")
-    monkeypatch.setattr(L, "stop_local", lambda p: stopped.append(p))
+    monkeypatch.setenv("WF_SKIP_PROVIDERS", "")
+    from contextlib import contextmanager
+    from digest import localmodel as M
+    @contextmanager
+    def fake_lease(cfg):
+        try:
+            yield "ready"
+        finally:
+            stopped.append("proc")
+    monkeypatch.setattr(M, "lease", fake_lease)
     def fake_run(module, run_name, alter_sys):
         seen.append((module, list(sys.argv), os.environ["WF_JOB"]))
         raise SystemExit(1)                                        # a failed job still stops the model
@@ -1838,10 +1848,10 @@ def test_run_starts_and_stops_the_model_for_drafting_jobs(monkeypatch):
         R.run("note", [])
     assert seen == [("digest.ai_notes", ["digest.ai_notes", "auto"], "notes")] and stopped == ["proc"]
     stopped.clear()
-    monkeypatch.setattr(L, "ensure_local", lambda cfg: pytest.fail("LinkedIn starts its own model when needed"))
+    monkeypatch.setattr(M, "lease", lambda cfg: pytest.fail("LinkedIn starts its own model when needed"))
     with pytest.raises(SystemExit):
         R.run("linkedin", ["autopilot"])
-    assert seen[-1][:2] == ("digest.linkedin", ["digest.linkedin", "autopilot"]) and stopped == [None]
+    assert seen[-1][:2] == ("digest.linkedin", ["digest.linkedin", "autopilot"]) and stopped == []
 
 
 def test_doctor_reports_without_values_and_notifies_only_failures(monkeypatch, capsys):
@@ -1861,3 +1871,95 @@ def test_doctor_reports_without_values_and_notifies_only_failures(monkeypatch, c
     assert "secret-token-value" not in out and "12345" not in out and "secret-token-value" not in sent[0]
     assert "behind main" in sent[0] and "ZAI_API_KEY" not in sent[0]          # WARN lines stay in the log
     assert "GROQ_API_KEY" not in out                                          # present keys are not listed
+
+
+def _model_env(tmp_path, monkeypatch):
+    from digest import localmodel as M
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    monkeypatch.setenv("WF_LOCAL_ONDEMAND", "1")
+    (tmp_path / "server").write_text("")
+    (tmp_path / "q.gguf").write_text("")
+    monkeypatch.setenv("LLAMA_SERVER", str(tmp_path / "server"))
+    monkeypatch.setenv("MODEL_PATH", str(tmp_path / "q.gguf"))
+    monkeypatch.setattr(M, "LLAMA_LOG", tmp_path / "llama.log")
+    monkeypatch.setattr(M, "START_S", 0.2)
+    monkeypatch.setattr(M.time, "sleep", lambda s: None)
+    return M
+
+
+def test_model_manager_uses_ours_skips_others_never_starts_twice(tmp_path, monkeypatch):
+    M = _model_env(tmp_path, monkeypatch)
+    started = []
+    monkeypatch.setattr(M.subprocess, "Popen", lambda *a, **k: started.append(a) or pytest.fail("must not start"))
+    monkeypatch.setattr(M, "_healthy", lambda cfg: True)
+    monkeypatch.setattr(M, "_ours", lambda cfg: True)
+    assert M.up({}) == "ready"                                   # our model already serving: used as is
+    monkeypatch.setattr(M, "_ours", lambda cfg: False)
+    assert M.up({}) == "busy"                                    # another model on the port (e.g. SEC545)
+    monkeypatch.setattr(M, "_healthy", lambda cfg: False)
+    monkeypatch.setattr(M, "_other_server_running", lambda: True)
+    assert M.up({}) == "busy"                                    # another llama-server holds the memory
+    assert not started and not (tmp_path / "model.pid").exists()
+
+
+def test_model_manager_start_records_pid_or_explains_the_failure(tmp_path, monkeypatch, caplog):
+    M = _model_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(M, "_other_server_running", lambda: False)
+
+    class Proc:
+        pid = 4242
+        def __init__(self, alive):
+            self.alive = alive
+        def poll(self):
+            return None if self.alive else 1
+        def terminate(self):
+            self.alive = False
+    up = {"v": False}
+    monkeypatch.setattr(M, "_healthy", lambda cfg: up["v"])
+    monkeypatch.setattr(M, "_ours", lambda cfg: True)
+    def popen_ok(*a, **k):
+        up["v"] = True
+        return Proc(True)
+    monkeypatch.setattr(M.subprocess, "Popen", popen_ok)
+    assert M.up({}) == "ready" and (tmp_path / "model.pid").read_text() == "4242"
+
+    (tmp_path / "model.pid").unlink()
+    up["v"] = False
+    (tmp_path / "llama.log").write_text("loading model\nerror: failed to allocate buffer\n")
+    monkeypatch.setattr(M.subprocess, "Popen", lambda *a, **k: Proc(False))
+    with caplog.at_level("WARNING"):
+        assert M.up({}) == "unavailable"
+    assert "failed to allocate buffer" in caplog.text and not (tmp_path / "model.pid").exists()
+
+
+def test_model_manager_stops_only_what_it_started(tmp_path, monkeypatch):
+    M = _model_env(tmp_path, monkeypatch)
+    killed = []
+    monkeypatch.setattr(M.os, "kill", lambda pid, sig: killed.append(pid))
+
+    class R:
+        def __init__(self, out="", rc=0):
+            self.stdout, self.returncode = out, rc
+    assert M.down() is False                                     # nothing recorded: nothing stopped
+    (tmp_path / "model.pid").write_text("777")
+    monkeypatch.setattr(M.subprocess, "run", lambda cmd, **k: R("/usr/bin/python3"))
+    assert M.down() is False and killed == []                    # recorded pid is not llama-server any more
+    (tmp_path / "model.pid").write_text("888")
+    monkeypatch.setattr(M.subprocess, "run",
+                        lambda cmd, **k: R("/opt/homebrew/bin/llama-server") if "comm=" in cmd else R(rc=1))
+    assert M.down() is True and killed == [888] and not (tmp_path / "model.pid").exists()
+
+
+def test_model_lease_stops_only_a_model_it_started(tmp_path, monkeypatch):
+    M = _model_env(tmp_path, monkeypatch)
+    downs = []
+    monkeypatch.setattr(M, "down", lambda: downs.append(1) or True)
+    monkeypatch.setattr(M, "up", lambda cfg: "ready")
+    monkeypatch.setattr(M, "_healthy", lambda cfg: True)         # already running (the morning run started it)
+    with M.lease({}) as s:
+        assert s == "ready"
+    assert downs == []
+    monkeypatch.setattr(M, "_healthy", lambda cfg: False)        # this lease starts it
+    with M.lease({}) as s:
+        assert s == "ready"
+    assert downs == [1]
