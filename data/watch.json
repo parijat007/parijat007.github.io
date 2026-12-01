@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:07:19+00:00",
+ "updated": "2026-12-01T21:20:22+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,45 @@
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (3)",
-  "AWS Security Bulletins": "ok (1)"
+  "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "6eca7f8d234e86659ea0d8e5f4fbe56e266ee52a",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-139820 - Relative path traversal in AWS postgresql-logfdw",
+   "summary": "Bulletin ID: 2026-205-AWS Publication Date: 12/01/2026 11:30 AM PST Description: postgresql-logfdw (log_fdw) is an open source PostgreSQL foreign data wrapper extension that exposes PostgreSQL log files as foreign tables that can be queried with SQL. We identified CVE-2026-139820",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-205-aws/",
+   "published": "2026-12-01T19:45:30+00:00",
+   "cves": [
+    "CVE-2026-139820"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-01T21:20:22+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths"
+   },
+   "affected": [
+    {
+     "category": "database",
+     "label": "Database"
+    }
+   ]
+  },
   {
    "id": "301f9fb3aad7770755b621802a7ed8afd52f016f",
    "kind": "ADVISORY",

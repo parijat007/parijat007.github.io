@@ -4302,8 +4302,29 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-137930 - Improper removal of sensitive information on redirect in Strands Agents Tools"
+  },
+  "CVE-2026-139820": {
+   "cve": "CVE-2026-139820",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-205-aws/"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139820"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-139820 - Relative path traversal in AWS postgresql-logfdw"
   }
  },
  "detections_checked": "2026-12-01",
- "updated": "2026-12-01T21:07:19+00:00"
+ "updated": "2026-12-01T21:20:22+00:00"
 }
