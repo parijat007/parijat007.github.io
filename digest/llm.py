@@ -411,45 +411,30 @@ def local_up(cfg: dict) -> bool:
         return False
 
 
+def skip_local() -> None:
+    """This process must not call the local model (busy with another model, or not started)."""
+    cur = [c for c in os.environ.get("WF_SKIP_PROVIDERS", "").split(",") if c.strip()]
+    if "local" not in cur:
+        os.environ["WF_SKIP_PROVIDERS"] = ",".join([*cur, "local"])
+
+
 def ensure_local(cfg: dict):
-    """Start the Mac's local model for a short job (e.g. a LinkedIn draft) when it is not running, so routine
-    drafting uses the Mac instead of free cloud quotas. Returns the process to stop afterwards, or None when the
-    model was already up, cannot be started here, or another llama-server (e.g. a SEC545 batch) holds the memory."""
-    import shutil  # noqa: PLC0415
-    import subprocess  # noqa: PLC0415
-    import time  # noqa: PLC0415
-    if os.environ.get("WF_LOCAL_ONDEMAND", "1") == "0" or local_up(cfg):
+    """Make the Mac's local model available for a short job (see digest/localmodel.py). Returns a token for
+    stop_local: set only when this call started the model. When the model is busy with another model (e.g. a SEC545
+    batch) or cannot start, the job skips the local provider instead of talking to the wrong model."""
+    from . import localmodel  # noqa: PLC0415
+    was_running = localmodel._healthy(cfg)
+    state = localmodel.up(cfg)
+    if state != "ready":
+        skip_local()
         return None
-    server, model = os.environ.get("LLAMA_SERVER", ""), os.path.expanduser(os.environ.get("MODEL_PATH", ""))
-    if not (server and model and os.path.exists(server) and os.path.exists(model)):
-        return None
-    if shutil.which("pgrep") and subprocess.run(["pgrep", "-x", "llama-server"], capture_output=True).returncode == 0:
-        log.info("local model: another llama-server is running; leaving the memory to it")
-        return None
-    port, ctx = os.environ.get("LLAMA_PORT", "8080"), os.environ.get("LLAMA_CTX", "32768")
-    logf = open(os.path.expanduser("~/Library/Logs/watchfloor-llama.log"), "ab")  # noqa: SIM115
-    proc = subprocess.Popen([server, "-m", model, "--port", port, "-c", ctx, "-ngl", "99", "-fa", "on", "-ctk", "q8_0",
-                             "-ctv", "q8_0", "--jinja", "--host", "127.0.0.1"], stdout=logf, stderr=logf)
-    for _ in range(90):
-        if local_up(cfg):
-            log.info("local model: started for this job")
-            return proc
-        if proc.poll() is not None:
-            break
-        time.sleep(2)
-    log.warning("local model: did not start; using cloud models")
-    proc.terminate()
-    return None
+    return None if was_running else "started"
 
 
-def stop_local(proc) -> None:
-    if proc is not None:
-        proc.terminate()
-        try:
-            proc.wait(timeout=30)
-        except Exception:  # noqa: BLE001
-            proc.kill()
-        log.info("local model: stopped")
+def stop_local(token) -> None:
+    if token:
+        from . import localmodel  # noqa: PLC0415
+        localmodel.down()
 
 
 if __name__ == "__main__":
