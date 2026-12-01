@@ -59,6 +59,14 @@ DIGEST_SCHEMA = {
 THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 
 
+def any_json(cfg: dict) -> dict:
+    """The llm config for jobs that are not the brief: providers that force the brief's schema (local) answer
+    any JSON object instead. Under the brief's schema the local model can only write a brief, so notes and
+    topics came back empty (28 Nov - 1 Dec)."""
+    return {**cfg, "providers": {k: ({**v, "json": "object"} if v.get("json") == "schema" else v)
+                                 for k, v in cfg["providers"].items()}}
+
+
 def _openai_compat(name: str, pc: dict, system: str, user: str) -> tuple[str, dict]:
     """One code path for every provider: llama-server, Gemini, Groq, OpenRouter..."""
     base = os.environ.get(f"WF_{name.upper()}_BASE_URL", pc["base_url"]).rstrip("/")

@@ -165,7 +165,7 @@ def draft(kind: str, items: list[dict], cfg: dict, system: str | None = None) ->
     label = "Spotlight" if kind == "weekly" else "Daily"
     system = system or SYSTEM.format(kind=label.lower(), label=label, size=SIZE[kind])
     user = _user(items)
-    lc = cfg["llm"]
+    lc = llm.any_json(cfg["llm"])
     last_err = None
     for name in llm.chain(lc):
         if name == "local" and not llm.local_up(lc):
@@ -180,6 +180,8 @@ def draft(kind: str, items: list[dict], cfg: dict, system: str | None = None) ->
                 note = parse_json(llm.complete(name, lc, system, user + "\n\nAn editor sent your draft back. Fix every "
                                   "point and return the whole JSON again:\n- " + "\n- ".join(problems) +
                                   "\n\n<previous>\n" + json.dumps(note, ensure_ascii=False) + "\n</previous>"))
+            if not (note.get("title") and note.get("summary") and note.get("body")):
+                raise RuntimeError("empty note after the editor's retries")   # try the next model, never save it
             return note, name
         except Exception as e:  # noqa: BLE001
             last_err = e
