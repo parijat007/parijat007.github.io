@@ -48,6 +48,8 @@ if [[ -z "${WF_REEXEC:-}" && "$(shasum "$0")" != "$SELF_SUM" ]]; then
   export WF_REEXEC=1
   exec /bin/zsh "$0" "$@"
 fi
+# Pre-flight checks (keys present, model file, repo up to date, disk). Problems go to Telegram; the brief still runs.
+"$REPO_DIR/.venv/bin/python" -m digest.run doctor --notify || say "doctor found problems (listed above; sent to Telegram)"
 
 STARTED=0
 cleanup() { if [[ $STARTED == 1 ]]; then kill "$LLAMA_PID" 2>/dev/null || true; echo "llama-server stopped"; fi; }
