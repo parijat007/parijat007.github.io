@@ -76,12 +76,21 @@ say "brief: starting the writer${WF_SKIP_PROVIDERS:+ (skipping $WF_SKIP_PROVIDER
 caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.main --skip-if-exists
 say "brief: writer finished; publishing"
 
-# Commit + push, recording the brief in the tamper-evident ledger on top of the published chain.
-# On a conflict the copy already published wins (the cloud may have pushed first).
-if PYTHON="$REPO_DIR/.venv/bin/python" PUBLISH_PREFER=ours tools/publish.sh "brief: $(date +%F)" "$REMOTE"; then
-  say "GitHub Pages deploy starts automatically if anything was pushed"
+# Fence: re-check GitHub right before publishing. If the cloud published today's brief while this run was
+# working (a slow Mac), drop this run's files instead of mixing two briefs; tomorrow's pull then starts clean.
+if FENCE="$("$REPO_DIR/.venv/bin/python" -m digest.run fence)"; then
+  say "brief: ${FENCE}"
+  # Commit + push, recording the brief in the tamper-evident ledger on top of the published chain.
+  # On a conflict the copy already published wins (the cloud may have pushed first).
+  if PYTHON="$REPO_DIR/.venv/bin/python" PUBLISH_PREFER=ours tools/publish.sh "brief: $(date +%F)" "$REMOTE"; then
+    say "GitHub Pages deploy starts automatically if anything was pushed"
+  else
+    say "publish failed; the cloud brief covers today"
+  fi
 else
-  say "publish failed; the cloud brief covers today"
+  say "brief: ${FENCE}; not publishing this run's files"
+  git checkout -q -- data state 2>/dev/null || true
+  git clean -fdq -- data state 2>/dev/null || true
 fi
 [[ -n "$HC_URL" ]] && curl -fsS -m 10 "$HC_URL" >/dev/null || true
 echo "=== $(date '+%F %T') brief run done ==="
