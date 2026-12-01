@@ -1,9 +1,8 @@
 name: Unblock agent
 
-# Hourly (at :25, and after each hourly watch run). Re-runs failed brief/watch/patch-day/deploy runs once, merges the owner's green PRs after a
-# one-hour hold window (comment "hold" on a PR or add the `hold` label to stop it), and checks the owner's
-# open items (Telegram list on Mondays, reminders three days before a due date). See digest/unblock.py.
-# To switch auto-merge off: set the repository variable WF_AUTOMERGE to "off".
+# Hourly (at :25, and after each hourly watch run). Re-runs failed brief/watch/patch-day/deploy runs once, tells the
+# owner which of his PRs are green and ready, and checks his open items (Telegram list on Mondays, reminders three
+# days before a due date). It never merges: its token cannot write to the repo (decided 1 Dec). See digest/unblock.py.
 on:
   schedule:
     - cron: "25 * * * *"
@@ -26,9 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write            # merge green PRs
-      pull-requests: write       # the hold-window comment
-      actions: write             # re-run failed jobs, dispatch the deploy
+      contents: read             # never merges: only the owner merges (decided 1 Dec)
+      pull-requests: write       # the "ready to merge" comment
+      actions: write             # re-run failed jobs
       checks: read
       security-events: read      # new code-scanning alerts -> Telegram
     steps:
@@ -39,7 +38,6 @@ jobs:
       - run: pip install --require-hashes -r requirements.lock
       - env:
           GITHUB_TOKEN:        ${{ github.token }}
-          WF_AUTOMERGE:        ${{ vars.WF_AUTOMERGE || 'on' }}
           TELEGRAM_BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
           # presence only, to tick off the owner's to-do list; values are never printed
