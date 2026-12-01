@@ -6,6 +6,7 @@
     python -m digest.run linkedin-mcp                            # LinkedIn MCP server (stdio; logs go to stderr)
     python -m digest.run doctor [--notify]                       # pre-flight checks (digest/doctor.py)
     python -m digest.run model up|down                           # the local model (digest/localmodel.py)
+    python -m digest.run fence                                   # before publishing: is today's brief still ours to publish?
 
 It reads mac/brief.env (without overriding what is already set), loads from the Keychain only the keys the job's
 models need (never printed or written anywhere), sets the job's model order (WF_JOB), and for drafting jobs starts
@@ -111,6 +112,36 @@ def run(job: str, args: list[str]) -> None:
         runpy.run_module(spec["module"], run_name="__main__", alter_sys=True)
 
 
+def fence() -> tuple[bool, str]:
+    """Right before the Mac publishes: (publish?, reason). Skips when GitHub already has a different analyst brief
+    for today (e.g. the cloud wrote it while a slow Mac run was still working), so two briefs never mix."""
+    import json  # noqa: PLC0415
+    from datetime import datetime, timezone  # noqa: PLC0415
+    from .main import brief_window, mode_of  # noqa: PLC0415
+    day = datetime.now(timezone.utc).date().isoformat()
+    path = f"data/briefs/{day}.json"
+    git = ["git", "-C", str(REPO)]
+    if subprocess.run([*git, "fetch", "-q", "origin", "main"], capture_output=True, check=False).returncode != 0:
+        return True, "could not check GitHub; publishing (a conflict keeps the published copy)"
+    r = subprocess.run([*git, "show", f"origin/main:{path}"], capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        return True, "no brief on GitHub yet"
+    theirs = mode_of(r.stdout, brief_window())
+    if theirs != "analyst":
+        return True, f"GitHub has a {theirs} brief; ours replaces it"
+    try:
+        ours = (REPO / path).read_text()
+    except OSError:
+        return False, "GitHub has today's brief and this run wrote none"
+    gen = lambda t: (json.loads(t).get("meta") or {}).get("generated_at")  # noqa: E731
+    try:
+        if gen(ours) == gen(r.stdout):
+            return True, "GitHub has this run's own brief"
+    except ValueError:
+        pass
+    return False, "GitHub already has today's analyst brief (written while this run was working)"
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S")   # stderr: stdout stays clean for the MCP server
@@ -125,6 +156,10 @@ def main() -> None:
         else:
             localmodel.down()
         return
+    if len(sys.argv) >= 2 and sys.argv[1] == "fence":
+        ok, why = fence()
+        print("publish" if ok else "skip", "-", why)
+        sys.exit(0 if ok else 3)
     if len(sys.argv) >= 2 and sys.argv[1] == "doctor":
         from . import doctor  # noqa: PLC0415
         os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")

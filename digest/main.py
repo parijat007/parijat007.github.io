@@ -247,11 +247,17 @@ def existing_mode(run_date: str, win: tuple[int, int] | None = None) -> str | No
     """Mode of the brief already published for run_date: "analyst", "fallback", "stale" (written
     outside the morning window, so the morning run replaces it), or None when there is none."""
     f = ROOT / "data" / "briefs" / f"{run_date}.json"
-    if not f.exists():
-        return None
     try:
-        meta = json.loads(f.read_text()).get("meta") or {}
-    except (OSError, ValueError):
+        return mode_of(f.read_text(), win) if f.exists() else None
+    except OSError:
+        return "unknown"
+
+
+def mode_of(text: str, win: tuple[int, int] | None = None) -> str:
+    """The mode of a brief's JSON text, as existing_mode reports it."""
+    try:
+        meta = json.loads(text).get("meta") or {}
+    except (ValueError, AttributeError):
         return "unknown"
     gen = meta.get("generated_at") or ""
     if win and len(gen) >= 13 and gen[11:13].isdigit() and not in_window(int(gen[11:13]), win):

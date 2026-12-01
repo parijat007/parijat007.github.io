@@ -1963,3 +1963,48 @@ def test_model_lease_stops_only_a_model_it_started(tmp_path, monkeypatch):
     with M.lease({}) as s:
         assert s == "ready"
     assert downs == [1]
+
+
+def test_fence_keeps_a_slow_mac_run_from_publishing_over_the_cloud_brief(tmp_path, monkeypatch):
+    import subprocess as sp
+    from datetime import datetime, timezone
+    from digest import run as R
+    day = datetime.now(timezone.utc).date().isoformat()
+    g = lambda *a, cwd: sp.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True)  # noqa: E731
+    origin, mac = tmp_path / "origin.git", tmp_path / "mac"
+    g("init", "-q", "--bare", "-b", "main", str(origin), cwd=tmp_path)
+    g("clone", "-q", str(origin), str(mac), cwd=tmp_path)
+    g("config", "user.email", "t@t", cwd=mac)
+    g("config", "user.name", "t", cwd=mac)
+    (mac / "data" / "briefs").mkdir(parents=True)
+    (mac / "README").write_text("x")
+    g("add", "-A", cwd=mac)
+    g("commit", "-qm", "init", cwd=mac)
+    g("push", "-q", "origin", "HEAD:main", cwd=mac)
+    monkeypatch.setattr(R, "REPO", mac)
+    monkeypatch.setenv("WF_BRIEF_WINDOW_UTC", "0-24")
+    brief = lambda mode, gen: json.dumps({"meta": {"mode": mode, "generated_at": gen}})  # noqa: E731
+    ours = mac / "data" / "briefs" / f"{day}.json"
+    ours.write_text(brief("analyst", f"{day}T10:47:00Z"))
+    assert R.fence()[0] is True                                   # nothing on GitHub yet
+
+    def publish_from_cloud(text):
+        cloud = tmp_path / "cloud"
+        if not cloud.exists():
+            g("clone", "-q", str(origin), str(cloud), cwd=tmp_path)
+            g("config", "user.email", "c@c", cwd=cloud)
+            g("config", "user.name", "c", cwd=cloud)
+        g("pull", "-q", "origin", "main", cwd=cloud)
+        (cloud / "data" / "briefs").mkdir(parents=True, exist_ok=True)
+        (cloud / "data" / "briefs" / f"{day}.json").write_text(text)
+        g("add", "-A", cwd=cloud)
+        g("commit", "-qm", "cloud brief", cwd=cloud)
+        g("push", "-q", "origin", "HEAD:main", cwd=cloud)
+
+    publish_from_cloud(brief("fallback", f"{day}T11:25:00Z"))
+    assert R.fence()[0] is True                                   # facts-only on GitHub: ours upgrades it
+    publish_from_cloud(brief("analyst", f"{day}T11:25:00Z"))
+    ok, why = R.fence()
+    assert ok is False and "already has" in why                   # the cloud won: the slow Mac run must not publish
+    ours.write_text(brief("analyst", f"{day}T11:25:00Z"))
+    assert R.fence()[0] is True                                   # GitHub has this run's own brief
