@@ -3620,7 +3620,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.2124
+    }
+   ],
    "briefs": [
     "2026-11-28",
     "2026-11-30"
@@ -3659,7 +3664,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.7119
+    }
+   ],
    "briefs": [
     "2026-11-28",
     "2026-11-30"
@@ -3781,7 +3791,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137182"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0082
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header"
@@ -3923,7 +3938,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137189"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0044
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix"
@@ -4041,7 +4061,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0101
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "cross-spawn: Command injection on Windows when spawning batch files"
@@ -4163,7 +4188,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140094"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0028
+    }
+   ],
    "briefs": [
     "2026-12-01"
    ],
@@ -4172,5 +4202,5 @@
   }
  },
  "detections_checked": "2026-12-01",
- "updated": "2026-12-01T14:22:35+00:00"
+ "updated": "2026-12-01T15:12:36+00:00"
 }
