@@ -1,0 +1,358 @@
+{
+ "run_date": "2026-12-01",
+ "quiet_day": false,
+ "executive_pulse": "CISA added CVE-2026-61500 (HFS) and CVE-2026-125160 (TYPO3) to KEV. Active exploitation confirmed for WP Rocket CVE-2026-125812. Critical OpenShift authorization bypass CVE-2026-140094 disclosed. GitHub released multiple high-severity npm/pip advisories.",
+ "notes": "CVE-2026-61500 and CVE-2026-125160 are new KEV listings. CVE-2026-125812 has confirmed exploitation reports but is not yet KEV-listed. CVE-2026-140094 is a new critical OpenShift flaw. No previously reported IDs from the exclusion list have",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV: Rejetto HFS PRNG Weakness (CVE-2026-61500)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Rejetto HTTP File Server (HFS)",
+   "identifiers": [
+    "CVE-2026-61500"
+   ],
+   "kev_due_date": "2026-12-03",
+   "summary": "CISA added CVE-2026-61500 to KEV. Weak PRNG allows unauthenticated session cookie forgery and arbitrary code execution via server_code. Targeted in attacks against Check Point servers.",
+   "action": "Apply vendor mitigations per BOD 26-04.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0227,
+     "percentile": 0.838
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 2,
+   "headline": "Active Exploitation: WP Rocket RCE (CVE-2026-125812)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "WordPress WP Rocket Plugin",
+   "identifiers": [
+    "CVE-2026-125812"
+   ],
+   "kev_due_date": null,
+   "summary": "Threat actors actively exploiting critical RCE in WP Rocket caching plugin. CVSS 9.8. Affects all versions prior to 3.24.2. Public PoCs available.",
+   "action": "Upgrade WP Rocket to 3.24.2 or later immediately.",
+   "hunt": null,
+   "fixed_versions": "3.24.2",
+   "confidence": "LOW",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+   ],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": "3.24.2"
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0131,
+     "percentile": 0.707
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "Critical: OpenShift TemplateInstance Auth Bypass (CVE-2026-140094)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "target": "OpenShift API Server",
+   "identifiers": [
+    "CVE-2026-140094"
+   ],
+   "kev_due_date": null,
+   "summary": "Incomplete authorization checks in TemplateInstance instantiation allow authenticated attackers with standard template creation permissions to specify arbitrary group memberships, enabling privilege escalation.",
+   "action": "Apply OpenShift patches addressing CVE-2026-140094. Review TemplateInstance RBAC policies.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-140094",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "CISA KEV: TYPO3 Information Disclosure (CVE-2026-125160)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "TYPO3 CMS",
+   "identifiers": [
+    "CVE-2026-125160"
+   ],
+   "kev_due_date": "2026-12-14",
+   "summary": "CISA added CVE-2026-125160 to KEV. Error messages disclose upload storage paths and public URLs of uploaded files, potentially enabling XSS under affected configurations.",
+   "action": "Apply TYPO3 security updates. Review error logging configurations to prevent sensitive path disclosure.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Cross-site scripting",
+    "compensating_controls": [
+     "Enforce a strict Content-Security-Policy on the affected application",
+     "Limit administrative sessions and require re-authentication for sensitive actions"
+    ],
+    "verify": "Review web logs for script payloads in parameters",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0227,
+     "percentile": 0.838
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "Supply Chain: PyTables Auto-Unpickle RCE (CVE-2026-134019)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "PyPI"
+   ],
+   "target": "PyPI tables (PyTables)",
+   "identifiers": [
+    "CVE-2026-134019"
+   ],
+   "kev_due_date": null,
+   "summary": "PyTables auto-unpickles HDF5 attributes using a heuristic with no allowlist. Opening a malicious .h5 file and reading a metadata attribute executes attacker-controlled code.",
+   "action": "Upgrade PyTables to patched version. Avoid loading untrusted HDF5 files.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Unsafe deserialization",
+    "compensating_controls": [
+     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
+     "Run the service with least privilege and no outbound internet access where possible"
+    ],
+    "verify": "Hunt for unexpected child processes spawned by the application server process",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0085,
+     "percentile": 0.557
+    }
+   }
+  },
+  {
+   "rank": 6,
+   "headline": "Repo: ThreatDefence Agentic Attack Detections",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk",
+    "LLM"
+   ],
+   "target": "ThreatDefence/agentic-attack-detections",
+   "identifiers": [
+    "ThreatDefence/agentic-attack-detections"
+   ],
+   "kev_due_date": null,
+   "summary": "Detection rules and IOCs for AI agent attack frameworks (ARTEX, Cairn, PentAGI, etc.). Includes KQL hunts for Microsoft Sentinel/Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1.",
+   "action": "Evaluate detection rules for alignment with internal LLM/Agent telemetry. Deploy relevant KQL/Sigma rules.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 7,
+   "headline": "Repo: Root0ne GGUF Radar",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Root0ne/gguf-radar",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them. Builds clean copies of GGUF files. MIT licensed.",
+   "action": "Integrate into LLM model intake pipeline to scan for poisoned templates and hidden payloads.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-01T10:45:27+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-11-30 04:45 UTC",
+  "window_end": "2026-12-01 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "action: removed a sentence with 3.2.1 (not in inputs): CISA KEV: Rejetto HFS PRNG Weakness (CVE-2026",
+   "fixed version not in source text, removed: CISA KEV: Rejetto HFS PRNG Weakness (CVE-2026-6150",
+   "dropped (URL not in input): Cisco PSIRT: OpenJDK Java4Shell (CVE-2026-114938)"
+  ],
+  "sources": {
+   "CISA KEV": "ok (2 new)",
+   "NVD": "ok (14)",
+   "GitHub Advisory": "ok (33)",
+   "GitHub": "ok (9)",
+   "CISA Advisories": "ok (2)",
+   "Microsoft MSRC": "ok (3)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (1)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (11)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (8)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CISA KEV: Rejetto HFS PRNG Weakness (CVE-2026-61500)",
+     "unsupported": [
+      "Targeted in attacks against Check Point servers"
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "Active Exploitation: WP Rocket RCE (CVE-2026-125812)",
+     "unsupported": [
+      "Public PoCs available"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 20.8,
+   "llm_s": 96.5,
+   "total_s": 117.3,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 94.5,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
