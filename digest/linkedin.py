@@ -631,6 +631,24 @@ HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft. T
         "Tapping a highlighted /post or /note in a message sends only that word, which I cannot act on.")
 
 
+def report_crash(e: BaseException) -> bool:
+    """Tell the owner the LinkedIn desk crashed: once per day per error, since launchd reruns it every 10 minutes."""
+    from .ai_notes import telegram  # noqa: PLC0415
+    key = f"{datetime.now(timezone.utc).date()} {type(e).__name__}: {str(e)[:120]}"
+    mark = STORE / ".last-crash"
+    try:
+        if mark.read_text() == key:
+            return False
+    except OSError:
+        pass
+    sent = telegram(f"Watchfloor: the LinkedIn desk on the Mac crashed and will retry every 10 minutes.\n"
+                    f"Error: {key.split(' ', 1)[1]}\nLog: /tmp/watchfloor.linkedin.log")
+    if sent:
+        STORE.mkdir(parents=True, exist_ok=True)
+        mark.write_text(key)
+    return sent
+
+
 def autopilot(cfg: dict) -> None:
     """Draft new notes, then act on /post and /skip replies. /post publishes only after the judge passes."""
     STORE.mkdir(parents=True, exist_ok=True)
@@ -793,7 +811,11 @@ def main() -> None:
     elif a.cmd == "status":
         status()
     elif a.cmd == "autopilot":
-        autopilot(cfg)
+        try:
+            autopilot(cfg)
+        except Exception as e:  # noqa: BLE001  a crash every 10 minutes must reach the owner once, then still fail
+            report_crash(e)
+            raise
 
 
 if __name__ == "__main__":

@@ -125,6 +125,13 @@ def check(note: dict, items: list[dict]) -> list[str]:
     return problems
 
 
+def require_content(note: dict) -> None:
+    """An empty note is a failure to report, never a draft to save (empty drafts went unnoticed 28 Nov - 1 Dec)."""
+    missing = [k for k in ("title", "summary", "body") if not str(note.get(k) or "").strip()]
+    if missing:
+        raise RuntimeError(f"the note has no {', '.join(missing)} after the checks")
+
+
 def scrub(note: dict, items: list[dict]) -> list[str]:
     """Last line of defence: remove any sentence still carrying a figure that is not in the items."""
     known = tokens(json.dumps(items, ensure_ascii=False))
@@ -307,6 +314,7 @@ def run(kind: str, dry: bool = False, today: date | None = None) -> Path | None:
         return None
     note, provider = draft(kind, items, cfg)
     removed = scrub(note, items)
+    require_content(note)
     slug, md = to_markdown(note, kind, today, provider)
     if dry:
         print(md)
@@ -349,7 +357,9 @@ def main() -> None:
     kind = a.cmd if a.cmd != "auto" else ("weekly" if datetime.now(timezone.utc).weekday() == 2 else "daily")
     try:
         run(kind, a.dry_run)
-    except Exception as e:  # noqa: BLE001  a failed draft must reach the owner, then still fail the step
+    except (Exception, SystemExit) as e:  # noqa: BLE001  a failed draft must reach the owner, then still fail the step
+        if isinstance(e, SystemExit) and e.code in (0, None):
+            raise
         if not a.dry_run:
             notify_failure(f"AI {'Spotlight' if kind == 'weekly' else 'news'} note", e)
         raise
