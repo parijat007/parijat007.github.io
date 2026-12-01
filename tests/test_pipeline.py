@@ -1,5 +1,6 @@
 """Offline tests: no network. Run with `python -m pytest -q tests`."""
 import json
+import os
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -1791,3 +1792,53 @@ def test_linkedin_desk_crash_is_reported_once_a_day(tmp_path, monkeypatch):
     assert L.report_crash(KeyError("source")) is False            # same error, same day: once
     assert L.report_crash(ValueError("other")) is True             # a different error is new
     assert len(sent) == 2 and "KeyError" in sent[0] and "every 10 minutes" in sent[0]
+
+
+def test_run_env_file_never_overrides(tmp_path, monkeypatch):
+    from digest import run as R
+    monkeypatch.setenv("HOME", "/Users/x")
+    monkeypatch.setenv("LLAMA_PORT", "9999")
+    monkeypatch.delenv("MODEL_PATH", raising=False)
+    monkeypatch.delenv("LLAMA_CTX", raising=False)
+    f = tmp_path / "brief.env"
+    f.write_text('# comment\nMODEL_PATH="$HOME/models/q.gguf"   # the model\nexport LLAMA_CTX=32768\nLLAMA_PORT=8080\n')
+    R.load_env_file(f)
+    assert os.environ["MODEL_PATH"] == "/Users/x/models/q.gguf" and os.environ["LLAMA_CTX"] == "32768"
+    assert os.environ["LLAMA_PORT"] == "9999"                      # already set: kept
+
+
+def test_run_loads_only_the_jobs_keys(monkeypatch):
+    from digest import run as R
+    from digest.config import load_config
+    cfg = load_config()
+    monkeypatch.delenv("WF_LLM_CHAIN", raising=False)
+    monkeypatch.delenv("WF_SKIP_PROVIDERS", raising=False)
+    monkeypatch.setenv("WF_JOB", "notes")                          # local, zai, groq, openrouter
+    keys = R.keys_for(cfg["llm"], [])
+    assert {"TELEGRAM_BOT_TOKEN", "ZAI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"} <= set(keys)
+    assert "GEMINI_API_KEY" not in keys                            # notes never use Gemini
+    monkeypatch.setenv("WF_JOB", "cloud-brief")
+    assert "CLOUDFLARE_ACCOUNT_ID" in R.keys_for(cfg["llm"], [])   # from the {VAR} in its base_url
+    assert all(k in R.KEYCHAIN for k in R.keys_for(cfg["llm"], cfg["verify"]["chain"]))
+
+
+def test_run_starts_and_stops_the_model_for_drafting_jobs(monkeypatch):
+    from digest import llm as L, run as R
+    seen, stopped = [], []
+    monkeypatch.setattr(R, "load_env_file", lambda p: None)
+    monkeypatch.setattr(R, "load_keys", lambda names: [])
+    monkeypatch.delenv("WF_SKIP_PROVIDERS", raising=False)
+    monkeypatch.setattr(L, "ensure_local", lambda cfg: "proc")
+    monkeypatch.setattr(L, "stop_local", lambda p: stopped.append(p))
+    def fake_run(module, run_name, alter_sys):
+        seen.append((module, list(sys.argv), os.environ["WF_JOB"]))
+        raise SystemExit(1)                                        # a failed job still stops the model
+    monkeypatch.setattr(R.runpy, "run_module", fake_run)
+    with pytest.raises(SystemExit):
+        R.run("note", [])
+    assert seen == [("digest.ai_notes", ["digest.ai_notes", "auto"], "notes")] and stopped == ["proc"]
+    stopped.clear()
+    monkeypatch.setattr(L, "ensure_local", lambda cfg: pytest.fail("LinkedIn starts its own model when needed"))
+    with pytest.raises(SystemExit):
+        R.run("linkedin", ["autopilot"])
+    assert seen[-1][:2] == ("digest.linkedin", ["digest.linkedin", "autopilot"]) and stopped == [None]
