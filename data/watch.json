@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T18:20:22+00:00",
+ "updated": "2026-12-01T19:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,84 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-pf93-24xc-xgxc",
+   "kind": "GHSA",
+   "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+   "summary": "Packages: rubygems:websocket-driver. ### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-pf93-24xc-xgxc",
+   "published": "2026-12-01T18:21:15Z",
+   "cves": [
+    "CVE-2026-140016"
+   ],
+   "cvss": 9.1,
+   "epss": {
+    "score": 0.0081,
+    "percentile": 0.58
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-01T19:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "websocket-driver"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-v36f-rjg3-3v46",
+   "kind": "GHSA",
+   "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+   "summary": "Packages: npm:websocket-driver. ### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to d",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+   "published": "2026-12-01T18:20:33Z",
+   "cves": [
+    "CVE-2026-140004"
+   ],
+   "cvss": 9.1,
+   "epss": {
+    "score": 0.0064,
+    "percentile": 0.519
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-01T19:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "websocket-driver"
+    }
+   ]
+  },
   {
    "id": "/node/25869",
    "kind": "ADVISORY",
@@ -2054,121 +2132,6 @@
      "platforms": [
       "Windows"
      ]
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-132224",
-   "kind": "KEV",
-   "title": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
-   "summary": "Optimizely Web Experimentation contains an external control of critical state data vulnerability in its account signup flow that could allow an attacker to impersonate existing customer users and modify Project JavaScript. Successful exploitation can result in attacker-controlled",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132224",
-   "published": "2026-11-24",
-   "cves": [
-    "CVE-2026-132224"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0106,
-    "percentile": 0.638
-   },
-   "poc": 0,
-   "kev_due": "2026-11-27",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-24T18:20:23+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Optimizely Web Experimentation"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-131914",
-   "kind": "KEV",
-   "title": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability",
-   "summary": "Idunno AntiCsrf contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via object injection. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are advised to discontin",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
-   "published": "2026-11-24",
-   "cves": [
-    "CVE-2026-131914"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0429,
-    "percentile": 0.919
-   },
-   "poc": 4,
-   "kev_due": "2026-11-27",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-24T18:20:23+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Unsafe deserialization",
-    "compensating_controls": [
-     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
-     "Run the service with least privilege and no outbound internet access where possible"
-    ],
-    "verify": "Hunt for unexpected child processes spawned by the application server process"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Idunno AntiCsrf"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-132165",
-   "kind": "KEV",
-   "title": "Drupal Core Remote Code Execution Vulnerability",
-   "summary": "Drupal Core contains a not failing securely vulnerability that could allow an unauthenticated attacker to take over an existing site or execute arbitrary code via the Drupal installer. Under specific conditions, the attacker can use install.php to attempt to reinstall Drupal on t",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132165",
-   "published": "2026-11-24",
-   "cves": [
-    "CVE-2026-132165"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.1105,
-    "percentile": 0.966
-   },
-   "poc": 6,
-   "kev_due": "2026-11-27",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-24T18:20:23+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "web",
-     "label": "Web & app server",
-     "product": "Drupal Core"
     }
    ]
   }

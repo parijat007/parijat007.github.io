@@ -4220,8 +4220,60 @@
    "briefs": [],
    "detections": [],
    "title": "OFFIS DCMTK (DICOM Toolkit)"
+  },
+  "CVE-2026-140016": {
+   "cve": "CVE-2026-140016",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-pf93-24xc-xgxc"
+    },
+    "published": {
+     "date": "2026-11-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140016"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0081
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message"
+  },
+  "CVE-2026-140004": {
+   "cve": "CVE-2026-140004",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46"
+    },
+    "published": {
+     "date": "2026-11-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140004"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0064
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message"
   }
  },
  "detections_checked": "2026-12-01",
- "updated": "2026-12-01T18:20:22+00:00"
+ "updated": "2026-12-01T19:20:26+00:00"
 }
