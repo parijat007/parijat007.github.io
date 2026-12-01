@@ -3823,7 +3823,9 @@
      "score": 0.0052
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-01"
+   ],
    "detections": [],
    "title": "TYPO3 CMS Information Disclosure Vulnerability"
   },
@@ -3864,7 +3866,9 @@
      "score": 0.0227
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-01"
+   ],
    "detections": [],
    "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability"
   },
@@ -4015,7 +4019,9 @@
      "score": 0.0085
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-01"
+   ],
    "detections": [],
    "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes"
   },
@@ -4122,8 +4128,49 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2023-35373 Mono Authenticode Validation Spoofing Vulnerability"
+  },
+  "CVE-2026-125812": {
+   "cve": "CVE-2026-125812",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "published": {
+     "date": "2026-11-25",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-01",
+     "score": 0.0131
+    }
+   ],
+   "briefs": [
+    "2026-12-01"
+   ],
+   "detections": [],
+   "title": "Active Exploitation: WP Rocket RCE (CVE-2026-125812)"
+  },
+  "CVE-2026-140094": {
+   "cve": "CVE-2026-140094",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140094"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-01"
+   ],
+   "detections": [],
+   "title": "Critical: OpenShift TemplateInstance Auth Bypass (CVE-2026-140094)"
   }
  },
  "detections_checked": "2026-12-01",
- "updated": "2026-12-01T10:20:23+00:00"
+ "updated": "2026-12-01T11:01:16+00:00"
 }
