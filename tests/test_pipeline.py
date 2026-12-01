@@ -1754,3 +1754,33 @@ def test_empty_note_falls_through_to_the_next_model(monkeypatch):
     note, provider = A.draft("daily", items, {"llm": {"providers": {"local": {}, "groq": {}}}})
     assert provider == "groq" and note["body"]
     assert calls == ["local", "local", "local", "groq"]          # draft + 2 editor retries, then the next model
+
+
+def test_topic_failure_by_systemexit_reaches_the_owner(monkeypatch):
+    # "no model produced a note" is a SystemExit, which `except Exception` never caught: no Telegram on failure.
+    from digest import ai_topics as T
+    told = []
+    monkeypatch.setattr(T, "run", lambda *a: (_ for _ in ()).throw(SystemExit("no model produced a note (x)")))
+    monkeypatch.setattr(T.A, "notify_failure", lambda what, e: told.append((what, str(e))))
+    monkeypatch.setattr("sys.argv", ["ai_topics"])
+    with pytest.raises(SystemExit):
+        T.main()
+    assert told == [("AI Security Topics", "no model produced a note (x)")]
+
+
+def test_empty_note_is_an_error_not_a_draft():
+    from digest.ai_notes import require_content
+    require_content({"title": "T", "summary": "S", "body": "B"})
+    with pytest.raises(RuntimeError, match="summary, body"):
+        require_content({"title": "T", "summary": " ", "body": ""})
+
+
+def test_linkedin_desk_crash_is_reported_once_a_day(tmp_path, monkeypatch):
+    from digest import ai_notes as A, linkedin as L
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    sent = []
+    monkeypatch.setattr(A, "telegram", lambda text, buttons=None: sent.append(text) or True)
+    assert L.report_crash(KeyError("source")) is True
+    assert L.report_crash(KeyError("source")) is False            # same error, same day: once
+    assert L.report_crash(ValueError("other")) is True             # a different error is new
+    assert len(sent) == 2 and "KeyError" in sent[0] and "every 10 minutes" in sent[0]

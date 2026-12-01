@@ -128,6 +128,7 @@ def run(topic_id: str | None = None, dry: bool = False) -> Path | None:
     note, provider = A.draft("topic", items, load_config(), system=system)
     note["title"] = f"AI Security Topics: {t['name']}"
     removed = A.scrub(note, items)
+    A.require_content(note)
     slug, md = A.to_markdown(note, "topic", today, provider,
                              extra={"topic_id": t["id"], "framework": f"{t['framework']} {t['code']}",
                                     "tags": [t["framework"], re.sub(r":2025$", "", t["code"])]})
@@ -149,7 +150,9 @@ def main() -> None:
     a = ap.parse_args()
     try:
         run(a.topic, a.dry_run)
-    except Exception as e:  # noqa: BLE001  a failed draft must reach the owner, then still fail the step
+    except (Exception, SystemExit) as e:  # noqa: BLE001  a failed draft must reach the owner, then still fail the step
+        if isinstance(e, SystemExit) and e.code in (0, None):
+            raise
         if not a.dry_run:
             A.notify_failure("AI Security Topics", e)
         raise
