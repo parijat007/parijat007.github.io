@@ -224,7 +224,15 @@ def test_my_stack_marks_rows_and_entries(base_url, page_with_checks):
     page = page_with_checks
     page.goto(base_url + "/watch/", wait_until="load")
     assert page.is_disabled("button[data-f='mine']")
-    cat = page.eval_on_selector("table.watch tbody tr", "r => r.dataset.cats.split(' ')[0]")
+    # The first row's category may be "other", which "My stack" rightly cannot select (1 Dec): pick the first
+    # category that has a checkbox, so the test never depends on today's data.
+    cat = page.evaluate("""() => {
+        const boxes = new Set([...document.querySelectorAll('[data-ms-cat]')].map(b => b.value));
+        for (const r of document.querySelectorAll('table.watch tbody tr'))
+            for (const c of (r.dataset.cats || '').split(' ')) if (boxes.has(c)) return c;
+        return null; }""")
+    if cat is None:
+        pytest.skip("no watch row in a selectable category today")
     page.click("[data-mystack] summary")
     page.check(f"[data-ms-cat][value='{cat}']")
     page.click("[data-ms-save]")
