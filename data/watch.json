@@ -1,16 +1,55 @@
 {
- "updated": "2026-12-01T22:20:29+00:00",
+ "updated": "2026-12-01T23:18:19+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (5)",
   "Microsoft MSRC": "ok (3)",
-  "Palo Alto PSIRT": "ok (0)",
+  "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (3)",
   "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-114938",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-114938 Portfolio Status: Impact of Java Vulnerability (CVE-2026-114938) on Palo Alto Networks Products (Severity: CRITICAL)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-114938",
+   "published": "2026-12-01T22:30:00+00:00",
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.7254,
+    "percentile": 0.994
+   },
+   "poc": 87,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "first_seen": "2026-12-01T23:18:19+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "30e7f0996303be5c9708cf4dea67bd74b30915c3",
    "kind": "ADVISORY",
