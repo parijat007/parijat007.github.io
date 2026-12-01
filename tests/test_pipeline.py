@@ -1070,27 +1070,34 @@ def test_unblock_failed_runs_rerun_once_then_alert():
 
 
 def test_unblock_merge_rules():
+    # 1 Dec: the agent never merges. A green PR is announced once per commit; the owner merges with "merge N".
     from digest.unblock import MARKER, merge_decision
     repo, owner = "p/site", "p"
     pr = {"number": 7, "draft": False, "user": {"login": "p"}, "labels": [], "head": {"sha": "abc", "repo": {"full_name": repo}}}
     green = [{"status": "completed", "conclusion": "success"}, {"status": "completed", "conclusion": "skipped"}]
-    note = {"body": f"{MARKER} sha=abc\nAll checks passed.", "created_at": "2026-11-26T14:30:00Z"}
-    late = {"body": f"{MARKER} sha=abc\nAll checks passed.", "created_at": "2026-11-26T13:30:00Z"}
+    told = {"body": f"{MARKER} sha=abc\nAll checks passed.", "created_at": "2026-11-26T13:30:00Z"}
     d = lambda **k: merge_decision({**pr, **k.pop("pr", {})}, k.get("checks", green), k.get("files", ["digest/x.py"]),
                                    k.get("comments", []), owner, repo, _now())[0]
     assert d() == "announce"
-    assert d(comments=[note]) == "wait"                                   # inside the hour
-    assert d(comments=[late]) == "merge"
-    assert d(comments=[late, {"body": "hold please", "created_at": "2026-11-26T14:00:00Z"}]) == "skip"
-    assert d(comments=[{**late, "body": f"{MARKER} sha=old"}]) == "announce"   # new commits restart the hour
-    assert d(pr={"labels": [{"name": "hold"}]}, comments=[late]) == "skip"
-    assert d(pr={"body": "Change.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"}, comments=[late]) == "skip"
-    assert d(pr={"body": None}, comments=[late]) == "merge"
-    assert d(pr={"user": {"login": "dependabot[bot]"}}, comments=[late]) == "skip"
-    assert d(pr={"head": {"sha": "abc", "repo": {"full_name": "evil/site"}}}, comments=[late]) == "skip"
+    assert d(comments=[told]) == "wait"                                       # told once; never merges
+    assert d(comments=[{**told, "body": f"{MARKER} sha=old"}]) == "announce"  # new commits: tell again
+    assert d(files=[".github/workflows/x.yml"]) == "announce"
+    assert d(pr={"labels": [{"name": "hold"}]}) == "skip"
+    assert d(pr={"body": "Change.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"}) == "skip"
+    assert d(pr={"user": {"login": "dependabot[bot]"}}) == "skip"
+    assert d(pr={"head": {"sha": "abc", "repo": {"full_name": "evil/site"}}}) == "skip"
     assert d(checks=[{"status": "in_progress"}]) == "wait"
-    assert d(checks=[{"status": "completed", "conclusion": "failure"}], comments=[late]) == "skip"
-    assert d(files=[".github/workflows/x.yml"], comments=[late]) == "needs_owner"
+    assert d(checks=[{"status": "completed", "conclusion": "failure"}]) == "skip"
+    for kw in ({}, {"comments": [told]}, {"files": [".github/workflows/x.yml"], "comments": [told]}):
+        assert d(**kw) != "merge"
+
+
+def test_unblock_cannot_merge():
+    import inspect
+    from digest import unblock
+    assert "/merge" not in inspect.getsource(unblock)                        # no merge call left in the code
+    wf = (ROOT / ".github/workflows/unblock.yml").read_text()
+    assert "contents: read" in wf and "contents: write" not in wf            # and the token could not merge anyway
 
 
 def test_unblock_owner_message():

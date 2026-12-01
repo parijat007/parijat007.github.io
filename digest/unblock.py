@@ -2,16 +2,15 @@
 
 1. Failed runs: a brief, watch, patch-day or deploy run that failed is re-run once (failed jobs only).
    If the re-run fails too, you get one Telegram alert with the link.
-2. Merge queue: an open PR from this repo, opened by the owner, not a draft, with every check green, gets a
-   comment "auto-merge at HH:MM UTC" and a Telegram notice. One hour later it is merged and the site is
-   deployed, unless the PR has the `hold` label or a comment that says "hold". Excluded: forks, Dependabot,
-   other authors, PRs opened from a Claude session (they wait for the owner's "merge N"), and PRs that change workflow files (GitHub lets only you merge those; you get a notice).
+2. Ready queue: an open PR from this repo, opened by the owner, not a draft, with every check green, gets one
+   comment and one Telegram notice per commit saying it is ready. The agent never merges (its token cannot
+   write to the repo); the owner merges. Excluded: forks, Dependabot, other authors, `hold` PRs and PRs
+   opened from a Claude session (Claude reports those in chat).
 3. Owner to-do: checks what it can see for itself (DNSSEC, DMARC policy, rulesets, ORCID works, secrets
    present) and sends one Telegram list on Mondays, plus a reminder three days before a dated item is due.
    Items that turn green drop off on their own.
 
-Nothing here touches secrets' values, repo settings or DNS: it checks, re-runs, merges by the rules above,
-and tells you the rest.
+Nothing here touches secrets' values, repo settings or DNS: it checks, re-runs and tells you the rest. It never merges.
 """
 from __future__ import annotations
 
@@ -27,9 +26,7 @@ GH = "https://api.github.com"
 SITE = "theparijat.com"
 ORCID = "0009-0000-9233-3352"
 RETRY_WORKFLOWS = {"brief.yml", "watch.yml", "patchday.yml", "vendor_patchday.yml", "pages.yml", "orcid.yml"}
-HOLD_MINUTES = 60
 MARKER = "<!-- watchfloor-automerge -->"
-HOLD_RE = re.compile(r"^\s*/?hold\b", re.I)
 
 
 # ---------- GitHub ----------
@@ -82,31 +79,23 @@ def failed_runs(runs: list[dict], now: datetime) -> tuple[list[dict], list[dict]
 
 def merge_decision(pr: dict, checks: list[dict], files: list[str], comments: list[dict], owner: str,
                    repo: str, now: datetime) -> tuple[str, str]:
-    """Returns (action, reason): skip | wait | announce | merge | needs_owner."""
+    """Returns (action, reason): skip | wait | announce. The agent never merges: a green PR is announced once per
+    commit, and only the owner merges, by writing "merge N" (decided 1 Dec; the workflow token cannot write)."""
     if pr.get("draft") or pr["head"]["repo"] is None or pr["head"]["repo"]["full_name"] != repo:
         return "skip", "draft or fork"
     if pr["user"]["login"] != owner:
         return "skip", f"opened by {pr['user']['login']}"
     if any(lb["name"].lower() == "hold" for lb in pr.get("labels", [])):
         return "skip", "hold label"
-    if "Generated with [Claude Code]" in (pr.get("body") or ""):   # Claude's PRs wait for the owner's "merge N"
+    if "Generated with [Claude Code]" in (pr.get("body") or ""):   # Claude reports its own PRs in chat
         return "skip", "opened from a Claude session"
     if not checks or any(c.get("status") != "completed" for c in checks):
         return "wait", "checks still running"
     if any(c.get("conclusion") not in ("success", "skipped", "neutral") for c in checks):
         return "skip", "a check failed"
-    if any(f.startswith(".github/workflows/") for f in files):
-        return "needs_owner", "changes workflow files"
-    sha = pr["head"]["sha"]
-    notice = next((c for c in reversed(comments) if f"{MARKER} sha={sha}" in (c.get("body") or "")), None)
-    if any(HOLD_RE.search(c.get("body") or "") for c in comments
-           if not notice or _ts(c["created_at"]) >= _ts(notice["created_at"])):
-        return "skip", "hold comment"
-    if not notice:                                       # first green, or new commits since the notice
-        return "announce", "all checks green"
-    if now - _ts(notice["created_at"]) >= timedelta(minutes=HOLD_MINUTES):
-        return "merge", "hold window passed"
-    return "wait", "inside the hold window"
+    if any(f"{MARKER} sha={pr['head']['sha']}" in (c.get("body") or "") for c in comments):
+        return "wait", "announced; waiting for the owner"
+    return "announce", "all checks green"
 
 
 def run_merge_queue(repo: str, owner: str, now: datetime) -> list[str]:
@@ -121,26 +110,9 @@ def run_merge_queue(repo: str, owner: str, now: datetime) -> list[str]:
         action, why = merge_decision(pr, checks, files, comments, owner, repo, now)
         log.info("PR #%d: %s (%s)", n, action, why)
         if action == "announce":
-            at = (now + timedelta(minutes=HOLD_MINUTES)).strftime("%H:%M UTC")
-            gh("POST", f"/repos/{repo}/issues/{n}/comments", json={"body": f"{MARKER} sha={pr['head']['sha']}\nAll checks passed. "
-               f"The unblock agent will merge this at about {at} and deploy the site, unless you add the "
-               "`hold` label or comment `hold`."})
-            msgs.append(f"PR #{n} \"{pr['title']}\" passed every check. It merges at about {at} unless you "
-                        f"comment hold on it: {pr['html_url']}")
-        elif action == "needs_owner" and not any("needs you" in (c.get("body") or "") for c in comments):
-            gh("POST", f"/repos/{repo}/issues/{n}/comments", json={"body": f"{MARKER} needs-owner\nAll checks passed. This PR "
-               "changes workflow files, which GitHub lets only the owner merge: needs you."})
-            msgs.append(f"PR #{n} \"{pr['title']}\" is green but changes workflow files, so only you can merge "
-                        f"it: {pr['html_url']}")
-        elif action == "merge":
-            try:
-                gh("PUT", f"/repos/{repo}/pulls/{n}/merge", json={"merge_method": "merge", "sha": pr["head"]["sha"]})
-            except RuntimeError as e:
-                msgs.append(f"PR #{n} could not be merged automatically ({str(e)[:120]}). It needs you: {pr['html_url']}")
-                continue
-            # A merge made with the workflow token does not start push-triggered workflows: deploy explicitly.
-            gh("POST", f"/repos/{repo}/actions/workflows/pages.yml/dispatches", json={"ref": "main"})
-            msgs.append(f"Merged PR #{n} \"{pr['title']}\" and started the site deploy.")
+            gh("POST", f"/repos/{repo}/issues/{n}/comments", json={"body": f"{MARKER} sha={pr['head']['sha']}\n"
+               "All checks passed. Ready for the owner to merge."})
+            msgs.append(f"PR #{n} \"{pr['title']}\" passed every check and is ready for you to merge: {pr['html_url']}")
     return msgs
 
 
@@ -282,8 +254,7 @@ def main() -> None:
 
     msgs += new_code_alerts(repo, now)
 
-    if os.environ.get("WF_AUTOMERGE", "on") != "off":
-        msgs += run_merge_queue(repo, owner, now)
+    msgs += run_merge_queue(repo, owner, now)
 
     weekly = (now.weekday() == 0 and now.hour == 14) or a.owner_check
     if now.hour == 14 or a.owner_check:
