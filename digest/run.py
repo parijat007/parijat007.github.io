@@ -1,0 +1,119 @@
+"""One entry point for the Mac's jobs, so a hand run behaves exactly like the scheduled one.
+
+    python -m digest.run note [auto|daily|weekly|publish ID]   # AI Security note (default: auto)
+    python -m digest.run topic [--topic ID]                      # AI Security Topics explainer
+    python -m digest.run linkedin <args>                         # LinkedIn agent: autopilot, draft, publish, ...
+    python -m digest.run linkedin-mcp                            # LinkedIn MCP server (stdio; logs go to stderr)
+
+It reads mac/brief.env (without overriding what is already set), loads from the Keychain only the keys the job's
+models need (never printed or written anywhere), sets the job's model order (WF_JOB), and for drafting jobs starts
+the Mac's local model and stops it afterwards. A model that is already running is left alone.
+"""
+from __future__ import annotations
+
+import logging
+import os
+import runpy
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from . import llm
+from .config import load_config
+
+log = logging.getLogger("digest.run")
+REPO = Path(__file__).resolve().parent.parent
+
+# job: module, model order (config llm.jobs), whether to start the local model, extra keys, default arguments
+JOBS = {
+    "note": {"module": "digest.ai_notes", "wf_job": "notes", "model": True, "args": ["auto"]},
+    "topic": {"module": "digest.ai_topics", "wf_job": "notes", "model": True, "args": []},
+    "linkedin": {"module": "digest.linkedin", "wf_job": "linkedin", "model": False, "args": [], "background": True},
+    "linkedin-mcp": {"module": "digest.linkedin_mcp", "wf_job": "linkedin", "model": False, "args": [],
+                     "background": True},
+}
+TELEGRAM = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"]
+# environment variable -> Keychain item (account "watchfloor"), where the names differ from the variable
+KEYCHAIN = {
+    "TELEGRAM_BOT_TOKEN": "telegram-bot-token", "TELEGRAM_CHAT_ID": "telegram-chat-id",
+    "GEMINI_API_KEY": "gemini-apikey", "GROQ_API_KEY": "groq-apikey", "OPENROUTER_API_KEY": "openrouter-apikey",
+    "CLOUDFLARE_ACCOUNT_ID": "cloudflare-account", "CLOUDFLARE_API_TOKEN": "cloudflare-token",
+    "ZAI_API_KEY": "zai-apikey", "NVIDIA_API_KEY": "nvidia-apikey",
+}
+
+
+def load_env_file(path: Path) -> None:
+    """KEY=value lines (optionally `export`), with $HOME and ~ expanded. Never overrides what is already set."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.split(" #", 1)[0].strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.removeprefix("export ").split("=", 1)
+        key, val = key.strip(), os.path.expanduser(os.path.expandvars(val.strip().strip("'\"")))
+        if key.isidentifier() and key not in os.environ:
+            os.environ[key] = val
+
+
+def keys_for(llm_cfg: dict, verify_chain: list[str]) -> list[str]:
+    """The environment variables the job's models need: each provider's api_key_env and {VARS} in its base_url."""
+    import re  # noqa: PLC0415
+    need = list(TELEGRAM)
+    for name in dict.fromkeys([*llm.chain(llm_cfg), *verify_chain]):
+        pc = llm_cfg["providers"].get(name, {})
+        need += list(pc.get("api_key_env", [])) + re.findall(r"\{([A-Z0-9_]+)\}", pc.get("base_url", ""))
+    return list(dict.fromkeys(need))
+
+
+def load_keys(names: list[str]) -> list[str]:
+    """Fill missing variables from the Keychain. Returns the names still missing (names only, never values)."""
+    have_security = sys.platform == "darwin" and shutil.which("security")
+    missing = []
+    for var in names:
+        if os.environ.get(var):
+            continue
+        item = KEYCHAIN.get(var)
+        if have_security and item:
+            r = subprocess.run(["security", "find-generic-password", "-a", "watchfloor", "-s", item, "-w"],
+                               capture_output=True, text=True, check=False)
+            if r.returncode == 0 and r.stdout.strip():
+                os.environ[var] = r.stdout.strip()
+                continue
+        missing.append(var)
+    return missing
+
+
+def run(job: str, args: list[str]) -> None:
+    spec = JOBS[job]
+    os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
+    load_env_file(REPO / "mac" / "brief.env")
+    os.environ["WF_JOB"] = spec["wf_job"]
+    if spec.get("background"):
+        os.environ["WF_JOB_PRIORITY"] = "background"      # drafts and the judge leave Gemini for the brief
+    if os.environ.get("LLAMA_PORT"):
+        os.environ.setdefault("WF_LOCAL_BASE_URL", f"http://127.0.0.1:{os.environ['LLAMA_PORT']}/v1")
+    cfg = load_config()
+    missing = load_keys(keys_for(cfg["llm"], cfg.get("verify", {}).get("chain", [])))
+    if missing:
+        log.info("run %s: not set: %s (those providers are skipped)", job, ", ".join(missing))
+    skip_local = "local" in os.environ.get("WF_SKIP_PROVIDERS", "")
+    proc = llm.ensure_local(cfg["llm"]) if spec["model"] and not skip_local else None
+    try:
+        sys.argv = [spec["module"], *(args or spec["args"])]
+        runpy.run_module(spec["module"], run_name="__main__", alter_sys=True)
+    finally:
+        llm.stop_local(proc)
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+                        datefmt="%Y-%m-%d %H:%M:%S")   # stderr: stdout stays clean for the MCP server
+    if len(sys.argv) < 2 or sys.argv[1] not in JOBS:
+        sys.exit(f"usage: python -m digest.run {{{'|'.join(JOBS)}}} [args...]")
+    run(sys.argv[1], sys.argv[2:])
+
+
+if __name__ == "__main__":
+    main()
