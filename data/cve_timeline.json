@@ -4323,8 +4323,92 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-139820 - Relative path traversal in AWS postgresql-logfdw"
+  },
+  "CVE-2026-137932": {
+   "cve": "CVE-2026-137932",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137932"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
+  },
+  "CVE-2026-137933": {
+   "cve": "CVE-2026-137933",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137933"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
+  },
+  "CVE-2026-137934": {
+   "cve": "CVE-2026-137934",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137934"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
+  },
+  "CVE-2026-137931": {
+   "cve": "CVE-2026-137931",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-01"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137931"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
   }
  },
  "detections_checked": "2026-12-01",
- "updated": "2026-12-01T21:20:22+00:00"
+ "updated": "2026-12-01T22:02:43+00:00"
 }

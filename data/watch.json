@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:20:22+00:00",
+ "updated": "2026-12-01T22:02:43+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,49 @@
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (3)",
-  "AWS Security Bulletins": "ok (2)"
+  "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
+  {
+   "id": "30e7f0996303be5c9708cf4dea67bd74b30915c3",
+   "kind": "ADVISORY",
+   "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935)",
+   "summary": "Bulletin ID: 2026-206-AWS Publication Date: 12/01/2026 12:00 PM PST Description: AWS identified five issues in Language Servers for AWS, the runtime behind the AI coding help in its IDE plugins (npm: @aws/lsp-codewhisperer) for Amazon Q Developer. Two affect the MCP server consen",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/",
+   "published": "2026-12-01T21:12:05+00:00",
+   "cves": [
+    "CVE-2026-137931",
+    "CVE-2026-137932",
+    "CVE-2026-137933",
+    "CVE-2026-137934"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS",
+    "npm"
+   ],
+   "first_seen": "2026-12-01T22:02:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "6eca7f8d234e86659ea0d8e5f4fbe56e266ee52a",
    "kind": "ADVISORY",
@@ -2047,47 +2087,6 @@
      "category": "browser",
      "label": "Browser",
      "product": "Google Brotli"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-c4hm-4h84-2cf3",
-   "kind": "GHSA",
-   "title": "ruflo MCP bridge allows unauthenticated remote code execution in default Docker Compose deployments",
-   "summary": "Packages: npm:ruflo. The MCP bridge shipping in ruflo/docker-compose.yml exposed POST /mcp with no authentication. The docker-compose defaults bound the bridge and MongoDB to all interfaces. Combined, an unauthenticated network attacker could invoke tools/call → terminal_execute ",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-c4hm-4h84-2cf3",
-   "published": "2026-11-24T21:01:10Z",
-   "cves": [
-    "CVE-2026-59726"
-   ],
-   "cvss": 10.0,
-   "epss": {
-    "score": 0.0624,
-    "percentile": 0.943
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Docker",
-    "npm"
-   ],
-   "first_seen": "2026-11-24T21:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "virtual",
-     "label": "Virtualisation & containers"
     }
    ]
   }
