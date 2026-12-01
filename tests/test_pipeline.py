@@ -1690,3 +1690,28 @@ def test_verifier_sees_only_what_the_writer_saw(monkeypatch):
     items = [{"id": "a", "url": "https://e.x/a", "source_name": "S", "title": "T", "text": "y" * 500}]
     V.verify(digest, items, cfg, "groq+openai/gpt-oss-120b")
     assert seen and ("y" * 20) in seen[0] and ("y" * 21) not in seen[0]
+
+
+def test_linkedin_autopilot_on_the_1st_tolerates_drafts_without_source(tmp_path, monkeypatch):
+    # The trends step (days 1-3) read every draft's source.link and crashed on one without a source,
+    # which failed the hourly watch's tests from 00:00 UTC on 1 Dec. Pin the date so this never hides again.
+    from datetime import datetime as real_dt, timezone
+    from digest import linkedin as L
+
+    class FirstOfMonth(real_dt):
+        @classmethod
+        def now(cls, tz=None):
+            return real_dt(2026, 12, 1, 12, 0, tzinfo=tz or timezone.utc)
+
+    monkeypatch.setattr(L, "datetime", FirstOfMonth)
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(L, "secret", lambda n: None)
+    monkeypatch.setattr(L, "_tg", lambda method, **kw: {"result": []})
+    monkeypatch.setattr(L, "source_from_note", lambda *a: (_ for _ in ()).throw(SystemExit("no notes")))
+    (tmp_path / "old.json").write_text(json.dumps({"id": "old", "status": "draft"}))          # no "source"
+    monkeypatch.setattr(L, "source_from_trends", lambda cfg: {"link": "https://theparijat.com/trends/2026-11/"})
+    drafted = []
+    monkeypatch.setattr(L, "draft", lambda cfg, src: drafted.append(src["link"]) or {"id": "new"})
+    monkeypatch.setattr(L, "notify_draft", lambda d: None)
+    L.autopilot({})
+    assert drafted == ["https://theparijat.com/trends/2026-11/"]

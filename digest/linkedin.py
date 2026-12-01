@@ -670,7 +670,7 @@ def autopilot(cfg: dict) -> None:
     if datetime.now(timezone.utc).day <= 3:
         try:
             src = source_from_trends(cfg)
-            drafted = {json.loads(f.read_text())["source"]["link"] for f in STORE.glob("*.json")}
+            drafted = {(json.loads(f.read_text()).get("source") or {}).get("link") for f in STORE.glob("*.json")}
             last = (datetime.now(timezone.utc).replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
             if src["link"].rstrip("/").endswith(last) and src["link"] not in drafted:
                 notify_draft(draft(cfg, src))
