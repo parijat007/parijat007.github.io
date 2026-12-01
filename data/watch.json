@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T22:02:43+00:00",
+ "updated": "2026-12-01T22:20:29+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -1996,97 +1996,6 @@
     {
      "category": "network",
      "label": "Network device"
-    }
-   ]
-  },
-  {
-   "id": "/node/25848",
-   "kind": "ADVISORY",
-   "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-   "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-131914 Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability CVE-2026-132165 Drupal Core Remote Code Execution Vulnerabilit",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-   "published": "2026-11-24T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-131914",
-    "CVE-2026-132165",
-    "CVE-2026-132224"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0429,
-    "percentile": 0.919
-   },
-   "poc": 5,
-   "kev_due": "2026-11-27",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-24T22:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Unsafe deserialization",
-    "compensating_controls": [
-     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
-     "Run the service with least privilege and no outbound internet access where possible"
-    ],
-    "verify": "Hunt for unexpected child processes spawned by the application server process"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Idunno AntiCsrf"
-    },
-    {
-     "category": "web",
-     "label": "Web & app server",
-     "product": "Drupal Core"
-    },
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Optimizely Web Experimentation"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
-   "kind": "ADVISORY",
-   "title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
-   "summary": "On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate valid",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
-   "published": "2026-11-24T21:17:47+00:00",
-   "cves": [
-    "CVE-2026-111497"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.3298,
-    "percentile": 0.987
-   },
-   "poc": 96,
-   "kev_due": "2026-11-10",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-11-24T22:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser",
-     "product": "Google Brotli"
     }
    ]
   }
