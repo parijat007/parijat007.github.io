@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:19:35+00:00",
+ "updated": "2026-12-01T14:22:35+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -2120,40 +2120,6 @@
     {
      "category": "other",
      "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
-   "kind": "ADVISORY",
-   "title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
-   "summary": "Multiple vulnerabilities in ClamAV could allow a remote attacker to bypass configured file and scan time limits and cause a denial of service (DoS) condition, interrupting scanning operations. For more information about these vulnerabilities, see the Details section of this advis",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
-   "published": "2026-11-24T13:44:57+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-11-24T14:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device"
     }
    ]
   }
