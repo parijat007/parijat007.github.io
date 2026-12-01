@@ -4,6 +4,7 @@
     python -m digest.run topic [--topic ID]                      # AI Security Topics explainer
     python -m digest.run linkedin <args>                         # LinkedIn agent: autopilot, draft, publish, ...
     python -m digest.run linkedin-mcp                            # LinkedIn MCP server (stdio; logs go to stderr)
+    python -m digest.run doctor [--notify]                       # pre-flight checks (digest/doctor.py)
 
 It reads mac/brief.env (without overriding what is already set), loads from the Keychain only the keys the job's
 models need (never printed or written anywhere), sets the job's model order (WF_JOB), and for drafting jobs starts
@@ -110,8 +111,13 @@ def run(job: str, args: list[str]) -> None:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S")   # stderr: stdout stays clean for the MCP server
+    if len(sys.argv) >= 2 and sys.argv[1] == "doctor":
+        from . import doctor  # noqa: PLC0415
+        os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
+        load_env_file(REPO / "mac" / "brief.env")
+        sys.exit(doctor.main(sys.argv[2:]))
     if len(sys.argv) < 2 or sys.argv[1] not in JOBS:
-        sys.exit(f"usage: python -m digest.run {{{'|'.join(JOBS)}}} [args...]")
+        sys.exit(f"usage: python -m digest.run {{{'|'.join([*JOBS, 'doctor'])}}} [args...]")
     run(sys.argv[1], sys.argv[2:])
 
 

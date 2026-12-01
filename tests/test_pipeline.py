@@ -1842,3 +1842,22 @@ def test_run_starts_and_stops_the_model_for_drafting_jobs(monkeypatch):
     with pytest.raises(SystemExit):
         R.run("linkedin", ["autopilot"])
     assert seen[-1][:2] == ("digest.linkedin", ["digest.linkedin", "autopilot"]) and stopped == [None]
+
+
+def test_doctor_reports_without_values_and_notifies_only_failures(monkeypatch, capsys):
+    from digest import ai_notes as A, doctor as D, run as R
+    monkeypatch.setenv("MODEL_PATH", "/nonexistent/model.gguf")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "secret-token-value")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "12345")
+    monkeypatch.setattr(D, "load_keys", lambda names: [n for n in names if not os.environ.get(n) and n != "GROQ_API_KEY"])
+    monkeypatch.setattr(D.llm, "local_up", lambda cfg: False)
+    monkeypatch.setattr(D, "_git", lambda *a: (0, "2") if a[0] == "rev-list" else (0, ""))
+    monkeypatch.setattr(D.shutil, "which", lambda name: None)
+    sent = []
+    monkeypatch.setattr(A, "telegram", lambda text, buttons=None: sent.append(text) or True)
+    assert D.main(["--notify"]) == 1
+    out = capsys.readouterr().out
+    assert "FAIL  model file: model.gguf" in out and "2 commit(s) behind main" in out
+    assert "secret-token-value" not in out and "12345" not in out and "secret-token-value" not in sent[0]
+    assert "behind main" in sent[0] and "ZAI_API_KEY" not in sent[0]          # WARN lines stay in the log
+    assert "GROQ_API_KEY" not in out                                          # present keys are not listed
