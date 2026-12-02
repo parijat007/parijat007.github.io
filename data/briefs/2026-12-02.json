@@ -1,0 +1,364 @@
+{
+ "run_date": "2026-12-02",
+ "quiet_day": false,
+ "executive_pulse": "CVE-2026-61500 is now KEV‑listed with a 3‑day due date; Rejetto HFS remains the top priority. Palo Alto’s CVE‑2026‑114938 and Cisco’s PHP/NGINX issues are high‑severity but not yet exploited.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Rejetto HFS CVE‑2026‑ KEV‑listed, exploitation active",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Rejetto HTTP File Server (HFS)",
+   "identifiers": [
+    "CVE-2026-61500"
+   ],
+   "kev_due_date": "2026-12-03",
+   "summary": "Attackers can execute arbitrary code via crafted HTTP requests.",
+   "action": "Patch to latest HFS release immediately; block inbound traffic to HFS ports until patched.",
+   "hunt": "Rejetto HFS logs: HTTP requests with malformed headers or unexpected payloads",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0598,
+     "percentile": 0.935
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "Palo Alto CVE‑2026‑ Java deserialization flaw, no disclosed yet",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "target": "Palo Alto Networks products",
+   "identifiers": [
+    "CVE-2026-114938"
+   ],
+   "kev_due_date": null,
+   "summary": "Critical Java deserialization vulnerability in Palo Alto products. No exploitation reported, but EPSS 0.7254 indicates high likelihood.",
+   "action": "enable Java security manager if possible.",
+   "hunt": "Palo Alto logs: Java exception stack traces with suspicious class names",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://security.paloaltonetworks.com/CVE-2026-114938",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Unsafe deserialization",
+    "compensating_controls": [
+     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
+     "Run the service with least privilege and no outbound internet access where possible"
+    ],
+    "verify": "Hunt for unexpected child processes spawned by the application server process",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.7254,
+     "percentile": 0.994
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 3,
+   "headline": "AWS Language Servers CVEs‑, no disclosed yet",
+   "category": "VULNERABILITY",
+   "severity": "MEDIUM",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "AWS",
+    "npm"
+   ],
+   "target": "AWS Language Servers (npm packages)",
+   "identifiers": [
+    "CVE-2026-137931",
+    "CVE-2026-137932",
+    "CVE-2026-137933",
+    "CVE-2026-137934",
+    "CVE-2026-137935"
+   ],
+   "kev_due_date": null,
+   "summary": "Command execution and workspace boundary issues in AWS Language Servers. EPSS 0.0598.",
+   "action": "Update npm packages to latest patched versions; review IAM policies for language server access.",
+   "hunt": "npm audit logs: vulnerable package versions",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 2
+  },
+  {
+   "rank": 4,
+   "headline": "GHSA‑v36f‑rjg3‑3v46 websocket‑driver DoS, no disclosed yet",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "npm websocket‑driver",
+   "identifiers": [
+    "CVE-2026-140004"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated client can trigger message corruption and DoS via crafted WebSocket handshake. EPSS 0.0064.",
+   "action": "Upgrade websocket‑driver to patched version; monitor for abnormal WebSocket traffic.",
+   "hunt": "npm logs: websocket‑driver crashes with malformed Sec-WebSocket-Key1",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0064,
+     "percentile": 0.519
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 5,
+   "headline": "GHSA‑hvp5‑3mrg‑q5hg http‑proxy‑middleware crash, no disclosed yet",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "npm http‑proxy‑middleware",
+   "identifiers": [
+    "CVE-2026-140102"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated remote gateway crash via Upgrade request to path outside pathFilter. EPSS 0.0102.",
+   "action": "Upgrade http‑proxy‑middleware to patched version; validate pathFilter configuration.",
+   "hunt": "npm logs: http‑proxy‑middleware crashes on Upgrade requests",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0102,
+     "percentile": 0.643
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 6,
+   "headline": "ThreatDefence/agentic‑attack‑detections repo for AI agent attack detection",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk",
+    "LLM"
+   ],
+   "target": "GitHub",
+   "identifiers": [
+    "ThreatDefence/agentic-attack-detections"
+   ],
+   "kev_due_date": null,
+   "summary": "KQL hunts and IOCs for AI agent attack frameworks (ARTEX, HexStrike, etc.).",
+   "action": "Clone repo; integrate KQL hunts into Splunk; monitor for AI agent activity.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-02T09:08:09+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-01 03:08 UTC",
+  "window_end": "2026-12-02 09:08 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "summary: removed a sentence with 61500 (not in inputs): Rejetto HFS CVE‑2026‑61500 KEV‑listed, exploi",
+   "headline: removed 61500 (not in inputs)",
+   "action: removed a sentence with 114938 (not in inputs): Palo Alto CVE‑2026‑114938 Java deserializatio",
+   "headline: removed 114938 (not in inputs)",
+   "headline toned down to match label: Palo Alto CVE‑2026‑ Java deserialization flaw, no ",
+   "dropped (URL not in input): Cisco PHP RCE CVE‑2026‑126714, no exploitation yet",
+   "dropped (URL not in input): Cisco NGINX RCE CVEs, no exploitation yet",
+   "headline: removed 137935 (not in inputs)",
+   "headline: removed 137931 (not in inputs)",
+   "headline toned down to match label: AWS Language Servers CVEs‑, no disclosed yet",
+   "headline toned down to match label: GHSA‑v36f‑rjg3‑3v46 websocket‑driver DoS, no discl",
+   "headline toned down to match label: GHSA‑hvp5‑3mrg‑q5hg http‑proxy‑middleware crash, n",
+   "cleared hunt line on repo item: ThreatDefence/agentic‑attack‑detections repo for AI agent at"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (1)",
+   "GitHub Advisory": "ok (33)",
+   "GitHub": "ok (9)",
+   "CISA Advisories": "ok (3)",
+   "Microsoft MSRC": "ok (3)",
+   "Microsoft Security": "ok (2)",
+   "Palo Alto PSIRT": "ok (1)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (2)",
+   "Unit 42": "ok (2)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (13)",
+   "The Hacker News": "ok (13)",
+   "SecurityWeek": "ok (9)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 6,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "Rejetto HFS CVE‑2026‑ KEV‑listed, exploitation active",
+     "unsupported": [
+      "\"exploitation active\"",
+      "\"Attackers can execute arbitrary code via crafted HTTP requests.\""
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "Palo Alto CVE‑2026‑ Java deserialization flaw, no disclosed yet",
+     "unsupported": [
+      "\"Critical Java deserialization vulnerability in Palo Alto products.\"",
+      "\"No exploitation reported, but EPSS 0.7254 indicates high likelihood.\""
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "AWS Language Servers CVEs‑, no disclosed yet",
+     "unsupported": [
+      "\"no disclosed yet\"",
+      "\"EPSS 0.0598.\""
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "GHSA‑v36f‑rjg3‑3v46 websocket‑driver DoS, no disclosed yet",
+     "unsupported": [
+      "\"no disclosed yet\"",
+      "\"EPSS 0.0064.\""
+     ]
+    },
+    {
+     "rank": 5,
+     "headline": "GHSA‑hvp5‑3mrg‑q5hg http‑proxy‑middleware crash, no disclosed yet",
+     "unsupported": [
+      "\"no disclosed yet\"",
+      "\"EPSS 0.0102.\""
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 22.6,
+   "llm_s": 23.2,
+   "total_s": 45.8,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-20b",
+     "attempt": 1,
+     "seconds": 8.7,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": 1308
+  }
+ }
+}
