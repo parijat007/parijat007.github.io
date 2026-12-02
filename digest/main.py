@@ -118,6 +118,15 @@ def schedule_delay_min(cron: str, now) -> int | None:
     return int((now - slot).total_seconds() // 60)
 
 
+def model_label(pc: dict) -> str | None:
+    """The model that actually wrote the brief, with the provider's tier from its label: a provider falls through
+    its models, so the label alone ("gpt-oss-120b (Groq free tier)") can name a model that did not answer."""
+    label, used = pc.get("label") or "", (pc.get("_used_model") or "").split("/")[-1]
+    if not used or used == "local" or used in label:
+        return label or used or None
+    return f"{used} {label[label.find('('):]}".strip() if "(" in label else used
+
+
 def call_llm(cfg: dict, items: list[dict], ctx: dict) -> tuple[str, str]:
     """Try each provider in order (local first). Returns (json_text, provider_name)."""
     from .llm import chain, complete
@@ -328,6 +337,7 @@ def run(args) -> int:
     }
 
     mode, provider = ("fallback", None) if args.fallback else ("analyst", "fixture")
+    writer_model = None
     digest = None
     if not args.fallback:
         try:
@@ -335,6 +345,7 @@ def run(args) -> int:
                 raw = Path(args.llm_fixture).read_text()
             else:
                 raw, provider = call_llm(cfg, items, ctx)
+                writer_model = model_label(cfg["llm"]["providers"].get(provider, {}))   # before the verifier runs
             digest, problems = validate(parse_json(raw), items, sources_by_name(cfg))
         except Exception as e:  # noqa: BLE001
             log.error("analyst models unavailable (%s); publishing facts-only brief", e)
@@ -358,7 +369,7 @@ def run(args) -> int:
         footer += f"\nFull brief: {site}/brief/{run_date}/"
     blocks = render(digest, run_date, footer)
     meta = {"generated_at": now.isoformat(timespec="seconds"), "mode": mode, "prompt_version": PROMPT_VERSION,
-            "model": (cfg["llm"]["providers"].get(provider, {}).get("label") if provider else None),
+            "model": writer_model if mode == "analyst" else None,
             "provider": provider,
             "window_start": ctx["WINDOW_START"], "window_end": ctx["WINDOW_END"],
             "items_screened": len(items), "dropped": problems, "sources": status, "verification": verification,

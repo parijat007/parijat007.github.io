@@ -2078,6 +2078,21 @@ def test_a_local_timeout_skips_local_for_the_rest_of_the_job(monkeypatch, tmp_pa
     assert "local" in os.environ["WF_SKIP_PROVIDERS"]
 
 
+def test_cloud_brief_window_opens_after_the_mac_run():
+    import re as _re
+    wf = (HERE.parent / ".github" / "workflows" / "brief.yml").read_text()
+    start = int(_re.search(r'WF_BRIEF_WINDOW_UTC: "(\d+)-', wf).group(1))
+    assert start >= 11      # the Mac writes at 5:45 AM ET = 10:45 UTC in winter; the cloud must not go first
+
+
+def test_brief_names_the_model_that_answered():
+    from digest.main import model_label
+    assert model_label({"label": "gpt-oss-120b (Groq free tier)", "_used_model": "openai/gpt-oss-20b"}) \
+        == "gpt-oss-20b (Groq free tier)"
+    assert model_label({"label": "gpt-oss-120b (Groq free tier)", "_used_model": "openai/gpt-oss-120b"}) \
+        == "gpt-oss-120b (Groq free tier)"
+    assert model_label({"label": "Qwen3.6-35B-A3B (local)", "_used_model": "local"}) == "Qwen3.6-35B-A3B (local)"
+    assert model_label({"_used_model": "glm-4.5-flash"}) == "glm-4.5-flash"
 # ---- calendar edges: code that changes with the date ----------------------------------------
 def _trends_month(month: str, total: int, partial: bool) -> dict:
     t = json.loads((HERE.parent / "data" / "trends" / "2026-11.json").read_text())
