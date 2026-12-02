@@ -174,6 +174,21 @@ def source_from_note(cfg: dict, stem: str | None = None) -> dict:
             "link": f"{_site(cfg)}/notes/{f.stem}/", "urls": URL_RE.findall(raw)}
 
 
+def trends_step(cfg: dict) -> None:
+    """On the 1st to the 3rd, draft last month's KEV trends once (autopilot step 1b)."""
+    now = datetime.now(timezone.utc)
+    if now.day > 3:
+        return
+    try:
+        src = source_from_trends(cfg)
+        drafted = {(json.loads(f.read_text()).get("source") or {}).get("link") for f in STORE.glob("*.json")}
+        last = (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+        if src["link"].rstrip("/").endswith(last) and src["link"] not in drafted:
+            notify_draft(draft(cfg, src))
+    except SystemExit as e:
+        log.info("no trends to draft (%s)", e)
+
+
 def source_from_trends(cfg: dict, month: str | None = None) -> dict:
     """A month of KEV trends (data/trends/YYYY-MM.json). Every figure in it is counted from CISA KEV."""
     from . import kev_trends  # noqa: PLC0415
@@ -685,15 +700,7 @@ def autopilot(cfg: dict) -> None:
         llm.stop_local(local)
 
     # 1b. last month's KEV trends, on the 1st to the 3rd
-    if datetime.now(timezone.utc).day <= 3:
-        try:
-            src = source_from_trends(cfg)
-            drafted = {(json.loads(f.read_text()).get("source") or {}).get("link") for f in STORE.glob("*.json")}
-            last = (datetime.now(timezone.utc).replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
-            if src["link"].rstrip("/").endswith(last) and src["link"] not in drafted:
-                notify_draft(draft(cfg, src))
-        except SystemExit as e:
-            log.info("no trends to draft (%s)", e)
+    trends_step(cfg)
 
     # 2. token expiry
     exp = setting("linkedin-token-expires")
