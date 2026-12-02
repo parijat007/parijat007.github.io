@@ -21,6 +21,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.12", cache: pip }
       - run: pip install --require-hashes -r requirements.lock
+      # Remembers which day the brief watchdog already alerted for (one message a day). No secrets in it.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.watchfloor
+          key: watch-state-${{ github.run_id }}
+          restore-keys: watch-state-
       - name: Update watch (no LLM)
         env:
           GITHUB_TOKEN:     ${{ secrets.GITHUB_TOKEN }}
@@ -31,6 +37,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m digest.watch
+      - name: Brief watchdog (alerts once if today's brief is missing after 06:40 US Eastern)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m digest.watchdog
       - name: Commit data
         run: |
           git config user.name  "watchfloor-bot"

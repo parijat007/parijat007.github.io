@@ -42,6 +42,10 @@ def checks() -> list[tuple[str, str, str]]:
         os.environ["WF_JOB"] = spec["wf_job"]
         for var in load_keys(keys_for(cfg["llm"], cfg.get("verify", {}).get("chain", []))):
             missing.setdefault(var, []).append(job)
+    if load_keys(["HC_URL_BRIEF"]):
+        out.append(("WARN", "dead-man's switch", "healthcheck-url-brief not in the Keychain: a Mac that never "
+                    "wakes is caught only by the cloud watchdog"))
+    os.environ.pop("HC_URL_BRIEF", None)                # checked for presence only; jobs never need it
     if not missing:
         out.append(("OK", "keys", "every key the jobs use is present"))
     for var, jobs in missing.items():

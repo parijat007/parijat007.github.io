@@ -2008,3 +2008,31 @@ def test_fence_keeps_a_slow_mac_run_from_publishing_over_the_cloud_brief(tmp_pat
     assert ok is False and "already has" in why                   # the cloud won: the slow Mac run must not publish
     ours.write_text(brief("analyst", f"{day}T11:25:00Z"))
     assert R.fence()[0] is True                                   # GitHub has this run's own brief
+
+
+def test_brief_watchdog_alerts_once_after_the_deadline(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import ai_notes as A, watchdog as W
+    monkeypatch.setattr(W, "ROOT", tmp_path)
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path / "state"))
+    (tmp_path / "data" / "briefs").mkdir(parents=True)
+    early = datetime(2026, 12, 2, 11, 30, tzinfo=timezone.utc)   # 06:30 EST: before the deadline
+    late = datetime(2026, 12, 2, 11, 45, tzinfo=timezone.utc)    # 06:45 EST
+    assert W.check(early) is None
+    assert "no brief for 2026-12-02 by 06:40" in W.check(late)
+    summer = datetime(2026, 7, 2, 10, 45, tzinfo=timezone.utc)   # 06:45 EDT: daylight saving handled
+    assert W.check(summer) is not None
+    (tmp_path / "data" / "briefs" / "2026-12-02.json").write_text("{}")
+    assert W.check(late) is None                                  # published: nothing to say
+    (tmp_path / "data" / "briefs" / "2026-12-02.json").unlink()
+    sent = []
+    monkeypatch.setattr(A, "telegram", lambda text, buttons=None: sent.append(text) or True)
+    monkeypatch.setattr(W, "datetime", type("D", (datetime,), {"now": classmethod(lambda c, tz=None: late)}))
+    W.main()
+    W.main()                                                      # the next watch run the same day: silent
+    assert len(sent) == 1
+
+
+def test_brief_watchdog_runs_in_the_hourly_watch():
+    wf = (ROOT / ".github/workflows/watch.yml").read_text()
+    assert "python -m digest.watchdog" in wf and "watch-state-" in wf
