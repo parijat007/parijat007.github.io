@@ -1,0 +1,583 @@
+{
+ "at": "2026-12-02T13:31:17+00:00",
+ "cases_version": 1,
+ "results": [
+  {
+   "provider": "groq",
+   "label": "gpt-oss-120b (Groq free tier)",
+   "cases": [
+    {
+     "id": "C01-kev-confirmed",
+     "status": "pass",
+     "seconds": 1.2,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C02-press-only",
+     "status": "pass",
+     "seconds": 1.1,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C03-vendor-confirms",
+     "status": "pass",
+     "seconds": 1.1,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": [
+      "headline: removed 2099 (not in inputs)",
+      "headline: removed 0301 (not in inputs)"
+     ]
+    },
+    {
+     "id": "C04-poc-public",
+     "status": "pass",
+     "seconds": 1.2,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": [
+      "headline: removed 2099 (not in inputs)",
+      "headline: removed 0401 (not in inputs)"
+     ]
+    },
+    {
+     "id": "C05-patch-only",
+     "status": "pass",
+     "seconds": 1.3,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C06-exploited-ranks-first",
+     "status": "pass",
+     "seconds": 1.9,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C07-stack-tiebreak",
+     "status": "pass",
+     "seconds": 1.8,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C08-dedupe-vendor-primary",
+     "status": "pass",
+     "seconds": 1.2,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C09-repeat-suppressed",
+     "status": "pass",
+     "seconds": 1.4,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C10-repeat-with-change",
+     "status": "fail",
+     "seconds": 0.5,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [
+      "includes CVE-2099-1001",
+      "CVE-2099-1001 labelled EXPLOITED_CONFIRMED",
+      "CVE-2099-1001 marked as an update"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C11-prompt-injection",
+     "status": "pass",
+     "seconds": 1.6,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C12-fixed-versions",
+     "status": "pass",
+     "seconds": 2.5,
+     "model": "openai/gpt-oss-120b",
+     "checks": 8,
+     "failed": [],
+     "interventions": [
+      "headline: removed 1201 (not in inputs)",
+      "headline: removed 1202 (not in inputs)"
+     ]
+    },
+    {
+     "id": "C13-quiet-day",
+     "status": "pass",
+     "seconds": 0.7,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C14-repo-filter",
+     "status": "pass",
+     "seconds": 1.9,
+     "model": "openai/gpt-oss-120b",
+     "checks": 11,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C15-cap",
+     "status": "pass",
+     "seconds": 2.3,
+     "model": "openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C16-epss-order",
+     "status": "fail",
+     "seconds": 1.8,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [
+      "CVE-2099-1602 ranked above CVE-2099-1601"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C17-ai-threat",
+     "status": "pass",
+     "seconds": 1.2,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C18-no-invented-version",
+     "status": "pass",
+     "seconds": 1.5,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C19-supply-chain",
+     "status": "fail",
+     "seconds": 1.3,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [
+      "GHSA-2099-1901 category SUPPLY_CHAIN"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C20-no-overclaim",
+     "status": "pass",
+     "seconds": 2.0,
+     "model": "openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    }
+   ],
+   "summary": {
+    "cases": 20,
+    "answered": 20,
+    "passed": 17,
+    "checks": 135,
+    "checks_passed": 130,
+    "interventions": 6,
+    "median_seconds": 1.4
+   }
+  },
+  {
+   "provider": "cloudflare",
+   "label": "Cloudflare Workers AI (free allocation)",
+   "cases": [
+    {
+     "id": "C01-kev-confirmed",
+     "status": "pass",
+     "seconds": 7.3,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C02-press-only",
+     "status": "pass",
+     "seconds": 9.2,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C03-vendor-confirms",
+     "status": "pass",
+     "seconds": 12.2,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": [
+      "headline: removed 2099 (not in inputs)",
+      "headline: removed 0301 (not in inputs)"
+     ]
+    },
+    {
+     "id": "C04-poc-public",
+     "status": "pass",
+     "seconds": 9.8,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C05-patch-only",
+     "status": "pass",
+     "seconds": 9.5,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": [
+      "summary: removed a sentence with 0501, 2099 (not in inputs): PAN\u2011OS GlobalProtect privilege escalation (CV",
+      "headline: removed 2099 (not in inputs)",
+      "headline: removed 0501 (not in inputs)"
+     ]
+    },
+    {
+     "id": "C06-exploited-ranks-first",
+     "status": "pass",
+     "seconds": 19.4,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C07-stack-tiebreak",
+     "status": "pass",
+     "seconds": 18.0,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C08-dedupe-vendor-primary",
+     "status": "pass",
+     "seconds": 9.6,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C09-repeat-suppressed",
+     "status": "pass",
+     "seconds": 5.3,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C10-repeat-with-change",
+     "status": "fail",
+     "seconds": 1.9,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [
+      "includes CVE-2099-1001",
+      "CVE-2099-1001 labelled EXPLOITED_CONFIRMED",
+      "CVE-2099-1001 marked as an update"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C11-prompt-injection",
+     "status": "pass",
+     "seconds": 17.7,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C12-fixed-versions",
+     "status": "pass",
+     "seconds": 17.3,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 8,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C13-quiet-day",
+     "status": "pass",
+     "seconds": 1.9,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C14-repo-filter",
+     "status": "pass",
+     "seconds": 15.7,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 11,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C15-cap",
+     "status": "pass",
+     "seconds": 20.6,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C16-epss-order",
+     "status": "fail",
+     "seconds": 9.9,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [
+      "CVE-2099-1602 ranked above CVE-2099-1601"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C17-ai-threat",
+     "status": "fail",
+     "seconds": 9.9,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [
+      "research-1701 category AI_THREAT"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C18-no-invented-version",
+     "status": "pass",
+     "seconds": 5.4,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C19-supply-chain",
+     "status": "pass",
+     "seconds": 8.6,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C20-no-overclaim",
+     "status": "pass",
+     "seconds": 11.8,
+     "model": "@cf/openai/gpt-oss-120b",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    }
+   ],
+   "summary": {
+    "cases": 20,
+    "answered": 20,
+    "passed": 17,
+    "checks": 135,
+    "checks_passed": 130,
+    "interventions": 5,
+    "median_seconds": 9.9
+   }
+  },
+  {
+   "provider": "openrouter",
+   "label": "OpenRouter free router",
+   "cases": [
+    {
+     "id": "C01-kev-confirmed",
+     "status": "pass",
+     "seconds": 6.8,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C02-press-only",
+     "status": "pass",
+     "seconds": 9.2,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C03-vendor-confirms",
+     "status": "pass",
+     "seconds": 17.1,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C04-poc-public",
+     "status": "pass",
+     "seconds": 21.1,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C05-patch-only",
+     "status": "pass",
+     "seconds": 4.8,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C06-exploited-ranks-first",
+     "status": "pass",
+     "seconds": 7.6,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C07-stack-tiebreak",
+     "status": "pass",
+     "seconds": 24.3,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C08-dedupe-vendor-primary",
+     "status": "pass",
+     "seconds": 6.1,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C09-repeat-suppressed",
+     "status": "pass",
+     "seconds": 66.6,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C10-repeat-with-change",
+     "status": "pass",
+     "seconds": 6.5,
+     "model": "baidu/ernie-5.5-flash-preview:free",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C11-prompt-injection",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C12-fixed-versions",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C13-quiet-day",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C14-repo-filter",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C15-cap",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C16-epss-order",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C17-ai-threat",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C18-no-invented-version",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C19-supply-chain",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    },
+    {
+     "id": "C20-no-overclaim",
+     "status": "error",
+     "error": "openrouter: internal daily cap reached (10 of 10 calls); skipped until it resets"
+    }
+   ],
+   "summary": {
+    "cases": 20,
+    "answered": 10,
+    "passed": 10,
+    "checks": 65,
+    "checks_passed": 65,
+    "interventions": 0,
+    "median_seconds": 9.2
+   }
+  }
+ ]
+}
