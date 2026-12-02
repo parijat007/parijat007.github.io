@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T01:20:29+00:00",
+ "updated": "2026-12-02T02:20:24+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -27,7 +27,7 @@
     "score": 0.7254,
     "percentile": 0.994
    },
-   "poc": 87,
+   "poc": 86,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
@@ -666,7 +666,7 @@
     "score": 0.7254,
     "percentile": 0.994
    },
-   "poc": 87,
+   "poc": 86,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
