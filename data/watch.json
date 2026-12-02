@@ -1,16 +1,86 @@
 {
- "updated": "2026-12-02T16:20:23+00:00",
+ "updated": "2026-12-02T17:11:58+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (3)",
-  "Microsoft MSRC": "ok (3)",
+  "CISA Advisories": "ok (4)",
+  "Microsoft MSRC": "ok (4)",
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (3)",
   "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
+  {
+   "id": "/node/25812",
+   "kind": "ADVISORY",
+   "title": "Defense Critical Infrastructure Community Coordination Guide",
+   "summary": "Military installations depend on critical infrastructure—including electricity, water, transportation, communications, fuel and other essential services—often owned and operated by private utilities, commercial partners, and local government. This guide, developed by the U.S. Arm",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide",
+   "published": "2026-12-02T12:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-02T17:11:58+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-112732",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-112732 Microsoft Office Visio Remote Code Execution Vulnerability",
+   "summary": "Updated FAQ information. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112732",
+   "published": "2026-12-02T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-112732"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0134,
+    "percentile": 0.722
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-02T17:11:58+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app"
+    }
+   ]
+  },
   {
    "id": "https://security.paloaltonetworks.com/CVE-2026-114938",
    "kind": "ADVISORY",
