@@ -4784,6 +4784,10 @@
      "date": "2026-12-02",
      "source": "AWS Security Bulletins",
      "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-207-aws/"
+    },
+    "published": {
+     "date": "2026-12-02",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142134"
     }
    },
    "epss": [],
@@ -4814,5 +4818,5 @@
   }
  },
  "detections_checked": "2026-12-02",
- "updated": "2026-12-02T21:20:26+00:00"
+ "updated": "2026-12-02T22:20:26+00:00"
 }

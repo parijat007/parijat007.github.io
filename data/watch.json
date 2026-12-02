@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:20:26+00:00",
+ "updated": "2026-12-02T22:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,45 @@
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (3)",
-  "AWS Security Bulletins": "ok (4)"
+  "AWS Security Bulletins": "ok (5)"
  },
  "entries": [
+  {
+   "id": "cfeba5977006e50e5ee07f6e8c4c73579bb43580",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-142134 - Uncontrolled search path element in the workflow linting tools in AWS HealthOmics MCP Server",
+   "summary": "Bulletin ID: 2026-208-AWS Publication Date: 12/02/2026 12:00 PM PST Description: We identified CVE-2026-142134, an issue in the workflow linting tools in AWS HealthOmics MCP Server. When linting a workflow, the server could load a Python file from the linted workflow bundle in pl",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-208-aws/",
+   "published": "2026-12-02T21:36:14+00:00",
+   "cves": [
+    "CVE-2026-142134"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-02T22:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "ai",
+     "label": "AI & LLM tooling"
+    }
+   ]
+  },
   {
    "id": "7bedd81a1a73f1fd322a17bc65eeed2521941b93",
    "kind": "ADVISORY",
