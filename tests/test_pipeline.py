@@ -2156,3 +2156,46 @@ def test_mac_forced_brief_never_reads_an_unset_fence():
     # set -u: on a forced run FENCE is never assigned, so every use needs a default (2 Dec: the run stopped there)
     sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
     assert "${FENCE}" not in sh.split("WF_FORCE", 1)[1].split("else", 1)[0]
+
+
+# ---- 4.3a: run status and cloud drafts when the Mac misses ----------------------------------
+def test_run_status_lines_and_who_wrote_the_brief(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import run as R
+    day = datetime.now(timezone.utc).date().isoformat()
+    briefs = tmp_path / "data" / "briefs"
+    briefs.mkdir(parents=True)
+    monkeypatch.setattr(R, "REPO", tmp_path)
+    assert R.brief_runner(day) is None
+    (briefs / f"{day}.json").write_text(json.dumps({"meta": {"mode": "analyst", "model": "Qwen3.6-35B-A3B (local)",
+                                                             "perf": {"runner": "mac", "llm_s": 83.1}}}))
+    R.status("model", "ready")
+    R.status("brief", "written")
+    lines = [json.loads(x) for x in next((tmp_path / "wf-state" / "runs").glob("*.jsonl")).read_text().splitlines()]
+    assert [x["step"] for x in lines] == ["model", "brief"]
+    assert lines[1]["writer"] == "mac" and lines[1]["model"].endswith("(local)") and lines[1]["llm_s"] == 83.1
+    (briefs / f"{day}.json").write_text(json.dumps({"meta": {"perf": {"runner": "github"}}}))
+    assert R.brief_runner(day) == "github"
+
+
+def test_cloud_draft_notice_says_where_the_draft_is(monkeypatch):
+    from digest import ai_notes as A
+    sent = []
+    monkeypatch.setattr(A, "telegram", lambda text, buttons=None: sent.append(text) or True)
+    md = "---\ntitle: T\nsummary: S\nsources: [https://a.example/x]\n---\nbody"
+    monkeypatch.setenv("WF_DRAFT_ORIGIN", "cloud")
+    A.notify("2026-12-02-ai-daily-x", md, [])
+    monkeypatch.delenv("WF_DRAFT_ORIGIN")
+    A.notify("2026-12-02-ai-daily-x", md, [])
+    assert "Drafted in the cloud" in sent[0] and "~/.watchfloor" not in sent[0]
+    assert "~/.watchfloor/notes/" in sent[1] and all("/note ok 2026-12-02-ai-daily-x" in m for m in sent)
+
+
+def test_cloud_drafts_only_when_the_cloud_published_and_never_commit():
+    wf = (HERE.parent / ".github" / "workflows" / "brief.yml").read_text()
+    step = wf[wf.index("name: Draft the AI note and topic"):wf.index("name: Dead-man's switch")]
+    assert step.count("if: steps.c.outputs.published == 'true'") == 2
+    assert "WF_SKIP_PROVIDERS:  local" in step and "GEMINI_API_KEY" not in step
+    assert "publish" not in step.replace("published", "") and "git " not in step
+    sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
+    assert "digest.run cloud-covered" in sh and "mark drafts cloud" in sh

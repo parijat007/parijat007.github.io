@@ -58,6 +58,9 @@ cleanup() { "$REPO_DIR/.venv/bin/python" -m digest.run model down || true; }
 trap cleanup EXIT
 MODEL_STATE="$("$REPO_DIR/.venv/bin/python" -m digest.run model up | tail -1)" || MODEL_STATE=unavailable
 say "local model: ${MODEL_STATE}"
+# Run status (plan 4.3a): one line per step in ~/.watchfloor/runs/<date>.jsonl, for reading a morning back later.
+mark() { "$REPO_DIR/.venv/bin/python" -m digest.run status "$1" "$2" 2>/dev/null || true; }
+mark model "$MODEL_STATE"
 [[ "$MODEL_STATE" == ready ]] || export WF_SKIP_PROVIDERS=local   # each job keeps its own order, minus local
 
 # Dependencies: reinstall from the hash-locked file only when it changed. A package whose fingerprint does not
@@ -79,6 +82,7 @@ WRITER_ARGS=(--skip-if-exists)
 [[ "${WF_FORCE:-}" == 1 ]] && { WRITER_ARGS=(); say "brief: forced run: replacing today's brief"; }
 caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.main "${WRITER_ARGS[@]}"
 say "brief: writer finished; publishing"
+mark brief written
 
 # Fence: re-check GitHub right before publishing. If the cloud published today's brief while this run was
 # working (a slow Mac), drop this run's files instead of mixing two briefs; tomorrow's pull then starts clean.
@@ -88,12 +92,12 @@ if [[ "${WF_FORCE:-}" == 1 ]] || FENCE="$("$REPO_DIR/.venv/bin/python" -m digest
   # On a conflict the copy already published wins (the cloud may have pushed first).
   PREFER=ours; [[ "${WF_FORCE:-}" == 1 ]] && PREFER=theirs   # ours: the published copy wins; theirs: this run
   if PYTHON="$REPO_DIR/.venv/bin/python" PUBLISH_PREFER="$PREFER" tools/publish.sh "brief: $(date +%F)" "$REMOTE"; then
-    say "GitHub Pages deploy starts automatically if anything was pushed"
+    say "GitHub Pages deploy starts automatically if anything was pushed"; mark publish pushed
   else
-    say "publish failed; the cloud brief covers today"
+    say "publish failed; the cloud brief covers today"; mark publish failed
   fi
 else
-  say "brief: ${FENCE}; not publishing this run's files"
+  say "brief: ${FENCE}; not publishing this run's files"; mark publish fenced
   git checkout -q -- data state 2>/dev/null || true
   git clean -fdq -- data state 2>/dev/null || true
 fi
@@ -103,11 +107,18 @@ echo "=== $(date '+%F %T') brief run done ==="
 
 # AI Security note (daily; the weekly Spotlight on Wednesdays) while the local model is still loaded. It is only
 # a draft: it goes to Telegram and is published when you reply /note ok <id>. Never blocks the brief.
+# When the cloud wrote today's brief, it also drafted today's note and topic (Telegram, plan 4.3a): don't repeat them.
+if "$REPO_DIR/.venv/bin/python" -m digest.run cloud-covered; then
+  say "AI note and topic: the cloud drafted them with today's brief; skipping"; mark drafts cloud
+else
 say "AI note: starting"
-caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.run note auto || echo "AI note draft failed (the brief is unaffected)"
+if caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.run note auto; then mark note ok
+else echo "AI note draft failed (the brief is unaffected)"; mark note failed; fi
 # AI Security Topics explainer (weekdays), from the next topic's official OWASP or MITRE ATLAS text. Also a draft.
 say "AI topic: starting"
-caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.run topic || echo "AI topic draft failed (the brief is unaffected)"
+if caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.run topic; then mark topic ok
+else echo "AI topic draft failed (the brief is unaffected)"; mark topic failed; fi
+fi
 
 # Sundays: a full git bundle outside GitHub (an off-site copy if the repo or account is ever lost). Keeps 8.
 if [[ "$(date +%u)" == "7" ]]; then
