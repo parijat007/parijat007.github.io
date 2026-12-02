@@ -1126,7 +1126,14 @@ def test_linkedin_autopilot_only_obeys_owner_private_chat():
 
 
 def test_linkedin_autopilot_post_reply_publishes_through_the_judge(tmp_path, monkeypatch):
+    from datetime import datetime as real_dt, timezone
     from digest import linkedin as L
+
+    class MidMonth(real_dt):                    # days 1-3 add the monthly trends draft: keep it out of this test
+        @classmethod
+        def now(cls, tz=None):
+            return real_dt(2026, 12, 15, 12, 0, tzinfo=tz or timezone.utc)
+    monkeypatch.setattr(L, "datetime", MidMonth)
     monkeypatch.setattr(L, "STORE", tmp_path)
     monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
     monkeypatch.setattr(L, "source_from_note", lambda *a: (_ for _ in ()).throw(SystemExit("no notes")))
@@ -2036,3 +2043,11 @@ def test_brief_watchdog_alerts_once_after_the_deadline(tmp_path, monkeypatch):
 def test_brief_watchdog_runs_in_the_hourly_watch():
     wf = (ROOT / ".github/workflows/watch.yml").read_text()
     assert "python -m digest.watchdog" in wf and "watch-state-" in wf
+
+
+def test_cloud_brief_checks_the_fence_before_publishing():
+    # 1 Dec plan, 4.1b: the cloud follows the same rule as the Mac (it publishes with "this run wins").
+    wf = (ROOT / ".github/workflows/brief.yml").read_text()
+    start = wf.index("name: Commit")
+    step = wf[start:wf.index("tools/publish.sh", start)]
+    assert "python -m digest.run fence" in step and 'FORCE" != "true"' in step

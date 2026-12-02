@@ -163,8 +163,11 @@ def test_cve_anatomy_and_trends_render(base_url, page_with_checks):
     page.goto(urljoin(base_url + "/cve/", href), wait_until="load")
     assert page.locator("h1").inner_text().strip()
     page.goto(base_url + "/trends/", wait_until="load")
-    month = page.locator(".trend-months a").first
-    page.goto(urljoin(base_url + "/trends/", month.get_attribute("href")), wait_until="load")
+    # The first month can be the new month-to-date with no KEVs yet (1 Dec), so open the first one with a count.
+    months = page.locator(".trend-months li")
+    href = next(months.nth(i).locator("a").get_attribute("href") for i in range(months.count())
+                if int(months.nth(i).locator(".bar-n").inner_text()) > 0)
+    page.goto(urljoin(base_url + "/trends/", href), wait_until="load")
     assert page.locator(".bars li").count() > 0 and page.locator("table.watch tbody tr").count() > 0
 
 
