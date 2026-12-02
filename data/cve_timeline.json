@@ -4285,7 +4285,9 @@
      "score": 0.0101
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-02"
+   ],
    "detections": [],
    "title": "cross-spawn: Command injection on Windows when spawning batch files"
   },
@@ -4727,5 +4729,5 @@
   }
  },
  "detections_checked": "2026-12-02",
- "updated": "2026-12-02T12:20:22+00:00"
+ "updated": "2026-12-02T13:31:36+00:00"
 }
