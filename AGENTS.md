@@ -1,0 +1,46 @@
+# AGENTS.md
+
+Rules for any coding agent working on this repo (Claude, the fixer, a local model). Short on purpose:
+the full design is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), the risks in
+[`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
+
+## What this is
+Watchfloor: a static site (theparijat.com) plus a daily threat brief and an hourly watch.
+- `digest/`: the pipeline. `main.py` writes the brief, `watch.py` the hourly watch, `llm.py` routes model calls,
+  `run.py` is the one entry point for Mac jobs (`python -m digest.run note|topic|linkedin|doctor|model|fence`).
+- `site/`: Jinja templates and `build.py`. `data/` and `state/` are written by the jobs; don't hand-edit them.
+- `mac/`: launchd scripts for the Mac (local model, 05:45 ET brief). `.github/workflows/`: the cloud side.
+- `config.yaml`: providers, chains per job (`llm.jobs`), daily caps, local time budgets.
+
+## Before you open a PR
+```sh
+python -m pytest -q -p no:cacheprovider tests          # unit tests (must pass)
+python site/build.py --out _site && python -m pytest -q -p no:cacheprovider tests/e2e   # site + browser tests
+actionlint                                              # if you touched a workflow
+```
+- Smallest change that fixes the problem. No new dependency without a reason in the PR.
+- Tests must not depend on today's date or on files in `data/`: pin the clock (see the LinkedIn and trends
+  tests) and pick data by content, not position.
+- Pin actions by full commit SHA. Keep workflow permissions minimal.
+
+## Hard rules
+- **Merging:** nothing merges without the owner's "merge N" naming the PR, with required checks green.
+  "Go ahead" is not a merge approval. Agents open PRs with the `hold` label; they never merge.
+- **Keys:** never print, log, commit or ask for a key. They live only in GitHub secrets and the Mac Keychain
+  (account `watchfloor`).
+- **Models:** free providers only, no card, no paid tiers. Never automate a chat UI.
+- **Content:** facts only, no invented numbers. Every claim cites a collected source. No employer details
+  on the public site. No brand logos.
+- **Words:** never use testament, substrate, landscape, delve, elevate, paradigm, furthermore, moreover,
+  in conclusion.
+- **LinkedIn:** publish or edit only after the owner's yes to the exact text.
+- **Site:** strict CSP (`site/templates/base.html`): no inline scripts or styles, no `eval`. The only outside
+  script is giscus comments, allowed per page; add no other.
+- **Destructive actions** (force push to main, deleting data or branches someone else made) need the owner's yes.
+
+## Known traps
+- `gh pr create` (GraphQL) is blocked here: open PRs with `gh api repos/:owner/:repo/pulls`.
+- Workflows that write `data/` share the `data-writer` concurrency group, which keeps only one waiting run:
+  a third run cancels the one waiting. A job that must not be dropped (like KEV trends) gets its own group.
+- The local model must not be forced to a JSON schema (`llm.any_json`), or it returns empty notes.
+- Days 1-3 of a month run the monthly trends step; a new month starts with an empty trends file.
