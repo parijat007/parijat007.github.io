@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T15:24:47+00:00",
+ "updated": "2026-12-02T16:20:23+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -1899,46 +1899,6 @@
     {
      "category": "cloud",
      "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-crj3-q72p-ggqm",
-   "kind": "GHSA",
-   "title": "@waline/client vulnerable to stored XSS through unsanitized comment edit previews",
-   "summary": "Packages: npm:@waline/client. ### Summary `@waline/client` renders the comment editor's live preview with `marked` and no sanitizer (`utils/markdown.ts`), and the preview is injected with `v-html`. When a comment is edited, the editor is seeded with the comment's raw, un-sanitize",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-crj3-q72p-ggqm",
-   "published": "2026-11-25T15:26:23Z",
-   "cves": [
-    "CVE-2026-64670"
-   ],
-   "cvss": 9.3,
-   "epss": {
-    "score": 0.0038,
-    "percentile": 0.243
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "npm"
-   ],
-   "first_seen": "2026-11-25T16:19:43+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Cross-site scripting",
-    "compensating_controls": [
-     "Enforce a strict Content-Security-Policy on the affected application",
-     "Limit administrative sessions and require re-authentication for sensitive actions"
-    ],
-    "verify": "Review web logs for script payloads in parameters"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "@waline/client"
     }
    ]
   }
