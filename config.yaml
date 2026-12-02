@@ -26,7 +26,10 @@ llm:
       no_think: true
       max_items: 40
       max_text_chars: 400
-      timeout_seconds: 1800
+      # Calls took 19-99 s (Nov-Dec 2026). A slow or hung model must not eat the morning: each call waits at most
+      # 10 minutes, each job spends at most its budget on the local model, then the chain moves on to the cloud.
+      timeout_seconds: 600
+      budget_seconds: {brief: 1800, notes: 900, linkedin: 600}
     gemini:         # Google AI Studio free tier (no card). Key: aistudio.google.com/apikey
       base_url: https://generativelanguage.googleapis.com/v1beta/openai
       # First that answers wins. Busy or slow models are skipped (503/429/timeout), so keep a
