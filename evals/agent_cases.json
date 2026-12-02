@@ -1,0 +1,53 @@
+{
+ "about": "Real Watchfloor bugs from late Nov-Dec 2026, put back into a scratch copy for tools/agent_bench.py. 'fixed' is today's code; 'buggy' is the bug. The test fails on the bug and passes on the fix.",
+ "cases": [
+  {
+   "id": "B1",
+   "title": "Monthly trends step crashes on an old draft with no source (1 Dec watch outage, #60)",
+   "file": "digest/linkedin.py",
+   "fixed": "drafted = {(json.loads(f.read_text()).get(\"source\") or {}).get(\"link\") for f in STORE.glob(\"*.json\")}",
+   "buggy": "drafted = {json.loads(f.read_text())[\"source\"][\"link\"] for f in STORE.glob(\"*.json\")}",
+   "test": "tests/test_pipeline.py::test_monthly_trends_draft_on_calendar_edges"
+  },
+  {
+   "id": "B2",
+   "title": "Monthly trends window off by one day",
+   "file": "digest/linkedin.py",
+   "fixed": "    if now.day > 3:\n        return",
+   "buggy": "    if now.day > 4:\n        return",
+   "test": "tests/test_pipeline.py::test_monthly_trends_draft_on_calendar_edges"
+  },
+  {
+   "id": "B3",
+   "title": "Forced Mac run stops under set -u before publishing (2 Dec, #83)",
+   "file": "mac/run_brief.sh",
+   "fixed": "say \"brief: ${FENCE:-forced run, fence skipped}\"",
+   "buggy": "say \"brief: ${FENCE}\"",
+   "test": "tests/test_pipeline.py::test_mac_forced_brief_never_reads_an_unset_fence"
+  },
+  {
+   "id": "B4",
+   "title": "Brief names the provider's label, not the model that answered (2 Dec, #81)",
+   "file": "digest/main.py",
+   "fixed": "    return f\"{used} {label[label.find('('):]}\".strip() if \"(\" in label else used",
+   "buggy": "    return label if \"(\" in label else used",
+   "test": "tests/test_pipeline.py::test_brief_names_the_model_that_answered"
+  },
+  {
+   "id": "B5",
+   "title": "A hung local model keeps being called after a timeout (#78)",
+   "file": "digest/llm.py",
+   "fixed": "                skip_local()             # a model that hung once usually hangs again: later calls go to the cloud",
+   "buggy": "                pass",
+   "test": "tests/test_pipeline.py::test_a_local_timeout_skips_local_for_the_rest_of_the_job"
+  },
+  {
+   "id": "B6",
+   "title": "Cloud draft fetch takes any .md file from the artifact zip (security, #85)",
+   "file": "digest/ai_notes.py",
+   "fixed": "            if not (name.endswith(\".md\") and SLUG_RE.fullmatch(stem)):",
+   "buggy": "            if not name.endswith(\".md\"):",
+   "test": "tests/test_pipeline.py::test_desk_fetches_cloud_drafts_safely"
+  }
+ ]
+}

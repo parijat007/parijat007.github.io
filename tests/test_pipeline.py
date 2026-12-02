@@ -2270,3 +2270,15 @@ def test_usage_log_keeps_cached_and_reasoning_tokens_and_weekly_report_reads_it(
 def test_weekly_usage_goes_out_on_mondays():
     sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
     assert '"$(date +%u)" == "1"' in sh and "digest.llm weekly --send" in sh
+
+
+# ---- 6.2: coding-assistant bench cases stay valid ------------------------------------------
+def test_agent_bench_cases_still_match_the_code():
+    # each case swaps today's code ("fixed") for a past bug; if the code moves on, the case must be updated
+    cases = json.loads((HERE.parent / "evals" / "agent_cases.json").read_text())["cases"]
+    for c in cases:
+        src = (HERE.parent / c["file"]).read_text()
+        assert src.count(c["fixed"]) == 1, c["id"]
+        assert src.replace(c["fixed"], c["buggy"], 1).count(c["buggy"]) == 1, c["id"]
+        path, name = c["test"].split("::")
+        assert f"def {name}(" in (HERE.parent / path).read_text(), c["id"]
