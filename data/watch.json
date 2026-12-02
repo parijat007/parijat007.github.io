@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T15:19:55+00:00",
+ "updated": "2026-12-02T15:24:47+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -1939,45 +1939,6 @@
      "category": "dev",
      "label": "Code & CI/CD",
      "product": "@waline/client"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-103406",
-   "kind": "KEV",
-   "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
-   "summary": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
-   "published": "2026-11-25",
-   "cves": [
-    "CVE-2026-103406"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0154,
-    "percentile": 0.752
-   },
-   "poc": 2,
-   "kev_due": "2026-11-28",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-25T15:20:25+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device",
-     "product": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router"
     }
    ]
   }
