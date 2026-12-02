@@ -2199,3 +2199,47 @@ def test_cloud_drafts_only_when_the_cloud_published_and_never_commit():
     assert "publish" not in step.replace("published", "") and "git " not in step
     sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
     assert "digest.run cloud-covered" in sh and "mark drafts cloud" in sh
+
+
+# ---- 4.3b: the Mac's desk publishes a draft the cloud made ----------------------------------
+def test_desk_fetches_cloud_drafts_safely(tmp_path, monkeypatch):
+    import io
+    import zipfile
+    from digest import ai_notes as A
+    monkeypatch.setattr(A, "DRAFTS", tmp_path / "notes")
+    new, old = "2026-12-02-ai-daily-new-thing", "2026-12-02-ai-topic-old-thing"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr(f"{new}.md", "---\ntitle: N\n---\nbody")
+        z.writestr(f"{old}.md", "cloud copy")
+        z.writestr("../../evil.md", "x")              # not a draft name: ignored, and never a path
+        z.writestr("notes.txt", "x")
+    calls = []
+
+    def gh(path):
+        calls.append(path)
+        if path.endswith("/zip"):
+            return buf.getvalue()
+        return json.dumps({"artifacts": [{"id": 7, "name": "note-drafts-2026-12-02", "expired": False},
+                                         {"id": 8, "name": "playwright-report", "expired": False},
+                                         {"id": 9, "name": "note-drafts-2026-11-20", "expired": True}]}).encode()
+    monkeypatch.setattr(A, "_gh", gh)
+    (tmp_path / "notes").mkdir()
+    (tmp_path / "notes" / f"{old}.published").write_text("already out")
+    assert A.fetch_cloud_drafts() == 1
+    assert (tmp_path / "notes" / f"{new}.md").read_text().startswith("---")
+    assert not (tmp_path / "notes" / f"{old}.md").exists() and not (tmp_path / "evil.md").exists()
+    assert [c for c in calls if c.endswith("/zip")] == ["repos/{owner}/{repo}/actions/artifacts/7/zip"]
+    assert A.slug_for(A.key(new)) == new                 # a Publish button tap now finds it
+    assert A.fetch_cloud_drafts() == 0                   # second time: nothing new
+
+
+def test_desk_fetch_failure_is_quiet(tmp_path, monkeypatch):
+    import subprocess
+    from digest import ai_notes as A
+    monkeypatch.setattr(A, "DRAFTS", tmp_path / "notes")
+
+    def gh(path):
+        raise subprocess.CalledProcessError(1, "gh")
+    monkeypatch.setattr(A, "_gh", gh)
+    assert A.fetch_cloud_drafts() == 0
