@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-02T04:04:07+00:00",
+ "updated": "2026-12-02T12:20:22+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (5)",
+  "CISA Advisories": "ok (3)",
   "Microsoft MSRC": "ok (3)",
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",

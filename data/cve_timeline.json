@@ -56,7 +56,8 @@
     }
    ],
    "briefs": [
-    "2026-11-21"
+    "2026-11-21",
+    "2026-12-02"
    ],
    "detections": [],
    "title": "Oracle OpenJDK Base64 RCE Affects Cisco and Palo Alto Networks Portfolios"
@@ -4074,7 +4075,8 @@
     }
    ],
    "briefs": [
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
    ],
    "detections": [],
    "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability"
@@ -4528,7 +4530,9 @@
      "score": 0.0064
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-02"
+   ],
    "detections": [],
    "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message"
   },
@@ -4600,7 +4604,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-02"
+   ],
    "detections": [],
    "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
   },
@@ -4621,7 +4627,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-02"
+   ],
    "detections": [],
    "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
   },
@@ -4642,7 +4650,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-02"
+   ],
    "detections": [],
    "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
   },
@@ -4663,11 +4673,59 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-02"
+   ],
    "detections": [],
    "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-"
+  },
+  "CVE-2026-137935": {
+   "cve": "CVE-2026-137935",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-02"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-01",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137935"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-02"
+   ],
+   "detections": [],
+   "title": "AWS Language Servers CVEs‑, no disclosed yet"
+  },
+  "CVE-2026-140102": {
+   "cve": "CVE-2026-140102",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-02"
+    },
+    "published": {
+     "date": "2026-11-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140102"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.0102
+    }
+   ],
+   "briefs": [
+    "2026-12-02"
+   ],
+   "detections": [],
+   "title": "GHSA‑hvp5‑3mrg‑q5hg http‑proxy‑middleware crash, no disclosed yet"
   }
  },
  "detections_checked": "2026-12-02",
- "updated": "2026-12-02T04:04:07+00:00"
+ "updated": "2026-12-02T12:20:22+00:00"
 }

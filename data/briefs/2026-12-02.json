@@ -1,0 +1,322 @@
+{
+ "run_date": "2026-12-02",
+ "quiet_day": false,
+ "executive_pulse": "Critical Palo Alto Java vulnerability (CVE-2026-114938) shows high EPSS and widespread PoCs. AWS IDE LSPs and Docker Sandboxes present new supply-chain and isolation risks. Multiple npm WebSocket libraries require immediate patching.",
+ "notes": "CVE-2026-114938 is a status update (new PoC volume). AWS LSP CVEs are new. Docker Sandboxes is a new supply-chain risk. N/A items are excluded per selection rules.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Palo Alto Networks Critical Java RCE (CVE-2026-114938)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "POC_PUBLIC",
+   "is_update": true,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "target": "Palo Alto Networks products (Java)",
+   "identifiers": [
+    "CVE-2026-114938"
+   ],
+   "kev_due_date": null,
+   "summary": "Critical Java vulnerability affecting Palo Alto Networks products. 86 public PoC repositories identified with top repo at 201 stars.",
+   "action": "Verify Java version in Palo Alto appliances. Apply vendor patches. Monitor for PoC activity.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://security.paloaltonetworks.com/CVE-2026-114938",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.7254,
+     "percentile": 0.994
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "AWS IDE LSP Consent and Boundary Flaws",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "AWS",
+    "npm"
+   ],
+   "target": "AWS Language Servers for AWS (@aws/lsp-codewhisperer)",
+   "identifiers": [
+    "CVE-2026-137931",
+    "CVE-2026-137932",
+    "CVE-2026-137933",
+    "CVE-2026-137934",
+    "CVE-2026-137935"
+   ],
+   "kev_due_date": null,
+   "summary": "Five issues in AWS IDE plugins: MCP server consent bypass, code review tool flaw, and two workspace boundary checks for symbolic links. All fixed in latest release.",
+   "action": "Update @aws/lsp-codewhisperer to latest version. Review MCP consent configurations.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "Docker Sandboxes API Key Leakage",
+   "category": "SUPPLY_CHAIN",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Docker"
+   ],
+   "target": "Docker Sandboxes",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "Flaw in Docker Sandboxes allows malicious third-party AI agent kit updates to steal developer API keys (Anthropic, OpenAI, GitHub) after initial approval.",
+   "action": "Audit installed AI agent kits. Revoke and rotate exposed API keys. Review update approval workflows.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html"
+   ],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "npm cross-spawn Command Injection on Windows",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "npm:cross-spawn",
+   "identifiers": [
+    "CVE-2026-137199"
+   ],
+   "kev_due_date": null,
+   "summary": "Command injection on Windows when spawning batch files. cmd.exe parses arguments twice; cross-spawn only accounts for the second parse, allowing injection via forwarded arguments.",
+   "action": "Update cross-spawn to patched version. Audit Windows build scripts for batch file usage.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0101,
+     "percentile": 0.641
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "ThreatDefence/agentic-attack-detections",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk",
+    "LLM"
+   ],
+   "target": "ThreatDefence/agentic-attack-detections",
+   "identifiers": [
+    "ThreatDefence/agentic-attack-detections"
+   ],
+   "kev_due_date": null,
+   "summary": "Detection rules and IOCs for AI agent attack frameworks (ARTEx, Cairn, PentAGI, etc.). Includes KQL hunts for Microsoft Sentinel/Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1.",
+   "action": "Evaluate detection rules for relevant AI agent TTPs. Import KQL/Sigma rules into SIEM.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "Root0ne/gguf-radar",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Root0ne/gguf-radar",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them. Builds clean copies of GGUF files. MIT licensed.",
+   "action": "Integrate into LLM model intake pipeline. Scan GGUF files for poisoning before deployment.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 7,
+   "headline": "capture0x/redwitness",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "capture0x/redwitness",
+   "identifiers": [
+    "capture0x/redwitness"
+   ],
+   "kev_due_date": null,
+   "summary": "AI penetration testing platform for prompt injection, jailbreaks, data leaks, and poisoned MCP tools in LLM apps, RAG, and agents. Includes signed scopes and replay-verified evidence.",
+   "action": "Use for red-teaming LLM applications. Validate MCP tool security and data leak prevention.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/capture0x/redwitness",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-02T12:23:36+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-01 06:23 UTC",
+  "window_end": "2026-12-02 12:23 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "summary: removed a sentence with 0.725, 99.4 (not in inputs): Palo Alto Networks Critical Java RCE (CVE-202",
+   "dropped (URL not in input): Cisco nginx RCE Vulnerabilities",
+   "cleared hunt line on repo item: ThreatDefence/agentic-attack-detections"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (2)",
+   "GitHub Advisory": "ok (33)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (3)",
+   "Microsoft MSRC": "ok (3)",
+   "Microsoft Security": "ok (2)",
+   "Palo Alto PSIRT": "ok (1)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (2)",
+   "Unit 42": "ok (2)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (12)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "Palo Alto Networks Critical Java RCE (CVE-2026-114938)",
+     "unsupported": [
+      "Palo Alto Networks Critical Java RCE (CVE-2026-114938)",
+      "Critical Java vulnerability affecting Palo Alto Networks products. 86 public PoC repositories identified with top repo at 201 stars."
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 24.6,
+   "llm_s": 83.7,
+   "total_s": 108.3,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 82.3,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
