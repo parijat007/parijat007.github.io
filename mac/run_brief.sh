@@ -73,16 +73,21 @@ fi
 # caffeinate keeps the Mac awake for the duration of the run only
 export WF_BRIEF_WINDOW_UTC="9-17"    # 4 AM-noon EST / 5 AM-1 PM EDT: covers the Mac's 5:45 AM run all year
 say "brief: starting the writer${WF_SKIP_PROVIDERS:+ (skipping $WF_SKIP_PROVIDERS)}"
-caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.main --skip-if-exists
+# WF_FORCE=1 zsh mac/run_brief.sh: rewrite today's brief on this Mac and publish it over the one already out
+# (e.g. a weak cloud brief). Owner use only; it skips the fence and the note and topic drafts.
+WRITER_ARGS=(--skip-if-exists)
+[[ "${WF_FORCE:-}" == 1 ]] && { WRITER_ARGS=(); say "brief: forced run: replacing today's brief"; }
+caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.main "${WRITER_ARGS[@]}"
 say "brief: writer finished; publishing"
 
 # Fence: re-check GitHub right before publishing. If the cloud published today's brief while this run was
 # working (a slow Mac), drop this run's files instead of mixing two briefs; tomorrow's pull then starts clean.
-if FENCE="$("$REPO_DIR/.venv/bin/python" -m digest.run fence)"; then
+if [[ "${WF_FORCE:-}" == 1 ]] || FENCE="$("$REPO_DIR/.venv/bin/python" -m digest.run fence)"; then
   say "brief: ${FENCE}"
   # Commit + push, recording the brief in the tamper-evident ledger on top of the published chain.
   # On a conflict the copy already published wins (the cloud may have pushed first).
-  if PYTHON="$REPO_DIR/.venv/bin/python" PUBLISH_PREFER=ours tools/publish.sh "brief: $(date +%F)" "$REMOTE"; then
+  PREFER=ours; [[ "${WF_FORCE:-}" == 1 ]] && PREFER=theirs   # ours: the published copy wins; theirs: this run
+  if PYTHON="$REPO_DIR/.venv/bin/python" PUBLISH_PREFER="$PREFER" tools/publish.sh "brief: $(date +%F)" "$REMOTE"; then
     say "GitHub Pages deploy starts automatically if anything was pushed"
   else
     say "publish failed; the cloud brief covers today"
@@ -94,6 +99,7 @@ else
 fi
 [[ -n "$HC_URL" ]] && curl -fsS -m 10 "$HC_URL" >/dev/null || true
 echo "=== $(date '+%F %T') brief run done ==="
+[[ "${WF_FORCE:-}" == 1 ]] && exit 0      # the morning run already drafted today's note and topic
 
 # AI Security note (daily; the weekly Spotlight on Wednesdays) while the local model is still loaded. It is only
 # a draft: it goes to Telegram and is published when you reply /note ok <id>. Never blocks the brief.
