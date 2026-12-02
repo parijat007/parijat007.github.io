@@ -68,8 +68,15 @@ jobs:
           if [ "$FORCE" = "true" ]; then python -m digest.main; else python -m digest.main --skip-if-exists; fi
       - id: c
         name: Commit
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           before=$(git rev-parse HEAD)
+          # Fence: if the Mac published today's analyst brief while this run was writing, publish nothing, so two
+          # briefs never merge hunk by hunk. A forced run (force=true) replaces the brief on purpose and skips it.
+          if [ "$FORCE" != "true" ] && ! fence=$(python -m digest.run fence); then
+            echo "$fence"; echo "published=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           tools/publish.sh "brief (cloud): $(date -u +%F)"      # also appends to the tamper-evident ledger
           if [ "$(git rev-parse HEAD)" = "$before" ]; then echo "published=false"; else echo "published=true"; fi >> "$GITHUB_OUTPUT"
       - name: Dead-man's switch
