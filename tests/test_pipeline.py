@@ -1125,15 +1125,10 @@ def test_linkedin_autopilot_only_obeys_owner_private_chat():
                                          ("skip", "20261126-0101-abcdef")]
 
 
-def test_linkedin_autopilot_post_reply_publishes_through_the_judge(tmp_path, monkeypatch):
-    from datetime import datetime as real_dt, timezone
+def test_linkedin_autopilot_post_reply_publishes_through_the_judge(tmp_path, monkeypatch, freeze):
     from digest import linkedin as L
 
-    class MidMonth(real_dt):                    # days 1-3 add the monthly trends draft: keep it out of this test
-        @classmethod
-        def now(cls, tz=None):
-            return real_dt(2026, 12, 15, 12, 0, tzinfo=tz or timezone.utc)
-    monkeypatch.setattr(L, "datetime", MidMonth)
+    freeze(L, "2026-12-15T12:00")               # days 1-3 add the monthly trends draft: keep it out of this test
     monkeypatch.setattr(L, "STORE", tmp_path)
     monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
     monkeypatch.setattr(L, "source_from_note", lambda *a: (_ for _ in ()).throw(SystemExit("no notes")))
@@ -2098,6 +2093,58 @@ def test_brief_names_the_model_that_answered():
         == "gpt-oss-120b (Groq free tier)"
     assert model_label({"label": "Qwen3.6-35B-A3B (local)", "_used_model": "local"}) == "Qwen3.6-35B-A3B (local)"
     assert model_label({"_used_model": "glm-4.5-flash"}) == "glm-4.5-flash"
+# ---- calendar edges: code that changes with the date ----------------------------------------
+def _trends_month(month: str, total: int, partial: bool) -> dict:
+    t = json.loads((HERE.parent / "data" / "trends" / "2026-11.json").read_text())
+    t.update(month=month, partial=partial, total=total, generated_at=f"{month}-02T03:31:51+00:00",
+             through=f"{month}-02" if partial else None)
+    if not total:                                   # a new month before CISA adds anything (1 Dec 2026)
+        t.update({k: [] for k in ("vendors", "products", "cwes", "categories", "old_cves", "actions", "entries")},
+                 ransomware_known=0, median_window=None)
+    return t
+
+
+@pytest.mark.parametrize("now, drafts", [
+    ("2026-12-01T09:00", 1),     # first day: last month is drafted
+    ("2026-12-03T23:00", 1),     # last day of the window
+    ("2026-12-04T00:30", 0),     # outside the window
+    ("2027-01-02T09:00", 0),     # New Year: last month is 2026-12, still partial here, so nothing to draft
+])
+def test_monthly_trends_draft_on_calendar_edges(tmp_path, monkeypatch, freeze, now, drafts):
+    from digest import linkedin as L
+    freeze(L, now)
+    trends = tmp_path / "data" / "trends"
+    trends.mkdir(parents=True)
+    for t in (_trends_month("2026-11", 44, False), _trends_month("2026-12", 0, True)):
+        (trends / f"{t['month']}.json").write_text(json.dumps(t))
+    store = tmp_path / "store"
+    store.mkdir()
+    (store / "old.json").write_text(json.dumps({"id": "old", "status": "posted"}))   # no "source": the 1 Dec crash
+    monkeypatch.setattr(L, "ROOT", tmp_path)
+    monkeypatch.setattr(L, "STORE", store)
+    made = []
+    monkeypatch.setattr(L, "draft", lambda cfg, src: made.append(src["link"]) or {"source": src})
+    monkeypatch.setattr(L, "notify_draft", lambda d: None)
+    L.trends_step({"site": {"url": "https://theparijat.com"}})
+    assert len(made) == drafts
+    if drafts:
+        assert made[0].endswith("/trends/2026-11/")
+
+
+def test_site_builds_a_month_with_no_kevs_yet(tmp_path, monkeypatch):
+    import importlib.util  # noqa: PLC0415
+    spec = importlib.util.spec_from_file_location("site_build_empty", HERE.parent / "site" / "build.py")
+    sb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sb)
+    trends = tmp_path / "data" / "trends"
+    trends.mkdir(parents=True)
+    for t in (_trends_month("2026-11", 44, False), _trends_month("2026-12", 0, True)):
+        (trends / f"{t['month']}.json").write_text(json.dumps(t))
+    monkeypatch.setattr(sb, "DATA", tmp_path / "data")
+    out = tmp_path / "_site"
+    sb.build(out)
+    index = (out / "trends" / "index.html").read_text()
+    assert "(to date)" in index and (out / "trends" / "2026-12" / "index.html").exists()
 def test_mac_forced_brief_rewrites_and_skips_the_fence_only_when_asked():
     sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
     assert 'WRITER_ARGS=(--skip-if-exists)' in sh and '"${WRITER_ARGS[@]}"' in sh     # normal runs still skip
