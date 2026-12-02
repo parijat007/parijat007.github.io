@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T14:26:12+00:00",
+ "updated": "2026-12-02T15:19:55+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -65,7 +65,10 @@
     "CVE-2026-137934"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0058,
+    "percentile": 0.492
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -102,7 +105,10 @@
     "CVE-2026-139820"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0076,
+    "percentile": 0.565
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -140,7 +146,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0085,
-    "percentile": 0.591
+    "percentile": 0.592
    },
    "poc": 0,
    "kev_due": null,
@@ -287,7 +293,10 @@
     "CVE-2026-125130"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0034,
+    "percentile": 0.291
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -436,7 +445,7 @@
    "cvss": null,
    "epss": {
     "score": 0.2357,
-    "percentile": 0.978
+    "percentile": 0.979
    },
    "poc": 2,
    "kev_due": null,
@@ -473,7 +482,7 @@
    "cvss": null,
    "epss": {
     "score": 0.008,
-    "percentile": 0.579
+    "percentile": 0.58
    },
    "poc": 0,
    "kev_due": null,
@@ -509,8 +518,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0101,
-    "percentile": 0.641
+    "score": 0.0109,
+    "percentile": 0.664
    },
    "poc": 0,
    "kev_due": null,
@@ -554,7 +563,7 @@
    "cvss": 9.1,
    "epss": {
     "score": 0.0035,
-    "percentile": 0.302
+    "percentile": 0.301
    },
    "poc": 0,
    "kev_due": null,
@@ -592,7 +601,7 @@
    "cvss": 9.8,
    "epss": {
     "score": 0.0124,
-    "percentile": 0.7
+    "percentile": 0.701
    },
    "poc": 0,
    "kev_due": null,
@@ -703,8 +712,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0112,
-    "percentile": 0.671
+    "score": 0.0086,
+    "percentile": 0.596
    },
    "poc": 0,
    "kev_due": "2026-12-14",
@@ -741,8 +750,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0598,
-    "percentile": 0.935
+    "score": 0.0645,
+    "percentile": 0.939
    },
    "poc": 2,
    "kev_due": "2026-12-03",
@@ -856,7 +865,7 @@
    "cvss": 9.3,
    "epss": {
     "score": 0.0082,
-    "percentile": 0.583
+    "percentile": 0.584
    },
    "poc": 0,
    "kev_due": null,

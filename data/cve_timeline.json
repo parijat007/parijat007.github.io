@@ -3512,6 +3512,10 @@
      "date": "2026-11-25",
      "source": "GitHub Advisory",
      "url": "https://github.com/advisories/GHSA-7wwv-x6mc-pxqx"
+    },
+    "published": {
+     "date": "2026-12-02",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69179"
     }
    },
    "epss": [],
@@ -3529,6 +3533,10 @@
      "date": "2026-11-25",
      "source": "GitHub Advisory",
      "url": "https://github.com/advisories/GHSA-743w-g9pf-8p94"
+    },
+    "published": {
+     "date": "2026-12-02",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69178"
     }
    },
    "epss": [],
@@ -4471,7 +4479,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125130"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.0034
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "OFFIS DCMTK (DICOM Toolkit)"
@@ -4584,7 +4597,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139820"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.0076
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-139820 - Relative path traversal in AWS postgresql-logfdw"
@@ -4605,7 +4623,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137932"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.0027
+    }
+   ],
    "briefs": [
     "2026-12-02"
    ],
@@ -4628,7 +4651,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137933"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.003
+    }
+   ],
    "briefs": [
     "2026-12-02"
    ],
@@ -4651,7 +4679,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137934"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.0034
+    }
+   ],
    "briefs": [
     "2026-12-02"
    ],
@@ -4674,7 +4707,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137931"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.0058
+    }
+   ],
    "briefs": [
     "2026-12-02"
    ],
@@ -4697,7 +4735,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137935"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-02",
+     "score": 0.0028
+    }
+   ],
    "briefs": [
     "2026-12-02"
    ],
@@ -4729,5 +4772,5 @@
   }
  },
  "detections_checked": "2026-12-02",
- "updated": "2026-12-02T14:26:12+00:00"
+ "updated": "2026-12-02T15:19:55+00:00"
 }
