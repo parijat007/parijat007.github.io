@@ -65,8 +65,9 @@ def window(text: str, snippet: str) -> str:
     return "\n".join(lines[max(0, at - WINDOW):at + WINDOW])
 
 
-def ask(base_url: str, model: str, user: str, no_think: bool, timeout: int) -> tuple[str, dict, float]:
-    body = {"model": model, "temperature": 0.2, "max_tokens": 4096,
+def ask(base_url: str, model: str, user: str, no_think: bool, timeout: int,
+        max_tokens: int) -> tuple[str, dict, float]:
+    body = {"model": model, "temperature": 0.2, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
     if no_think:
         body["chat_template_kwargs"] = {"enable_thinking": False}
@@ -74,7 +75,12 @@ def ask(base_url: str, model: str, user: str, no_think: bool, timeout: int) -> t
     r = requests.post(base_url.rstrip("/") + "/chat/completions", json=body, timeout=timeout)
     r.raise_for_status()
     data = r.json()
-    return data["choices"][0]["message"].get("content") or "", data.get("usage", {}), time.monotonic() - t0
+    choice = data["choices"][0]
+    text = choice["message"].get("content") or ""
+    if not text.strip() and choice.get("finish_reason") == "length":
+        # a thinking model can spend the whole budget reasoning (2 Dec: Inkling 2 Mini at 4,096)
+        raise ValueError(f"ran out of tokens ({max_tokens}) before answering; try --max-tokens higher")
+    return text, data.get("usage", {}), time.monotonic() - t0
 
 
 def bench(a: argparse.Namespace) -> list[dict]:
@@ -86,6 +92,14 @@ def bench(a: argparse.Namespace) -> list[dict]:
         wt = Path(tmp) / "wt"
         sh(["git", "worktree", "add", "--detach", str(wt), "HEAD"], ROOT)
         try:
+            # every test must pass on today's code first, or a "failing" bug proves nothing
+            # (2 Dec: the Mac's .venv had no pytest, so every test "failed")
+            for t in sorted({c["test"] for c in cases}):
+                ok, out = run_test(wt, t)
+                if not ok:
+                    hint = (" Install it: .venv/bin/pip install --require-hashes -r requirements-tools.lock"
+                            if "No module named pytest" in out else "")
+                    sys.exit(f"stopped: {t} fails on unchanged code, so the cases can't be scored.{hint}\n{out[-600:]}")
             for c in cases:
                 f = wt / c["file"]
                 orig = f.read_text()
@@ -98,7 +112,7 @@ def bench(a: argparse.Namespace) -> list[dict]:
                     user = (f"Failing test output:\n{out}\n\nThe test:\n{test_source(wt, c['test'])}\n\n"
                             f"Code around the bug, from {c['file']}:\n{window(f.read_text(), c['buggy'])}")
                     try:
-                        text, usage, secs = ask(a.base_url, a.model, user, a.no_think, a.timeout)
+                        text, usage, secs = ask(a.base_url, a.model, user, a.no_think, a.timeout, a.max_tokens)
                         rec.update(seconds=round(secs, 1), tokens_in=usage.get("prompt_tokens"),
                                    tokens_out=usage.get("completion_tokens"))
                         edit = parse_json(text)
@@ -128,7 +142,9 @@ def main() -> None:
     ap.add_argument("--label", default="model", help="name for the results file")
     ap.add_argument("--cases", help="comma-separated case ids, e.g. B1,B3")
     ap.add_argument("--no-think", action="store_true", help="turn thinking off (Qwen3 family)")
-    ap.add_argument("--timeout", type=int, default=600, help="seconds per model call")
+    ap.add_argument("--timeout", type=int, default=900, help="seconds per model call")
+    ap.add_argument("--max-tokens", type=int, default=12000,
+                    help="answer budget, thinking included (fits -c 16384 with a ~3K prompt)")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
     if a.list:
