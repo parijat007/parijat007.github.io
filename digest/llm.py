@@ -199,6 +199,11 @@ def record(name: str, model: str, status: str, usage: dict | None, seconds: floa
            "provider": name, "model": model, "status": status[:40], "s": round(seconds, 1),
            "in": (usage or {}).get("prompt_tokens") or (usage or {}).get("input_tokens") or 0,
            "out": (usage or {}).get("completion_tokens") or (usage or {}).get("output_tokens") or 0}
+    u = usage or {}
+    for k, v in (("cached", (u.get("prompt_tokens_details") or {}).get("cached_tokens") or u.get("cache_read_input_tokens")),
+                 ("reasoning", (u.get("completion_tokens_details") or {}).get("reasoning_tokens"))):
+        if v:
+            row[k] = v                              # only when present: keeps the log small
     try:
         d = _state_dir()
         d.mkdir(parents=True, exist_ok=True)
@@ -275,6 +280,58 @@ def usage_summary(days: int = 1) -> str:
         out.append("Skipped until their daily quota resets:")
         out += [f"  {k} until {v}" for k, v in sorted(q.items())]
     return "\n".join(out)
+
+
+def _k(n: int) -> str:
+    return f"{n / 1000:.1f}K" if n >= 1000 else str(n)
+
+
+def weekly_report(days: int = 7) -> str:
+    """Model use per job for the owner (plan 6.1): calls, which providers answered (a fallback shows as a second
+    provider), tokens with cached and reasoning, median and slowest call, and failures by kind. Facts from the log."""
+    import json  # noqa: PLC0415
+    from collections import Counter, defaultdict  # noqa: PLC0415
+    from datetime import datetime, timedelta, timezone  # noqa: PLC0415
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    try:
+        lines = (_state_dir() / "llm_usage.jsonl").read_text().splitlines()
+    except OSError:
+        return "Watchfloor model use: no calls logged on this machine yet."
+    jobs: dict = defaultdict(lambda: {"ok": Counter(), "fail": Counter(), "s": [], "in": 0, "out": 0,
+                                      "cached": 0, "reasoning": 0})
+    for ln in lines:
+        try:
+            r = json.loads(ln)
+            if datetime.fromisoformat(r["t"]) < since:
+                continue
+        except (ValueError, KeyError):
+            continue
+        j = jobs[r.get("job") or "other"]
+        if r.get("status") == "ok":
+            j["ok"][r["provider"]] += 1
+            j["s"].append(r.get("s", 0))
+            for f in ("in", "out", "cached", "reasoning"):
+                j[f] += r.get(f, 0) or 0
+        else:
+            j["fail"][f"{r['provider']} {r.get('status', '?')}"] += 1
+    if not jobs:
+        return f"Watchfloor model use, last {days} days: no calls."
+    out = [f"Watchfloor model use, last {days} days (this machine). Each job counts all its calls, the brief's "
+           "fact check included, so a second provider is a fallback or the checker."]
+    for name in sorted(jobs, key=lambda n: -sum(jobs[n]["ok"].values())):
+        j = jobs[name]
+        s = sorted(j["s"])
+        mix = ", ".join(f"{p} {n}" for p, n in j["ok"].most_common()) or "none answered"
+        line = f"\n{name}: {sum(j['ok'].values())} ok, {sum(j['fail'].values())} failed. Answered by: {mix}."
+        if s:
+            line += (f"\n  tokens {_k(j['in'])} in, {_k(j['out'])} out (cached {_k(j['cached'])}, "
+                     f"reasoning {_k(j['reasoning'])}); median {s[len(s) // 2]:.0f} s, slowest {s[-1]:.0f} s")
+        if j["fail"]:
+            line += "\n  failures: " + ", ".join(f"{k} x{n}" for k, n in j["fail"].most_common(4))
+        out.append(line)
+    if (q := _quota()):
+        out.append("\nSkipped until their daily quota resets: " + ", ".join(sorted(q)))
+    return "\n".join(out)[:3900]                     # one Telegram message
 
 
 def prioritise(names: list[str], cfg: dict) -> list[str]:
@@ -459,6 +516,13 @@ def stop_local(token) -> None:
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:2] == ["weekly"]:
+        text = weekly_report()
+        print(text)
+        if "--send" in sys.argv:
+            from .ai_notes import telegram  # noqa: PLC0415
+            telegram(text)
+        sys.exit(0)
     if sys.argv[1:2] == ["usage"]:
         print(usage_summary(int(sys.argv[2]) if len(sys.argv) > 2 else 1))
     else:
