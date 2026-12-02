@@ -2087,3 +2087,4 @@ def test_mac_forced_brief_rewrites_and_skips_the_fence_only_when_asked():
     sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
     assert 'WRITER_ARGS=(--skip-if-exists)' in sh and '"${WRITER_ARGS[@]}"' in sh     # normal runs still skip
     assert '[[ "${WF_FORCE:-}" == 1 ]] || FENCE=' in sh                              # fence only bypassed when forced
+    assert '[[ "${WF_FORCE:-}" == 1 ]] && PREFER=theirs' in sh                       # a forced run wins a conflict

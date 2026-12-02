@@ -86,7 +86,8 @@ if [[ "${WF_FORCE:-}" == 1 ]] || FENCE="$("$REPO_DIR/.venv/bin/python" -m digest
   say "brief: ${FENCE}"
   # Commit + push, recording the brief in the tamper-evident ledger on top of the published chain.
   # On a conflict the copy already published wins (the cloud may have pushed first).
-  if PYTHON="$REPO_DIR/.venv/bin/python" PUBLISH_PREFER=ours tools/publish.sh "brief: $(date +%F)" "$REMOTE"; then
+  PREFER=ours; [[ "${WF_FORCE:-}" == 1 ]] && PREFER=theirs   # ours: the published copy wins; theirs: this run
+  if PYTHON="$REPO_DIR/.venv/bin/python" PUBLISH_PREFER="$PREFER" tools/publish.sh "brief: $(date +%F)" "$REMOTE"; then
     say "GitHub Pages deploy starts automatically if anything was pushed"
   else
     say "publish failed; the cloud brief covers today"
