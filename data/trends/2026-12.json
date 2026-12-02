@@ -1,0 +1,21 @@
+{
+ "month": "2026-12",
+ "partial": true,
+ "through": "2026-12-02",
+ "generated_at": "2026-12-02T03:31:51+00:00",
+ "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+ "total": 0,
+ "previous_month": 44,
+ "avg_12m": 28.8,
+ "vendors": [],
+ "products": [],
+ "cwes": [],
+ "categories": [],
+ "ransomware_known": 0,
+ "old_cves": 0,
+ "old_cutoff_year": 2024,
+ "median_window": null,
+ "median_window_prev": 3,
+ "actions": [],
+ "entries": []
+}
