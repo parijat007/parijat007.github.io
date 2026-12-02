@@ -1,72 +1,27 @@
 {
  "run_date": "2026-12-02",
  "quiet_day": false,
- "executive_pulse": "CVE-2026-61500 is now KEV‑listed with a 3‑day due date; Rejetto HFS remains the top priority. Palo Alto’s CVE‑2026‑114938 and Cisco’s PHP/NGINX issues are high‑severity but not yet exploited.",
+ "executive_pulse": "Critical Palo Alto Java vulnerability (CVE-2026-114938) shows high EPSS and widespread PoCs. AWS IDE LSPs and Docker Sandboxes present new supply-chain and isolation risks. Multiple npm WebSocket libraries require immediate patching.",
+ "notes": "CVE-2026-114938 is a status update (new PoC volume). AWS LSP CVEs are new. Docker Sandboxes is a new supply-chain risk. N/A items are excluded per selection rules.",
  "items": [
   {
    "rank": 1,
-   "headline": "Rejetto HFS CVE‑2026‑ KEV‑listed, exploitation active",
+   "headline": "Palo Alto Networks Critical Java RCE (CVE-2026-114938)",
    "category": "VULNERABILITY",
    "severity": "CRITICAL",
-   "exploitation": "EXPLOITED_CONFIRMED",
-   "is_update": false,
-   "stack_match": [],
-   "target": "Rejetto HTTP File Server (HFS)",
-   "identifiers": [
-    "CVE-2026-61500"
-   ],
-   "kev_due_date": "2026-12-03",
-   "summary": "Attackers can execute arbitrary code via crafted HTTP requests.",
-   "action": "Patch to latest HFS release immediately; block inbound traffic to HFS ports until patched.",
-   "hunt": "Rejetto HFS logs: HTTP requests with malformed headers or unexpected payloads",
-   "fixed_versions": null,
-   "confidence": "LOW",
-   "primary_source": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
-   "corroborating_sources": [],
-   "source_tiers": [
-    "press"
-   ],
-   "remediation": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching",
-    "fixed_versions": null
-   },
-   "risk": {
-    "kev": true,
-    "epss": {
-     "score": 0.0598,
-     "percentile": 0.935
-    },
-    "ssvc": {
-     "exploitation": "active",
-     "automatable": "yes",
-     "technical_impact": "total"
-    }
-   },
-   "verify_flags": 2
-  },
-  {
-   "rank": 2,
-   "headline": "Palo Alto CVE‑2026‑ Java deserialization flaw, no disclosed yet",
-   "category": "VULNERABILITY",
-   "severity": "CRITICAL",
-   "exploitation": "NO_KNOWN_EXPLOIT",
-   "is_update": false,
+   "exploitation": "POC_PUBLIC",
+   "is_update": true,
    "stack_match": [
     "Palo Alto"
    ],
-   "target": "Palo Alto Networks products",
+   "target": "Palo Alto Networks products (Java)",
    "identifiers": [
     "CVE-2026-114938"
    ],
    "kev_due_date": null,
-   "summary": "Critical Java deserialization vulnerability in Palo Alto products. No exploitation reported, but EPSS 0.7254 indicates high likelihood.",
-   "action": "enable Java security manager if possible.",
-   "hunt": "Palo Alto logs: Java exception stack traces with suspicious class names",
+   "summary": "Critical Java vulnerability affecting Palo Alto Networks products. 86 public PoC repositories identified with top repo at 201 stars.",
+   "action": "Verify Java version in Palo Alto appliances. Apply vendor patches. Monitor for PoC activity.",
+   "hunt": null,
    "fixed_versions": null,
    "confidence": "LOW",
    "primary_source": "https://security.paloaltonetworks.com/CVE-2026-114938",
@@ -75,12 +30,12 @@
     "vendor"
    ],
    "remediation": {
-    "weakness": "Unsafe deserialization",
+    "weakness": "Vulnerability",
     "compensating_controls": [
-     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
-     "Run the service with least privilege and no outbound internet access where possible"
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
     ],
-    "verify": "Hunt for unexpected child processes spawned by the application server process",
+    "verify": "Confirm the installed version on every instance after patching",
     "fixed_versions": null
    },
    "risk": {
@@ -97,17 +52,17 @@
    "verify_flags": 2
   },
   {
-   "rank": 3,
-   "headline": "AWS Language Servers CVEs‑, no disclosed yet",
+   "rank": 2,
+   "headline": "AWS IDE LSP Consent and Boundary Flaws",
    "category": "VULNERABILITY",
-   "severity": "MEDIUM",
+   "severity": "HIGH",
    "exploitation": "NO_KNOWN_EXPLOIT",
    "is_update": false,
    "stack_match": [
     "AWS",
     "npm"
    ],
-   "target": "AWS Language Servers (npm packages)",
+   "target": "AWS Language Servers for AWS (@aws/lsp-codewhisperer)",
    "identifiers": [
     "CVE-2026-137931",
     "CVE-2026-137932",
@@ -116,11 +71,11 @@
     "CVE-2026-137935"
    ],
    "kev_due_date": null,
-   "summary": "Command execution and workspace boundary issues in AWS Language Servers. EPSS 0.0598.",
-   "action": "Update npm packages to latest patched versions; review IAM policies for language server access.",
-   "hunt": "npm audit logs: vulnerable package versions",
+   "summary": "Five issues in AWS IDE plugins: MCP server consent bypass, code review tool flaw, and two workspace boundary checks for symbolic links. All fixed in latest release.",
+   "action": "Update @aws/lsp-codewhisperer to latest version. Review MCP consent configurations.",
+   "hunt": null,
    "fixed_versions": null,
-   "confidence": "LOW",
+   "confidence": "HIGH",
    "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/",
    "corroborating_sources": [],
    "source_tiers": [
@@ -135,97 +90,89 @@
     "verify": "Confirm the installed version on every instance after patching",
     "fixed_versions": null
    },
-   "risk": null,
-   "verify_flags": 2
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "Docker Sandboxes API Key Leakage",
+   "category": "SUPPLY_CHAIN",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Docker"
+   ],
+   "target": "Docker Sandboxes",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "Flaw in Docker Sandboxes allows malicious third-party AI agent kit updates to steal developer API keys (Anthropic, OpenAI, GitHub) after initial approval.",
+   "action": "Audit installed AI agent kits. Revoke and rotate exposed API keys. Review update approval workflows.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html"
+   ],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
   },
   {
    "rank": 4,
-   "headline": "GHSA‑v36f‑rjg3‑3v46 websocket‑driver DoS, no disclosed yet",
+   "headline": "npm cross-spawn Command Injection on Windows",
    "category": "VULNERABILITY",
-   "severity": "HIGH",
+   "severity": "CRITICAL",
    "exploitation": "NO_KNOWN_EXPLOIT",
    "is_update": false,
    "stack_match": [
     "npm"
    ],
-   "target": "npm websocket‑driver",
+   "target": "npm:cross-spawn",
    "identifiers": [
-    "CVE-2026-140004"
+    "CVE-2026-137199"
    ],
    "kev_due_date": null,
-   "summary": "Unauthenticated client can trigger message corruption and DoS via crafted WebSocket handshake. EPSS 0.0064.",
-   "action": "Upgrade websocket‑driver to patched version; monitor for abnormal WebSocket traffic.",
-   "hunt": "npm logs: websocket‑driver crashes with malformed Sec-WebSocket-Key1",
+   "summary": "Command injection on Windows when spawning batch files. cmd.exe parses arguments twice; cross-spawn only accounts for the second parse, allowing injection via forwarded arguments.",
+   "action": "Update cross-spawn to patched version. Audit Windows build scripts for batch file usage.",
+   "hunt": null,
    "fixed_versions": null,
-   "confidence": "LOW",
-   "primary_source": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
    "corroborating_sources": [],
    "source_tiers": [
     "authority"
    ],
    "remediation": {
-    "weakness": "Vulnerability",
+    "weakness": "Command or code injection",
     "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
     ],
-    "verify": "Confirm the installed version on every instance after patching",
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
     "fixed_versions": null
    },
    "risk": {
     "epss": {
-     "score": 0.0064,
-     "percentile": 0.519
+     "score": 0.0101,
+     "percentile": 0.641
     }
-   },
-   "verify_flags": 2
+   }
   },
   {
    "rank": 5,
-   "headline": "GHSA‑hvp5‑3mrg‑q5hg http‑proxy‑middleware crash, no disclosed yet",
-   "category": "VULNERABILITY",
-   "severity": "HIGH",
-   "exploitation": "NO_KNOWN_EXPLOIT",
-   "is_update": false,
-   "stack_match": [
-    "npm"
-   ],
-   "target": "npm http‑proxy‑middleware",
-   "identifiers": [
-    "CVE-2026-140102"
-   ],
-   "kev_due_date": null,
-   "summary": "Unauthenticated remote gateway crash via Upgrade request to path outside pathFilter. EPSS 0.0102.",
-   "action": "Upgrade http‑proxy‑middleware to patched version; validate pathFilter configuration.",
-   "hunt": "npm logs: http‑proxy‑middleware crashes on Upgrade requests",
-   "fixed_versions": null,
-   "confidence": "LOW",
-   "primary_source": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
-   "corroborating_sources": [],
-   "source_tiers": [
-    "authority"
-   ],
-   "remediation": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching",
-    "fixed_versions": null
-   },
-   "risk": {
-    "epss": {
-     "score": 0.0102,
-     "percentile": 0.643
-    }
-   },
-   "verify_flags": 2
-  },
-  {
-   "rank": 6,
-   "headline": "ThreatDefence/agentic‑attack‑detections repo for AI agent attack detection",
+   "headline": "ThreatDefence/agentic-attack-detections",
    "category": "GITHUB_REPO",
    "severity": "INFO",
    "exploitation": "N/A",
@@ -234,17 +181,71 @@
     "Splunk",
     "LLM"
    ],
-   "target": "GitHub",
+   "target": "ThreatDefence/agentic-attack-detections",
    "identifiers": [
     "ThreatDefence/agentic-attack-detections"
    ],
    "kev_due_date": null,
-   "summary": "KQL hunts and IOCs for AI agent attack frameworks (ARTEX, HexStrike, etc.).",
-   "action": "Clone repo; integrate KQL hunts into Splunk; monitor for AI agent activity.",
+   "summary": "Detection rules and IOCs for AI agent attack frameworks (ARTEx, Cairn, PentAGI, etc.). Includes KQL hunts for Microsoft Sentinel/Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1.",
+   "action": "Evaluate detection rules for relevant AI agent TTPs. Import KQL/Sigma rules into SIEM.",
    "hunt": null,
    "fixed_versions": null,
-   "confidence": "MEDIUM",
+   "confidence": "HIGH",
    "primary_source": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "Root0ne/gguf-radar",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Root0ne/gguf-radar",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them. Builds clean copies of GGUF files. MIT licensed.",
+   "action": "Integrate into LLM model intake pipeline. Scan GGUF files for poisoning before deployment.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 7,
+   "headline": "capture0x/redwitness",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "capture0x/redwitness",
+   "identifiers": [
+    "capture0x/redwitness"
+   ],
+   "kev_due_date": null,
+   "summary": "AI penetration testing platform for prompt injection, jailbreaks, data leaks, and poisoned MCP tools in LLM apps, RAG, and agents. Includes signed scopes and replay-verified evidence.",
+   "action": "Use for red-teaming LLM applications. Validate MCP tool security and data leak prevention.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/capture0x/redwitness",
    "corroborating_sources": [],
    "source_tiers": [
     "data"
@@ -252,36 +253,25 @@
    "risk": null
   }
  ],
- "notes": "",
  "meta": {
-  "generated_at": "2026-12-02T09:08:09+00:00",
+  "generated_at": "2026-12-02T12:23:36+00:00",
   "mode": "analyst",
   "prompt_version": "v2.1",
-  "model": "gpt-oss-120b (Groq free tier)",
-  "provider": "groq",
-  "window_start": "2026-12-01 03:08 UTC",
-  "window_end": "2026-12-02 09:08 UTC",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-01 06:23 UTC",
+  "window_end": "2026-12-02 12:23 UTC",
   "items_screened": 40,
   "dropped": [
-   "summary: removed a sentence with 61500 (not in inputs): Rejetto HFS CVE‑2026‑61500 KEV‑listed, exploi",
-   "headline: removed 61500 (not in inputs)",
-   "action: removed a sentence with 114938 (not in inputs): Palo Alto CVE‑2026‑114938 Java deserializatio",
-   "headline: removed 114938 (not in inputs)",
-   "headline toned down to match label: Palo Alto CVE‑2026‑ Java deserialization flaw, no ",
-   "dropped (URL not in input): Cisco PHP RCE CVE‑2026‑126714, no exploitation yet",
-   "dropped (URL not in input): Cisco NGINX RCE CVEs, no exploitation yet",
-   "headline: removed 137935 (not in inputs)",
-   "headline: removed 137931 (not in inputs)",
-   "headline toned down to match label: AWS Language Servers CVEs‑, no disclosed yet",
-   "headline toned down to match label: GHSA‑v36f‑rjg3‑3v46 websocket‑driver DoS, no discl",
-   "headline toned down to match label: GHSA‑hvp5‑3mrg‑q5hg http‑proxy‑middleware crash, n",
-   "cleared hunt line on repo item: ThreatDefence/agentic‑attack‑detections repo for AI agent at"
+   "summary: removed a sentence with 0.725, 99.4 (not in inputs): Palo Alto Networks Critical Java RCE (CVE-202",
+   "dropped (URL not in input): Cisco nginx RCE Vulnerabilities",
+   "cleared hunt line on repo item: ThreatDefence/agentic-attack-detections"
   ],
   "sources": {
    "CISA KEV": "ok (0 new)",
-   "NVD": "ok (1)",
+   "NVD": "ok (2)",
    "GitHub Advisory": "ok (33)",
-   "GitHub": "ok (9)",
+   "GitHub": "ok (10)",
    "CISA Advisories": "ok (3)",
    "Microsoft MSRC": "ok (3)",
    "Microsoft Security": "ok (2)",
@@ -291,74 +281,42 @@
    "AWS Security Bulletins": "ok (2)",
    "Unit 42": "ok (2)",
    "Google Threat Intel": "ok (0)",
-   "BleepingComputer": "ok (13)",
-   "The Hacker News": "ok (13)",
-   "SecurityWeek": "ok (9)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (12)",
+   "SecurityWeek": "ok (10)",
    "The Record": "ok (5)",
    "Krebs on Security": "ok (0)"
   },
   "verification": {
-   "verifier": "Cloudflare Workers AI (free allocation)",
+   "verifier": "gpt-oss-120b (Groq free tier)",
    "status": "checked",
-   "items": 6,
+   "items": 7,
    "flagged": [
     {
      "rank": 1,
-     "headline": "Rejetto HFS CVE‑2026‑ KEV‑listed, exploitation active",
+     "headline": "Palo Alto Networks Critical Java RCE (CVE-2026-114938)",
      "unsupported": [
-      "\"exploitation active\"",
-      "\"Attackers can execute arbitrary code via crafted HTTP requests.\""
-     ]
-    },
-    {
-     "rank": 2,
-     "headline": "Palo Alto CVE‑2026‑ Java deserialization flaw, no disclosed yet",
-     "unsupported": [
-      "\"Critical Java deserialization vulnerability in Palo Alto products.\"",
-      "\"No exploitation reported, but EPSS 0.7254 indicates high likelihood.\""
-     ]
-    },
-    {
-     "rank": 3,
-     "headline": "AWS Language Servers CVEs‑, no disclosed yet",
-     "unsupported": [
-      "\"no disclosed yet\"",
-      "\"EPSS 0.0598.\""
-     ]
-    },
-    {
-     "rank": 4,
-     "headline": "GHSA‑v36f‑rjg3‑3v46 websocket‑driver DoS, no disclosed yet",
-     "unsupported": [
-      "\"no disclosed yet\"",
-      "\"EPSS 0.0064.\""
-     ]
-    },
-    {
-     "rank": 5,
-     "headline": "GHSA‑hvp5‑3mrg‑q5hg http‑proxy‑middleware crash, no disclosed yet",
-     "unsupported": [
-      "\"no disclosed yet\"",
-      "\"EPSS 0.0102.\""
+      "Palo Alto Networks Critical Java RCE (CVE-2026-114938)",
+      "Critical Java vulnerability affecting Palo Alto Networks products. 86 public PoC repositories identified with top repo at 201 stars."
      ]
     }
    ]
   },
   "perf": {
-   "collect_s": 22.6,
-   "llm_s": 23.2,
-   "total_s": 45.8,
+   "collect_s": 24.6,
+   "llm_s": 83.7,
+   "total_s": 108.3,
    "attempts": [
     {
-     "provider": "groq",
-     "model": "openai/gpt-oss-20b",
+     "provider": "local",
+     "model": "local",
      "attempt": 1,
-     "seconds": 8.7,
+     "seconds": 82.3,
      "ok": true
     }
    ],
-   "runner": "github",
-   "schedule_delay_min": 1308
+   "runner": "mac",
+   "schedule_delay_min": null
   }
  }
 }

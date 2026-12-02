@@ -2098,3 +2098,14 @@ def test_brief_names_the_model_that_answered():
         == "gpt-oss-120b (Groq free tier)"
     assert model_label({"label": "Qwen3.6-35B-A3B (local)", "_used_model": "local"}) == "Qwen3.6-35B-A3B (local)"
     assert model_label({"_used_model": "glm-4.5-flash"}) == "glm-4.5-flash"
+def test_mac_forced_brief_rewrites_and_skips_the_fence_only_when_asked():
+    sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
+    assert 'WRITER_ARGS=(--skip-if-exists)' in sh and '"${WRITER_ARGS[@]}"' in sh     # normal runs still skip
+    assert '[[ "${WF_FORCE:-}" == 1 ]] || FENCE=' in sh                              # fence only bypassed when forced
+    assert '[[ "${WF_FORCE:-}" == 1 ]] && PREFER=theirs' in sh                       # a forced run wins a conflict
+
+
+def test_mac_forced_brief_never_reads_an_unset_fence():
+    # set -u: on a forced run FENCE is never assigned, so every use needs a default (2 Dec: the run stopped there)
+    sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
+    assert "${FENCE}" not in sh.split("WF_FORCE", 1)[1].split("else", 1)[0]
