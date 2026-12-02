@@ -734,10 +734,15 @@ def autopilot(cfg: dict) -> None:
         if cmd.startswith("note-"):
             from . import ai_notes  # noqa: PLC0415
             if did.startswith("#"):
-                if not (slug := ai_notes.slug_for(did[1:])):
+                # a draft the cloud made while the Mac was off is fetched on first use (plan 4.3b)
+                if not (slug := ai_notes.slug_for(did[1:])) and ai_notes.fetch_cloud_drafts():
+                    slug = ai_notes.slug_for(did[1:])
+                if not slug:
                     say("That note is no longer waiting (already published or dropped).")
                     continue
                 did = slug
+            elif not (ai_notes.DRAFTS / f"{did}.md").exists():
+                ai_notes.fetch_cloud_drafts()
             try:
                 if cmd == "note-ok":
                     say(f"Published: {ai_notes.publish(did)}\nThe LinkedIn draft follows within 10 minutes.")

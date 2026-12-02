@@ -18,11 +18,14 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import io
 import json
 import logging
 import os
 import re
+import shutil
 import subprocess
+import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -329,9 +332,50 @@ def run(kind: str, dry: bool = False, today: date | None = None) -> Path | None:
     return f
 
 
+SLUG_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-ai-(daily|spotlight|topic)-[a-z0-9-]+")
+CLOUD_ART = re.compile(r"note-drafts-[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _gh(path: str) -> bytes:
+    gh = shutil.which("gh") or "/opt/homebrew/bin/gh"
+    return subprocess.run([gh, "api", path], cwd=ROOT, capture_output=True, timeout=60, check=True).stdout
+
+
+def fetch_cloud_drafts() -> int:
+    """Copy the note and topic drafts the cloud made when the Mac missed a morning (artifact note-drafts-<date>,
+    plan 4.3a) into the drafts folder, so an approved one is published here like any other. A draft already
+    waiting, published or dropped on this Mac is left alone. Returns how many were added."""
+    try:
+        arts = json.loads(_gh("repos/{owner}/{repo}/actions/artifacts?per_page=30")).get("artifacts", [])
+    except (OSError, subprocess.SubprocessError, ValueError) as e:
+        log.warning("cloud drafts: could not list artifacts (%s)", type(e).__name__)
+        return 0
+    DRAFTS.mkdir(parents=True, exist_ok=True)
+    added = 0
+    for a in arts:
+        if a.get("expired") or not CLOUD_ART.fullmatch(a.get("name", "")):
+            continue
+        try:
+            z = zipfile.ZipFile(io.BytesIO(_gh(f"repos/{{owner}}/{{repo}}/actions/artifacts/{int(a['id'])}/zip")))
+        except (OSError, subprocess.SubprocessError, zipfile.BadZipFile, KeyError, ValueError) as e:
+            log.warning("cloud drafts: could not fetch %s (%s)", a.get("name"), type(e).__name__)
+            continue
+        for name in z.namelist():
+            stem = Path(name).stem                      # names only: nothing in the zip chooses a path here
+            if not (name.endswith(".md") and SLUG_RE.fullmatch(stem)):
+                continue
+            if any((DRAFTS / f"{stem}{ext}").exists() for ext in (".md", ".published", ".dropped")):
+                continue
+            (DRAFTS / f"{stem}.md").write_bytes(z.read(name))
+            added += 1
+    if added:
+        log.info("cloud drafts: %d added from GitHub", added)
+    return added
+
+
 def publish(slug: str) -> str:
     """Move an approved draft into data/notes/ and push it (tools/publish.sh records it in the ledger)."""
-    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-ai-(daily|spotlight|topic)-[a-z0-9-]+", slug):
+    if not SLUG_RE.fullmatch(slug):
         raise SystemExit(f"not a note draft id: {slug}")
     src = DRAFTS / f"{slug}.md"
     if not src.exists():
