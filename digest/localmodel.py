@@ -132,6 +132,10 @@ def _start(cfg: dict) -> str:
         log.warning("local model: start failed (%s); end of the model log:\n%s", why, _log_tail())
         if proc.poll() is None:
             proc.terminate()
+            try:
+                proc.wait(10)
+            except subprocess.TimeoutExpired:
+                proc.kill()                             # a model that will not stop still holds the memory
         return "unavailable"
 
 

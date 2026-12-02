@@ -2051,3 +2051,33 @@ def test_cloud_brief_checks_the_fence_before_publishing():
     start = wf.index("name: Commit")
     step = wf[start:wf.index("tools/publish.sh", start)]
     assert "python -m digest.run fence" in step and 'FORCE" != "true"' in step
+
+
+def test_local_model_has_a_job_time_budget(monkeypatch):
+    from digest import llm
+    pc = {"timeout_seconds": 600, "budget_seconds": {"brief": 1800}}
+    monkeypatch.setenv("WF_JOB", "brief")
+    monkeypatch.setenv("WF_SKIP_PROVIDERS", "")
+    monkeypatch.setattr(llm, "_T0", llm.time.monotonic() - 1500)        # 300 s left: a call waits at most that
+    assert 299 < llm.local_limit(pc)["timeout_seconds"] <= 300
+    monkeypatch.setattr(llm, "_T0", llm.time.monotonic() - 1790)        # spent: skip local, use the cloud
+    with pytest.raises(RuntimeError, match="time limit"):
+        llm.local_limit(pc)
+    assert "local" in os.environ["WF_SKIP_PROVIDERS"]
+    monkeypatch.setenv("WF_JOB", "fixer")                                # no budget for this job: unchanged
+    assert llm.local_limit(pc) == {}
+
+
+def test_a_local_timeout_skips_local_for_the_rest_of_the_job(monkeypatch, tmp_path):
+    from digest import llm
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    monkeypatch.setenv("WF_SKIP_PROVIDERS", "")
+    monkeypatch.delenv("WF_JOB", raising=False)
+
+    def hang(*a, **k):
+        raise llm.requests.ReadTimeout("read timed out")
+    monkeypatch.setattr(llm, "_openai_compat", hang)
+    cfg = {"providers": {"local": {"base_url": "http://127.0.0.1:8080/v1", "model": "local"}}}
+    with pytest.raises(RuntimeError):
+        llm.complete("local", cfg, "s", "u")
+    assert "local" in os.environ["WF_SKIP_PROVIDERS"]

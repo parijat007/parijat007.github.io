@@ -10,6 +10,8 @@ import logging
 import os
 import re
 
+import time
+
 import requests
 
 log = logging.getLogger("digest.llm")
@@ -353,16 +355,33 @@ def discover_free_models(pc: dict, limit: int = 4) -> list[str]:
     return _DISCOVERED[key]
 
 
+_T0 = time.monotonic()   # when this job started: the local model's time budget counts from here
+
+
+def local_limit(pc: dict) -> dict:
+    """The local model's time budget for this job (providers.local.budget_seconds[WF_JOB]): each call waits at most
+    the time left, and once it is spent the job moves on to the cloud models instead of waiting on a slow model."""
+    budget = (pc.get("budget_seconds") or {}).get(os.environ.get("WF_JOB", ""))
+    if budget is None:
+        return {}
+    left = budget - (time.monotonic() - _T0)
+    if left < 30:
+        skip_local()
+        raise RuntimeError(f"local: job time limit reached ({budget}s); using the next provider")
+    return {"timeout_seconds": min(pc.get("timeout_seconds", 180), left)}
+
+
 def complete(name: str, cfg: dict, system: str, user: str) -> str:
     pc = cfg["providers"][name]
     if (cap := over_cap(name, pc)):
         raise RuntimeError(f"{name}: internal daily cap reached ({cap}); skipped until it resets")
+    limit = local_limit(pc) if name == "local" else {}
     fn = _anthropic if pc.get("kind") == "anthropic" else _openai_compat
     models = pc.get("models") or [pc.get("model", "local")]
     if pc.get("discover_free"):
         models = discover_free_models(pc) + [m for m in models if m not in _DISCOVERED.get(pc["base_url"], [])]
     last = None
-    import time as _t  # noqa: PLC0415
+    _t = time
     skipped = 0
     for m in models:
         if is_exhausted(name, m):
@@ -373,15 +392,14 @@ def complete(name: str, cfg: dict, system: str, user: str) -> str:
         # slow (timeout) or cut off: one busy model must not take out the whole provider.
         try:
             try:
-                text, usage = fn(name, {**pc, "model": m}, system, user)
+                text, usage = fn(name, {**pc, "model": m, **limit}, system, user)
             except RuntimeError as e:
                 # Providers with per-minute anonymous limits (OVHcloud: 2/min per model) ask to wait, not to give up.
                 if not (pc.get("wait_on_429") and "HTTP 429" in str(e)):
                     raise
-                import time  # noqa: PLC0415
                 log.info("%s: %s is rate limited; waiting %ss and trying it once more", name, m, pc["wait_on_429"])
                 time.sleep(pc["wait_on_429"])
-                text, usage = fn(name, {**pc, "model": m}, system, user)
+                text, usage = fn(name, {**pc, "model": m, **limit}, system, user)
             log.info("LLM provider=%s model=%s usage=%s", name, m, usage)
             record(name, m, "ok", usage, _t.monotonic() - t0)
             pc["_used_model"] = m
@@ -389,6 +407,8 @@ def complete(name: str, cfg: dict, system: str, user: str) -> str:
         except (RuntimeError, requests.RequestException) as e:
             err = e if isinstance(e, RuntimeError) else RuntimeError(f"{name}: {type(e).__name__} on {m}")
             msg = str(e)
+            if name == "local" and isinstance(e, requests.Timeout):
+                skip_local()             # a model that hung once usually hangs again: later calls go to the cloud
             record(name, m, (re.search(r"HTTP \d+", msg) or [type(e).__name__])[0], None, _t.monotonic() - t0)
             if "PerDay" in msg or "per day" in msg.lower():   # daily quota gone: skip it until it resets
                 mark_exhausted(name, m, pc)
