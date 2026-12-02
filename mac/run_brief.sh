@@ -120,6 +120,11 @@ if caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.run topic; then mark top
 else echo "AI topic draft failed (the brief is unaffected)"; mark topic failed; fi
 fi
 
+# Mondays: last week's model use to Telegram (plan 6.1), from this Mac's usage log. Facts only, no prompts or keys.
+if [[ "$(date +%u)" == "1" ]]; then
+  "$REPO_DIR/.venv/bin/python" -m digest.llm weekly --send >/dev/null || echo "weekly usage summary failed"
+fi
+
 # Sundays: a full git bundle outside GitHub (an off-site copy if the repo or account is ever lost). Keeps 8.
 if [[ "$(date +%u)" == "7" ]]; then
   mkdir -p "$HOME/watchfloor-backups"

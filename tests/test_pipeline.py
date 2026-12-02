@@ -2243,3 +2243,30 @@ def test_desk_fetch_failure_is_quiet(tmp_path, monkeypatch):
         raise subprocess.CalledProcessError(1, "gh")
     monkeypatch.setattr(A, "_gh", gh)
     assert A.fetch_cloud_drafts() == 0
+
+
+# ---- 6.1: weekly model use ------------------------------------------------------------------
+def test_usage_log_keeps_cached_and_reasoning_tokens_and_weekly_report_reads_it(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from digest import llm
+    monkeypatch.setenv("WF_JOB", "brief")
+    llm.record("local", "local", "ok", {"prompt_tokens": 12000, "completion_tokens": 2500,
+                                        "prompt_tokens_details": {"cached_tokens": 4000}}, 82.3)
+    llm.record("groq", "openai/gpt-oss-120b", "ok", {"prompt_tokens": 1700, "completion_tokens": 400,
+                                                     "completion_tokens_details": {"reasoning_tokens": 300}}, 1.4)
+    llm.record("gemini", "gemini-3.8-flash", "HTTP 429", None, 0.4)
+    f = llm._state_dir() / "llm_usage.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines()]
+    assert rows[0]["cached"] == 4000 and rows[1]["reasoning"] == 300 and "cached" not in rows[2]
+    old = (datetime.now(timezone.utc) - timedelta(days=9)).isoformat()
+    f.write_text(f.read_text() + json.dumps({"t": old, "job": "brief", "provider": "zai", "model": "x",
+                                             "status": "ok", "s": 5, "in": 1, "out": 1}) + "\n")
+    text = llm.weekly_report()
+    assert "brief: 2 ok, 1 failed. Answered by: local 1, groq 1." in text   # the 9-day-old call is left out
+    assert "cached 4.0K, reasoning 300" in text and "median" in text and "gemini HTTP 429 x1" in text
+    assert len(text) < 4000
+
+
+def test_weekly_usage_goes_out_on_mondays():
+    sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
+    assert '"$(date +%u)" == "1"' in sh and "digest.llm weekly --send" in sh
