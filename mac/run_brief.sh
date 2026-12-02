@@ -83,7 +83,7 @@ say "brief: writer finished; publishing"
 # Fence: re-check GitHub right before publishing. If the cloud published today's brief while this run was
 # working (a slow Mac), drop this run's files instead of mixing two briefs; tomorrow's pull then starts clean.
 if [[ "${WF_FORCE:-}" == 1 ]] || FENCE="$("$REPO_DIR/.venv/bin/python" -m digest.run fence)"; then
-  say "brief: ${FENCE}"
+  say "brief: ${FENCE:-forced run, fence skipped}"
   # Commit + push, recording the brief in the tamper-evident ledger on top of the published chain.
   # On a conflict the copy already published wins (the cloud may have pushed first).
   PREFER=ours; [[ "${WF_FORCE:-}" == 1 ]] && PREFER=theirs   # ours: the published copy wins; theirs: this run
