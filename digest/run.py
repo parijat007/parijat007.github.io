@@ -14,12 +14,14 @@ the Mac's local model and stops it afterwards. A model that is already running i
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import runpy
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from . import llm, localmodel
@@ -143,6 +145,34 @@ def fence() -> tuple[bool, str]:
     return False, "GitHub already has today's analyst brief (written while this run was working)"
 
 
+def brief_runner(day: str | None = None) -> str | None:
+    """Who wrote the day's brief: "github" (the cloud), "mac", or None when there is none yet."""
+    day = day or datetime.now(timezone.utc).date().isoformat()
+    try:
+        meta = json.loads((REPO / "data" / "briefs" / f"{day}.json").read_text()).get("meta", {})
+    except (OSError, ValueError):
+        return None
+    return (meta.get("perf") or {}).get("runner") or "mac"
+
+
+def status(step: str, outcome: str) -> None:
+    """One line per morning step in ~/.watchfloor/runs/<date>.jsonl: when, what and how it ended (plan 4.3a).
+    The brief line also names its writer and model, so a slow or odd morning can be read back later."""
+    from .llm import _state_dir  # noqa: PLC0415
+    rec = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "step": step, "outcome": outcome}
+    if step == "brief":
+        try:
+            meta = json.loads((REPO / "data" / "briefs" / f"{datetime.now(timezone.utc).date()}.json").read_text())["meta"]
+            rec.update(writer=brief_runner(), mode=meta.get("mode"), model=meta.get("model"),
+                       llm_s=(meta.get("perf") or {}).get("llm_s"))
+        except (OSError, ValueError, KeyError):
+            pass
+    d = _state_dir() / "runs"
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / f"{datetime.now().date()}.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S")   # stderr: stdout stays clean for the MCP server
@@ -161,6 +191,11 @@ def main() -> None:
         ok, why = fence()
         print("publish" if ok else "skip", "-", why)
         sys.exit(0 if ok else 3)
+    if len(sys.argv) >= 4 and sys.argv[1] == "status":
+        status(sys.argv[2], sys.argv[3])
+        return
+    if len(sys.argv) >= 2 and sys.argv[1] == "cloud-covered":
+        sys.exit(0 if brief_runner() == "github" else 1)
     if len(sys.argv) >= 2 and sys.argv[1] == "doctor":
         from . import doctor  # noqa: PLC0415
         os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
