@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: "17 15 1 * *"    # 1st of each month, 15:17 UTC
   pull_request:                # baseline when the answer key or the scorer changes (dry run, two models)
-    paths: ["evals/**", "tools/eval_models.py", "digest/prompt.md", ".github/workflows/eval.yml"]
+    paths: ["evals/**", "!evals/agent_cases.json", "tools/eval_models.py", "digest/prompt.md", ".github/workflows/eval.yml"]
   workflow_dispatch:
     inputs:
       providers:
