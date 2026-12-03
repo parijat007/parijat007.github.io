@@ -5114,11 +5114,157 @@
      "score": 0.0073
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-03"
+   ],
    "detections": [],
    "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching"
+  },
+  "CVE-2026-115555": {
+   "cve": "CVE-2026-115555",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115555"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "IBM Langflow OSS RCE via AST filter bypass and module import"
+  },
+  "CVE-2026-115550": {
+   "cve": "CVE-2026-115550",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115550"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "IBM Langflow OSS RCE via AST filter bypass and module import"
+  },
+  "CVE-2026-13136": {
+   "cve": "CVE-2026-13136",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "Synology DSM multiple auth bypass and SQLi flaws"
+  },
+  "CVE-2026-18919": {
+   "cve": "CVE-2026-18919",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18919"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "Synology DSM multiple auth bypass and SQLi flaws"
+  },
+  "CVE-2026-13660": {
+   "cve": "CVE-2026-13660",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13660"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "Synology DSM multiple auth bypass and SQLi flaws"
+  },
+  "CVE-2026-19215": {
+   "cve": "CVE-2026-19215",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19215"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "Synology DSM multiple auth bypass and SQLi flaws"
+  },
+  "CVE-2026-19216": {
+   "cve": "CVE-2026-19216",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19216"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "Synology DSM multiple auth bypass and SQLi flaws"
+  },
+  "CVE-2026-19214": {
+   "cve": "CVE-2026-19214",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19214"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-03"
+   ],
+   "detections": [],
+   "title": "Synology DSM multiple auth bypass and SQLi flaws"
   }
  },
  "detections_checked": "2026-12-03",
- "updated": "2026-12-03T10:20:25+00:00"
+ "updated": "2026-12-03T11:03:06+00:00"
 }
