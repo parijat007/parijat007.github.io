@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T13:22:38+00:00",
+ "updated": "2026-12-03T14:20:25+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,10 +7,44 @@
   "Microsoft MSRC": "ok (1)",
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (3)",
+  "Cisco PSIRT": "ok (4)",
   "AWS Security Bulletins": "ok (5)"
  },
  "entries": [
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
+   "kind": "ADVISORY",
+   "title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
+   "summary": "A vulnerability in the web-based management interface of Cisco Finesse could allow an unauthenticated, remote attacker to conduct server-side request forgery (SSRF) attacks through an affected device. This vulnerability is due to improper input validation for specific HTTP reques",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
+   "published": "2026-12-03T13:30:20+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-03T14:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Server-side request forgery",
+    "compensating_controls": [
+     "Restrict the server's outbound traffic to required destinations only",
+     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
+    ],
+    "verify": "Review egress and metadata-service access logs from the affected host"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "GHSA-hhpj-h56m-9f2p",
    "kind": "GHSA",
