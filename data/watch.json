@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:00:27+00:00",
+ "updated": "2026-12-03T21:20:35+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,7 +8,7 @@
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (4)",
-  "AWS Security Bulletins": "ok (4)"
+  "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
   {
