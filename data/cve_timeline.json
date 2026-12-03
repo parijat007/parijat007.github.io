@@ -5091,8 +5091,34 @@
    "briefs": [],
    "detections": [],
    "title": "CORRECTION: CVE-2026-141517 - Improper resolution of path equivalence in the containment of Strands Box on macOS"
+  },
+  "CVE-2026-135389": {
+   "cve": "CVE-2026-135389",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-03",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-hhpj-h56m-9f2p"
+    },
+    "published": {
+     "date": "2026-11-24",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135389"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0073
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching"
   }
  },
  "detections_checked": "2026-12-03",
- "updated": "2026-12-03T01:23:18+00:00"
+ "updated": "2026-12-03T02:15:34+00:00"
 }
