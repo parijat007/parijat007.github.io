@@ -379,28 +379,28 @@
   "date": "2026-12-03",
   "site": {
    "home": {
-    "performance": 0.69,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1,
-    "lcp_ms": 1606,
-    "bytes": 164915
+    "lcp_ms": 944,
+    "bytes": 164851
    },
    "today": {
-    "performance": 0.98,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1,
-    "lcp_ms": 990,
-    "bytes": 108934
+    "lcp_ms": 757,
+    "bytes": 108944
    },
    "watch": {
-    "performance": 0.74,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1,
-    "lcp_ms": 903,
-    "bytes": 154208
+    "lcp_ms": 904,
+    "bytes": 154670
    }
   },
   "pipeline": {
@@ -410,8 +410,8 @@
     "delay_max_min": 1299
    },
    "watch": {
-    "success_rate": 0.88,
-    "p50_s": 210,
+    "success_rate": 0.9,
+    "p50_s": 211,
     "delay_max_min": 45
    },
    "health": {
