@@ -1,16 +1,92 @@
 {
- "updated": "2026-12-03T20:20:27+00:00",
+ "updated": "2026-12-03T21:00:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (1)",
+  "CISA Advisories": "ok (2)",
   "Microsoft MSRC": "ok (1)",
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (3)",
+  "Cisco PSIRT": "ok (4)",
   "AWS Security Bulletins": "ok (4)"
  },
  "entries": [
+  {
+   "id": "/node/25878",
+   "kind": "ADVISORY",
+   "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+   "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-87887 Acronis Backup Incorrect Authorization Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber act",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "published": "2026-12-03T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-87887"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": "2026-12-17",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-03T21:00:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "itops",
+     "label": "IT management & backup",
+     "product": "Acronis Acronis Backup"
+    }
+   ]
+  },
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
+   "kind": "ADVISORY",
+   "title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
+   "summary": "On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate valid",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
+   "published": "2026-12-03T20:23:42+00:00",
+   "cves": [
+    "CVE-2026-111497"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.9999,
+    "percentile": 1.0
+   },
+   "poc": 98,
+   "kev_due": "2026-11-10",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-03T21:00:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser",
+     "product": "Google Brotli"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-87887",
    "kind": "KEV",
