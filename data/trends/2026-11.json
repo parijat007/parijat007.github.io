@@ -2,7 +2,7 @@
  "month": "2026-11",
  "partial": false,
  "through": null,
- "generated_at": "2026-12-02T03:31:51+00:00",
+ "generated_at": "2026-12-03T08:13:42+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 44,
  "previous_month": 36,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "4 of this month's entries reach their federal due date within a week (first: CVE-2026-40217, BerriAI LiteLLM, due 2026-12-02)."
+   "text": "3 of this month's entries reach their federal due date within a week (first: CVE-2026-61500, Rejetto HTTP File Server (HFS), due 2026-12-03)."
   },
   {
    "verb": "Inventory",
