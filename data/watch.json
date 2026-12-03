@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T14:20:25+00:00",
+ "updated": "2026-12-03T15:00:44+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -58,8 +58,8 @@
    ],
    "cvss": 9.1,
    "epss": {
-    "score": 0.0073,
-    "percentile": 0.557
+    "score": 0.0088,
+    "percentile": 0.602
    },
    "poc": 0,
    "kev_due": null,
@@ -96,7 +96,10 @@
     "CVE-2026-142134"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0031,
+    "percentile": 0.252
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -132,7 +135,10 @@
     "CVE-2026-141517"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.175
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -171,7 +177,10 @@
     "CVE-2026-141517"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.175
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -244,7 +253,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0134,
-    "percentile": 0.722
+    "percentile": 0.723
    },
    "poc": 0,
    "kev_due": null,
@@ -364,7 +373,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0076,
-    "percentile": 0.565
+    "percentile": 0.566
    },
    "poc": 0,
    "kev_due": null,
@@ -442,7 +451,7 @@
    "cvss": 9.1,
    "epss": {
     "score": 0.0081,
-    "percentile": 0.58
+    "percentile": 0.581
    },
    "poc": 0,
    "kev_due": null,
@@ -480,7 +489,7 @@
    "cvss": 9.1,
    "epss": {
     "score": 0.0064,
-    "percentile": 0.519
+    "percentile": 0.52
    },
    "poc": 0,
    "kev_due": null,
@@ -776,7 +785,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0109,
-    "percentile": 0.664
+    "percentile": 0.665
    },
    "poc": 0,
    "kev_due": null,

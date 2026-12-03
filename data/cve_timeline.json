@@ -5066,7 +5066,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142134"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0031
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-142134 - Uncontrolled search path element in the workflow linting tools in AWS HealthOmics MCP Server"
@@ -5087,7 +5092,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141517"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0025
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CORRECTION: CVE-2026-141517 - Improper resolution of path equivalence in the containment of Strands Box on macOS"
@@ -5131,7 +5141,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115555"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0077
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5149,7 +5164,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115550"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0082
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5167,7 +5187,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0164
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5185,7 +5210,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18919"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0078
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5203,7 +5233,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13660"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0065
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5221,7 +5256,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19215"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0089
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5239,7 +5279,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19216"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0089
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5257,7 +5302,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19214"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0089
+    }
+   ],
    "briefs": [
     "2026-12-03"
    ],
@@ -5266,5 +5316,5 @@
   }
  },
  "detections_checked": "2026-12-03",
- "updated": "2026-12-03T14:20:25+00:00"
+ "updated": "2026-12-03T15:00:44+00:00"
 }
