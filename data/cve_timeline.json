@@ -5313,8 +5313,56 @@
    ],
    "detections": [],
    "title": "Synology DSM multiple auth bypass and SQLi flaws"
+  },
+  "CVE-2026-87887": {
+   "cve": "CVE-2026-87887",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "kev_added": {
+     "date": "2026-12-03",
+     "due": "2026-12-17",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Acronis Acronis Backup Incorrect Authorization Vulnerability"
+  },
+  "CVE-2026-65840": {
+   "cve": "CVE-2026-65840",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-03",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58"
+    },
+    "published": {
+     "date": "2026-11-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-65840"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-03",
+     "score": 0.0033
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover"
   }
  },
  "detections_checked": "2026-12-03",
- "updated": "2026-12-03T17:20:31+00:00"
+ "updated": "2026-12-03T18:13:20+00:00"
 }

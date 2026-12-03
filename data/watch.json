@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:20:31+00:00",
+ "updated": "2026-12-03T18:13:20+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,80 @@
   "AWS Security Bulletins": "ok (5)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-87887",
+   "kind": "KEV",
+   "title": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+   "summary": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+   "published": "2026-12-03",
+   "cves": [
+    "CVE-2026-87887"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": "2026-12-17",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-03T18:13:20+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "itops",
+     "label": "IT management & backup",
+     "product": "Acronis Acronis Backup"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vxjw-gv4f-vq58",
+   "kind": "GHSA",
+   "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
+   "summary": "Packages: go:github.com/getfider/fider. ## Summary In multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized a",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58",
+   "published": "2026-12-03T17:24:13Z",
+   "cves": [
+    "CVE-2026-65840"
+   ],
+   "cvss": 9.6,
+   "epss": {
+    "score": 0.0033,
+    "percentile": 0.278
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-03T18:13:20+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/getfider/fider"
+    }
+   ]
+  },
   {
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
    "kind": "ADVISORY",
