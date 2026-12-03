@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:20:35+00:00",
+ "updated": "2026-12-03T22:18:55+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,46 @@
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (4)",
-  "AWS Security Bulletins": "ok (3)"
+  "AWS Security Bulletins": "ok (4)"
  },
  "entries": [
+  {
+   "id": "e81362c00ed482c70f5cb588e981b967d9fc9da2",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-144226 - Incorrect default permissions on local data stores in Kiro Crew",
+   "summary": "Bulletin ID: 2026-209-AWS Publication Date: 12/03/2026 12:00 PM PST Description: We identified CVE-2026-144226, an issue in Kiro Crew before 0.9.0 on macOS and Linux where local data stores were created with permissions that allowed all local users to read them. Another local use",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-209-aws/",
+   "published": "2026-12-03T22:14:57+00:00",
+   "cves": [
+    "CVE-2026-144226"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-03T22:18:55+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "/node/25878",
    "kind": "ADVISORY",

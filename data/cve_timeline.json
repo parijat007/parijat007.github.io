@@ -5370,8 +5370,29 @@
    "briefs": [],
    "detections": [],
    "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover"
+  },
+  "CVE-2026-144226": {
+   "cve": "CVE-2026-144226",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-03"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-03",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-209-aws/"
+    },
+    "published": {
+     "date": "2026-12-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144226"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-144226 - Incorrect default permissions on local data stores in Kiro Crew"
   }
  },
  "detections_checked": "2026-12-03",
- "updated": "2026-12-03T21:20:35+00:00"
+ "updated": "2026-12-03T22:18:55+00:00"
 }
