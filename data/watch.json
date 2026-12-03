@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:20:23+00:00",
+ "updated": "2026-12-03T20:08:49+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,7 +8,7 @@
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (3)",
-  "AWS Security Bulletins": "ok (5)"
+  "AWS Security Bulletins": "ok (4)"
  },
  "entries": [
   {
@@ -204,7 +204,7 @@
    "summary": "Bulletin ID: 2026-207-AWS Publication Date: 12/02/2026 11:30 AM PST Description: We identified CVE-2026-141517, an issue in the private state protection of Strands Box on macOS. Box's check that refuses filesystem grants overlapping its own private state compared paths as text, s",
    "source": "AWS Security Bulletins",
    "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-207-1-aws/",
-   "published": "2026-12-02T21:10:40+00:00",
+   "published": "2026-12-03T19:20:07+00:00",
    "cves": [
     "CVE-2026-141517"
    ],
