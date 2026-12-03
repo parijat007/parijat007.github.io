@@ -1,0 +1,265 @@
+{
+ "run_date": "2026-12-03",
+ "quiet_day": false,
+ "executive_pulse": "IBM Langflow OSS presents two critical RCEs (CVE-2026-115550/555) in widely used AI dev tools. Pion DTLS allows unauthenticated client auth bypass. Synology DSM has multiple high-severity auth and SQLi flaws. GitHub Action argument injection in CredSweeper detected.",
+ "notes": "CVE-2026-114938 excluded (previously reported). CVE-2026-141517 excluded (duplicate AWS bulletin).",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "IBM Langflow OSS RCE via AST filter bypass and module import",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "IBM Langflow OSS 1.0.0 - 1.13.0",
+   "identifiers": [
+    "CVE-2026-115550",
+    "CVE-2026-115555"
+   ],
+   "kev_due_date": null,
+   "summary": "Authenticated RCE in Langflow OSS via AST filter bypass (CVE-2026-115550) and arbitrary Python module import (CVE-2026-115555). CVSS 9.9.",
+   "action": "Update Langflow OSS to patched version immediately. Restrict untrusted code execution in sandboxed environments.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-115550",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-115555"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 2,
+   "headline": "Pion DTLS client auth bypass via premature session caching",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Pion DTLS v2, v3, v4",
+   "identifiers": [
+    "CVE-2026-135389"
+   ],
+   "kev_due_date": null,
+   "summary": "Pion DTLS saves resumable sessions before client auth completes. Unauthenticated attacker can resume unfinished session to bypass client-certificate auth.",
+   "action": "Update Pion DTLS to patched version. Verify client auth state before session resumption.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-hhpj-h56m-9f2p",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0073,
+     "percentile": 0.557
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "Synology DSM multiple auth bypass and SQLi flaws",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Synology DSM < 2.1.5-0744, 3.1.2-1025, 3.2.1-1259",
+   "identifiers": [
+    "CVE-2026-13136",
+    "CVE-2026-18919",
+    "CVE-2026-19214",
+    "CVE-2026-19215",
+    "CVE-2026-19216",
+    "CVE-2026-13660"
+   ],
+   "kev_due_date": null,
+   "summary": "Synology DSM Central Management System and MailPlus Server contain multiple flaws: auth bypass, SQLi, and weak PRNG allowing arbitrary file read/write and DoS.",
+   "action": "Apply Synology security updates SA_26_11 and SA_26_24. Restrict access to Central Management System.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-18919"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 2
+  },
+  {
+   "rank": 4,
+   "headline": "CredSweeper GitHub Action argument injection",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "GitHub Actions"
+   ],
+   "target": "Samsung/CredSweeper GitHub Action",
+   "identifiers": [
+    "GHSA-q5pw-pp6j-mvfc"
+   ],
+   "kev_due_date": null,
+   "summary": "CredSweeper GitHub Action passes user-controlled inputs into CLI as raw arguments. Injection of --log_config allows arbitrary command execution via Python logging.config.dictConfig.",
+   "action": "Update Samsung/CredSweeper action to patched version. Audit workflows for untrusted inputs passed to action arguments.",
+   "hunt": "GitHub Actions runner logs: look for unexpected logging configuration loads or command execution spikes in CredSweeper steps.",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-q5pw-pp6j-mvfc",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "ThreatDefence agentic AI attack detection rules",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk",
+    "LLM"
+   ],
+   "target": "ThreatDefence/agentic-attack-detections",
+   "identifiers": [
+    "ThreatDefence/agentic-attack-detections"
+   ],
+   "kev_due_date": null,
+   "summary": "Detection rules and IOCs for AI agent attack frameworks (ARTEX, Cairn, PentAGI, etc.). Includes KQL hunts for Sentinel/Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1.",
+   "action": "Evaluate detection rules for deployment in Splunk and Microsoft Sentinel. Test against known agentic attack TTPs.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-03T10:48:09+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-02 04:48 UTC",
+  "window_end": "2026-12-03 10:48 UTC",
+  "items_screened": 40,
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (23)",
+   "GitHub Advisory": "ok (31)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (1)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (1)",
+   "AWS Security Bulletins": "ok (3)",
+   "Unit 42": "ok (2)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (14)",
+   "The Hacker News": "ok (11)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (1)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "IBM Langflow OSS RCE via AST filter bypass and module import",
+     "unsupported": [
+      "CVSS 9.9."
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Synology DSM multiple auth bypass and SQLi flaws",
+     "unsupported": [
+      "auth bypass",
+      "weak PRNG"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 22.2,
+   "llm_s": 70.3,
+   "total_s": 92.4,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 68.8,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
