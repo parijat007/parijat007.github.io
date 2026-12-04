@@ -1,21 +1,57 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-03",
- "generated_at": "2026-12-03T08:13:41+00:00",
+ "through": "2026-12-04",
+ "generated_at": "2026-12-04T15:20:11+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 0,
+ "total": 1,
  "previous_month": 44,
  "avg_12m": 28.8,
- "vendors": [],
- "products": [],
- "cwes": [],
- "categories": [],
+ "vendors": [
+  [
+   "Acronis",
+   1
+  ]
+ ],
+ "products": [
+  [
+   "Acronis Acronis Backup",
+   1
+  ]
+ ],
+ "cwes": [
+  [
+   "CWE-863",
+   "Incorrect authorization",
+   1
+  ]
+ ],
+ "categories": [
+  [
+   "itops",
+   "IT management & backup",
+   1
+  ]
+ ],
  "ransomware_known": 0,
  "old_cves": 0,
  "old_cutoff_year": 2024,
- "median_window": null,
+ "median_window": 14,
  "median_window_prev": 3,
  "actions": [],
- "entries": []
+ "entries": [
+  {
+   "cve": "CVE-2026-87887",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+   "added": "2026-12-03",
+   "due": "2026-12-17",
+   "ransomware": false,
+   "cwes": [
+    "CWE-863"
+   ],
+   "category": "itops"
+  }
+ ]
 }
