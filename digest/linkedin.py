@@ -30,6 +30,7 @@ import re
 import secrets
 import subprocess
 import sys
+import time
 import urllib.parse
 import webbrowser
 from datetime import datetime, timedelta, timezone
@@ -592,7 +593,13 @@ def _tg(method: str, **kw) -> dict:
     if not tok:
         log.warning("telegram: no bot token (Keychain telegram-bot-token)")
         return {}
-    r = requests.post(f"https://api.telegram.org/bot{tok}/{method}", json=kw, timeout=40)
+    try:
+        # a long poll holds the request open for kw["timeout"] seconds: wait a little longer than that
+        r = requests.post(f"https://api.telegram.org/bot{tok}/{method}", json=kw, timeout=int(kw.get("timeout") or 0) + 30)
+    except requests.RequestException as e:
+        # a dropped connection (4 Dec: ConnectionResetError) is retried by the caller, not a crash
+        log.warning("telegram %s failed: %s", method, type(e).__name__)
+        return {}
     if not r.ok:
         # Status code only: the reply is not logged (the request carried the bot token).
         log.warning("telegram %s failed: HTTP %s", method, r.status_code)
@@ -613,13 +620,17 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
     """
     out = []
     for u in updates:
+        uid = u.get("update_id")
         if (q := u.get("callback_query")):
             msg = q.get("message") or {}
             if str((q.get("from") or {}).get("id")) != str(chat) or not _from_owner(msg.get("chat") or {}, chat):
-                log.info("ignored a button tap that did not come from the owner's private chat")
+                log.info("update %s: ignored a button tap that did not come from the owner's private chat", uid)
                 continue
             if not (b := BUTTON.match(q.get("data") or "")):
+                log.info("update %s: button tap with data the desk does not act on", uid)
+                out.append(("unknown", ""))
                 continue
+            log.info("update %s: button tap accepted", uid)
             if b.group(1):
                 out.append(("post" if b.group(1) == "p" else "skip", b.group(2)))
             else:
@@ -627,20 +638,23 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
             continue
         m = u.get("message") or {}
         if not _from_owner(m.get("chat") or {}, chat):
-            log.info("ignored a message that did not come from the owner's private chat with the bot")
+            log.info("update %s: ignored a message that did not come from the owner's private chat with the bot", uid)
             continue
         text = (m.get("text") or "").strip()
         if (c := CMD.match(text)):
+            log.info("update %s: typed command accepted", uid)
             out.append((c.group(1), c.group(2)))
         elif (c := NOTE_CMD.match(text)):
+            log.info("update %s: typed note command accepted", uid)
             out.append(("note-" + c.group(1), c.group(2)))
         else:
-            log.info("a message from the owner was not a desk command")
+            log.info("update %s: a message from the owner was not a desk command", uid)
             out.append(("help", ""))
-    # one help reply per run is enough
-    return [c for i, c in enumerate(out) if c[0] != "help" or ("help", "") not in out[:i]]
+    # one help reply (and one unknown-button reply) per batch is enough
+    return [c for i, c in enumerate(out) if c[0] not in ("help", "unknown") or c not in out[:i]]
 
 
+UNKNOWN_BUTTON = "I don't act on that button. Publish / Drop and Post / Skip under a draft do work."
 HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft. Typed commands also work, "
         "in full on one line: /post ID, /skip ID, /note ok ID or /note drop ID. "
         "Tapping a highlighted /post or /note in a message sends only that word, which I cannot act on.")
@@ -657,7 +671,7 @@ def report_crash(e: BaseException) -> bool:
     except OSError:
         pass
     sent = telegram(f"Watchfloor: the LinkedIn desk on the Mac crashed and will retry every 10 minutes.\n"
-                    f"Error: {key.split(' ', 1)[1]}\nLog: /tmp/watchfloor.linkedin.log")
+                    f"Error: {key.split(' ', 1)[1]}\nLog: ~/.watchfloor/logs/desk.log")
     if sent:
         STORE.mkdir(parents=True, exist_ok=True)
         mark.write_text(key)
@@ -667,6 +681,14 @@ def report_crash(e: BaseException) -> bool:
 def autopilot(cfg: dict) -> None:
     """Draft new notes, then act on /post and /skip replies. /post publishes only after the judge passes."""
     STORE.mkdir(parents=True, exist_ok=True)
+    import fcntl  # noqa: PLC0415
+    lock = open(STORE / ".desk.lock", "w")  # noqa: SIM115  held for the whole run, released when the process exits
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        # one reader only: two readers race for the same Telegram updates (the 27 Nov - 4 Dec outage)
+        log.info("the desk is already running and listening (up to 9 minutes); it handles taps within seconds")
+        return
     chat = os.environ.get("TELEGRAM_CHAT_ID") or setting("telegram-chat-id")
     def say(text: str) -> None:
         """Reply to the owner in Telegram (nothing is printed: messages can quote drafts and ids)."""
@@ -711,25 +733,50 @@ def autopilot(cfg: dict) -> None:
             say(f"LinkedIn sign-in expires {exp}. On the Mac run: ./mac/linkedin.sh auth")
 
     # 3. replies
-    if not chat:
-        return
-    # Telegram keeps unread messages until they are confirmed, so nothing is stored here: read them, then
-    # confirm them by asking for the next update id.
-    res = _tg("getUpdates", timeout=0, allowed_updates=["message", "callback_query"])
-    updates = res.get("result") or []
-    log.info("telegram: %d new message(s)", len(updates))
-    if updates:
-        _tg("getUpdates", offset=updates[-1]["update_id"] + 1, limit=1, timeout=0)
+    if chat:
+        listen(cfg, chat, say, float(os.environ.get("WF_DESK_LISTEN_S") or 0))
+
+
+def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
+    """Read the owner's taps and commands and act on each batch at once. With seconds > 0 (launchd sets 540) the desk
+    keeps listening that long, each request held open up to 50 s by Telegram, so a tap is handled in seconds and its
+    "Got it" popup still reaches the phone. An update is confirmed only by the next read, after it was acted on."""
+    deadline, offset = time.monotonic() + seconds, None
+    while True:
+        wait = int(max(0, min(50, deadline - time.monotonic())))
+        kw = {"timeout": wait, "allowed_updates": ["message", "callback_query"]}
+        if offset is not None:
+            kw["offset"] = offset
+        res = _tg("getUpdates", **kw)
+        updates = res.get("result") or []
+        if updates or wait == 0:
+            log.info("telegram: %d new message(s)", len(updates))
+        if updates:
+            offset = updates[-1]["update_id"] + 1
+            act(cfg, chat, say, updates)
+        elif not res.get("ok") and time.monotonic() < deadline:
+            time.sleep(5)                      # Telegram unreachable: try again shortly
+        if time.monotonic() >= deadline:
+            break
+    if offset is not None:                     # confirm the last batch; anything newer stays for the next run
+        _tg("getUpdates", offset=offset, limit=1, timeout=0)
+
+
+def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
     for u in updates:  # stop the spinner on any button the owner tapped
         if (q := u.get("callback_query")) and str((q.get("from") or {}).get("id")) == str(chat):
             _tg("answerCallbackQuery", callback_query_id=q["id"], text="Got it. Working on it.")
     cmds = owner_commands(updates, chat)
     log.info("telegram: %d desk command(s) to act on", len(cmds))
-    labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help"}
+    labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help",
+              "unknown": "unknown button"}
     for cmd, did in cmds:
         log.info("acting on a '%s' command", labels.get(cmd, "unknown"))
         if cmd == "help":
             say(HELP)
+            continue
+        if cmd == "unknown":
+            say(UNKNOWN_BUTTON)
             continue
         if cmd.startswith("note-"):
             from . import ai_notes  # noqa: PLC0415
@@ -775,6 +822,14 @@ def autopilot(cfg: dict) -> None:
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
+    if sys.argv[1:2] == ["autopilot"]:
+        # a log that survives a reboot (/tmp does not): ids, types and outcomes only, never message text or keys
+        from logging.handlers import RotatingFileHandler  # noqa: PLC0415
+        d = STORE.parent / "logs"
+        d.mkdir(parents=True, exist_ok=True)
+        h = RotatingFileHandler(d / "desk.log", maxBytes=1_000_000, backupCount=3)
+        h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s", "%Y-%m-%d %H:%M:%S"))
+        logging.getLogger().addHandler(h)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("draft")
