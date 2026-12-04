@@ -435,6 +435,10 @@ def upload_image(path: str, token: str, author: str, version: str) -> str:
     return v["image"]
 
 
+class PostUnknown(RuntimeError):
+    """LinkedIn may or may not have created the post (no answer, or a server error): never retry automatically."""
+
+
 def post(text: str, token: str, author: str, version: str, image: str | None = None, alt: str = "") -> str:
     body = {"author": author, "commentary": little_text(text), "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [],
@@ -442,9 +446,14 @@ def post(text: str, token: str, author: str, version: str, image: str | None = N
             "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
     if image:
         body["content"] = {"media": {"id": image, "altText": alt[:4086]}}
-    r = requests.post(f"{API}/rest/posts", json=body, timeout=30, headers=_headers(token, version))
+    try:
+        r = requests.post(f"{API}/rest/posts", json=body, timeout=30, headers=_headers(token, version))
+    except requests.RequestException as e:
+        raise PostUnknown(f"LinkedIn did not answer ({type(e).__name__})") from e
+    if r.status_code >= 500:
+        raise PostUnknown(f"LinkedIn server error HTTP {r.status_code}")
     if r.status_code != 201:
-        raise RuntimeError(f"LinkedIn HTTP {r.status_code}: {r.text[:300]}")
+        raise RuntimeError(f"LinkedIn HTTP {r.status_code}: {r.text[:300]}")   # rejected: nothing was posted
     return r.headers.get("x-restli-id", "")
 
 
@@ -482,13 +491,20 @@ def run_judge(cfg: dict, d: dict) -> dict:
     return d["judge"]
 
 
-def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False) -> None:
+UNKNOWN_HELP = ("LinkedIn may or may not have published it, so I will not post it again by myself. Check your "
+                "profile's recent activity: if the post is there, nothing to do; if it is not, run "
+                "`python -m digest.linkedin publish {did} --retry-unknown` on the Mac.")
+
+
+def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, retry_unknown: bool = False) -> None:
     f = STORE / f"{did}.json"
     if not f.exists():
         raise SystemExit(f"no draft {did}; run `list`")
     d = json.loads(f.read_text())
     if d["status"] == "published":
         raise SystemExit(f"{did} was already published: {d.get('url')}")
+    if d["status"] == "unknown" and not retry_unknown:
+        raise SystemExit(f"{did}: an earlier attempt has an unknown outcome. " + UNKNOWN_HELP.format(did=did))
     problems = check(d["text"], {**d["source"], "urls": URL_RE.findall(d["text"]), "no_craft": True}, cfg)
     if problems:
         raise SystemExit("fix the draft first (edit the JSON file):\n- " + "\n- ".join(problems))
@@ -516,7 +532,13 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False) ->
         return
     version = cfg.get("linkedin", {}).get("api_version", "202608")
     image = upload_image(d["image"], token, author, version) if d.get("image") else None
-    urn = post(d["text"], token, author, version, image, d.get("alt", ""))
+    try:
+        urn = post(d["text"], token, author, version, image, d.get("alt", ""))
+    except PostUnknown as e:
+        d.update(status="unknown", unknown_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                 unknown_reason=str(e), image_urn=image)
+        f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+        raise SystemExit(f"{did}: {e}. " + UNKNOWN_HELP.format(did=did)) from e
     d.update(status="published", published=datetime.now(timezone.utc).isoformat(timespec="seconds"),
              post_urn=urn, image_urn=image, url=f"https://www.linkedin.com/feed/update/{urn}/" if urn else None)
     f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
@@ -692,8 +714,10 @@ def autopilot(cfg: dict) -> None:
     def say(text: str) -> None:
         """Reply to the owner in Telegram (nothing is printed: messages can quote drafts and ids)."""
         if chat:
-            ok = _tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True).get("ok")
-            log.info("reply to the owner: %s", "sent" if ok else "NOT sent")
+            if _tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True).get("ok"):
+                log.info("reply to the owner: sent")          # fixed strings: nothing from the reply is logged
+            else:
+                log.warning("reply to the owner: NOT sent")
 
     # 1. every note from the last three days with no draft yet (a news note and a topic note can share a day);
     #    at most two per run so one busy day cannot flood Telegram
@@ -736,6 +760,35 @@ def autopilot(cfg: dict) -> None:
         listen(cfg, chat, say, float(os.environ.get("WF_DESK_LISTEN_S") or 0))
 
 
+LIVE = STORE / ".pending-live.json"
+
+
+def watch_live(url: str) -> None:
+    pending = json.loads(LIVE.read_text()) if LIVE.exists() else []
+    pending.append({"url": url, "since": time.time()})
+    LIVE.write_text(json.dumps(pending))
+
+
+def check_live(say, limit_s: float = 900) -> None:
+    """Receipts (plan v4.6-2): tell the owner when a published note's page actually answers, or that it did not
+    within 15 minutes. A push is not a published page: on 4 Dec the link was opened before the deploy finished."""
+    if not LIVE.exists():
+        return
+    still = []
+    for p in json.loads(LIVE.read_text()):
+        try:
+            ok = requests.get(p["url"], timeout=10).status_code == 200
+        except requests.RequestException:
+            ok = False
+        if ok:
+            say(f"Live: {p['url']}\nThe LinkedIn draft follows within 10 minutes.")
+        elif time.time() - p["since"] > limit_s:
+            say(f"Not live after {int(limit_s // 60)} minutes: {p['url']}\nCheck the site deploy on GitHub (Actions).")
+        else:
+            still.append(p)
+    LIVE.write_text(json.dumps(still)) if still else LIVE.unlink(missing_ok=True)
+
+
 def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
     """Read the owner's taps and commands and act on each batch at once. With seconds > 0 (launchd sets 540) the desk
     keeps listening that long, each request held open up to 50 s by Telegram, so a tap is handled in seconds and its
@@ -759,6 +812,7 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
             act(cfg, chat, say, updates)
         elif not res.get("ok") and time.monotonic() < deadline:
             time.sleep(5)                      # Telegram unreachable: try again shortly
+        check_live(say)
         if time.monotonic() >= deadline:
             break
     if offset is not None:                     # confirm the last batch; anything newer stays for the next run
@@ -797,7 +851,10 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                 ai_notes.fetch_cloud_drafts()
             try:
                 if cmd == "note-ok":
-                    say(f"Published: {ai_notes.publish(did)}\nThe LinkedIn draft follows within 10 minutes.")
+                    ai_notes.publish(did)
+                    url = f"{_site(cfg)}/notes/{did}/"           # built from config and the id, not from the push
+                    say(f"Pushed: {url}\nI will confirm here when the page is live (usually 2-4 minutes).")
+                    watch_live(url)
                 else:
                     (ai_notes.DRAFTS / f"{did}.md").rename(ai_notes.DRAFTS / f"{did}.dropped")
                     say(f"Dropped note {did}. Nothing was published.")
@@ -819,7 +876,11 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             d = json.loads(f.read_text())
             say(f"Posted to LinkedIn: {d.get('url') or d.get('post_urn')}")
         except SystemExit as e:
-            j = json.loads(f.read_text()).get("judge")
+            d = json.loads(f.read_text())
+            if d.get("status") == "unknown":
+                say(f"Uncertain ({did}): LinkedIn did not confirm the post. " + UNKNOWN_HELP.format(did=did))
+                continue
+            j = d.get("judge")
             say(f"Not posted ({did}):\n{e}" + (f"\n\n{post_judge.report(j)}" if j else ""))
         except Exception as e:  # noqa: BLE001
             say(f"Not posted ({did}): {str(e)[:300]}")
@@ -847,6 +908,8 @@ def main() -> None:
     p = sub.add_parser("publish")
     p.add_argument("id")
     p.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
+    p.add_argument("--retry-unknown", action="store_true",
+                   help="post again after an attempt with an unknown outcome, once you have checked it is not live")
     p.add_argument("--skip-judge", action="store_true", help="publish even if no second model is available "
                    "(a FAIL still blocks)")
     j = sub.add_parser("judge")
@@ -872,7 +935,7 @@ def main() -> None:
     elif a.cmd == "show":
         print(json.loads((STORE / f"{a.id}.json").read_text())["text"])
     elif a.cmd == "publish":
-        publish(cfg, a.id, a.yes, a.skip_judge)
+        publish(cfg, a.id, a.yes, a.skip_judge, a.retry_unknown)
     elif a.cmd == "judge":
         f = STORE / f"{a.id}.json"
         d = complete_draft(json.loads(f.read_text()), cfg)
