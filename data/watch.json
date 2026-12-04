@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:20:24+00:00",
+ "updated": "2026-12-04T19:20:25+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,82 @@
   "AWS Security Bulletins": "ok (4)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-80325",
+   "kind": "KEV",
+   "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+   "summary": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the ap",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+   "published": "2026-12-04",
+   "cves": [
+    "CVE-2026-80325"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.007,
+    "percentile": 0.544
+   },
+   "poc": 0,
+   "kev_due": "2026-12-07",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-04T19:20:25+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "identity",
+     "label": "Identity & access",
+     "product": "Ping Identity PingIDM"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-80326",
+   "kind": "KEV",
+   "title": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+   "summary": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over t",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+   "published": "2026-12-04",
+   "cves": [
+    "CVE-2026-80326"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.006,
+    "percentile": 0.504
+   },
+   "poc": 0,
+   "kev_due": "2026-12-07",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-04T19:20:25+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "identity",
+     "label": "Identity & access",
+     "product": "Ping Identity PingIDM"
+    }
+   ]
+  },
   {
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
    "kind": "ADVISORY",
@@ -178,8 +254,8 @@
     "percentile": 0.752
    },
    "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
+   "kev_due": "2026-12-07",
+   "ransomware": "Unknown",
    "stack_match": [
     "Azure"
    ],
@@ -196,7 +272,8 @@
    "affected": [
     {
      "category": "cloud",
-     "label": "Cloud & SaaS"
+     "label": "Cloud & SaaS",
+     "product": "Microsoft Azure API Management (APIM)"
     }
    ]
   },
