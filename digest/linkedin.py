@@ -740,7 +740,10 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
     """Read the owner's taps and commands and act on each batch at once. With seconds > 0 (launchd sets 540) the desk
     keeps listening that long, each request held open up to 50 s by Telegram, so a tap is handled in seconds and its
     "Got it" popup still reaches the phone. An update is confirmed only by the next read, after it was acted on."""
-    deadline, offset = time.monotonic() + seconds, None
+    deadline, offset, seen = time.monotonic() + seconds, None, 0
+    if seconds > 0:
+        # an idle listener writes nothing else, so say when it starts and stops (4 Dec: "is it running?")
+        log.info("desk: listening for taps for %d s", seconds)
     while True:
         wait = int(max(0, min(50, deadline - time.monotonic())))
         kw = {"timeout": wait, "allowed_updates": ["message", "callback_query"]}
@@ -752,6 +755,7 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
             log.info("telegram: %d new message(s)", len(updates))
         if updates:
             offset = updates[-1]["update_id"] + 1
+            seen += len(updates)
             act(cfg, chat, say, updates)
         elif not res.get("ok") and time.monotonic() < deadline:
             time.sleep(5)                      # Telegram unreachable: try again shortly
@@ -759,6 +763,8 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
             break
     if offset is not None:                     # confirm the last batch; anything newer stays for the next run
         _tg("getUpdates", offset=offset, limit=1, timeout=0)
+    if seconds > 0:
+        log.info("desk: stopped listening after %d update(s); the next run starts within 10 minutes", seen)
 
 
 def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
