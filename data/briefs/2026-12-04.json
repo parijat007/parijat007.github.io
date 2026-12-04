@@ -1,0 +1,292 @@
+{
+ "run_date": "2026-12-04",
+ "quiet_day": false,
+ "executive_pulse": "Two KEV-listed flaws—Node.js/Brotli and Acronis Backup—are actively exploited. A critical Azure SAP Center RCE also disclosed; apply patches immediately.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CVE-2026-111497 Node.js/Brotli KEV-listed remote code execution",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Cisco"
+   ],
+   "target": "Node.js 22.x, 24.x, 26.x (Brotli component)",
+   "identifiers": [
+    "CVE-2026-111497"
+   ],
+   "kev_due_date": "2026-11-10",
+   "summary": "Node.js fixes multiple critical flaws in Brotli affecting Cisco products; listed in CISA KEV with active exploitation.",
+   "action": "Upgrade Node.js to the patched 22.x, 24.x, or 26.x releases per Cisco advisory.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "CVE-2026-87887 Acronis Backup plugin KEV-listed unauthorized access",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Acronis Backup plugin for cPanel/WHM and Plesk",
+   "identifiers": [
+    "CVE-2026-87887"
+   ],
+   "kev_due_date": "2026-12-17",
+   "summary": "Incorrect authorization in Acronis Backup plugins enables sensitive data disclosure; CISA KEV confirms active exploitation.",
+   "action": "Apply Acronis security advisory patches and follow CISA BOD 26-04 mitigation guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+   "corroborating_sources": [
+    "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+    "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "partial"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "CVE-2026-133300 Azure Center for SAP Solutions RCE (CVSS 10.0)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Azure Center for SAP Solutions",
+   "identifiers": [
+    "CVE-2026-133300"
+   ],
+   "kev_due_date": null,
+   "summary": "Incorrect authorization allows unauthenticated code execution in Azure Center for SAP Solutions; CVSS 10.0.",
+   "action": "Deploy Microsoft’s patch referenced in the advisory as soon as available.",
+   "hunt": "Azure activity logs: unexpected process launch events from Center for SAP services",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-133300"
+   ],
+   "source_tiers": [
+    "authority",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "Cisco Finesse Server-Side Request Forgery vulnerability",
+   "category": "VULNERABILITY",
+   "severity": "MEDIUM",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Cisco"
+   ],
+   "target": "Cisco Finesse management interface",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "Unauthenticated SSRF in Cisco Finesse could allow attackers to access internal resources.",
+   "action": "Restrict Finesse management interface to trusted networks or apply Cisco‑issued configuration hardening.",
+   "hunt": "Cisco device logs: outbound HTTP requests to internal IP ranges from Finesse management port",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Server-side request forgery",
+    "compensating_controls": [
+     "Restrict the server's outbound traffic to required destinations only",
+     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
+    ],
+    "verify": "Review egress and metadata-service access logs from the affected host",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 2
+  },
+  {
+   "rank": 5,
+   "headline": "ThreatDefence/agentic-attack-detections GitHub repo – AI agent detection rules",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk",
+    "LLM"
+   ],
+   "target": "Detection content for AI agent attacks (Splunk, KQL)",
+   "identifiers": [
+    "ThreatDefence/agentic-attack-detections"
+   ],
+   "kev_due_date": null,
+   "summary": "Repo provides KQL detection rules and IOCs for AI‑agent attack frameworks, useful for XDR and LLM security monitoring.",
+   "action": "Clone the repo and evaluate its detection queries for integration into Splunk or other SIEMs.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null,
+   "verify_flags": 1
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-04T11:25:21+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-03 05:25 UTC",
+  "window_end": "2026-12-04 11:25 UTC",
+  "items_screened": 40,
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (1 new)",
+   "NVD": "ok (14)",
+   "GitHub Advisory": "ok (20)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (4)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (3)",
+   "AWS Security Bulletins": "ok (2)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CVE-2026-111497 Node.js/Brotli KEV-listed remote code execution",
+     "unsupported": [
+      "CVE-2026-111497 Node.js/Brotli KEV-listed remote code execution",
+      "Node.js fixes multiple critical flaws in Brotli affecting Cisco products; listed in CISA KEV with active exploitation."
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "CVE-2026-133300 Azure Center for SAP Solutions RCE (CVSS 10.0)",
+     "unsupported": [
+      "CVSS 10.0"
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "Cisco Finesse Server-Side Request Forgery vulnerability",
+     "unsupported": [
+      "Cisco Finesse Server-Side Request Forgery vulnerability",
+      "Unauthenticated SSRF in Cisco Finesse could allow attackers to access internal resources."
+     ]
+    },
+    {
+     "rank": 5,
+     "headline": "ThreatDefence/agentic-attack-detections GitHub repo – AI agent detection rules",
+     "unsupported": [
+      "useful for XDR and LLM security monitoring"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 36.1,
+   "llm_s": 18.0,
+   "total_s": 54.1,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 4.6,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
