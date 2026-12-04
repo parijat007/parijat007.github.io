@@ -1471,7 +1471,9 @@ def test_telegram_buttons_owner_only_and_help_once():
            {"callback_query": {"id": "4", "from": {"id": 42}, "message": {"chat": own}, "data": "p:../../x"}},
            {"message": {"chat": own, "text": "/post"}},
            {"message": {"chat": own, "text": "/note"}}]
-    assert owner_commands(ups, "42") == [("post", "20261125-2333-2dc936"), ("note-drop", "#0123456789ab"), ("help", "")]
+    # an owner's tap with data the desk does not know is answered ("unknown"), never acted on
+    assert owner_commands(ups, "42") == [("post", "20261125-2333-2dc936"), ("note-drop", "#0123456789ab"),
+                                         ("unknown", ""), ("help", "")]
 
 
 def test_note_button_handle_resolves_only_waiting_drafts(tmp_path, monkeypatch):
@@ -2282,3 +2284,66 @@ def test_agent_bench_cases_still_match_the_code():
         assert src.replace(c["fixed"], c["buggy"], 1).count(c["buggy"]) == 1, c["id"]
         path, name = c["test"].split("::")
         assert f"def {name}(" in (HERE.parent / path).read_text(), c["id"]
+
+
+# ---- v4.6-1: the desk listens, never races, and never crashes on a dropped connection --------
+def _own_tap(uid, data, chat="42"):
+    own = {"id": int(chat), "type": "private"}
+    return {"update_id": uid, "callback_query": {"id": str(uid), "from": {"id": int(chat)}, "message": {"chat": own},
+                                                 "data": data}}
+
+
+def test_desk_listener_acts_on_each_batch_and_confirms_after(monkeypatch):
+    from digest import linkedin as L
+    batches = [[_own_tap(10, "zz:1")], [], [_own_tap(11, "nd:0123456789ab")]]
+    calls, acted, clock = [], [], [0.0]
+
+    def tg(method, **kw):
+        calls.append((method, kw.get("offset"), kw.get("timeout")))
+        if method != "getUpdates":
+            return {"ok": True}
+        clock[0] += 60                                       # each long poll takes a while
+        return {"ok": True, "result": batches.pop(0) if batches and kw.get("limit") is None else []}
+    monkeypatch.setattr(L, "_tg", tg)
+    monkeypatch.setattr(L.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(L, "act", lambda cfg, chat, say, ups: acted.append([u["update_id"] for u in ups]))
+    L.listen({}, "42", print, seconds=170)
+    assert acted == [[10], [11]]                             # each batch handled as it came, in order
+    polls = [c for c in calls if c[0] == "getUpdates"]
+    assert polls[0][2] == 50 and polls[1][1] == 11 and polls[-1][1] == 12   # next read confirms the last batch
+
+
+def test_hand_run_reads_once_and_unknown_button_gets_a_reply(monkeypatch):
+    from digest import linkedin as L
+    said = []
+    monkeypatch.setattr(L, "_tg", lambda m, **kw: {"ok": True, "result": [_own_tap(5, "diag:1")]}
+                        if m == "getUpdates" and kw.get("limit") is None else {"ok": True})
+    L.listen({}, "42", said.append, seconds=0)
+    assert said == [L.UNKNOWN_BUTTON]
+
+
+def test_telegram_connection_error_is_not_a_crash(monkeypatch):
+    from digest import linkedin as L
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "x")
+
+    def boom(*a, **k):
+        raise L.requests.ConnectionError("Connection reset by peer")
+    monkeypatch.setattr(L.requests, "post", boom)
+    assert L._tg("getUpdates", timeout=0) == {}
+
+
+def test_only_one_desk_reads_telegram_at_a_time(tmp_path, monkeypatch):
+    import fcntl
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    held = open(tmp_path / ".desk.lock", "w")
+    fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    monkeypatch.setattr(L, "listen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("second reader ran")))
+    L.autopilot({})                                          # returns at once: the running desk owns the updates
+    held.close()
+
+
+def test_launchd_desk_listens_hand_runs_do_not():
+    sh = (HERE.parent / "mac" / "linkedin_autopilot.sh").read_text()
+    assert "export WF_DESK_LISTEN_S=540" in sh
+    assert "WF_DESK_LISTEN_S" not in (HERE.parent / "mac" / "linkedin.sh").read_text()
