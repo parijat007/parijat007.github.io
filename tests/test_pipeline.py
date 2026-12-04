@@ -2307,7 +2307,7 @@ def test_desk_listener_acts_on_each_batch_and_confirms_after(monkeypatch):
     monkeypatch.setattr(L, "_tg", tg)
     monkeypatch.setattr(L.time, "monotonic", lambda: clock[0])
     monkeypatch.setattr(L, "act", lambda cfg, chat, say, ups: acted.append([u["update_id"] for u in ups]))
-    L.listen({}, "42", print, seconds=170)
+    L.listen({}, "42", lambda m: None, seconds=170)
     assert acted == [[10], [11]]                             # each batch handled as it came, in order
     polls = [c for c in calls if c[0] == "getUpdates"]
     assert polls[0][2] == 50 and polls[1][1] == 11 and polls[-1][1] == 12   # next read confirms the last batch
@@ -2360,7 +2360,7 @@ def test_listener_says_when_it_starts_and_stops(monkeypatch, caplog):
     monkeypatch.setattr(L, "_tg", tg)
     monkeypatch.setattr(L.time, "monotonic", lambda: clock[0])
     with caplog.at_level(logging.INFO, logger="digest.linkedin"):
-        L.listen({}, "42", print, seconds=100)
+        L.listen({}, "42", lambda m: None, seconds=100)
     text = caplog.text
     assert "desk: listening for taps for 100 s" in text and "stopped listening after 0 update(s)" in text
 
