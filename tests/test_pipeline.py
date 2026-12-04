@@ -2347,3 +2347,19 @@ def test_launchd_desk_listens_hand_runs_do_not():
     sh = (HERE.parent / "mac" / "linkedin_autopilot.sh").read_text()
     assert "export WF_DESK_LISTEN_S=540" in sh
     assert "WF_DESK_LISTEN_S" not in (HERE.parent / "mac" / "linkedin.sh").read_text()
+
+
+def test_listener_says_when_it_starts_and_stops(monkeypatch, caplog):
+    import logging
+    from digest import linkedin as L
+    clock = [0.0]
+
+    def tg(method, **kw):
+        clock[0] += 60
+        return {"ok": True, "result": []}
+    monkeypatch.setattr(L, "_tg", tg)
+    monkeypatch.setattr(L.time, "monotonic", lambda: clock[0])
+    with caplog.at_level(logging.INFO, logger="digest.linkedin"):
+        L.listen({}, "42", print, seconds=100)
+    text = caplog.text
+    assert "desk: listening for taps for 100 s" in text and "stopped listening after 0 update(s)" in text
