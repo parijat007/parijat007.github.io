@@ -1,16 +1,159 @@
 {
- "updated": "2026-12-03T23:20:26+00:00",
+ "updated": "2026-12-04T00:20:22+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (2)",
-  "Microsoft MSRC": "ok (1)",
+  "Microsoft MSRC": "ok (5)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (4)",
   "AWS Security Bulletins": "ok (4)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-69515",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-69515 Azure Portal Elevation of Privilege Vulnerability",
+   "summary": "Improper input validation in Azure Portal allows an authorized attacker to elevate privileges over a network.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69515",
+   "published": "2026-12-03T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-69515"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Azure"
+   ],
+   "first_seen": "2026-12-04T00:20:22+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "web",
+     "label": "Web & app server"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-133300",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-133300 Azure Center for SAP Solutions Remote Code Execution Vulnerability",
+   "summary": "Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300",
+   "published": "2026-12-03T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-133300"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Azure"
+   ],
+   "first_seen": "2026-12-04T00:20:22+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-118743",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-118743 Microsoft Copilot Elevation of Privilege Vulnerability",
+   "summary": "Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118743",
+   "published": "2026-12-03T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-118743"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-04T00:20:22+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Server-side request forgery",
+    "compensating_controls": [
+     "Restrict the server's outbound traffic to required destinations only",
+     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
+    ],
+    "verify": "Review egress and metadata-service access logs from the affected host"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-139934",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability",
+   "summary": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+   "published": "2026-12-03T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-139934"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Azure"
+   ],
+   "first_seen": "2026-12-04T00:20:22+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "e81362c00ed482c70f5cb588e981b967d9fc9da2",
    "kind": "ADVISORY",
