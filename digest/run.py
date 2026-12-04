@@ -148,8 +148,13 @@ def fence() -> tuple[bool, str]:
 def brief_runner(day: str | None = None) -> str | None:
     """Who wrote the day's brief: "github" (the cloud), "mac", or None when there is none yet."""
     day = day or datetime.now(timezone.utc).date().isoformat()
+    path = f"data/briefs/{day}.json"
+    # GitHub's copy first: after a fenced run the Mac's own checkout still holds its unpublished brief (4 Dec)
+    shown = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{path}"], capture_output=True, text=True,
+                           check=False)
     try:
-        meta = json.loads((REPO / "data" / "briefs" / f"{day}.json").read_text()).get("meta", {})
+        raw = shown.stdout if shown.returncode == 0 else (REPO / path).read_text()
+        meta = json.loads(raw).get("meta", {})
     except (OSError, ValueError):
         return None
     return (meta.get("perf") or {}).get("runner") or "mac"

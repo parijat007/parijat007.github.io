@@ -2421,3 +2421,23 @@ def test_note_receipt_waits_for_the_live_page(tmp_path, monkeypatch):
     L.check_live(said.append)
     assert said[-1].startswith("Not live after 15 minutes: https://s/notes/b/")
     assert not (tmp_path / ".pending-live.json").exists()
+
+
+def test_cloud_covered_reads_githubs_brief_not_the_macs_own(tmp_path, monkeypatch):
+    # 4 Dec: the Mac's fenced brief stayed in its checkout, so it thought it wrote the day and drafted again
+    import subprocess
+    from digest import run as R
+    day = "2026-12-04"
+    (tmp_path / "data" / "briefs").mkdir(parents=True)
+    (tmp_path / "data" / "briefs" / f"{day}.json").write_text(json.dumps({"meta": {"perf": {"runner": "mac"}}}))
+    monkeypatch.setattr(R, "REPO", tmp_path)
+    github = json.dumps({"meta": {"perf": {"runner": "github"}}})
+    monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, github, ""))
+    assert R.brief_runner(day) == "github"
+    monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 128, "", "no origin"))
+    assert R.brief_runner(day) == "mac"                     # offline: fall back to the local copy
+
+
+def test_cloud_drafts_are_kept_one_day():
+    wf = (HERE.parent / ".github" / "workflows" / "brief.yml").read_text()
+    assert "retention-days: 1" in wf and "retention-days: 7" not in wf
