@@ -851,7 +851,8 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                 ai_notes.fetch_cloud_drafts()
             try:
                 if cmd == "note-ok":
-                    url = ai_notes.publish(did)
+                    ai_notes.publish(did)
+                    url = f"{_site(cfg)}/notes/{did}/"           # built from config and the id, not from the push
                     say(f"Pushed: {url}\nI will confirm here when the page is live (usually 2-4 minutes).")
                     watch_live(url)
                 else:
@@ -877,7 +878,7 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
         except SystemExit as e:
             d = json.loads(f.read_text())
             if d.get("status") == "unknown":
-                say(f"Uncertain ({did}): {e}")
+                say(f"Uncertain ({did}): LinkedIn did not confirm the post. " + UNKNOWN_HELP.format(did=did))
                 continue
             j = d.get("judge")
             say(f"Not posted ({did}):\n{e}" + (f"\n\n{post_judge.report(j)}" if j else ""))
