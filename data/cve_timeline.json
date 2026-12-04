@@ -1478,7 +1478,9 @@
      "score": 0.9999
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-04"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -5630,7 +5632,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-04"
+   ],
    "detections": [],
    "title": "Acronis Acronis Backup Incorrect Authorization Vulnerability"
   },
@@ -5728,7 +5732,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-04"
+   ],
    "detections": [],
    "title": "CVE-2026-133300 Azure Center for SAP Solutions Remote Code Execution Vulnerability"
   },
@@ -5776,5 +5782,5 @@
   }
  },
  "detections_checked": "2026-12-04",
- "updated": "2026-12-04T11:20:23+00:00"
+ "updated": "2026-12-04T12:15:30+00:00"
 }
