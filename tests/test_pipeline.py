@@ -2363,3 +2363,61 @@ def test_listener_says_when_it_starts_and_stops(monkeypatch, caplog):
         L.listen({}, "42", print, seconds=100)
     text = caplog.text
     assert "desk: listening for taps for 100 s" in text and "stopped listening after 0 update(s)" in text
+
+
+# ---- v4.6-2: receipts ----------------------------------------------------------------------
+def test_linkedin_post_outcomes_unknown_vs_rejected(monkeypatch):
+    from digest import linkedin as L
+
+    class R:
+        def __init__(self, code):
+            self.status_code, self.text, self.headers = code, "x", {"x-restli-id": "urn:li:share:1"}
+
+    def answer(code=None, exc=None):
+        def f(*a, **k):
+            if exc:
+                raise exc
+            return R(code)
+        return f
+    monkeypatch.setattr(L.requests, "post", answer(exc=L.requests.ReadTimeout("slow")))
+    with pytest.raises(L.PostUnknown):
+        L.post("t", "tok", "urn:li:person:1", "202608")           # no answer: it may exist
+    monkeypatch.setattr(L.requests, "post", answer(502))
+    with pytest.raises(L.PostUnknown):
+        L.post("t", "tok", "urn:li:person:1", "202608")           # server error: it may exist
+    monkeypatch.setattr(L.requests, "post", answer(422))
+    with pytest.raises(RuntimeError) as e:
+        L.post("t", "tok", "urn:li:person:1", "202608")           # rejected: nothing was posted
+    assert not isinstance(e.value, L.PostUnknown)
+    monkeypatch.setattr(L.requests, "post", answer(201))
+    assert L.post("t", "tok", "urn:li:person:1", "202608") == "urn:li:share:1"
+
+
+def test_unknown_post_is_never_retried_by_itself(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    (tmp_path / "d1.json").write_text(json.dumps({"status": "unknown", "text": "x", "source": {}}))
+    with pytest.raises(SystemExit, match="unknown outcome.*--retry-unknown"):
+        L.publish({}, "d1", yes=True)
+
+
+def test_note_receipt_waits_for_the_live_page(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "LIVE", tmp_path / ".pending-live.json")
+    said, codes = [], {"https://s/notes/a/": 404, "https://s/notes/b/": 404}
+
+    class R:
+        def __init__(self, c):
+            self.status_code = c
+    monkeypatch.setattr(L.requests, "get", lambda url, timeout: R(codes[url]))
+    L.watch_live("https://s/notes/a/")
+    L.watch_live("https://s/notes/b/")
+    L.check_live(said.append)
+    assert said == []                                              # deploy not finished: no claim yet
+    codes["https://s/notes/a/"] = 200
+    L.check_live(said.append)
+    assert said == ["Live: https://s/notes/a/\nThe LinkedIn draft follows within 10 minutes."]
+    monkeypatch.setattr(L.time, "time", lambda: 10**10)            # much later, b still 404
+    L.check_live(said.append)
+    assert said[-1].startswith("Not live after 15 minutes: https://s/notes/b/")
+    assert not (tmp_path / ".pending-live.json").exists()
