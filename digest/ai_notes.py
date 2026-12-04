@@ -293,7 +293,7 @@ def notify(slug: str, md: str, problems: list[str]) -> bool:
     msg = (f"Draft note: {fm['title']}\n\n{fm['summary']}\n\nSources: {len(fm['sources'])}. "
            + (f"Removed before you see it: {len(problems)} sentence(s) with figures not in the sources.\n" if problems else "")
            + (f"\nDrafted in the cloud: the Mac missed this morning's run. The Mac publishes it when you approve "
-              f"and it is next online (draft kept 7 days).\n\nTap Publish or Drop below "
+              f"and it is next online (draft kept 1 day).\n\nTap Publish or Drop below "
               if os.environ.get("WF_DRAFT_ORIGIN") == "cloud" else
               f"\nFull draft on the Mac: ~/.watchfloor/notes/{slug}.md\n\nTap Publish or Drop below ")
            + f"(acted on within 10 minutes). Typed backup: /note ok {slug}")
