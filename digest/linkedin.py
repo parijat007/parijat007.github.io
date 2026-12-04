@@ -714,8 +714,10 @@ def autopilot(cfg: dict) -> None:
     def say(text: str) -> None:
         """Reply to the owner in Telegram (nothing is printed: messages can quote drafts and ids)."""
         if chat:
-            ok = _tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True).get("ok")
-            log.info("reply to the owner: %s", "sent" if ok else "NOT sent")
+            if _tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True).get("ok"):
+                log.info("reply to the owner: sent")          # fixed strings: nothing from the reply is logged
+            else:
+                log.warning("reply to the owner: NOT sent")
 
     # 1. every note from the last three days with no draft yet (a news note and a topic note can share a day);
     #    at most two per run so one busy day cannot flood Telegram
