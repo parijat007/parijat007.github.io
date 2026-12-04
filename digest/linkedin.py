@@ -619,18 +619,17 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
     (typing "/post" alone, e.g. by tapping the highlighted word, used to be ignored silently).
     """
     out = []
-    for u in updates:
-        uid = u.get("update_id")
+    for uid, u in enumerate(updates, 1):        # position in the batch: no value from Telegram is logged
         if (q := u.get("callback_query")):
             msg = q.get("message") or {}
             if str((q.get("from") or {}).get("id")) != str(chat) or not _from_owner(msg.get("chat") or {}, chat):
-                log.info("update %s: ignored a button tap that did not come from the owner's private chat", uid)
+                log.info("update %d: ignored a button tap that did not come from the owner's private chat", uid)
                 continue
             if not (b := BUTTON.match(q.get("data") or "")):
-                log.info("update %s: button tap with data the desk does not act on", uid)
+                log.info("update %d: button tap with data the desk does not act on", uid)
                 out.append(("unknown", ""))
                 continue
-            log.info("update %s: button tap accepted", uid)
+            log.info("update %d: button tap accepted", uid)
             if b.group(1):
                 out.append(("post" if b.group(1) == "p" else "skip", b.group(2)))
             else:
@@ -638,17 +637,17 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
             continue
         m = u.get("message") or {}
         if not _from_owner(m.get("chat") or {}, chat):
-            log.info("update %s: ignored a message that did not come from the owner's private chat with the bot", uid)
+            log.info("update %d: ignored a message that did not come from the owner's private chat with the bot", uid)
             continue
         text = (m.get("text") or "").strip()
         if (c := CMD.match(text)):
-            log.info("update %s: typed command accepted", uid)
+            log.info("update %d: typed command accepted", uid)
             out.append((c.group(1), c.group(2)))
         elif (c := NOTE_CMD.match(text)):
-            log.info("update %s: typed note command accepted", uid)
+            log.info("update %d: typed note command accepted", uid)
             out.append(("note-" + c.group(1), c.group(2)))
         else:
-            log.info("update %s: a message from the owner was not a desk command", uid)
+            log.info("update %d: a message from the owner was not a desk command", uid)
             out.append(("help", ""))
     # one help reply (and one unknown-button reply) per batch is enough
     return [c for i, c in enumerate(out) if c[0] not in ("help", "unknown") or c not in out[:i]]
