@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:30:19+00:00",
+ "updated": "2026-12-04T20:56:21+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
@@ -9,10 +9,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 944,
+   "lcp_ms": 1384,
    "cls": 0,
    "tbt_ms": 0,
-   "bytes": 164851
+   "bytes": 165003
   },
   "today": {
    "url": "https://theparijat.com/today/",
@@ -22,10 +22,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 757,
+   "lcp_ms": 799,
    "cls": 0,
-   "tbt_ms": 30,
-   "bytes": 108944
+   "tbt_ms": 0,
+   "bytes": 109392
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
@@ -37,52 +37,52 @@
    },
    "lcp_ms": 904,
    "cls": 0,
-   "tbt_ms": 0,
-   "bytes": 154670
+   "tbt_ms": 10,
+   "bytes": 155303
   }
  },
  "pipeline": {
   "brief": {
-   "runs": 37,
-   "success_rate": 0.973,
-   "p50_s": 20,
-   "max_s": 255,
-   "scheduled_runs": 21,
-   "schedule_delay_p50_min": 459,
+   "runs": 35,
+   "success_rate": 0.971,
+   "p50_s": 21,
+   "max_s": 405,
+   "scheduled_runs": 19,
+   "schedule_delay_p50_min": 442,
    "schedule_delay_max_min": 1299
   },
   "watch": {
    "runs": 100,
-   "success_rate": 0.9,
-   "p50_s": 211,
+   "success_rate": 0.93,
+   "p50_s": 215,
    "max_s": 943,
-   "scheduled_runs": 2,
-   "schedule_delay_p50_min": 28,
+   "scheduled_runs": 3,
+   "schedule_delay_p50_min": 41,
    "schedule_delay_max_min": 45
   },
   "health": {
    "runs": 100,
    "success_rate": 0.99,
-   "p50_s": 25,
-   "max_s": 206,
+   "p50_s": 26,
+   "max_s": 41,
    "scheduled_runs": 6,
-   "schedule_delay_p50_min": 32,
+   "schedule_delay_p50_min": 35,
    "schedule_delay_max_min": 55
   }
  },
  "models": {
-  "briefs": 13,
+  "briefs": 14,
   "written_by": {
    "gemini": 6,
    "local": 6,
-   "groq": 1
+   "groq": 2
   },
   "analyst_rate": 1.0,
   "llm_s_p50": 84,
-  "total_s_p50": 109,
+  "total_s_p50": 108,
   "top_failures": {}
  },
  "alerts": [
-  "Hourly watch: 90% of runs succeeded in the last 7 days"
+  "Hourly watch: 93% of runs succeeded in the last 7 days"
  ]
 }
