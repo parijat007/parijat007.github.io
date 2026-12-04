@@ -43,8 +43,8 @@ def _call(method: str, path: str, raw: bool = False, **kw) -> requests.Response 
                "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json"}
     try:
         return requests.request(method, f"{API}/repos/{REPO}/contents/{path}", headers=headers, timeout=30, **kw)
-    except requests.RequestException as e:
-        log.warning("drafts store: %s %s failed: %s", method, path.split("/")[0], type(e).__name__)
+    except requests.RequestException:
+        log.warning("drafts store: a %s request did not get through (network)", method)   # nothing from the request
         return None
 
 
