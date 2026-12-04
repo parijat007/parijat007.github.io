@@ -32,6 +32,7 @@ from pathlib import Path
 import yaml
 
 from . import llm
+from . import drafts_store
 from .config import load_config
 from .post_judge import tokens
 from .render import CAN_CONFIRM, ground_facts, parse_json
@@ -293,7 +294,7 @@ def notify(slug: str, md: str, problems: list[str]) -> bool:
     msg = (f"Draft note: {fm['title']}\n\n{fm['summary']}\n\nSources: {len(fm['sources'])}. "
            + (f"Removed before you see it: {len(problems)} sentence(s) with figures not in the sources.\n" if problems else "")
            + (f"\nDrafted in the cloud: the Mac missed this morning's run. The Mac publishes it when you approve "
-              f"and it is next online (draft kept 1 day).\n\nTap Publish or Drop below "
+              f"and it is next online (kept in your private drafts store).\n\nTap Publish or Drop below "
               if os.environ.get("WF_DRAFT_ORIGIN") == "cloud" else
               f"\nFull draft on the Mac: ~/.watchfloor/notes/{slug}.md\n\nTap Publish or Drop below ")
            + f"(acted on within 10 minutes). Typed backup: /note ok {slug}")
@@ -327,6 +328,7 @@ def run(kind: str, dry: bool = False, today: date | None = None) -> Path | None:
         return None
     f = DRAFTS / f"{slug}.md"
     f.write_text(md)
+    drafts_store.push(slug, md)            # private store: the other machine sees it too (v4.6-3)
     log.info("draft %s (%s); %d sentence(s) removed", f, provider, len(removed))
     notify(slug, md, removed)
     return f
@@ -342,34 +344,19 @@ def _gh(path: str) -> bytes:
 
 
 def fetch_cloud_drafts() -> int:
-    """Copy the note and topic drafts the cloud made when the Mac missed a morning (artifact note-drafts-<date>,
-    plan 4.3a) into the drafts folder, so an approved one is published here like any other. A draft already
-    waiting, published or dropped on this Mac is left alone. Returns how many were added."""
-    try:
-        arts = json.loads(_gh("repos/{owner}/{repo}/actions/artifacts?per_page=30")).get("artifacts", [])
-    except (OSError, subprocess.SubprocessError, ValueError) as e:
-        log.warning("cloud drafts: could not list artifacts (%s)", type(e).__name__)
-        return 0
+    """Copy drafts waiting in the private store (made in the cloud while the Mac was off) into the drafts folder, so
+    an approved one is published here like any other. A draft already waiting, published or dropped on this Mac is
+    left alone. Returns how many were added."""
     DRAFTS.mkdir(parents=True, exist_ok=True)
     added = 0
-    for a in arts:
-        if a.get("expired") or not CLOUD_ART.fullmatch(a.get("name", "")):
+    for slug in drafts_store.names():
+        if any((DRAFTS / f"{slug}{ext}").exists() for ext in (".md", ".published", ".dropped")):
             continue
-        try:
-            z = zipfile.ZipFile(io.BytesIO(_gh(f"repos/{{owner}}/{{repo}}/actions/artifacts/{int(a['id'])}/zip")))
-        except (OSError, subprocess.SubprocessError, zipfile.BadZipFile, KeyError, ValueError) as e:
-            log.warning("cloud drafts: could not fetch %s (%s)", a.get("name"), type(e).__name__)
-            continue
-        for name in z.namelist():
-            stem = Path(name).stem                      # names only: nothing in the zip chooses a path here
-            if not (name.endswith(".md") and SLUG_RE.fullmatch(stem)):
-                continue
-            if any((DRAFTS / f"{stem}{ext}").exists() for ext in (".md", ".published", ".dropped")):
-                continue
-            (DRAFTS / f"{stem}.md").write_bytes(z.read(name))
+        if (text := drafts_store.get(slug)) is not None:
+            (DRAFTS / f"{slug}.md").write_text(text)
             added += 1
     if added:
-        log.info("cloud drafts: %d added from GitHub", added)
+        log.info("drafts store: %d draft(s) added", added)
     return added
 
 
@@ -387,6 +374,7 @@ def publish(slug: str) -> str:
     if r.returncode != 0:
         raise SystemExit(f"publish failed: {(r.stderr or r.stdout)[-300:]}")
     src.rename(src.with_suffix(".published"))
+    drafts_store.remove(slug, "published")
     from .linkedin import _site  # noqa: PLC0415
     return f"{_site(load_config())}/notes/{slug}/"
 

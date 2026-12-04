@@ -2196,7 +2196,7 @@ def test_cloud_draft_notice_says_where_the_draft_is(monkeypatch):
 def test_cloud_drafts_only_when_the_cloud_published_and_never_commit():
     wf = (HERE.parent / ".github" / "workflows" / "brief.yml").read_text()
     step = wf[wf.index("name: Draft the AI note and topic"):wf.index("name: Dead-man's switch")]
-    assert step.count("if: steps.c.outputs.published == 'true'") == 2
+    assert step.count("if: steps.c.outputs.published == 'true'") == 1
     assert "WF_SKIP_PROVIDERS:  local" in step and "GEMINI_API_KEY" not in step
     assert "publish" not in step.replace("published", "") and "git " not in step
     sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
@@ -2205,49 +2205,37 @@ def test_cloud_drafts_only_when_the_cloud_published_and_never_commit():
 
 # ---- 4.3b: the Mac's desk publishes a draft the cloud made ----------------------------------
 def test_desk_fetches_cloud_drafts_safely(tmp_path, monkeypatch):
-    import io
-    import zipfile
     from digest import ai_notes as A
+    from digest import drafts_store as S
     monkeypatch.setattr(A, "DRAFTS", tmp_path / "notes")
     new, old = "2026-12-02-ai-daily-new-thing", "2026-12-02-ai-topic-old-thing"
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as z:
-        z.writestr(f"{new}.md", "---\ntitle: N\n---\nbody")
-        z.writestr(f"{old}.md", "cloud copy")
-        z.writestr("../../evil.md", "x")              # not a draft name: ignored, and never a path
-        z.writestr("notes.txt", "x")
-    calls = []
 
-    def gh(path):
-        calls.append(path)
-        if path.endswith("/zip"):
-            return buf.getvalue()
-        return json.dumps({"artifacts": [{"id": 7, "name": "note-drafts-2026-12-02", "expired": False},
-                                         {"id": 8, "name": "playwright-report", "expired": False},
-                                         {"id": 9, "name": "note-drafts-2026-11-20", "expired": True}]}).encode()
-    monkeypatch.setattr(A, "_gh", gh)
+    class R:
+        status_code = 200
+
+        def json(self):
+            return [{"name": f"{new}.md"}, {"name": f"{old}.md"}, {"name": "../../evil.md"}, {"name": "notes.txt"}]
+    monkeypatch.setattr(S, "_call", lambda *a, **k: R())
+    assert S.names() == [new, old]                       # only draft-shaped names; nothing chooses a path
+    monkeypatch.setattr(S, "get", lambda slug: "---\ntitle: N\n---\nbody")
     (tmp_path / "notes").mkdir()
     (tmp_path / "notes" / f"{old}.published").write_text("already out")
     assert A.fetch_cloud_drafts() == 1
     assert (tmp_path / "notes" / f"{new}.md").read_text().startswith("---")
     assert not (tmp_path / "notes" / f"{old}.md").exists() and not (tmp_path / "evil.md").exists()
-    assert [c for c in calls if c.endswith("/zip")] == ["repos/{owner}/{repo}/actions/artifacts/7/zip"]
     assert A.slug_for(A.key(new)) == new                 # a Publish button tap now finds it
     assert A.fetch_cloud_drafts() == 0                   # second time: nothing new
 
 
 def test_desk_fetch_failure_is_quiet(tmp_path, monkeypatch):
-    import subprocess
     from digest import ai_notes as A
+    from digest import drafts_store as S
     monkeypatch.setattr(A, "DRAFTS", tmp_path / "notes")
-
-    def gh(path):
-        raise subprocess.CalledProcessError(1, "gh")
-    monkeypatch.setattr(A, "_gh", gh)
+    monkeypatch.delenv("DRAFTS_TOKEN", raising=False)
+    monkeypatch.setattr(S, "_token", lambda: "")        # no token: nothing fetched, nothing raised
     assert A.fetch_cloud_drafts() == 0
 
 
-# ---- 6.1: weekly model use ------------------------------------------------------------------
 def test_usage_log_keeps_cached_and_reasoning_tokens_and_weekly_report_reads_it(tmp_path, monkeypatch):
     from datetime import datetime, timedelta, timezone
     from digest import llm
@@ -2438,6 +2426,24 @@ def test_cloud_covered_reads_githubs_brief_not_the_macs_own(tmp_path, monkeypatc
     assert R.brief_runner(day) == "mac"                     # offline: fall back to the local copy
 
 
-def test_cloud_drafts_are_kept_one_day():
+def test_cloud_drafts_go_to_the_private_store_not_artifacts():
     wf = (HERE.parent / ".github" / "workflows" / "brief.yml").read_text()
-    assert "retention-days: 1" in wf and "retention-days: 7" not in wf
+    assert "upload-artifact" not in wf and "DRAFTS_TOKEN:       ${{ secrets.DRAFTS_TOKEN }}" in wf
+
+
+def test_topic_waiting_in_the_store_is_not_drafted_again(tmp_path, monkeypatch):
+    # 4 Dec: the cloud drafted "AI Agent Tool Invocation" while the same topic waited on the Mac
+    from digest import ai_notes as A
+    from digest import ai_topics as T
+    monkeypatch.setattr(A, "DRAFTS", tmp_path)
+    slug = "2026-12-01-ai-topic-exfiltration-via-ai-agent-tool-invocation"
+    monkeypatch.setattr(A.drafts_store, "names", lambda kind="": [slug] if kind in ("", "topic") else [])
+    monkeypatch.setattr(A.drafts_store, "get", lambda s: "---\ntopic_id: atlas-aml-t0053\n---\nbody")
+    assert "atlas-aml-t0053" in T.pending_ids()
+
+
+def test_drafts_store_never_runs_without_a_token(monkeypatch):
+    from digest import drafts_store as S
+    monkeypatch.setattr(S, "_token", lambda: "")
+    monkeypatch.setattr(S.requests, "request", lambda *a, **k: (_ for _ in ()).throw(AssertionError("called")))
+    assert S.push("2026-12-04-ai-daily-x", "t") is False and S.names() == [] and S.get("2026-12-04-ai-daily-x") is None

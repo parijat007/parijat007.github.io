@@ -70,9 +70,16 @@ def done_ids() -> list[str]:
 
 
 def pending_ids() -> set[str]:
+    """Topic ids waiting for approval on this machine or in the shared private store (one memory for both)."""
+    texts = [f.read_text() for f in A.DRAFTS.glob("*-ai-topic-*.md")]
+    local = {f.stem for f in A.DRAFTS.glob("*-ai-topic-*")}
+    texts += [t for n in A.drafts_store.names("topic") if n not in local and (t := A.drafts_store.get(n))]
     out = set()
-    for f in A.DRAFTS.glob("*-ai-topic-*.md"):
-        meta = yaml.safe_load(f.read_text().split("---", 2)[1]) or {}
+    for text in texts:
+        try:
+            meta = yaml.safe_load(text.split("---", 2)[1]) or {}
+        except (IndexError, yaml.YAMLError):
+            continue
         out.add(meta.get("topic_id"))
     return out
 
@@ -137,6 +144,7 @@ def run(topic_id: str | None = None, dry: bool = False) -> Path | None:
         return None
     f = A.DRAFTS / f"{slug}.md"
     f.write_text(md)
+    A.drafts_store.push(slug, md)
     log.info("topic draft %s (%s, %s); %d sentence(s) removed", f, t["id"], provider, len(removed))
     A.notify(slug, md, removed)
     return f

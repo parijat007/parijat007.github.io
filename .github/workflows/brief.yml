@@ -82,8 +82,8 @@ jobs:
           tools/publish.sh "brief (cloud): $(date -u +%F)"      # also appends to the tamper-evident ledger
           if [ "$(git rev-parse HEAD)" = "$before" ]; then echo "published=false"; else echo "published=true"; fi >> "$GITHUB_OUTPUT"
       # The cloud published today's brief, so the Mac missed the morning: draft the AI note and topic here too
-      # (plan 4.3a). They go to Telegram with the usual Publish/Drop buttons and nothing is committed; the files
-      # are kept as an artifact for 1 day, where the Mac's desk picks one up when it is approved (4.3b).
+      # (plan 4.3a). They go to Telegram with the usual Publish/Drop buttons; the files go to the private drafts
+      # store (v4.6-3), where the Mac's desk picks one up when it is approved. Nothing public, nothing committed here.
       - name: Draft the AI note and topic (Mac missed the morning)
         if: steps.c.outputs.published == 'true'
         continue-on-error: true      # a failed draft is reported to Telegram by the drafting code; the brief is out
@@ -98,18 +98,10 @@ jobs:
           ZAI_API_KEY:        ${{ secrets.ZAI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRAFTS_TOKEN:       ${{ secrets.DRAFTS_TOKEN }}     # private drafts store (v4.6-3); nothing public
         run: |
           python -m digest.ai_notes auto || echo "note draft failed (reported to Telegram)"
           python -m digest.ai_topics || echo "topic draft failed (reported to Telegram)"
-          echo "day=$(date -u +%F)" >> "$GITHUB_ENV"
-      - name: Keep the drafts for the Mac's desk
-        if: steps.c.outputs.published == 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: note-drafts-${{ env.day }}
-          path: ${{ runner.temp }}/notes/*.md
-          if-no-files-found: ignore
-          retention-days: 1           # unapproved drafts: any signed-in GitHub user can download artifacts of a public repo
       - name: Dead-man's switch
         if: success() && env.HC_URL != ''
         env: { HC_URL: "${{ secrets.HEALTHCHECK_URL_BRIEF }}" }
