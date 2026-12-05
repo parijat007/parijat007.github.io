@@ -1481,8 +1481,8 @@ def test_note_button_handle_resolves_only_waiting_drafts(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "DRAFTS", tmp_path)
     slug = "2026-11-27-ai-topic-prompt-injection-direct-and-indirect-instructions-hidden-in-content"
     (tmp_path / f"{slug}.md").write_text("x")
-    assert len(f"no:{A.key(slug)}".encode()) <= 64
-    assert A.slug_for(A.key(slug)) == slug
+    assert len(f"no:{A.handle_for(slug)}".encode()) <= 64
+    assert A.slug_for(A.handle_for(slug)) == slug
     assert A.slug_for("ffffffffffff") is None and A.slug_for("../x") is None
 
 
@@ -2223,7 +2223,7 @@ def test_desk_fetches_cloud_drafts_safely(tmp_path, monkeypatch):
     assert A.fetch_cloud_drafts() == 1
     assert (tmp_path / "notes" / f"{new}.md").read_text().startswith("---")
     assert not (tmp_path / "notes" / f"{old}.md").exists() and not (tmp_path / "evil.md").exists()
-    assert A.slug_for(A.key(new)) == new                 # a Publish button tap now finds it
+    assert A.slug_for(A.handle_for(new)) == new                 # a Publish button tap now finds it
     assert A.fetch_cloud_drafts() == 0                   # second time: nothing new
 
 
@@ -2934,13 +2934,13 @@ def test_publish_button_carries_the_text_fingerprint_and_fits_telegram(tmp_path,
     A, slug, _, _ = _ap_draft(tmp_path, monkeypatch)
     md = (tmp_path / f"{slug}.md").read_text()
     pub, drop = A.buttons(slug, md)[0]
-    assert pub[1] == f"no:{A.key(slug)}:{A.text_digest(md)}" and drop[1] == f"nd:{A.key(slug)}"
+    assert pub[1] == f"no:{A.handle_for(slug)}:{A.text_digest(md)}" and drop[1] == f"nd:{A.handle_for(slug)}"
     long_slug = "2026-12-05-ez-" + "x" * 60
     assert all(len(d.encode()) <= 64 for _, d in A.buttons(long_slug, md)[0])
     own = {"id": 42, "type": "private"}
     tap = lambda data: {"callback_query": {"id": "1", "from": {"id": 42}, "message": {"chat": own}, "data": data}}
-    assert L.owner_commands([tap(pub[1]), tap(f"no:{A.key(slug)}")], "42") == [
-        ("note-ok", f"#{A.key(slug)}:{A.text_digest(md)}"), ("note-ok", f"#{A.key(slug)}:")]   # old button: no fp
+    assert L.owner_commands([tap(pub[1]), tap(f"no:{A.handle_for(slug)}")], "42") == [
+        ("note-ok", f"#{A.handle_for(slug)}:{A.text_digest(md)}"), ("note-ok", f"#{A.handle_for(slug)}:")]   # old button: no fp
 
 
 def test_approval_publishes_only_the_text_that_was_shown(tmp_path, monkeypatch):

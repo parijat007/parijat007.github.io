@@ -253,7 +253,7 @@ def _action_line(a) -> str | None:
     return f"- **{verb}:** {text}" if verb else f"- {text}"
 
 
-def key(slug: str) -> str:
+def handle_for(slug: str) -> str:
     """A short handle for a draft: Telegram button data is capped at 64 bytes, and slugs can be longer."""
     return hashlib.sha256(slug.encode()).hexdigest()[:12]
 
@@ -262,7 +262,7 @@ def slug_for(k: str) -> str | None:
     """The draft a button's handle points to, or None if no such draft is waiting."""
     if not re.fullmatch(r"[0-9a-f]{12}", k or ""):
         return None
-    return next((f.stem for f in DRAFTS.glob("*.md") if key(f.stem) == k), None)
+    return next((f.stem for f in DRAFTS.glob("*.md") if handle_for(f.stem) == k), None)
 
 
 # ---- approvals bound to the exact text (plan v4.7 P1) ---------------------------------------------------------
@@ -281,7 +281,7 @@ def text_digest(text: str) -> str:
 
 
 def buttons(slug: str, md: str) -> list[list[tuple[str, str]]]:
-    k = key(slug)
+    k = handle_for(slug)
     return [[("Publish", f"no:{k}:{text_digest(md)}"), ("Drop", f"nd:{k}")]]
 
 
@@ -290,7 +290,7 @@ def done_for(k: str) -> tuple[str, str] | None:
     if not re.fullmatch(r"[0-9a-f]{12}", k or ""):
         return None
     for suffix in ("published", "dropped"):
-        if (f := next((f for f in DRAFTS.glob(f"*.{suffix}") if key(f.stem) == k), None)):
+        if (f := next((f for f in DRAFTS.glob(f"*.{suffix}") if handle_for(f.stem) == k), None)):
             return f.stem, suffix
     return None
 
