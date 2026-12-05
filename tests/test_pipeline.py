@@ -3574,3 +3574,27 @@ def test_press_author_needs_headroom_to_finish_what_it_starts(monkeypatch):
     seen.clear()
     assert E.author("Challenge the Status Quo", EZ_ITEMS, cfg, writer="groq", feedback="- x")[1] == "groq"
     assert E._short_of_headroom("groq", cfg["llm"]) == "1,000 tokens left today, a full piece needs about 20,000"
+
+
+def test_editorial_review_moves_to_the_next_reviewer_when_one_is_capped(monkeypatch):
+    """5 Dec: local wrote, the first reviewer (Groq) was over its daily cap and the run crashed."""
+    from digest import editorial as E, llm, verify
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
+    monkeypatch.setattr(verify, "_has_key", lambda pc: True)
+    cfg = {"verify": {"chain": ["local", "groq", "cloudflare"]},
+           "llm": {"providers": {"local": {"label": "L"}, "groq": {"label": "G"}, "cloudflare": {"label": "CF"}}}}
+    seen = []
+
+    def complete(name, c, system, user):
+        seen.append(name)
+        if name == "groq":
+            raise RuntimeError("groq: internal daily cap reached (60,684 of 60,000 tokens)")
+        return _ez_review(0.9)
+    monkeypatch.setattr(llm, "complete", complete)
+    rev = E.review(json.loads(_ez_author()), EZ_ITEMS, cfg, "local")
+    assert seen == ["groq", "cloudflare"] and rev["reviewer"] == "CF"
+    monkeypatch.setattr(llm, "complete", lambda *a: (_ for _ in ()).throw(RuntimeError("down")))
+    with pytest.raises(SystemExit, match="no second model for the review.*down"):
+        E.review(json.loads(_ez_author()), EZ_ITEMS, cfg, "local")
+    assert verify.pick_verifier(cfg, ["local", "groq"]) == "cloudflare" and verify.pick_verifier(cfg, "local") == "groq"

@@ -514,15 +514,23 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
 
 
 def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
-    """The reviewer call, on a model other than the author's."""
+    """The reviewer call, on a model other than the author's: the first in the verify chain that answers (5 Dec: the
+    first pick had reached its daily cap and the run crashed instead of trying the next)."""
     from .verify import pick_verifier  # noqa: PLC0415
-    name = pick_verifier(cfg, writer)
-    if not name:
-        raise SystemExit("no second model for the review: an editorial needs one")
     draft = {k: v for k, v in pkg.items() if k != "linkedin"}
     user = (user_items(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")
             + "\n</draft>\n\n<recent>\n" + json.dumps(recent(), ensure_ascii=False) + "\n</recent>\n\nReview it.")
-    ans = parse_json(llm.complete(name, llm.any_json(cfg["llm"]), REVIEWER, user))
+    tried, ans, last = [writer], None, None
+    while ans is None and (name := pick_verifier(cfg, tried)):
+        tried.append(name)
+        try:
+            ans = parse_json(llm.complete(name, llm.any_json(cfg["llm"]), REVIEWER, user))
+        except Exception as e:  # noqa: BLE001  quota, timeout, malformed answer: try the next reviewer
+            log.warning("reviewer %s failed: %s", name, str(e)[:160])
+            last = e
+    if ans is None:
+        raise SystemExit("no second model for the review: an editorial needs one"
+                         + (f" (last: {str(last)[:160]})" if last else ""))
     risk = ans.get("org_safety") or {}
     rubric = {k: (ans.get("rubric") or {}).get(k, 0) for k in RUBRIC}
     return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name),
