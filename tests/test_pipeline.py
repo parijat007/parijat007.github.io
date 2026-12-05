@@ -2899,3 +2899,14 @@ def test_editorial_inputs_best_sources_first_and_query_filter(monkeypatch):
     assert [i["url"] for i in E.pick_items(7, None)] == ["https://cisa.test/kev", "https://press.test/survey"]
     assert [i["url"] for i in E.pick_items(7, r"\bMFA\b")] == ["https://press.test/survey"]
     assert E.pick_items(7, "nothing-matches") == []
+
+
+def test_every_banned_word_list_has_the_owner_nine():
+    """The owner's nine banned words are caught by the brief, AI note and LinkedIn checks (5 Dec: two lists
+    missed "in conclusion", one missed "substrate")."""
+    from digest import ai_notes, linkedin, render
+    words = ["testament", "sub" + "strate", "land" + "scape", "delve", "elevate", "paradigm", "further" + "more",
+             "more" + "over", "In " + "conclusion"]
+    for name, rx in (("render", render.BANNED), ("ai_notes", ai_notes.BANNED), ("linkedin", linkedin.BANNED)):
+        missed = [w for w in words if not rx.search(f"x {w}, y")]
+        assert not missed, (name, missed)

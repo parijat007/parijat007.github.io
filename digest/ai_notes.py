@@ -45,7 +45,7 @@ log = logging.getLogger("digest.ai_notes")
 AI = re.compile(r"\b(AI|LLMs?|large language models?|agents?|agentic|MCP|model context protocol|prompt injection|"
                 r"jailbreak|copilot|langflow|langchain|llama|openai|anthropic|claude|gemini|chatgpt|gpt-\d|"
                 r"hugging ?face|machine learning|model (?:poisoning|theft|weights)|RAG|vector (?:db|database))\b", re.I)
-BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|furthermore|moreover|game-?changer)\b", re.I)
+BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|substrate|furthermore|moreover|in conclusion|game-?changer)\b", re.I)
 
 SYSTEM = """You are a senior detection and response architect writing an AI Security {kind} note for practitioners.
 Write ONLY from the items in <items>. Never add a fact, number, CVE, version, product, date or name that is not
@@ -56,7 +56,7 @@ press, research, honeypots or social posts is "reported". Keep every caveat an i
 A fix step is copied whole (upgrade AND the rotation/restriction the item requires).
 
 Voice: confident, specific, plain. No hype, no emojis, no rhetorical questions. Never use: landscape, delve,
-elevate, paradigm, testament, furthermore, moreover, game-changer. Spell out a less common acronym the first time (MCP, RAG); "AI" and "LLM" need no expansion.
+elevate, paradigm, testament, substrate, furthermore, moreover, in conclusion, game-changer. Spell out a less common acronym the first time (MCP, RAG); "AI" and "LLM" need no expansion.
 
 Return JSON only:
 {{"title": "AI Security {label}: <specific finding, under 80 characters>",
