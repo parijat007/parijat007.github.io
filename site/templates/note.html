@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% from "macros.html" import share, comments %}
-{% block title %}{{ n.title }} — {{ p.brand }}{% endblock %}
+{% block title %}{{ n.title }} — Expert Zone — {{ p.brand }}{% endblock %}
 {% block desc %}{{ n.summary }}{% endblock %}
 {% block csp_style %}{% if cfg_comments and cfg_comments.category_id %} https://giscus.app{% endif %}{% endblock %}
 {% block csp_script %}{% if cfg_comments and cfg_comments.category_id %} https://giscus.app{% endif %}{% endblock %}
@@ -7,13 +7,13 @@
 {% block main %}
 <article class="note">
   <header class="page-head">
-    <p class="hero-date">Analyst note, {{ n.date | longdate }}{% if n.updated %} · updated {{ n.updated | longdate }}{% endif %} · TLP:{{ n.tlp }}</p>
+    <p class="hero-date"><a href="{{ root }}expert-zone/">Expert Zone</a> · <a class="series-label" href="{{ root }}expert-zone/series/{{ n.series_slug }}/">{{ n.series }}</a>, {{ n.date | longdate }}{% if n.updated %} · updated {{ n.updated | longdate }}{% endif %} · TLP:{{ n.tlp }}</p>
     {% if n.drafted_by %}<p class="muted">Drafted by a language model from the cited sources only, checked by Watchfloor's fact rules, and reviewed and approved by {{ p.name }} before publishing.</p>{% endif %}
     <h1>{{ n.title }}</h1>
     <p class="lede">{{ n.summary }}</p>
     {% if n.tags %}<ul class="tags">{% for t in n.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}
   </header>
-  {{ share(p, 'notes/' ~ n.slug ~ '/', n.title) }}
+  {{ share(p, 'expert-zone/' ~ n.slug ~ '/', n.title) }}
   {% if n.status %}
   <section class="claims" aria-labelledby="claims-h">
     <h2 id="claims-h">What is confirmed</h2>

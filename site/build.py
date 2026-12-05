@@ -217,6 +217,34 @@ def topic_rss(t: dict, slug: str, p: dict, base: str) -> str:
 
 
 MD = MarkdownIt("commonmark", {"html": False, "linkify": False}).enable("table")   # raw HTML in notes is escaped
+NOTES_DIR, OLD_NOTES_DIR = "expert-zone", "notes"   # same values as digest.render (a test checks they match)
+SERIES_BY_SLUG = (("-ai-daily-", "AI Daily"), ("-ai-spotlight-", "AI Spotlight"), ("-ai-topic-", "AI Topic"))
+DEFAULT_SERIES = "Analyst note"
+
+
+def note_series(slug: str, front: dict | None = None) -> str:
+    """A note's series: front matter `series:` if set, else from the slug (-ai-daily-, -ai-spotlight-, -ai-topic-)."""
+    named = str((front or {}).get("series") or "").strip()
+    if named:
+        return named
+    return next((label for key, label in SERIES_BY_SLUG if key in slug), DEFAULT_SERIES)
+
+
+def redirect_html(to: str, canonical: str, title: str) -> str:
+    """A moved-page stub: meta refresh, canonical link and a plain link. No script or inline style, and the
+    same Content-Security-Policy as every other page."""
+    from markupsafe import escape as h  # noqa: PLC0415
+    to, canonical, title = h(to), h(canonical), h(title)
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; style-src \'self\'; '
+            "font-src 'self'; script-src 'self'; frame-src 'none'; img-src 'self' data:; base-uri 'self'; "
+            'form-action \'none\'">\n'
+            '<meta name="robots" content="noindex">\n'
+            f'<meta http-equiv="refresh" content="0; url={to}">\n'
+            f'<link rel="canonical" href="{canonical}">\n'
+            f"<title>Moved: {title}</title>\n</head>\n<body>\n"
+            f'<p>This page has moved to the Expert Zone: <a href="{to}">{title}</a>.</p>\n'
+            "</body>\n</html>\n")
 
 
 def load_notes() -> list[dict]:
@@ -236,7 +264,9 @@ def load_notes() -> list[dict]:
                           f'aria-label="Table {next(n_tab)}"><table>', MD.render(body))
         rendered = rendered.replace("</table>", "</table></div>").replace("<pre>", '<pre tabindex="0">')
         # ^ keyboard users can scroll wide tables and code; each region gets a unique label
-        meta.update(slug=f.stem, html=Markup(rendered), tags=meta.get("tags", []), tlp=meta.get("tlp", "CLEAR"))
+        series = note_series(f.stem, meta)
+        meta.update(slug=f.stem, html=Markup(rendered), tags=meta.get("tags", []), tlp=meta.get("tlp", "CLEAR"),
+                    series=series, series_slug=slugify(series))
         notes.append(meta)
     return sorted(notes, key=lambda n: n["date"], reverse=True)
 
@@ -419,11 +449,24 @@ def build(out: Path) -> None:
     page("method.html", "method/", "method/", sources=cfg["sources"]["apis"] + cfg["sources"]["feeds"],
          health={k: v.get("status", "–") if isinstance(v, dict) else v for k, v in health.get("status", {}).items()})
     notes = load_notes()
-    page("notes.html", "notes/", "notes/", notes=notes)
+    zone = f"{NOTES_DIR}/"
+    series = {}                                   # series slug -> {"name", "notes"}, notes newest first
     for n in notes:
-        card(out / "og" / f"note-{n['slug']}.png", "Analyst note", n["title"], n.get("summary", ""), accent=TOOLING)
-        page("note.html", f"notes/{n['slug']}/", "notes/", lastmod=str(n["date"]), og_type="article", n=n,
+        series.setdefault(n["series_slug"], {"name": n["series"], "notes": []})["notes"].append(n)
+    series = dict(sorted(series.items(), key=lambda kv: kv[1]["name"].lower()))
+    page("notes.html", zone, zone, notes=notes, series=series)
+    for s_slug, s in series.items():
+        page("notes.html", f"{zone}series/{s_slug}/", zone, notes=s["notes"], series=series, current=s)
+    for n in notes:
+        card(out / "og" / f"note-{n['slug']}.png", "Expert Zone", n["title"], n.get("summary", ""), accent=TOOLING)
+        page("note.html", f"{zone}{n['slug']}/", zone, lastmod=str(n["date"]), og_type="article", n=n,
              og_image=f"og/note-{n['slug']}.png")
+    # Old /notes/ addresses keep working: a stub at each one sends readers on (left out of the sitemap).
+    for old, new, title in [("", "", "Expert Zone"), *((f"{n['slug']}/", f"{n['slug']}/", n["title"]) for n in notes)]:
+        dest = out / OLD_NOTES_DIR / old / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        up = "../" * (1 + old.count("/"))
+        dest.write_text(redirect_html(f"{up}{zone}{new}", f"{base}/{zone}{new}" if base else f"/{zone}{new}", title))
     from digest.ledger import read as read_ledger  # noqa: PLC0415
     ledger = read_ledger(ROOT)
     page("corrections.html", "corrections/", "corrections/", ledger=ledger_view(ledger))

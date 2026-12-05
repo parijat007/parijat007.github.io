@@ -32,6 +32,14 @@ CAN_CONFIRM = {"authority", "vendor"}
 NULLISH = {"", "null", "none", "n/a", "na", "-", "unknown"}
 TRACKING = re.compile(r"^(utm_|vs_|mc_|fbclid$|gclid$)", re.I)
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.I)
+NOTES_DIR = "expert-zone"      # where notes are published (v4.6-4)
+OLD_NOTES_DIR = "notes"        # before v4.6-4; the site keeps redirect pages there
+
+
+def note_url(base: str, slug: str, old: bool = False) -> str:
+    """The public link to a note: {base}/expert-zone/<slug>/, or the old {base}/notes/<slug>/ with old=True.
+    The one place the pipeline builds note links (ai_notes, channel, linkedin)."""
+    return f"{(base or '').rstrip('/')}/{OLD_NOTES_DIR if old else NOTES_DIR}/{slug}/"
 
 
 def _nullish(v):

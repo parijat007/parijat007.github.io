@@ -16,6 +16,6 @@ What to do this week:
 Treat MCP servers like any third-party code with production access: inventoried, pinned, least-privileged and logged.
 
 Full write-up with the OWASP, MITRE ATLAS and ATT&CK mapping:
-https://theparijat.com/notes/2026-11-25-ai-spotlight-mcp-tool-supply-chain/
+https://theparijat.com/expert-zone/2026-11-25-ai-spotlight-mcp-tool-supply-chain/
 
 #AISecurity #MCP #PromptInjection #SupplyChainSecurity #CloudSecurity

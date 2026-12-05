@@ -41,6 +41,7 @@ import yaml
 
 from . import llm, post_judge, post_visual
 from .config import load_config
+from .render import note_url
 
 log = logging.getLogger("digest.linkedin")
 ROOT = Path(__file__).resolve().parent.parent
@@ -159,6 +160,12 @@ def _site(cfg: dict) -> str:
     return (cfg.get("site", {}).get("url") or "").rstrip("/")
 
 
+def note_drafted(base: str, stem: str, drafted: set) -> bool:
+    """True if a draft already links to this note, at its /expert-zone/ address or, for drafts made before
+    v4.6-4, its old /notes/ address, so a recent note is not drafted twice after the move."""
+    return note_url(base, stem) in drafted or note_url(base, stem, old=True) in drafted
+
+
 def source_from_note(cfg: dict, stem: str | None = None) -> dict:
     notes = sorted((ROOT / "data" / "notes").glob("*.md"), reverse=True)
     if stem:
@@ -172,7 +179,7 @@ def source_from_note(cfg: dict, stem: str | None = None) -> dict:
     return {"kind": "note", "title": meta["title"], "summary": meta.get("summary", ""),
             "text": f"{meta.get('summary', '')}\n\n{body[:9000]}", "raw": raw,
             "visual": post_visual.spec_from_note(meta),
-            "link": f"{_site(cfg)}/notes/{f.stem}/", "urls": URL_RE.findall(raw)}
+            "link": note_url(_site(cfg), f.stem), "urls": URL_RE.findall(raw)}
 
 
 def trends_step(cfg: dict) -> None:
@@ -730,7 +737,7 @@ def autopilot(cfg: dict) -> None:
                 break
         except ValueError:
             continue
-        if f"{_site(cfg)}/notes/{f.stem}/" not in drafted and not (STORE / f".skip-{f.stem}").exists():
+        if not note_drafted(_site(cfg), f.stem, drafted) and not (STORE / f".skip-{f.stem}").exists():
             todo.append(f.stem)
     # Draft on the Mac's own model when there is work: it is started for the job and stopped after, so cloud
     # free quotas are left for the cloud jobs (the judge still uses a different, cloud model).
@@ -852,7 +859,7 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             try:
                 if cmd == "note-ok":
                     ai_notes.publish(did)
-                    url = f"{_site(cfg)}/notes/{did}/"           # built from config and the id, not from the push
+                    url = note_url(_site(cfg), did)              # built from config and the id, not from the push
                     say(f"Pushed: {url}\nI will confirm here when the page is live (usually 2-4 minutes).")
                     watch_live(url)
                 else:

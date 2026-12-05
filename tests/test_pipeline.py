@@ -245,10 +245,10 @@ def test_notes_render_and_escape_raw_html(tmp_path, monkeypatch):
     monkeypatch.setattr(sb, "DATA", tmp_path / "data")
     out = tmp_path / "_site"
     sb.build(out)
-    html = (out / "notes" / "2026-11-21-test" / "index.html").read_text()
+    html = (out / "expert-zone" / "2026-11-21-test" / "index.html").read_text()
     assert "<script>alert(1)" not in html and "&lt;script&gt;" in html
     assert "<table>" in html and 'href="javascript:' not in html
-    assert "Test note" in (out / "notes" / "index.html").read_text()
+    assert "Test note" in (out / "expert-zone" / "index.html").read_text()
 
 
 def test_official_record_becomes_primary_and_nulls_and_tracking_are_cleaned():
@@ -982,7 +982,7 @@ def test_channel_posts_recent_notes_once(tmp_path, monkeypatch):
     monkeypatch.setenv("TELEGRAM_CHANNEL_ID", "@t"); monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "x")
     assert channel.post_notes("2026-11-26", "https://site.test", tmp_path) == ["2026-11-25-spot"]
     assert channel.post_notes("2026-11-27", "https://site.test", tmp_path) == []          # once only
-    assert sent == ["AI Security Spotlight: tools\n\nShort summary.\n\nRead it: https://site.test/notes/2026-11-25-spot/"]
+    assert sent == ["AI Security Spotlight: tools\n\nShort summary.\n\nRead it: https://site.test/expert-zone/2026-11-25-spot/"]
 
 
 def test_judge_fact_check_catches_numbers_not_in_source():
@@ -1171,7 +1171,7 @@ def test_linkedin_draft_goes_back_to_the_writer_until_the_judge_passes(tmp_path,
     from digest import linkedin as L
     monkeypatch.setattr(L, "STORE", tmp_path)
     good = (Path(__file__).parent.parent / "digest" / "linkedin_example.txt").read_text().strip()
-    link = "https://theparijat.com/notes/2026-11-25-ai-spotlight-mcp-tool-supply-chain/"
+    link = "https://theparijat.com/expert-zone/2026-11-25-ai-spotlight-mcp-tool-supply-chain/"
     src = {"kind": "note", "title": "t", "link": link, "text": "**Hunt** CloudTrail", "raw": "the note", "urls": [link]}
     drafts = iter([good.replace("Flagged does not mean malicious. ", ""), good])
     prompts = []
@@ -2611,3 +2611,125 @@ def test_validate_never_lists_the_main_source_as_supporting():
          "corroborating_sources": [kev["url"], other["url"], other["url"]]}
     digest, _ = validate({"executive_pulse": "p", "items": [e]}, ITEMS)
     assert digest["items"][0]["corroborating_sources"] == [other["url"]]
+
+
+# ---- 4.6-4: Expert Zone (notes move from /notes/ to /expert-zone/, series, redirects) ----------------------
+def _site_build(name):
+    import importlib.util  # noqa: PLC0415
+    spec = importlib.util.spec_from_file_location(name, HERE.parent / "site" / "build.py")
+    sb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sb)
+    return sb
+
+
+def _note(folder, slug, title, extra=""):
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{slug}.md").write_text(f"---\ntitle: {title}\ndate: {slug[:10]}\nsummary: s\n{extra}---\nBody.\n")
+
+
+def test_note_series_from_front_matter_else_slug(tmp_path, monkeypatch):
+    sb = _site_build("site_build_series")
+    assert sb.note_series("2026-12-03-ai-daily-aws-x") == "AI Daily"
+    assert sb.note_series("2026-11-25-ai-spotlight-mcp") == "AI Spotlight"
+    assert sb.note_series("2026-11-27-ai-topic-prompt-injection") == "AI Topic"
+    assert sb.note_series("2026-11-21-chase-vendor-breach") == "Analyst note"
+    assert sb.note_series("2026-11-21-daily-ai-roundup") == "Analyst note"         # needs the -ai-daily- marker
+    assert sb.note_series("2026-12-03-ai-daily-x", {"series": "Incident review"}) == "Incident review"
+    assert sb.note_series("2026-12-03-ai-daily-x", {"series": "  "}) == "AI Daily"  # blank front matter: from slug
+    _note(tmp_path / "data" / "notes", "2026-12-03-ai-daily-x", "a")
+    _note(tmp_path / "data" / "notes", "2026-12-01-plain", "b", "series: Incident review\n")
+    monkeypatch.setattr(sb, "DATA", tmp_path / "data")
+    got = {n["slug"]: (n["series"], n["series_slug"]) for n in sb.load_notes()}
+    assert got == {"2026-12-03-ai-daily-x": ("AI Daily", "ai-daily"),
+                   "2026-12-01-plain": ("Incident review", "incident-review")}
+
+
+def test_redirect_html_is_a_plain_csp_safe_stub():
+    sb = _site_build("site_build_redirect")
+    html = sb.redirect_html("../../expert-zone/a/", "https://s/expert-zone/a/", 'Title <b>"x"</b>')
+    assert '<meta http-equiv="refresh" content="0; url=../../expert-zone/a/">' in html
+    assert '<link rel="canonical" href="https://s/expert-zone/a/">' in html
+    assert '<a href="../../expert-zone/a/">' in html                                 # a plain link as well
+    assert "Content-Security-Policy" in html and "script-src 'self'" in html and "'unsafe-inline'" not in html
+    assert "<script" not in html and "<style" not in html and "style=" not in html
+    assert "<b>" not in html and "&lt;b&gt;" in html                                  # titles are escaped
+
+
+def test_site_moves_notes_to_expert_zone_with_redirects_and_series(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    sb = _site_build("site_build_zone")
+    monkeypatch.setattr(sb, "NOW", datetime(2026, 12, 5, 12, 0, tzinfo=timezone.utc))   # pinned clock
+    notes = tmp_path / "data" / "notes"
+    _note(notes, "2026-12-03-ai-daily-one", "Daily one")
+    _note(notes, "2026-12-04-ai-daily-two", "Daily two")
+    _note(notes, "2026-11-21-chase-vendor", "Vendor breach")
+    monkeypatch.setattr(sb, "DATA", tmp_path / "data")
+    out = tmp_path / "_site"
+    sb.build(out)
+    for slug in ("2026-12-03-ai-daily-one", "2026-12-04-ai-daily-two", "2026-11-21-chase-vendor"):
+        new = (out / "expert-zone" / slug / "index.html").read_text()
+        assert "Expert Zone" in new and f'expert-zone/{slug}/"' in new           # canonical on the new address
+        old = (out / "notes" / slug / "index.html").read_text()
+        assert f'content="0; url=../../expert-zone/{slug}/"' in old
+        assert 'rel="canonical" href="' in old and f'/expert-zone/{slug}/"' in old
+        assert f'<a href="../../expert-zone/{slug}/">' in old and "<script" not in old
+    index_stub = (out / "notes" / "index.html").read_text()
+    assert 'content="0; url=../expert-zone/"' in index_stub and "<script" not in index_stub
+    zone = (out / "expert-zone" / "index.html").read_text()
+    assert "<h1>Expert Zone</h1>" in zone and "expert-zone/series/ai-daily/" in zone
+    assert "expert-zone/series/analyst-note/" in zone and "AI Daily" in zone
+    daily = (out / "expert-zone" / "series" / "ai-daily" / "index.html").read_text()
+    assert daily.index("Daily two") < daily.index("Daily one") and "Vendor breach" not in daily   # newest first
+    assert ">Expert Zone</a>" in (out / "index.html").read_text()                                 # main nav
+    sitemap = (out / "sitemap.xml").read_text() if (out / "sitemap.xml").exists() else ""
+    if sitemap:
+        assert "/notes/" not in sitemap and "/expert-zone/series/ai-daily/" in sitemap
+
+
+def test_pipeline_note_links_use_expert_zone():
+    from digest.channel import note_message
+    from digest.render import note_url
+    assert note_url("https://s/", "2026-12-03-ai-daily-x") == "https://s/expert-zone/2026-12-03-ai-daily-x/"
+    assert note_url("https://s", "a", old=True) == "https://s/notes/a/"
+    msg = note_message({"slug": "2026-12-03-ai-daily-x", "title": "t", "summary": "s"}, "https://s")
+    assert msg.endswith("Read it: https://s/expert-zone/2026-12-03-ai-daily-x/")
+
+
+def test_linkedin_source_link_is_the_expert_zone_address(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    _note(tmp_path / "data" / "notes", "2026-12-03-ai-daily-x", "t")
+    monkeypatch.setattr(L, "ROOT", tmp_path)
+    src = L.source_from_note({"site": {"url": "https://s/"}}, "2026-12-03-ai-daily-x")
+    assert src["link"] == "https://s/expert-zone/2026-12-03-ai-daily-x/"
+
+
+def test_autopilot_treats_old_or_new_note_link_as_drafted(tmp_path, monkeypatch, freeze):
+    from digest import linkedin as L
+    freeze(L, "2026-12-15T12:00")                 # not days 1-3, so the monthly trends step stays out
+    notes, store = tmp_path / "repo" / "data" / "notes", tmp_path / "store"
+    store.mkdir()
+    for slug in ("2026-12-13-ai-daily-old-link", "2026-12-14-ai-daily-new-link", "2026-12-15-ai-daily-fresh"):
+        _note(notes, slug, slug)
+    (store / "a.json").write_text(json.dumps({"id": "a", "source": {"link": "https://s/notes/2026-12-13-ai-daily-old-link/"}}))
+    (store / "b.json").write_text(json.dumps({"id": "b", "source": {"link": "https://s/expert-zone/2026-12-14-ai-daily-new-link/"}}))
+    monkeypatch.setattr(L, "ROOT", tmp_path / "repo")
+    monkeypatch.setattr(L, "STORE", store)
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    monkeypatch.setattr(L, "secret", lambda n: None)
+    monkeypatch.setattr(L, "setting", lambda n: None)
+    monkeypatch.setattr(L, "_tg", lambda method, **kw: {"result": []})
+    monkeypatch.setattr(L, "source_from_note", lambda cfg, stem: {"link": stem})
+    drafted = []
+    monkeypatch.setattr(L, "draft", lambda cfg, src: drafted.append(src["link"]) or {"id": "new"})
+    monkeypatch.setattr(L, "notify_draft", lambda d: None)
+    L.autopilot({"site": {"url": "https://s"}})
+    assert drafted == ["2026-12-15-ai-daily-fresh"]                              # old and new links both count
+    assert L.note_drafted("https://s", "x", {"https://s/notes/x/"})
+    assert L.note_drafted("https://s", "x", {"https://s/expert-zone/x/"})
+    assert not L.note_drafted("https://s", "x", {"https://s/notes/y/", None})
+
+
+def test_site_and_pipeline_agree_on_the_notes_address():
+    from digest import render
+    sb = _site_build("site_build_dirs")
+    assert (sb.NOTES_DIR, sb.OLD_NOTES_DIR) == (render.NOTES_DIR, render.OLD_NOTES_DIR) == ("expert-zone", "notes")

@@ -1,6 +1,6 @@
 # LinkedIn agent: setup (about 10 minutes, once)
 
-The agent drafts posts from your analyst notes or daily brief, checks them, and sends the draft
+The agent drafts posts from your Expert Zone notes or daily brief, checks them, and sends the draft
 to Telegram. **Nothing is posted until you run `publish` and type `y`.**
 
 ## 1. Create a LinkedIn app (free, self-serve)
@@ -86,7 +86,7 @@ After the 5:45 brief, the Mac drafts an AI Security note while the local model i
 note, or the weekly Spotlight on Wednesdays. It uses only what the brief collected, and only on days with
 real AI security news. The draft goes to Telegram (full text in `~/.watchfloor/notes/`). Reply:
 
-    /note ok ID      publish it to theparijat.com/notes/ (the LinkedIn draft follows within 10 minutes)
+    /note ok ID      publish it to theparijat.com/expert-zone/ (the LinkedIn draft follows within 10 minutes)
     /note drop ID    discard it
 
 Each weekday there is also an **AI Security Topics** explainer: the next topic in

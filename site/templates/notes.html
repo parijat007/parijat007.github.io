@@ -1,9 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Analyst notes — {{ p.brand }}{% endblock %}
-{% block desc %}Analyst notes by {{ p.name }}: incident breakdowns that separate what is confirmed from what is claimed, with ATT&CK mapping and hunting queries.{% endblock %}
+{% block title %}{% if current %}{{ current.name }} — Expert Zone{% else %}Expert Zone{% endif %} — {{ p.brand }}{% endblock %}
+{% block desc %}{% if current %}{{ current.name }}: every piece in this Expert Zone series by {{ p.name }}, newest first.{% else %}Expert Zone by {{ p.name }}: incident breakdowns that separate what is confirmed from what is claimed, with ATT&CK mapping and hunting queries.{% endif %}{% endblock %}
 {% block main %}
-<section class="page-head"><h1>Analyst notes</h1><p class="lede">Longer write-ups on incidents that matter to defenders: what is confirmed, what is only claimed, and how to hunt for it. Written by {{ p.name }}.</p></section>
+{% if current %}
+<section class="page-head"><p class="hero-date"><a href="{{ root }}expert-zone/">Expert Zone</a></p><h1>{{ current.name }}</h1><p class="lede">Every piece in this series, newest first.</p></section>
+{% else %}
+<section class="page-head"><h1>Expert Zone</h1><p class="lede">Longer write-ups on incidents that matter to defenders: what is confirmed, what is only claimed, and how to hunt for it. Written by {{ p.name }}.</p></section>
+{% endif %}
+{% if series %}<nav class="series-nav" aria-label="Series"><span class="muted">Series:</span>
+{% for s_slug, s in series.items() %}<a href="{{ root }}expert-zone/series/{{ s_slug }}/"{% if current and current.name == s.name %} aria-current="page"{% endif %}>{{ s.name }}</a> <span class="count">({{ s.notes | length }})</span>{% if not loop.last %} · {% endif %}{% endfor %}
+</nav>{% endif %}
 {% if notes %}<ul class="archive">
-{% for n in notes %}<li><time datetime="{{ n.date }}">{{ n.date | longdate }}</time><a href="{{ root }}notes/{{ n.slug }}/">{{ n.title }}</a><span class="count">{{ n.tags[:2] | join(", ") }}</span></li>{% endfor %}
-</ul>{% else %}<p class="empty">No notes yet.</p>{% endif %}
+{% for n in notes %}<li><time datetime="{{ n.date }}">{{ n.date | longdate }}</time><a href="{{ root }}expert-zone/{{ n.slug }}/">{{ n.title }}</a><span class="count"><a class="series-label" href="{{ root }}expert-zone/series/{{ n.series_slug }}/">{{ n.series }}</a>{% if n.tags %} · {{ n.tags[:2] | join(", ") }}{% endif %}</span></li>{% endfor %}
+</ul>{% else %}<p class="empty">Nothing published yet.</p>{% endif %}
 {% endblock %}
