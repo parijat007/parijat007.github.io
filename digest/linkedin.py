@@ -41,7 +41,7 @@ import yaml
 
 from . import llm, post_judge, post_visual
 from .config import load_config
-from .render import note_url
+from .render import is_press, note_url
 
 log = logging.getLogger("digest.linkedin")
 ROOT = Path(__file__).resolve().parent.parent
@@ -375,6 +375,45 @@ def draft(cfg: dict, src: dict) -> dict:
     d["judge"] = verdict or post_judge.judge(text, d.get("image_text", ""), d["source_raw"], cfg, provider)
     (STORE / f"{did}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False))
     return d
+
+
+def press_teaser(stem: str) -> str | None:
+    """The LinkedIn version written with a Press editorial (v4.8), kept privately next to the drafts."""
+    from . import ai_notes  # noqa: PLC0415
+    f = ai_notes.DRAFTS / f".{stem}.linkedin.txt"
+    return f.read_text().strip() if f.exists() and f.read_text().strip() else None
+
+
+def with_link(text: str, link: str) -> str:
+    """Put the article link just before the closing hashtag line (or at the end)."""
+    paras = text.strip().split("\n\n")
+    line = f"Read the full editorial: {link}"
+    if paras and re.fullmatch(r"(?:#\w+\s*)+", paras[-1].strip()):
+        return "\n\n".join([*paras[:-1], line, paras[-1]])
+    return "\n\n".join([*paras, line])
+
+
+def draft_from_text(cfg: dict, src: dict, text: str, provider: str) -> dict:
+    """A LinkedIn draft from text written elsewhere (a Press editorial's LinkedIn version): no model call here.
+    The same code checks and the same judge as any draft; you still approve the exact text with Post."""
+    src = {**src, "kind": "press"}               # the editorial's own structure, not the note action-list rules
+    text = with_link(text, src["link"])
+    did = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M") + "-" + hashlib.sha1(text.encode()).hexdigest()[:6]
+    d = {"id": did, "created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": "draft",
+         "source": {k: src[k] for k in ("kind", "title", "link")}, "provider": provider,
+         "problems": check(text, src, cfg), "text": text, "source_raw": src.get("raw", src["text"])}
+    STORE.mkdir(parents=True, exist_ok=True)
+    attach_image(d, src.get("visual"))
+    d["judge"] = post_judge.judge(text, d.get("image_text", ""), d["source_raw"], cfg, None)
+    (STORE / f"{did}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    return d
+
+
+def page_live(url: str) -> bool:
+    try:
+        return requests.get(url, timeout=10).status_code == 200
+    except requests.RequestException:
+        return False
 
 
 def attach_image(d: dict, spec: dict | None) -> None:
@@ -741,11 +780,23 @@ def autopilot(cfg: dict) -> None:
             todo.append(f.stem)
     # Draft on the Mac's own model when there is work: it is started for the job and stopped after, so cloud
     # free quotas are left for the cloud jobs (the judge still uses a different, cloud model).
-    local = llm.ensure_local(cfg["llm"]) if todo and "llm" in cfg else None
+    # A Press editorial brings its own LinkedIn version (v4.8): no model call, and only once its page is live,
+    # so the link you approve already works. Everything else is drafted by the model as before.
+    press = {stem: press_teaser(stem) for stem in todo[:2] if is_press(stem)}
+    needs_model = [stem for stem in todo[:2] if not press.get(stem)]
+    local = llm.ensure_local(cfg["llm"]) if needs_model and "llm" in cfg else None
     try:
         for stem in todo[:2]:
             try:
-                notify_draft(draft(cfg, source_from_note(cfg, stem)))
+                if press.get(stem):
+                    link = note_url(_site(cfg), stem)
+                    if not page_live(link):
+                        log.info("press LinkedIn version waits for its page to go live")
+                        continue
+                    notify_draft(draft_from_text(cfg, source_from_note(cfg, stem), press[stem],
+                                                 "editorial (LinkedIn version written with the article)"))
+                else:
+                    notify_draft(draft(cfg, source_from_note(cfg, stem)))
             except SystemExit as e:
                 log.info("could not draft %s (%s)", stem, e)
     finally:
@@ -788,7 +839,8 @@ def check_live(say, limit_s: float = 900) -> None:
         except requests.RequestException:
             ok = False
         if ok:
-            say(f"Live: {p['url']}\nThe LinkedIn draft follows within 10 minutes.")
+            say(f"Live: {p['url']}\nThe LinkedIn draft follows within 10 minutes"
+                + (", for your separate approval." if "/press/" in p["url"] else "."))
         elif time.time() - p["since"] > limit_s:
             say(f"Not live after {int(limit_s // 60)} minutes: {p['url']}\nCheck the site deploy on GitHub (Actions).")
         else:

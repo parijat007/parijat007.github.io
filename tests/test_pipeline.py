@@ -3102,3 +3102,69 @@ def test_editorial_run_saves_the_linkedin_version_privately(tmp_path, monkeypatc
     E.run("Challenge the Status Quo", dry=True, today=date(2026, 12, 8))
     out = capsys.readouterr()
     assert "----- LinkedIn version" in out.out and "Reviewer score:" in out.err and "Model calls: 2" in out.err
+
+
+# ---- v4.8 PR 3: the Press LinkedIn version, approved separately once the page is live ----------------------
+def test_press_linkedin_link_goes_before_the_hashtags():
+    from digest.linkedin import with_link
+    assert with_link("Thesis.\n\nBody.\n\n#a #b #c", "https://s/press/x/") == \
+        "Thesis.\n\nBody.\n\nRead the full editorial: https://s/press/x/\n\n#a #b #c"
+    assert with_link("Thesis.\n\nBody.", "https://s/press/x/").endswith("Read the full editorial: https://s/press/x/")
+
+
+def _press_desk(tmp_path, monkeypatch, live, teaser="Your patch dashboard is not a defense strategy.\n\n" + "Exposure matters. " * 12 + "\n\n#Cybersecurity #SecurityArchitecture #VulnerabilityManagement"):
+    from datetime import datetime, timezone
+    from digest import linkedin as L, ai_notes
+    stem = datetime.now(timezone.utc).date().isoformat() + "-press-patching-is-not-defense"
+    notes, store, drafts = tmp_path / "repo" / "data" / "notes", tmp_path / "store", tmp_path / "drafts"
+    notes.mkdir(parents=True); store.mkdir(); drafts.mkdir()
+    (notes / f"{stem}.md").write_text("---\ntitle: Patching is not defense\nsummary: S\n---\n\nExposure matters.\n")
+    if teaser:
+        (drafts / f".{stem}.linkedin.txt").write_text(teaser)
+    monkeypatch.setattr(L, "ROOT", tmp_path / "repo")
+    monkeypatch.setattr(L, "STORE", store)
+    monkeypatch.setattr(ai_notes, "DRAFTS", drafts)
+    monkeypatch.setattr(L, "page_live", lambda url: live)
+    monkeypatch.setattr(L, "trends_step", lambda cfg: None)
+    monkeypatch.setattr(L, "setting", lambda name: None)
+    monkeypatch.setattr(L.post_judge, "judge", lambda *a, **k: {"verdict": "pass", "facts": [], "judge": "x", "issues": []})
+    monkeypatch.setattr(L, "attach_image", lambda d, spec: None)
+    calls = {"model": 0, "local": 0, "sent": []}
+    monkeypatch.setattr(L, "draft", lambda cfg, src: calls.__setitem__("model", calls["model"] + 1) or {"id": "m"})
+    monkeypatch.setattr(L.llm, "ensure_local", lambda lc: calls.__setitem__("local", calls["local"] + 1))
+    monkeypatch.setattr(L.llm, "stop_local", lambda tok: None)
+    monkeypatch.setattr(L, "notify_draft", lambda d: calls["sent"].append(d))
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    return L, stem, calls
+
+
+def test_press_linkedin_version_waits_for_the_live_page_and_needs_no_model(tmp_path, monkeypatch):
+    cfg = {"site": {"url": "https://s"}, "llm": {"providers": {}}}
+    L, stem, calls = _press_desk(tmp_path, monkeypatch, live=False)
+    L.autopilot(cfg)
+    assert calls["sent"] == [] and calls["model"] == 0 and calls["local"] == 0       # page not live yet: wait
+    L, stem, calls = _press_desk(tmp_path / "b", monkeypatch, live=True)
+    L.autopilot(cfg)
+    d = calls["sent"][0]
+    assert calls["model"] == 0 and calls["local"] == 0                              # no model call for it
+    assert d["source"]["kind"] == "press" and d["text"].startswith("Your patch dashboard")
+    assert f"Read the full editorial: https://s/press/{stem}/" in d["text"] and d["problems"] == []
+    assert d["status"] == "draft"                                                   # still needs your Post
+
+
+def test_press_without_its_linkedin_version_falls_back_to_a_model_draft(tmp_path, monkeypatch):
+    L, stem, calls = _press_desk(tmp_path, monkeypatch, live=True, teaser=None)
+    L.autopilot({"site": {"url": "https://s"}, "llm": {"providers": {}}})
+    assert calls["model"] == 1 and calls["local"] == 1
+
+
+def test_live_receipt_says_press_linkedin_needs_its_own_approval(tmp_path, monkeypatch):
+    import json as _j
+    import time
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "LIVE", tmp_path / "live.json")
+    (tmp_path / "live.json").write_text(_j.dumps([{"url": "https://s/press/x/", "since": time.time()}]))
+    monkeypatch.setattr(L.requests, "get", lambda url, timeout: type("R", (), {"status_code": 200})())
+    said = []
+    L.check_live(said.append)
+    assert said == ["Live: https://s/press/x/\nThe LinkedIn draft follows within 10 minutes, for your separate approval."]
