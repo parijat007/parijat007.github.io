@@ -2468,3 +2468,137 @@ def test_a_fenced_run_sends_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(r, "fence", lambda: (True, "no brief on GitHub yet"))
     assert m.run(args()) == 0 and len(sent) == 1
     assert m.run(args(fence=False)) == 0 and len(sent) == 2          # forced runs skip the fence
+
+
+# --- render/main edge cases (pure functions; no clock, no network, no data/ files) ---
+
+def test_parse_json_error_paths_and_prose_wrapping():
+    with pytest.raises(ValueError, match="no JSON object"):
+        parse_json("no braces here")
+    assert parse_json('Sure! {"a": {"b": 1}} hope it helps') == {"a": {"b": 1}}
+    with pytest.raises(ValueError):  # json.JSONDecodeError is a ValueError
+        parse_json('{"a": }')
+
+
+def test_pack_truncates_oversized_block_and_splits_messages():
+    assert pack(["a" * 50], 20) == ["a" * 17 + "..."]
+    assert pack([], 10) == []
+    assert pack(["aa", "bb", "cc"], 6) == ["aa\n\nbb", "cc"]
+
+
+def test_render_quiet_day_strips_markup_and_adds_footer():
+    blocks = render({"executive_pulse": "*p*", "items": []}, "2026-11-21")
+    assert len(blocks) == 1
+    assert "*Pulse:* p" in blocks[0] and "No items met the bar today." in blocks[0]
+    blocks = render({"executive_pulse": "p", "items": []}, "2026-11-21", footer="x")
+    assert blocks[-1] == "```x```"
+
+
+def test_render_item_branches():
+    from digest.render import render_item
+    e = {"severity": "WEIRD", "headline": "*bold* _x_", "kev_due_date": "2026-12-11", "is_update": True,
+         "identifiers": list("abcdefg"),
+         "remediation": {"fixed_versions": None, "compensating_controls": ["c1", "c2"]},
+         "primary_source": "p", "corroborating_sources": ["c"]}
+    lines = render_item(e).split("\n")
+    assert lines[0] == "*•. bold x*"
+    assert "⚪" in lines[1] and "KEV due 2026-12-11 · UPDATE" in lines[1]
+    assert "🆔 a, b, c, d, e" in lines and not any("f" in ln for ln in lines if ln.startswith("🆔"))
+    assert "🩹 Patch: no fixed version in source; see vendor advisory" in lines
+    assert "🛡️ Until patched: c1" in lines
+    assert lines[-1] == "   ↳ c"
+    assert not any("Hunt" in ln for ln in lines)
+    assert any(ln.startswith("🔎 Hunt: q") for ln in render_item({**e, "hunt": "q"}).split("\n"))
+
+
+def test_validate_repo_cap_hunt_corroborating_ranks_and_banned_pulse():
+    kev = next(i for i in ITEMS if i["source_name"] == "CISA KEV")
+    repo = next(i for i in ITEMS if i["source_name"] == "GitHub")
+    entries = [{"headline": f"repo {c}", "category": "GITHUB_REPO", "primary_source": repo["url"], "hunt": "q"}
+               for c in "abcde"]
+    entries += [{"headline": f"vuln {c}", "category": "VULNERABILITY", "primary_source": kev["url"],
+                 "corroborating_sources": [repo["url"], "https://evil/x", kev["refs"][0], kev["url"]]}
+                for c in "abcdef"]
+    digest, problems = validate({"executive_pulse": "The threat " + "land" + "scape shifts", "items": entries}, ITEMS)
+    items = digest["items"]
+    assert [e["category"] for e in items] == ["GITHUB_REPO"] * 3 + ["VULNERABILITY"] * 5
+    assert [e["rank"] for e in items] == list(range(1, 9))
+    assert sum("dropped (cap)" in p for p in problems) == 3
+    assert any("cleared hunt line on repo item" in p for p in problems)
+    for e in items:
+        assert "https://evil/x" not in e["corroborating_sources"] and len(e["corroborating_sources"]) <= 2
+        if e["category"] == "GITHUB_REPO":
+            assert e["hunt"] is None and "remediation" not in e
+        else:  # 3 collected URLs remain after the filter; order kept, list cut to 2
+            assert e["corroborating_sources"] == [repo["url"], kev["refs"][0]]
+    assert "banned word in pulse" in problems
+
+
+def test_clean_url_and_risk_line_edges():
+    from digest.render import clean_url, risk_line
+    assert clean_url("https://x/p?utm_source=a&id=3&FBCLID=z&gclid=1#frag") == "https://x/p?id=3#frag"
+    assert clean_url("") == ""
+    assert risk_line(None) == "" and risk_line({}) == ""
+    assert risk_line({"epss": {"score": 0.05, "percentile": 0.9}}) == "EPSS 5% (top 10%)"
+    assert risk_line({"epss": {"score": 0.05, "percentile": 0.85}}) == "EPSS 5.0%"
+    assert risk_line({"kev": True, "vulncheck_kev": True}) == "CISA KEV"
+    assert risk_line({"ssvc": {"exploitation": "none", "automatable": "no"}}) == "SSVC: none"
+
+
+def test_to_markdown_archive_copy():
+    from digest.render import to_markdown
+    d, _ = validate(parse_json(LLM_OUT), ITEMS)
+    md = to_markdown(d, "2026-11-21")
+    assert md.startswith("# Threat & Tooling Digest — 2026-11-21")
+    assert "## 1. " in md
+    for e in d["items"]:
+        assert f"- **Source:** {e['primary_source']}" in md
+    assert "  - Verify:" in md  # the non-repo item has remediation
+    assert "- **Risk:** CISA KEV" in md
+    assert md.count("- **Hunt:**") == sum(1 for e in d["items"] if e.get("hunt"))
+    vuln = next(e for e in d["items"] if e["category"] != "GITHUB_REPO")
+    assert vuln["remediation"]["fixed_versions"] is None
+    assert "No fixed version in source; see vendor advisory" in md
+
+
+def test_fallback_digest_quiet_day_cvss_pick_and_action_text():
+    from digest.main import _fallback_action
+    empty = fallback_digest([], "2026-11-21")
+    assert empty["quiet_day"] is True and empty["items"] == []
+    it = {"title": "T" * 200, "url": "u", "cvss": 9.8, "public_poc": True, "cves": list("abcde"), "text": "x"}
+    e = fallback_digest([it], "2026-11-21")["items"][0]
+    assert e["severity"] == "CRITICAL" and e["exploitation"] == "POC_PUBLIC" and e["confidence"] == "MEDIUM"
+    assert len(e["headline"]) == 110 and e["identifiers"] == ["a", "b", "c", "d"]
+    assert _fallback_action({"required_action": "Patch now."}) == "Patch now."
+    bod = _fallback_action({"required_action": "Apply per BOD 22-01.", "kev": {"dueDate": "2026-12-11"}})
+    assert "before the CISA KEV due date (2026-12-11)" in bod
+    long = _fallback_action({"required_action": "x" * 181, "kev": {"dueDate": "2026-12-11"}})
+    assert "before the CISA KEV due date (2026-12-11)" in long
+    nokev = _fallback_action({})
+    assert nokev.startswith("Apply the vendor's fix or mitigation;") and "due date" not in nokev
+
+
+def test_mode_of_in_window_and_short_error():
+    from digest.main import _short_error, in_window, mode_of
+    assert mode_of("not json") == "unknown"
+    assert mode_of("[1, 2]") == "unknown"
+    assert mode_of("{}") == "unknown"
+    assert mode_of(json.dumps({"meta": {"mode": "analyst", "generated_at": "bad"}}), (10, 17)) == "analyst"
+    assert mode_of(json.dumps({"meta": {"mode": "analyst", "generated_at": "2026-11-21T17:05Z"}}), (10, 17)) == "stale"
+    assert mode_of(json.dumps({"meta": {"mode": "analyst", "generated_at": "2026-11-21T16:59Z"}}), (10, 17)) == "analyst"
+    assert in_window(10, (10, 17)) and not in_window(17, (10, 17)) and in_window(3, None)
+    assert _short_error(Exception("x PerDay HTTP 429")) == "PerDay"
+
+    class ReadTimeout(Exception):
+        pass
+    assert _short_error(ReadTimeout("boom")) == "Timeout"
+    assert _short_error(ValueError("bad")) == "ValueError"
+
+
+def test_save_state_records_and_prunes(tmp_path, monkeypatch):
+    from digest import main as m
+    monkeypatch.setattr(m, "STATE", tmp_path / "state" / "seen.json")
+    m.save_state({"OLD": "2026-10-01", "KEEP": "2026-11-10"},
+                 {"items": [{"identifiers": ["CVE-2026-1"], "primary_source": "https://a"}]}, "2026-11-21", 7)
+    assert json.loads((tmp_path / "state" / "seen.json").read_text()) == {
+        "CVE-2026-1": "2026-11-21", "KEEP": "2026-11-10", "https://a": "2026-11-21"}
