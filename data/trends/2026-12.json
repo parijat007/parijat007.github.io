@@ -1,21 +1,37 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-04",
- "generated_at": "2026-12-04T15:20:11+00:00",
+ "through": "2026-12-05",
+ "generated_at": "2026-12-05T15:55:21+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 1,
+ "total": 4,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
   [
+   "Ping Identity",
+   2
+  ],
+  [
    "Acronis",
+   1
+  ],
+  [
+   "Microsoft",
    1
   ]
  ],
  "products": [
   [
+   "Ping Identity PingIDM",
+   2
+  ],
+  [
    "Acronis Acronis Backup",
+   1
+  ],
+  [
+   "Microsoft Azure API Management (APIM)",
    1
   ]
  ],
@@ -23,22 +39,51 @@
   [
    "CWE-863",
    "Incorrect authorization",
+   2
+  ],
+  [
+   "CWE-732",
+   "",
+   1
+  ],
+  [
+   "CWE-281",
+   "",
    1
   ]
  ],
  "categories": [
   [
+   "identity",
+   "Identity & access",
+   2
+  ],
+  [
    "itops",
    "IT management & backup",
+   1
+  ],
+  [
+   "cloud",
+   "Cloud & SaaS",
    1
   ]
  ],
  "ransomware_known": 0,
  "old_cves": 0,
  "old_cutoff_year": 2024,
- "median_window": 14,
+ "median_window": 3,
  "median_window_prev": 3,
- "actions": [],
+ "actions": [
+  {
+   "verb": "Patch",
+   "text": "3 of this month's entries reach their federal due date within a week (first: CVE-2026-139934, Microsoft Azure API Management (APIM), due 2026-12-07)."
+  },
+  {
+   "verb": "Inventory",
+   "text": "Check exposure to Ping Identity first: 2 of 4 entries this month."
+  }
+ ],
  "entries": [
   {
    "cve": "CVE-2026-87887",
@@ -52,6 +97,45 @@
     "CWE-863"
    ],
    "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-139934",
+   "vendor": "Microsoft",
+   "product": "Azure API Management (APIM)",
+   "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+   "added": "2026-12-04",
+   "due": "2026-12-07",
+   "ransomware": false,
+   "cwes": [
+    "CWE-863"
+   ],
+   "category": "cloud"
+  },
+  {
+   "cve": "CVE-2026-80325",
+   "vendor": "Ping Identity",
+   "product": "PingIDM",
+   "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+   "added": "2026-12-04",
+   "due": "2026-12-07",
+   "ransomware": false,
+   "cwes": [
+    "CWE-732"
+   ],
+   "category": "identity"
+  },
+  {
+   "cve": "CVE-2026-80326",
+   "vendor": "Ping Identity",
+   "product": "PingIDM",
+   "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+   "added": "2026-12-04",
+   "due": "2026-12-07",
+   "ransomware": false,
+   "cwes": [
+    "CWE-281"
+   ],
+   "category": "identity"
   }
  ]
 }
