@@ -2602,3 +2602,12 @@ def test_save_state_records_and_prunes(tmp_path, monkeypatch):
                  {"items": [{"identifiers": ["CVE-2026-1"], "primary_source": "https://a"}]}, "2026-11-21", 7)
     assert json.loads((tmp_path / "state" / "seen.json").read_text()) == {
         "CVE-2026-1": "2026-11-21", "KEEP": "2026-11-10", "https://a": "2026-11-21"}
+
+
+def test_validate_never_lists_the_main_source_as_supporting():
+    kev = next(i for i in ITEMS if i["source_name"] == "CISA KEV")
+    other = next(i for i in ITEMS if i["url"] != kev["url"])
+    e = {"headline": "vuln", "category": "VULNERABILITY", "primary_source": kev["url"],
+         "corroborating_sources": [kev["url"], other["url"], other["url"]]}
+    digest, _ = validate({"executive_pulse": "p", "items": [e]}, ITEMS)
+    assert digest["items"][0]["corroborating_sources"] == [other["url"]]
