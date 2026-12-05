@@ -1,16 +1,128 @@
 {
- "updated": "2026-12-05T08:04:38+00:00",
+ "updated": "2026-12-05T08:20:24+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (2)",
-  "Microsoft MSRC": "ok (5)",
+  "Microsoft MSRC": "ok (8)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (5)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "CVE-2024-7532",
+   "kind": "ADVISORY",
+   "title": "Chromium: CVE-2024-7533 Use after free in Sharing",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-7532",
+   "published": "2026-12-05T09:17:09+00:00",
+   "cves": [
+    "CVE-2024-7533"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0071,
+    "percentile": 0.551
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-05T08:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2025-6558",
+   "kind": "ADVISORY",
+   "title": "Chromium: CVE-2025-6558 Incorrect validation of untrusted input in ANGLE and GPU",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-6558",
+   "published": "2026-12-05T09:14:58+00:00",
+   "cves": [
+    "CVE-2025-6558"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.1787,
+    "percentile": 0.973
+   },
+   "poc": 2,
+   "kev_due": "2025-08-12",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-05T08:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser",
+     "product": "Google Chromium"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-1531",
+   "kind": "ADVISORY",
+   "title": "Chromium: CVE-2023-1531 Use after free in ANGLE",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-1531",
+   "published": "2026-12-05T09:14:29+00:00",
+   "cves": [
+    "CVE-2023-1531"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0321,
+    "percentile": 0.886
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-05T08:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
   {
    "id": "CVE-2025-10502",
    "kind": "ADVISORY",

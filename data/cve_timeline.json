@@ -2930,6 +2930,11 @@
     "published": {
      "date": "2024-08-06",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-7533"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-05",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-7532"
     }
    },
    "epss": [
@@ -2948,6 +2953,10 @@
     {
      "date": "2026-11-28",
      "score": 0.0063
+    },
+    {
+     "date": "2026-12-05",
+     "score": 0.0071
     }
    ],
    "briefs": [],
@@ -2963,6 +2972,11 @@
     "published": {
      "date": "2023-03-21",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-1531"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-05",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-1531"
     }
    },
    "epss": [
@@ -2981,6 +2995,10 @@
     {
      "date": "2026-11-28",
      "score": 0.0113
+    },
+    {
+     "date": "2026-12-05",
+     "score": 0.0321
     }
    ],
    "briefs": [],
@@ -6251,8 +6269,45 @@
    "briefs": [],
    "detections": [],
    "title": "Chromium: CVE-2025-10502 Heap buffer overflow in ANGLE"
+  },
+  "CVE-2025-6558": {
+   "cve": "CVE-2025-6558",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "kev_added": {
+     "date": "2025-07-22",
+     "due": "2025-08-12",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-05",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-6558"
+    },
+    "poc_first_seen": {
+     "date": "2025-07-22",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2025/CVE-2025-6558.json"
+    },
+    "published": {
+     "date": "2025-07-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6558"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-05",
+     "score": 0.1787
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium: CVE-2025-6558 Incorrect validation of untrusted input in ANGLE and GPU"
   }
  },
  "detections_checked": "2026-12-05",
- "updated": "2026-12-05T08:04:38+00:00"
+ "updated": "2026-12-05T08:20:24+00:00"
 }
