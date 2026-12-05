@@ -32,6 +32,7 @@ store nvd-apikey          "NVD API key (optional)"
 store linkedin-client-id  "LinkedIn app Client ID (optional, for the LinkedIn agent; see mac/LINKEDIN.md)"
 store linkedin-client-secret "LinkedIn app Client Secret (optional)"
 store healthcheck-url-brief "Healthchecks.io ping URL (optional)"
+store healthcheck-url-desk "Healthchecks.io ping URL for the Telegram desk (optional)"
 
 echo "3/4 launchd job"
 sed "s#__REPO_DIR__#${REPO_DIR}#" mac/com.watchfloor.daily.plist > ~/Library/LaunchAgents/com.watchfloor.daily.plist

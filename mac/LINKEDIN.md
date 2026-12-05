@@ -95,6 +95,15 @@ about seven weeks per cycle), written only from that topic's official text. Same
 
 Published notes say they were drafted by a model from the cited sources and approved by you.
 
+**Desk heartbeat (optional, recommended).** After each 9-minute listening run the desk pings a Healthchecks.io
+check, so a desk that stops (Mac off, crash loop, lost login session) is reported without the desk itself. On
+the free Healthchecks.io account: add a check with schedule type **Cron**, `*/10 7-22 * * *`, time zone
+**America/New_York**, grace **30 minutes** (silence overnight is then expected, not an alert). Save its ping URL:
+
+    security add-generic-password -U -a watchfloor -s healthcheck-url-desk -w
+
+`python -m digest.run doctor` warns while it is not set. The URL is never printed or logged.
+
 ## Press editorials (v4.8)
 Opinion columns for theparijat.com/press/, drafted from what the brief collected and reviewed by a second model:
 

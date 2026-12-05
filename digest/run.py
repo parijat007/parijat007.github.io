@@ -48,6 +48,7 @@ KEYCHAIN = {
     "CLOUDFLARE_ACCOUNT_ID": "cloudflare-account", "CLOUDFLARE_API_TOKEN": "cloudflare-token",
     "ZAI_API_KEY": "zai-apikey", "NVIDIA_API_KEY": "nvidia-apikey",
     "HC_URL_BRIEF": "healthcheck-url-brief",      # the morning run's dead-man's switch (doctor checks it)
+    "HC_URL_DESK": "healthcheck-url-desk",        # the Telegram desk's dead-man's switch (v4.7 P2)
 }
 
 

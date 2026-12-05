@@ -815,7 +815,27 @@ def autopilot(cfg: dict) -> None:
 
     # 3. replies
     if chat:
-        listen(cfg, chat, say, float(os.environ.get("WF_DESK_LISTEN_S") or 0))
+        seconds = float(os.environ.get("WF_DESK_LISTEN_S") or 0)
+        listen(cfg, chat, say, seconds)
+        if seconds > 0:
+            heartbeat()                          # only a full listening run counts as "the desk is alive"
+
+
+def heartbeat() -> None:
+    """Dead-man's switch for the desk (plan v4.7 P2): one ping to a Healthchecks.io check after each listening run.
+    The check's own schedule decides when silence is an alert (e.g. daytime only, so a sleeping Mac is not one).
+    The URL is the Keychain item healthcheck-url-desk; it is never logged. No URL, no ping, nothing else changes."""
+    url = secret("healthcheck-url-desk")
+    if not url:
+        return
+    if not url.startswith("https://"):
+        log.warning("desk heartbeat: the saved URL is not https; not pinged")
+        return
+    try:
+        ok = requests.get(url, timeout=10).ok
+    except requests.RequestException:
+        ok = False
+    log.info("desk heartbeat: %s", "sent" if ok else "NOT sent")
 
 
 LIVE = STORE / ".pending-live.json"
