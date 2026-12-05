@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-04T23:33:41+00:00",
+ "updated": "2026-12-05T22:52:37+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
    "scores": {
-    "performance": 0.97,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 937,
+   "lcp_ms": 1001,
    "cls": 0,
-   "tbt_ms": 201,
-   "bytes": 164995
+   "tbt_ms": 45,
+   "bytes": 165121
   },
   "today": {
    "url": "https://theparijat.com/today/",
@@ -22,10 +22,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 797,
+   "lcp_ms": 806,
    "cls": 0,
-   "tbt_ms": 5,
-   "bytes": 109435
+   "tbt_ms": 3,
+   "bytes": 109626
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
@@ -35,54 +35,54 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 904,
+   "lcp_ms": 918,
    "cls": 0,
-   "tbt_ms": 4,
-   "bytes": 155552
+   "tbt_ms": 14,
+   "bytes": 155985
   }
  },
  "pipeline": {
   "brief": {
    "runs": 37,
    "success_rate": 0.973,
-   "p50_s": 21,
+   "p50_s": 22,
    "max_s": 405,
    "scheduled_runs": 21,
-   "schedule_delay_p50_min": 459,
+   "schedule_delay_p50_min": 442,
    "schedule_delay_max_min": 1299
   },
   "watch": {
    "runs": 100,
-   "success_rate": 0.93,
-   "p50_s": 214,
-   "max_s": 943,
-   "scheduled_runs": 4,
-   "schedule_delay_p50_min": 38,
-   "schedule_delay_max_min": 45
+   "success_rate": 0.94,
+   "p50_s": 201,
+   "max_s": 903,
+   "scheduled_runs": 6,
+   "schedule_delay_p50_min": 10,
+   "schedule_delay_max_min": 41
   },
   "health": {
    "runs": 100,
    "success_rate": 0.99,
    "p50_s": 26,
    "max_s": 41,
-   "scheduled_runs": 5,
-   "schedule_delay_p50_min": 32,
+   "scheduled_runs": 7,
+   "schedule_delay_p50_min": 38,
    "schedule_delay_max_min": 51
   }
  },
  "models": {
-  "briefs": 14,
+  "briefs": 15,
   "written_by": {
    "gemini": 6,
-   "local": 6,
+   "local": 7,
    "groq": 2
   },
   "analyst_rate": 1.0,
-  "llm_s_p50": 84,
-  "total_s_p50": 108,
+  "llm_s_p50": 83,
+  "total_s_p50": 105,
   "top_failures": {}
  },
  "alerts": [
-  "Hourly watch: 93% of runs succeeded in the last 7 days"
+  "Hourly watch: 94% of runs succeeded in the last 7 days"
  ]
 }
