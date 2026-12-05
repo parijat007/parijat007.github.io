@@ -355,8 +355,7 @@ def notify(slug: str, md: str, rev: dict, removed: list[str]) -> bool:
            f"Publish approves this verdict exactly as shown. To replace it first, on the Mac:\n"
            f"python -m digest.run editorial verdict {slug} \"your position\"\n\n"
            f"Full draft: ~/.watchfloor/notes/{slug}.md. Typed backup: /note ok {slug}")
-    k = A.key(slug)
-    return A.telegram(msg, [[("Publish", f"no:{k}"), ("Drop", f"nd:{k}")]])
+    return A.telegram(msg, A.buttons(slug, md))
 
 
 def run(series: str, query: str | None = None, days: int = 7, dry: bool = False,
@@ -401,10 +400,9 @@ def set_verdict(slug: str, position: str, question: str | None = None) -> Path:
     f.write_text(md)
     A.drafts_store.push(slug, md)
     title = yaml.safe_load(md.split("---", 2)[1])["title"]
-    k = A.key(slug)
     A.telegram(f"Verdict replaced: {title}\n\nYOUR VERDICT:\n{position.strip()}\n\nYour view: {q}\n\n"
-               f"Publish approves the piece with this verdict. Typed backup: /note ok {slug}",
-               [[("Publish", f"no:{k}"), ("Drop", f"nd:{k}")]])
+               f"Publish approves the piece with this verdict (buttons on earlier messages no longer publish). "
+               f"Typed backup: /note ok {slug}", A.buttons(slug, md))
     return f
 
 

@@ -613,7 +613,7 @@ def status() -> None:
 
 CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
-BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
+BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}})(?::([0-9a-f]{{8}}))?)$")   # :fp = text shown
 NOTE_CMD = re.compile(r"^/note\s+(ok|drop)\s+([0-9]{4}-[0-9]{2}-[0-9]{2}-(?:ai-(?:daily|spotlight|topic)|ez)-[a-z0-9-]{1,60})\s*$")
 
 
@@ -662,7 +662,9 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
             if b.group(1):
                 out.append(("post" if b.group(1) == "p" else "skip", b.group(2)))
             else:
-                out.append(("note-ok" if b.group(3) == "no" else "note-drop", "#" + b.group(4)))
+                # a Publish button from before v4.7 has no fingerprint: "#handle:" marks it, so it is never trusted
+                fp = b.group(5) or ""
+                out.append(("note-ok", f"#{b.group(4)}:{fp}") if b.group(3) == "no" else ("note-drop", "#" + b.group(4)))
             continue
         m = u.get("message") or {}
         if not _from_owner(m.get("chat") or {}, chat):
@@ -796,6 +798,22 @@ def check_live(say, limit_s: float = 900) -> None:
     LIVE.write_text(json.dumps(still)) if still else LIVE.unlink(missing_ok=True)
 
 
+def settle_waiting(cfg: dict, say) -> None:
+    """Start of each listening run: retry approvals whose push failed, then re-send drafts waiting over a day."""
+    from . import ai_notes  # noqa: PLC0415
+    try:
+        for slug, outcome, detail in ai_notes.retry_approved():
+            if outcome == "published":
+                say(f"Pushed on retry: {detail}\nI will confirm here when the page is live.")
+                watch_live(detail)
+            else:
+                say(f"Note {slug}: {outcome}. {detail}")
+        if (n := ai_notes.reissue_stale()):
+            log.info("desk: re-sent %d draft(s) waiting over a day", n)
+    except (OSError, ValueError, SystemExit) as e:   # never stop the listener over housekeeping
+        log.warning("desk: waiting-draft check failed (%s)", type(e).__name__)
+
+
 def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
     """Read the owner's taps and commands and act on each batch at once. With seconds > 0 (launchd sets 540) the desk
     keeps listening that long, each request held open up to 50 s by Telegram, so a tap is handled in seconds and its
@@ -804,6 +822,7 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
     if seconds > 0:
         # an idle listener writes nothing else, so say when it starts and stops (4 Dec: "is it running?")
         log.info("desk: listening for taps for %d s", seconds)
+        settle_waiting(cfg, say)
     while True:
         wait = int(max(0, min(50, deadline - time.monotonic())))
         kw = {"timeout": wait, "allowed_updates": ["message", "callback_query"]}
@@ -828,10 +847,20 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
         log.info("desk: stopped listening after %d update(s); the next run starts within 10 minutes", seen)
 
 
+def _clear_buttons(where: tuple | None) -> None:
+    """Take the buttons off a message once its draft is settled, so an old message cannot be tapped again."""
+    if where:
+        _tg("editMessageReplyMarkup", chat_id=where[0], message_id=where[1], reply_markup={"inline_keyboard": []})
+
+
 def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
+    taps = {}                                    # note handle -> (chat id, message id) of the message tapped
     for u in updates:  # stop the spinner on any button the owner tapped
         if (q := u.get("callback_query")) and str((q.get("from") or {}).get("id")) == str(chat):
             _tg("answerCallbackQuery", callback_query_id=q["id"], text="Got it. Working on it.")
+            m = q.get("message") or {}
+            if (b := BUTTON.match(q.get("data") or "")) and b.group(4) and m.get("message_id"):
+                taps[b.group(4)] = ((m.get("chat") or {}).get("id"), m["message_id"])
     cmds = owner_commands(updates, chat)
     log.info("telegram: %d desk command(s) to act on", len(cmds))
     labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help",
@@ -846,26 +875,38 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             continue
         if cmd.startswith("note-"):
             from . import ai_notes  # noqa: PLC0415
+            fp, where = None, None                       # fp: the fingerprint the tapped message showed
             if did.startswith("#"):
+                handle, _, fp = did[1:].partition(":")
+                where = taps.get(handle)
                 # a draft the cloud made while the Mac was off is fetched on first use (plan 4.3b)
-                if not (slug := ai_notes.slug_for(did[1:])) and ai_notes.fetch_cloud_drafts():
-                    slug = ai_notes.slug_for(did[1:])
+                if not (slug := ai_notes.slug_for(handle)) and ai_notes.fetch_cloud_drafts():
+                    slug = ai_notes.slug_for(handle)
                 if not slug:
-                    say("That note is no longer waiting (already published or dropped).")
+                    done = ai_notes.done_for(handle)
+                    say(f"Already {done[1]}: {note_url(_site(cfg), done[0]) if done[1] == 'published' else done[0]}. "
+                        "Nothing more to do." if done else "That note is no longer waiting (already published or dropped).")
+                    _clear_buttons(where)
                     continue
                 did = slug
             elif not (ai_notes.DRAFTS / f"{did}.md").exists():
                 ai_notes.fetch_cloud_drafts()
             try:
                 if cmd == "note-ok":
-                    ai_notes.publish(did)
-                    url = note_url(_site(cfg), did)              # built from config and the id, not from the push
-                    say(f"Pushed: {url}\nI will confirm here when the page is live (usually 2-4 minutes).")
-                    watch_live(url)
+                    # a button from before fingerprints ("#handle:") never publishes: fp "" never matches
+                    outcome, detail = ai_notes.approve_and_publish(did, fp)
+                    if outcome == "published":
+                        url = note_url(_site(cfg), did)          # built from config and the id, not from the push
+                        say(f"Pushed: {url}\nI will confirm here when the page is live (usually 2-4 minutes).")
+                        watch_live(url)
+                    elif outcome in ("kept", "failed"):
+                        say(f"Note {did}: not pushed. {detail}")
                 else:
                     (ai_notes.DRAFTS / f"{did}.md").rename(ai_notes.DRAFTS / f"{did}.dropped")
+                    ai_notes.clear_approval(did)
                     ai_notes.drafts_store.remove(did, "dropped")
                     say(f"Dropped note {did}. Nothing was published.")
+                _clear_buttons(where)                    # settled, or replaced by a fresh message
             except (SystemExit, OSError) as e:
                 say(f"Note {did}: {e}")
             continue

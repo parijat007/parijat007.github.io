@@ -265,6 +265,123 @@ def slug_for(k: str) -> str | None:
     return next((f.stem for f in DRAFTS.glob("*.md") if key(f.stem) == k), None)
 
 
+# ---- approvals bound to the exact text (plan v4.7 P1) ---------------------------------------------------------
+# A Publish button carries the draft's handle AND a fingerprint of the text the message showed. If the draft changes
+# afterwards (an edited verdict, a re-draft), that button no longer publishes: the desk sends the current version
+# instead. An approval is written down before the push, so a failed push keeps it for a retry on the next run.
+MAX_ATTEMPTS = 3
+
+
+def _approvals() -> Path:
+    return DRAFTS / ".approvals"          # follows DRAFTS (tests and WF_NOTES_DIR move it)
+
+
+def fingerprint(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:8]
+
+
+def buttons(slug: str, md: str) -> list[list[tuple[str, str]]]:
+    k = key(slug)
+    return [[("Publish", f"no:{k}:{fingerprint(md)}"), ("Drop", f"nd:{k}")]]
+
+
+def done_for(k: str) -> tuple[str, str] | None:
+    """(slug, "published" | "dropped") for a handle whose draft is no longer waiting."""
+    if not re.fullmatch(r"[0-9a-f]{12}", k or ""):
+        return None
+    for suffix in ("published", "dropped"):
+        if (f := next((f for f in DRAFTS.glob(f"*.{suffix}") if key(f.stem) == k), None)):
+            return f.stem, suffix
+    return None
+
+
+def resend(slug: str, why: str) -> bool:
+    """A fresh Publish/Drop message for the draft as it is now (title, summary and, for an editorial, its verdict)."""
+    f = DRAFTS / f"{slug}.md"
+    if not f.exists():
+        return False
+    md = f.read_text()
+    fm = yaml.safe_load(md.split("---", 2)[1]) or {}
+    verdict = md.split("## Architect's Verdict", 1)[1].strip() if "## Architect's Verdict" in md else ""
+    msg = (f"{why}\n\n{fm.get('title', slug)}\n\n{fm.get('summary', '')}"
+           + (f"\n\nVERDICT (Publish approves it exactly as shown):\n{verdict}" if verdict else "")
+           + f"\n\nTyped backup: /note ok {slug}")
+    return telegram(msg, buttons(slug, md))
+
+
+def record_approval(slug: str, fp: str) -> None:
+    _approvals().mkdir(parents=True, exist_ok=True)
+    (_approvals() / f"{slug}.json").write_text(json.dumps(
+        {"slug": slug, "fp": fp, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "attempts": 0}))
+
+
+def clear_approval(slug: str) -> None:
+    (_approvals() / f"{slug}.json").unlink(missing_ok=True)
+
+
+def approve_and_publish(slug: str, fp: str | None) -> tuple[str, str]:
+    """The one path for a Publish tap and a typed /note ok. fp is the fingerprint the owner saw (None for a typed
+    command, which approves the draft as it is now). Returns (outcome, detail):
+    published (url) | changed (nothing published; a fresh message was sent) | kept (push failed; approval kept)."""
+    md = (DRAFTS / f"{slug}.md").read_text()
+    now = fingerprint(md)
+    if fp is not None and fp != now:
+        resend(slug, "This draft changed after that message, so that button no longer publishes. Current version:")
+        return "changed", ""
+    record_approval(slug, now)
+    return _push(slug, now)
+
+
+def _push(slug: str, fp: str) -> tuple[str, str]:
+    rec_f = _approvals() / f"{slug}.json"
+    rec = json.loads(rec_f.read_text()) if rec_f.exists() else {"slug": slug, "fp": fp, "attempts": 0}
+    rec["attempts"] = int(rec.get("attempts", 0)) + 1
+    try:
+        url = publish(slug)
+    except SystemExit as e:
+        if rec["attempts"] >= MAX_ATTEMPTS:
+            clear_approval(slug)
+            return "failed", f"{e} (tried {rec['attempts']} times; approval cleared, tap Publish again to retry)"
+        rec_f.write_text(json.dumps(rec))
+        return "kept", f"{e} (approval kept; I retry on the next run, attempt {rec['attempts']} of {MAX_ATTEMPTS})"
+    clear_approval(slug)
+    return "published", url
+
+
+def retry_approved() -> list[tuple[str, str, str]]:
+    """Approvals whose push failed earlier: publish them now if the draft is still exactly what was approved."""
+    out = []
+    for rec_f in sorted(_approvals().glob("*.json")) if _approvals().exists() else []:
+        rec = json.loads(rec_f.read_text())
+        slug = rec.get("slug", "")
+        f = DRAFTS / f"{slug}.md"
+        if not SLUG_RE.fullmatch(slug) or not f.exists():
+            rec_f.unlink(missing_ok=True)
+            continue
+        if fingerprint(f.read_text()) != rec.get("fp"):
+            rec_f.unlink(missing_ok=True)
+            out.append((slug, "void", "the draft changed after you approved it; approve the new version"))
+            continue
+        out.append((slug, *_push(slug, rec["fp"])))
+    return out
+
+
+def reissue_stale(max_age_s: float = 86400, limit: int = 3) -> int:
+    """Re-send drafts that have waited over a day: a tap made while the desk was off for more than 24 hours never
+    reaches it (Telegram drops older updates). One reminder per draft per day, at most `limit` per run."""
+    import time  # noqa: PLC0415
+    sent = 0
+    for f in sorted(DRAFTS.glob("*.md")):
+        mark = DRAFTS / f".reissued-{f.stem}"
+        last = mark.stat().st_mtime if mark.exists() else f.stat().st_mtime
+        if time.time() - last < max_age_s or sent >= limit:
+            continue
+        if resend(f.stem, "Still waiting for your decision (sent again in case an earlier tap was missed):"):
+            mark.touch()
+            sent += 1
+    return sent
+
+
 def telegram(text: str, buttons: list[list[tuple[str, str]]] | None = None) -> bool:
     """Send a message to the owner; True only when Telegram accepted it (failures are logged, never raised)."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
@@ -298,8 +415,7 @@ def notify(slug: str, md: str, problems: list[str]) -> bool:
               if os.environ.get("WF_DRAFT_ORIGIN") == "cloud" else
               f"\nFull draft on the Mac: ~/.watchfloor/notes/{slug}.md\n\nTap Publish or Drop below ")
            + f"(acted on within 10 minutes). Typed backup: /note ok {slug}")
-    k = key(slug)
-    return telegram(msg, [[("Publish", f"no:{k}"), ("Drop", f"nd:{k}")]])
+    return telegram(msg, buttons(slug, md))
 
 
 def notify_failure(what: str, err: object) -> None:

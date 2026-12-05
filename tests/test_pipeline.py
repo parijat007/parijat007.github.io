@@ -2910,3 +2910,111 @@ def test_every_banned_word_list_has_the_owner_nine():
     for name, rx in (("render", render.BANNED), ("ai_notes", ai_notes.BANNED), ("linkedin", linkedin.BANNED)):
         missed = [w for w in words if not rx.search(f"x {w}, y")]
         assert not missed, (name, missed)
+
+
+# ---- v4.7 P1: approvals bound to the exact text ---------------------------------------------------------------
+def _ap_draft(tmp_path, monkeypatch, text="---\ntitle: T\nsummary: S\n---\n\nBody.\n"):
+    from digest import ai_notes as A
+    slug = "2026-12-05-ai-daily-a-note"
+    monkeypatch.setattr(A, "DRAFTS", tmp_path)
+    (tmp_path / f"{slug}.md").write_text(text)
+    sent, pushed = [], []
+    monkeypatch.setattr(A, "telegram", lambda msg, buttons=None: sent.append((msg, buttons)) or True)
+
+    def fake_publish(s):
+        pushed.append(s)
+        (tmp_path / f"{s}.md").rename(tmp_path / f"{s}.published")
+        return f"https://s/expert-zone/{s}/"
+    monkeypatch.setattr(A, "publish", fake_publish)
+    return A, slug, sent, pushed
+
+
+def test_publish_button_carries_the_text_fingerprint_and_fits_telegram(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    A, slug, _, _ = _ap_draft(tmp_path, monkeypatch)
+    md = (tmp_path / f"{slug}.md").read_text()
+    pub, drop = A.buttons(slug, md)[0]
+    assert pub[1] == f"no:{A.key(slug)}:{A.fingerprint(md)}" and drop[1] == f"nd:{A.key(slug)}"
+    long_slug = "2026-12-05-ez-" + "x" * 60
+    assert all(len(d.encode()) <= 64 for _, d in A.buttons(long_slug, md)[0])
+    own = {"id": 42, "type": "private"}
+    tap = lambda data: {"callback_query": {"id": "1", "from": {"id": 42}, "message": {"chat": own}, "data": data}}
+    assert L.owner_commands([tap(pub[1]), tap(f"no:{A.key(slug)}")], "42") == [
+        ("note-ok", f"#{A.key(slug)}:{A.fingerprint(md)}"), ("note-ok", f"#{A.key(slug)}:")]   # old button: no fp
+
+
+def test_approval_publishes_only_the_text_that_was_shown(tmp_path, monkeypatch):
+    A, slug, sent, pushed = _ap_draft(tmp_path, monkeypatch)
+    shown = A.fingerprint((tmp_path / f"{slug}.md").read_text())
+    (tmp_path / f"{slug}.md").write_text("---\ntitle: T\nsummary: S\n---\n\nEdited body.\n")   # changed after sending
+    assert A.approve_and_publish(slug, shown) == ("changed", "") and pushed == []
+    assert "changed after that message" in sent[0][0] and sent[0][1][0][0][1].endswith(A.fingerprint(
+        (tmp_path / f"{slug}.md").read_text()))                                                # fresh, current buttons
+    assert A.approve_and_publish(slug, "") == ("changed", "") and pushed == []          # pre-fingerprint button
+    new = A.fingerprint((tmp_path / f"{slug}.md").read_text())
+    assert A.approve_and_publish(slug, new) == ("published", f"https://s/expert-zone/{slug}/")
+    assert pushed == [slug] and not list((tmp_path / ".approvals").glob("*.json"))
+
+
+def test_typed_note_ok_approves_the_draft_as_it_is_now(tmp_path, monkeypatch):
+    A, slug, _, pushed = _ap_draft(tmp_path, monkeypatch)
+    assert A.approve_and_publish(slug, None)[0] == "published" and pushed == [slug]
+
+
+def test_failed_push_keeps_the_approval_and_retries_unchanged_drafts_only(tmp_path, monkeypatch):
+    A, slug, sent, _ = _ap_draft(tmp_path, monkeypatch)
+    fp = A.fingerprint((tmp_path / f"{slug}.md").read_text())
+    monkeypatch.setattr(A, "publish", lambda s: (_ for _ in ()).throw(SystemExit("publish failed: push rejected")))
+    outcome, detail = A.approve_and_publish(slug, fp)
+    assert outcome == "kept" and "attempt 1 of 3" in detail and (tmp_path / ".approvals" / f"{slug}.json").exists()
+    assert A.retry_approved()[0][1] == "kept"                                       # attempt 2, still failing
+    assert A.retry_approved()[0][1] == "failed" and not (tmp_path / ".approvals" / f"{slug}.json").exists()
+    A.record_approval(slug, fp)
+    (tmp_path / f"{slug}.md").write_text("---\ntitle: T\n---\n\nChanged after approval.\n")
+    assert A.retry_approved() == [(slug, "void", "the draft changed after you approved it; approve the new version")]
+    A.record_approval(slug, A.fingerprint((tmp_path / f"{slug}.md").read_text()))
+    monkeypatch.setattr(A, "publish", lambda s: f"https://s/expert-zone/{s}/")
+    assert A.retry_approved() == [(slug, "published", f"https://s/expert-zone/{slug}/")]
+
+
+def test_desk_clears_buttons_and_answers_a_repeat_tap(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    A, slug, _, pushed = _ap_draft(tmp_path, monkeypatch)
+    md = (tmp_path / f"{slug}.md").read_text()
+    calls, said = [], []
+    monkeypatch.setattr(L, "_tg", lambda m, **kw: calls.append((m, kw)) or {"ok": True})
+    monkeypatch.setattr(L, "watch_live", lambda url: None)
+    monkeypatch.setattr(A, "fetch_cloud_drafts", lambda: 0)
+    cfg = {"site": {"url": "https://s"}}
+    tap = _own_tap(1, A.buttons(slug, md)[0][0][1])
+    tap["callback_query"]["message"]["message_id"] = 77
+    L.act(cfg, "42", said.append, [tap])
+    assert pushed == [slug] and said[0].startswith(f"Pushed: https://s/expert-zone/{slug}/")
+    assert ("editMessageReplyMarkup", {"chat_id": 42, "message_id": 77, "reply_markup": {"inline_keyboard": []}}) in calls
+    L.act(cfg, "42", said.append, [tap])                                            # the same tap again
+    assert pushed == [slug] and said[1].startswith(f"Already published: https://s/expert-zone/{slug}/")
+
+
+def test_waiting_drafts_are_sent_again_once_a_day(tmp_path, monkeypatch):
+    import os
+    import time
+    A, slug, sent, _ = _ap_draft(tmp_path, monkeypatch)
+    f = tmp_path / f"{slug}.md"
+    assert A.reissue_stale() == 0                                                   # fresh draft: nothing
+    old = time.time() - 2 * 86400
+    os.utime(f, (old, old))
+    assert A.reissue_stale() == 1 and "Still waiting" in sent[0][0] and sent[0][1]
+    assert A.reissue_stale() == 0                                                   # not again the same day
+
+
+def test_listener_settles_waiting_drafts_only_when_it_listens(monkeypatch):
+    from digest import linkedin as L
+    settled = []
+    monkeypatch.setattr(L, "settle_waiting", lambda cfg, say: settled.append(1))
+    monkeypatch.setattr(L, "_tg", lambda m, **kw: {"ok": True, "result": []})
+    L.listen({}, "42", lambda m: None, seconds=0)                                   # a hand run reads once
+    assert settled == []
+    clock = [0.0]
+    monkeypatch.setattr(L.time, "monotonic", lambda: clock.__setitem__(0, clock[0] + 60) or clock[0])
+    L.listen({}, "42", lambda m: None, seconds=100)
+    assert settled == [1]
