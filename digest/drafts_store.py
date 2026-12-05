@@ -90,3 +90,53 @@ def remove(slug: str, why: str) -> None:
     r = _call("DELETE", f"notes/{slug}.md", json={"message": f"{why}: {slug}", "sha": sha})
     if r is None or r.status_code != 200:
         log.warning("drafts store: could not remove a draft (HTTP %s)", getattr(r, "status_code", "none"))
+
+
+SMOKE_DIR = "selftest"          # outside notes/: the smoke test never touches drafts or topic memory
+
+
+def smoke(tag: str = "") -> list[tuple[str, bool, str]]:
+    """Prove the token can write, read back and delete in the private store (plan v4.7 P4).
+
+    Writes one synthetic file under selftest/, reads it back and compares SHA-256, then deletes it. Returns
+    (step, ok, detail) rows with HTTP statuses only: never the token or the response body."""
+    import hashlib  # noqa: PLC0415
+    import secrets  # noqa: PLC0415
+    path = f"{SMOKE_DIR}/smoke-{re.sub(r'[^a-z0-9-]', '', tag.lower())[:40] or 'run'}.txt"
+    text = f"watchfloor drafts-store smoke test {secrets.token_hex(8)}\n"
+    want = hashlib.sha256(text.encode()).hexdigest()
+    rows = []
+    if not _token():
+        return [("token", False, "no DRAFTS_TOKEN in the environment")]
+    if (old := _sha(path)):                       # a leftover from an interrupted run
+        _call("DELETE", path, json={"message": "smoke: clear leftover", "sha": old})
+    r = _call("PUT", path, json={"message": "smoke: write", "content": base64.b64encode(text.encode()).decode()})
+    st = getattr(r, "status_code", None)
+    rows.append(("write", st in (200, 201), f"HTTP {st}"))
+    if not rows[-1][1]:
+        return rows
+    r = _call("GET", path, raw=True)
+    st = getattr(r, "status_code", None)
+    got = hashlib.sha256(r.text.encode()).hexdigest() if r is not None and st == 200 else ""
+    rows.append(("read back", got == want, f"HTTP {st}, checksum {'matches' if got == want else 'differs'}"))
+    sha = _sha(path)
+    r = _call("DELETE", path, json={"message": "smoke: clean up", "sha": sha}) if sha else None
+    st = getattr(r, "status_code", None)
+    rows.append(("delete", st == 200, f"HTTP {st}"))
+    rows.append(("gone", _sha(path) is None, "file no longer listed"))
+    return rows
+
+
+def main() -> int:
+    """python -m digest.drafts_store smoke [TAG]: prints one line per step; exit 1 if any step failed."""
+    if sys.argv[1:2] != ["smoke"]:
+        print("usage: python -m digest.drafts_store smoke [TAG]")
+        return 2
+    rows = smoke(sys.argv[2] if len(sys.argv) > 2 else "")
+    for step, ok, detail in rows:
+        print(f"{'PASS' if ok else 'FAIL'}  {step}: {detail}")
+    return 0 if rows and all(ok for _, ok, _ in rows) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
