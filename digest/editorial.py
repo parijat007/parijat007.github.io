@@ -465,6 +465,18 @@ def _for_author(name: str, lc: dict, items: list[dict]) -> tuple[dict, str]:
     return pcfg, user_items(items, o.get("max_items", 12), o.get("item_chars"))
 
 
+def _short_of_headroom(name: str, lc: dict) -> str | None:
+    """A writer must be able to finish the piece it starts: the draft and its revisions all come from the same
+    model. If a provider's own daily token cap leaves less than providers.<name>.editorial.min_headroom_tokens,
+    the next author in the chain writes the whole piece (5 Dec: Groq drafted, then hit the cap at the revision)."""
+    pc = lc["providers"].get(name) or {}
+    need, cap = (pc.get("editorial") or {}).get("min_headroom_tokens"), pc.get("daily_token_cap")
+    if not (need and cap):
+        return None
+    left = cap - llm.used_today(name, pc)[1]
+    return None if left >= need else f"{max(left, 0):,} tokens left today, a full piece needs about {need:,}"
+
+
 def author(series: str, items: list[dict], cfg: dict, position: str | None = None, feedback: str = "",
            writer: str | None = None, previous: dict | None = None) -> tuple[dict, str]:
     """One author call (the first model in the job's chain that answers), or one revision by the same model."""
@@ -482,6 +494,10 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
     last = None
     for name in ([writer] if writer else llm.chain(lc)):
         if name == "local" and not llm.local_up(lc):
+            continue
+        if not writer and (short := _short_of_headroom(name, lc)):
+            log.info("author %s skipped: %s", name, short)
+            last = RuntimeError(f"{name}: {short}")
             continue
         pcfg, user = _for_author(name, lc, items)
         if feedback:

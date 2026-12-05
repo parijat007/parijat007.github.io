@@ -3550,3 +3550,27 @@ def test_editorial_job_uses_its_own_model_order_groq_then_local():
     cfg = load_config()["llm"]
     assert cfg["jobs"]["editorial"] == ["groq", "local"] and cfg["providers"]["local"]["budget_seconds"]["editorial"]
     assert cfg["providers"]["openai"]["per_run_usd"] == 0.20 and "openai" not in sum(cfg["jobs"].values(), [])
+
+
+def test_press_author_needs_headroom_to_finish_what_it_starts(monkeypatch):
+    """5 Dec: Groq drafted, then hit its daily cap at the revision and the run stopped. Now a writer without room
+    for a draft and a revision is skipped up front, and the next one writes the whole piece."""
+    from digest import editorial as E, llm
+    monkeypatch.setattr(llm, "chain", lambda lc: ["groq", "local"])
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "local_up", lambda lc: True)
+    cfg = {"llm": {"providers": {"groq": {"daily_token_cap": 60000, "editorial": {"min_headroom_tokens": 20000}},
+                                 "local": {}}}}
+    used = {"n": 45000}
+    monkeypatch.setattr(llm, "used_today", lambda name, pc: (5, used["n"]))
+    seen = []
+    monkeypatch.setattr(llm, "complete", lambda name, c, s, u: seen.append(name) or _ez_author())
+    assert E.author("Challenge the Status Quo", EZ_ITEMS, cfg)[1] == "local" and seen == ["local"]
+    used["n"] = 30000
+    seen.clear()
+    assert E.author("Challenge the Status Quo", EZ_ITEMS, cfg)[1] == "groq" and seen == ["groq"]
+    # a revision stays with its writer (no headroom check: the draft already started there)
+    used["n"] = 59000
+    seen.clear()
+    assert E.author("Challenge the Status Quo", EZ_ITEMS, cfg, writer="groq", feedback="- x")[1] == "groq"
+    assert E._short_of_headroom("groq", cfg["llm"]) == "1,000 tokens left today, a full piece needs about 20,000"
