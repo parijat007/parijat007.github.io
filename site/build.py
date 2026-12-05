@@ -481,7 +481,11 @@ def build(out: Path) -> None:
         dest.write_text(redirect_html(f"{up}{zone}{new}", f"{base}/{zone}{new}" if base else f"/{zone}{new}", title))
     from digest.ledger import read as read_ledger  # noqa: PLC0415
     ledger = read_ledger(ROOT)
-    page("corrections.html", "corrections/", "corrections/", ledger=ledger_view(ledger))
+    note_fixes = sorted(({"date": str(c.get("date", "")), "text": c.get("text", ""), "title": n["title"],
+                          "href": f"{n['section']}/{n['slug']}/"}
+                         for n in allnotes for c in (n.get("corrections") or []) if isinstance(c, dict)),
+                        key=lambda c: c["date"], reverse=True)
+    page("corrections.html", "corrections/", "corrections/", ledger=ledger_view(ledger), note_fixes=note_fixes)
     page("security.html", "security/", "security/", ledger=ledger_view(ledger),
          repo=(p.get("repo_url") or "").removeprefix("https://github.com/").strip("/"))
     perf = json.loads((DATA / "perf.json").read_text()) if (DATA / "perf.json").exists() else None

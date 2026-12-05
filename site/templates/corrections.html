@@ -16,6 +16,13 @@
 </tr>{% endfor %}
 </tbody></table></div>
 {% endif %}
+{% if note_fixes %}
+<h2>Notes and editorials</h2>
+<p class="muted">Corrections to Expert Zone notes and Press editorials. Each corrected page says so at the top, and its earlier version stays in the site's public history.</p>
+<ul class="archive">
+{% for c in note_fixes %}<li><time datetime="{{ c.date }}">{{ c.date | longdate }}</time><a href="{{ root }}{{ c.href }}">{{ c.title }}</a><span class="count">{{ c.text }}</span></li>{% endfor %}
+</ul>
+{% endif %}
 <div class="prose">
 <h2>How the record works</h2>
 <p>Each time a brief is published or changed, a line is added to a public log: the file, its SHA-256 fingerprint, and the fingerprint of the line before it. Editing or deleting any earlier line breaks every line after it, and a brief changed without a new line no longer matches its fingerprint. The log holds {{ ledger.total }} entries for {{ ledger.briefs }} briefs.</p>
