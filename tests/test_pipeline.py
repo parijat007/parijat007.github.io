@@ -2749,6 +2749,12 @@ EZ_BODY = [{"heading": "Patch speed is the wrong scoreboard",
             "markdown": "Weak service identities keep paths open after the fix lands."},
            {"heading": "Measure the path, not the ticket",
             "markdown": "Track time to exposure reduction alongside time to remediation."}]
+# v4.9 Press decision: a 600-word floor. Fact-free filler keeps the fixtures above it (about 210 words a section).
+EZ_FILL = ("\n\nA program that reports closure rates rewards the easy fixes and defers the hard ones, because the "
+           "scoreboard counts tickets rather than reachable paths. Architects who own the identity plane can change "
+           "that incentive by publishing which exposures remain open and who can still reach them. ") * 5
+for _s in EZ_BODY:
+    _s["markdown"] += EZ_FILL
 
 
 def _ez_author(**over):
@@ -2804,11 +2810,16 @@ def test_editorial_two_calls_when_the_review_is_good(monkeypatch):
     assert "opinion editorial, not a news summary" in calls[0][1] and "No first person anywhere" in calls[0][1]
 
 
-def test_editorial_rubric_has_seven_weighted_parts_clamped_in_code():
+def test_editorial_rubric_has_eight_weighted_parts_shared_with_the_executive_and_clamped_in_code():
     from digest import editorial as E
-    assert E.RUBRIC == {"accuracy": 25, "originality": 20, "argument": 15, "depth": 15, "voice": 10, "actions": 10,
-                        "discussion": 5} and sum(E.RUBRIC.values()) == 100
-    assert E.score({"accuracy": 99, "originality": -5, "argument": "12", "depth": None}) == 37
+    assert E.RUBRIC == {"accuracy": 25, "originality": 20, "architecture": 15, "argument": 10, "actions": 10,
+                        "writing": 10, "discussion": 5, "ai_relevance": 5} and sum(E.RUBRIC.values()) == 100
+    assert E.score({"accuracy": 99, "originality": -5, "argument": "12", "writing": None}) == 35
+    # one rubric (v4.9): the local reviewer and the executive prompt carry the same weights
+    for text in ("architecture insight 15", "argument and counterargument 10", "AI security relevance 5"):
+        assert text in E.EXECUTIVE
+    for k in E.RUBRIC:
+        assert f'"{k}": 0' in E.REVIEWER
 
 
 def test_editorial_low_score_or_gate_gets_one_revision_by_the_same_author(monkeypatch):
@@ -3311,3 +3322,231 @@ def test_corrected_notes_are_listed_on_the_corrections_page(tmp_path, monkeypatc
     page = (out / "corrections" / "index.html").read_text()
     assert "Notes and editorials" in page and "Fixed note" in page and "The fixed version was wrong." in page
     assert "expert-zone/2026-12-03-ai-daily-x/" in page and "Clean note" not in page
+
+
+# ---- v4.9 Press PR decision (5 Dec 2026): code checks, executive-guided revision, caps, no bypass ------------
+def test_press_facts_carry_kev_dates_worked_out_in_code():
+    from datetime import date
+    from digest import editorial as E
+    it = {"cves": ["cve-2026-1234"], "kev": {"listed": True, "dateAdded": "2026-11-20", "dueDate": "2026-12-11",
+                                             "ransomware": "Unknown"}}
+    f = E.facts(it, date(2026, 12, 5))
+    assert f["cves"] == ["CVE-2026-1234"]
+    assert f["kev"]["days_since_added"] == 15 and f["kev"]["days_allowed"] == 21 and f["kev"]["days_to_due"] == 6
+    assert "federal civilian executive branch" in f["kev"]["directive_scope"]
+    assert E.facts({"title": "no facts"}, date(2026, 12, 5)) == {}
+    kev_item = E.facts({"source_type": "kev", "published": "2026-12-01", "required_action": "Apply updates."},
+                       date(2026, 12, 5))
+    assert kev_item["kev"]["days_since_added"] == 4 and kev_item["kev"]["required_action"] == "Apply updates."
+
+
+def test_press_failed_kev_transcript_is_caught_by_code():
+    """The 5 Dec dry run: invented due date, fixed version and CVSS score, and an unbacked "confirmed"."""
+    from digest import editorial as E
+    pkg = json.loads(_ez_author())
+    pkg["body"][0]["markdown"] += " Agencies had until 2026-12-19 to patch; version 4.2.1 fixes it; CVSS 9.8."
+    pkg["evidence"].append({"claim": "Exploitation is widespread.", "state": "confirmed", "url": "https://press.test/survey"})
+    p = "\n".join(E.check(pkg, EZ_ITEMS))
+    for t in ("4.2.1", "9.8"):
+        assert f"{t} is not in the items" in p
+    assert "the date 12-19 (month-day) is not in the items" in p
+    assert E.dates("due December 19, or 2026-12-11, or 3 Dec") == {"12-19", "12-11", "12-03"}
+    assert E.dates("may 2026 and 5 people") == set()
+    assert "marked confirmed but its source is not an authority" in p
+
+
+def test_press_code_checks_word_floor_bare_urls_and_linkedin_lists_and_claims():
+    from digest import editorial as E
+    short = json.loads(_ez_author(body=[{"heading": f"H{i}", "markdown": "Too short."} for i in range(3)]))
+    assert any("at least 600" in p for p in E.check(short, EZ_ITEMS))
+    pkg = json.loads(_ez_author())
+    pkg["body"][1]["markdown"] += " See https://cisa.test/kev for details."
+    assert any(p.startswith("bare URL in the text") for p in E.check(pkg, EZ_ITEMS))
+    assert not any("bare URL" in p for p in E.check(json.loads(_ez_author()), EZ_ITEMS))   # [words](url) is fine
+    art = "CVE-2026-1234 is exploited."
+    assert any("numbered list runs [1, 3]" in p for p in E.linkedin_problems("1. Patch\n3. Hunt", art))
+    assert any("run together" in p for p in E.linkedin_problems("Do this: 1. Patch 2. Hunt", art))
+    assert any("CVE-2026-9999 is not in the article" in p
+               for p in E.linkedin_problems("Also CVE-2026-9999 matters.", art))
+    assert E.linkedin_problems("1. Patch CVE-2026-1234\n2. Hunt", art) == []
+
+
+def test_draft_metadata_never_claims_approval_until_publish(tmp_path, monkeypatch):
+    from datetime import date
+    from digest import ai_notes as A, editorial as E
+    rev = {"writer": "groq", "reviewer": "cloudflare"}
+    pkg = json.loads(_ez_author())
+    pkg.update(counterargument="Change control prevents outages.", valid_when="")
+    _, md = E.to_markdown(pkg, "Challenge the Status Quo", date(2026, 12, 8), rev, "expert")
+    assert "approved by the owner" not in md and A.PENDING in md
+    slug = "2026-12-08-ez-a-piece"
+    drafts, repo = tmp_path / "drafts", tmp_path / "repo"
+    drafts.mkdir(); (repo / "data" / "notes").mkdir(parents=True)
+    (drafts / f"{slug}.md").write_text(md)
+    monkeypatch.setattr(A, "DRAFTS", drafts)
+    monkeypatch.setattr(A, "ROOT", repo)
+    monkeypatch.setattr(A.subprocess, "run", lambda *a, **k: type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})())
+    monkeypatch.setattr(A.drafts_store, "remove", lambda *a: None)
+    monkeypatch.setattr(A, "load_config", lambda: {"site": {"url": "https://s"}})
+    A.publish(slug)
+    out = (repo / "data" / "notes" / f"{slug}.md").read_text()
+    assert "approved by the owner" in out and A.PENDING not in out
+
+
+def _press_draft(tmp_path, monkeypatch, status="pass", text="---\ntitle: t\n---\n\nBody.\n"):
+    import hashlib
+    from digest import ai_notes as A
+    slug = "2026-12-08-press-a-column"
+    drafts, repo = tmp_path / "drafts", tmp_path / "repo"
+    drafts.mkdir(exist_ok=True); (repo / "data" / "notes").mkdir(parents=True, exist_ok=True)
+    (drafts / f"{slug}.md").write_text(text)
+    if status:
+        (drafts / f".{slug}.review.json").write_text(json.dumps(
+            {"executive": {"status": status}, "draft_sha256": hashlib.sha256(text.encode()).hexdigest()}))
+    monkeypatch.setattr(A, "DRAFTS", drafts)
+    monkeypatch.setattr(A, "ROOT", repo)
+    monkeypatch.setattr(A.subprocess, "run", lambda *a, **k: type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})())
+    monkeypatch.setattr(A.drafts_store, "remove", lambda *a: None)
+    monkeypatch.setattr(A, "load_config", lambda: {"site": {"url": "https://s"}})
+    return A, slug, drafts
+
+
+@pytest.mark.parametrize("status,why", [("fail", "FAIL"), ("held", "HELD"), ("blocked", "BLOCKED"),
+                                        (None, "no review record")])
+def test_press_publish_refuses_without_a_pass_on_every_route(tmp_path, monkeypatch, status, why):
+    A, slug, _ = _press_draft(tmp_path, monkeypatch, status)
+    with pytest.raises(SystemExit, match=why):
+        A.publish(slug)                         # buttons, /note ok and the CLI all end here
+
+
+def test_press_publish_refuses_text_changed_after_the_review_and_accepts_the_reviewed_text(tmp_path, monkeypatch):
+    A, slug, drafts = _press_draft(tmp_path, monkeypatch, "pass")
+    (drafts / f"{slug}.md").write_text("---\ntitle: t\n---\n\nBody, edited after the review.\n")
+    with pytest.raises(SystemExit, match="text changed after the executive review"):
+        A.publish(slug)
+    A, slug, _ = _press_draft(tmp_path, monkeypatch, "pass")
+    assert A.publish(slug) == f"https://s/press/{slug}/"
+
+
+def _gate_setup(monkeypatch, execs, author_answers=(), spend=None):
+    from digest import editorial as E, llm
+    E2, calls = _ez_models(monkeypatch, list(author_answers))
+    it = iter(execs)
+    seen = []
+    monkeypatch.setattr(E, "executive_review", lambda md, li, ev, rev, cfg: seen.append(md) or next(it))
+    s = iter(spend or [0.0] * 10)
+    monkeypatch.setattr(llm, "spent_this_month", lambda n, pc: next(s))
+    pkg = json.loads(_ez_author())
+    pkg.update(counterargument="Change control prevents outages that hurt more.", valid_when="When untested.")
+    rev = {"writer": "groq", "reviewer": "cloudflare", "calls": 2, "remaining": [], "gates": [], "score": 90,
+           "rubric": {}, "rewritten": False}
+    cfg = {"llm": {"providers": {**EZ_CFG["llm"]["providers"], "openai": OA}}}
+    return E, calls, seen, pkg, rev, cfg
+
+
+def _ex(status, score=90, hard=()):
+    return {"status": status, "score": score, "hard_failures": list(hard), "claims": [], "edits": ["tighten"],
+            "model": "OpenAI GPT-5.5"}
+
+
+def test_press_gate_spends_nothing_when_the_code_checks_fail(monkeypatch):
+    from datetime import date
+    E, calls, seen, pkg, rev, cfg = _gate_setup(monkeypatch, [])
+    rev["remaining"] = ["4.2.1 is not in the items"]
+    E.press_gate(pkg, rev, [], EZ_ITEMS, "Challenge the Status Quo", cfg, None, date(2026, 12, 8))
+    assert rev["executive"]["status"] == "blocked" and seen == [] and rev["executive_calls"] == 0
+
+
+def test_press_gate_one_executive_guided_revision_then_reviews_the_exact_final_text(monkeypatch):
+    from datetime import date
+    new = _ez_author(headline="Exposure, not tickets, is the security scoreboard")
+    E, calls, seen, pkg, rev, cfg = _gate_setup(monkeypatch, [_ex("fail", 70, ["wrong scope"]), _ex("pass", 91)], [new])
+    slug, md, _ = E.press_gate(pkg, rev, [], EZ_ITEMS, "Challenge the Status Quo", cfg, None, date(2026, 12, 8))
+    assert "hard failure: wrong scope" in calls[0][2]                       # the revision got the executive's findings
+    assert len(seen) == 2 and seen[1] == md and "Exposure, not tickets" in md   # second review saw the final text
+    assert rev["executive"]["status"] == "pass" and rev["executive_calls"] == 2 and rev["exec_rewritten"]
+    assert "exposure-not-tickets" in slug
+
+
+def test_press_gate_never_more_than_two_executive_calls(monkeypatch):
+    from datetime import date
+    E, calls, seen, pkg, rev, cfg = _gate_setup(monkeypatch, [_ex("fail", 60), _ex("fail", 70)], [_ez_author()])
+    E.press_gate(pkg, rev, [], EZ_ITEMS, "Challenge the Status Quo", cfg, None, date(2026, 12, 8))
+    assert len(seen) == 2 and rev["executive"]["status"] == "fail" and rev["executive_calls"] == 2
+
+
+def test_press_gate_per_run_spend_cap_stops_the_revision(monkeypatch):
+    from datetime import date
+    E, calls, seen, pkg, rev, cfg = _gate_setup(monkeypatch, [_ex("fail", 60)], [], spend=[1.00, 1.25, 1.25])
+    E.press_gate(pkg, rev, [], EZ_ITEMS, "Challenge the Status Quo", cfg, None, date(2026, 12, 8))
+    assert calls == [] and len(seen) == 1 and rev["executive"]["status"] == "fail"
+    assert "reached $0.20" in rev["executive"]["edits"][0] and rev["executive_cost"] == 0.25
+
+
+def test_press_gate_holds_when_the_reviewer_is_down_or_the_budget_is_spent(monkeypatch):
+    from datetime import date
+    for why in ("executive review did not complete (openai: HTTP 500)", "monthly budget reached ($5.00 of $5.00)"):
+        E, calls, seen, pkg, rev, cfg = _gate_setup(monkeypatch, [{"status": "held", "why": why}])
+        E.press_gate(pkg, rev, [], EZ_ITEMS, "Challenge the Status Quo", cfg, None, date(2026, 12, 8))
+        assert rev["executive"]["status"] == "held" and rev["executive_calls"] == 0 and calls == []
+
+
+def test_press_author_falls_back_from_groq_quota_and_holds_when_no_author_answers(monkeypatch):
+    from digest import editorial as E, llm
+    monkeypatch.setattr(llm, "chain", lambda lc: ["groq", "local"])
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "local_up", lambda lc: True)
+    cfg = {"llm": {"providers": {"groq": {"editorial": {"max_items": 1, "item_chars": 40, "max_output_tokens": 4500},
+                                          "max_output_tokens": 2500}, "local": {}}}}
+    seen = []
+
+    def complete(name, c, system, user):
+        seen.append((name, c["providers"][name].get("max_output_tokens"), user))
+        if name == "groq":
+            raise RuntimeError("groq: HTTP 429 tokens per minute")
+        return _ez_author()
+    monkeypatch.setattr(llm, "complete", complete)
+    pkg, name = E.author("Challenge the Status Quo", EZ_ITEMS, cfg)
+    assert name == "local" and seen[0][1] == 4500 and seen[1][1] is None
+    assert "press.test/survey" not in seen[0][2] and "press.test/survey" in seen[1][2]   # Groq got fewer items
+    monkeypatch.setattr(llm, "complete", lambda *a: (_ for _ in ()).throw(RuntimeError("down")))
+    with pytest.raises(SystemExit, match="no model produced an editorial"):
+        E.author("Challenge the Status Quo", EZ_ITEMS, cfg)
+
+
+def test_press_defaults_to_ai_security_with_overrides_and_expert_zone_unchanged(tmp_path, monkeypatch):
+    from datetime import date
+    from digest import editorial as E
+    got = []
+    monkeypatch.setattr(E, "pick_items", lambda days, query, today=None: got.append(query) or [])
+    E.run("Challenge the Status Quo", today=date(2026, 12, 8))
+    E.run("Challenge the Status Quo", query="ransomware", today=date(2026, 12, 8))
+    E.run("Challenge the Status Quo", any_topic=True, today=date(2026, 12, 8))
+    E.run("Incident to Architecture", kind="expert", today=date(2026, 12, 8))
+    assert got == [E.PRESS_QUERY, "ransomware", None, None]
+    assert E.re.search(E.PRESS_QUERY, "Prompt injection in an MCP server", E.re.I)
+
+
+def test_press_review_record_binds_text_evidence_and_rubric(tmp_path, monkeypatch):
+    from datetime import date
+    E, _ = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.9)])
+    monkeypatch.setattr(E, "pick_items", lambda days, query, today=None: EZ_ITEMS)
+    monkeypatch.setattr(E, "load_config", lambda: {"llm": {"providers": {**EZ_CFG["llm"]["providers"], "openai": OA}}})
+    monkeypatch.setattr(E, "LOG", tmp_path / "editorial.jsonl")
+    monkeypatch.setattr(E.A, "DRAFTS", tmp_path / "drafts")
+    monkeypatch.setattr(E.A.drafts_store, "push", lambda *a: True)
+    monkeypatch.setattr(E.A, "telegram", lambda msg, buttons=None: True)
+    monkeypatch.setattr(E, "executive_review", lambda *a: _ex("pass", 92))
+    f = E.run("Challenge the Status Quo", today=date(2026, 12, 8))
+    rv = json.loads((tmp_path / "drafts" / f".{f.stem}.review.json").read_text())
+    assert rv["rubric_version"] == "v4.9-8part" and len(rv["evidence_sha256"]) == 64 and rv["executive_calls"] == 1
+    assert set(rv["rubric"]) == set(E.RUBRIC)
+
+
+def test_editorial_job_uses_its_own_model_order_groq_then_local():
+    from digest import run
+    from digest.config import load_config
+    assert run.JOBS["editorial"]["wf_job"] == "editorial"
+    cfg = load_config()["llm"]
+    assert cfg["jobs"]["editorial"] == ["groq", "local"] and cfg["providers"]["local"]["budget_seconds"]["editorial"]
+    assert cfg["providers"]["openai"]["per_run_usd"] == 0.20 and "openai" not in sum(cfg["jobs"].values(), [])
