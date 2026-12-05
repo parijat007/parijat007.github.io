@@ -94,3 +94,16 @@ Each weekday there is also an **AI Security Topics** explainer: the next topic i
 about seven weeks per cycle), written only from that topic's official text. Same approval: `/note ok ID`.
 
 Published notes say they were drafted by a model from the cited sources and approved by you.
+
+## Press editorials (v4.8)
+Opinion columns for theparijat.com/press/, drafted from what the brief collected and reviewed by a second model:
+
+    python -m digest.run editorial draft --series "Challenge the Status Quo" [--query "KEV|BOD"] [--dry-run]
+    python -m digest.run editorial draft --series "Beyond Compliance" --position "your one-line thesis"
+    python -m digest.run editorial verdict ID "your position"     # replace a proposed verdict before Publish
+
+Series: Challenge the Status Quo, Incident to Architecture, The Architect's Debate, Uncomfortable Security
+Questions, Beyond Compliance, Securing Autonomous AI. `--kind expert` sends a technical guide to the Expert Zone.
+Telegram shows the reviewer's score (advisory), any hard gate, the verdict and the LinkedIn version. Publish
+approves the site article; the LinkedIn version is approved separately once the page is live. With
+`--position`, the verdict and the LinkedIn version are in your voice; otherwise nothing is written as "I".

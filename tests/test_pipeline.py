@@ -2735,7 +2735,7 @@ def test_site_and_pipeline_agree_on_the_notes_address():
     assert (sb.NOTES_DIR, sb.OLD_NOTES_DIR) == (render.NOTES_DIR, render.OLD_NOTES_DIR) == ("expert-zone", "notes")
 
 
-# ---- 4.6-5a: Expert Zone editorials (nine parts, author + Devil's Advocate, advisory rubric) -----------------
+# ---- v4.8 (from 4.6-5a): Press editorials, author + reviewer, 7-part rubric, hard gates ----------------------
 EZ_ITEMS = [
     {"title": "CISA adds CVE-2026-1234 to KEV", "url": "https://cisa.test/kev", "source_name": "CISA",
      "source_tier": "authority", "kev": True, "text": "CVE-2026-1234 is exploited; patch by the due date."},
@@ -2743,28 +2743,44 @@ EZ_ITEMS = [
      "source_name": "Press", "source_tier": "press", "text": "A survey reports 42% of teams skip MFA on service accounts."},
 ]
 EZ_CFG = {"llm": {"providers": {"groq": {"label": "Groq"}, "cloudflare": {"label": "Cloudflare"}}}}
+EZ_BODY = [{"heading": "Patch speed is the wrong scoreboard",
+            "markdown": "Teams report patch percentages. Attackers measure exposure, as the [KEV entry](https://cisa.test/kev) shows."},
+           {"heading": "Exposure outlives the patch window",
+            "markdown": "Weak service identities keep paths open after the fix lands."},
+           {"heading": "Measure the path, not the ticket",
+            "markdown": "Track time to exposure reduction alongside time to remediation."}]
 
 
 def _ez_author(**over):
-    pkg = {"headline": "Patching fast is not the same as being safe",
+    pkg = {"headline": "Your patch dashboard is not a defense strategy",
            "hook": "Teams measure patch speed. Attackers measure exposure.",
-           "assumption": "Many teams believe a fast patch cycle closes the risk.",
+           "thesis": "Vulnerability programs should be judged by exposure reduced, not tickets closed.",
+           "assumption": "A fast patch cycle closes the risk.", "body": EZ_BODY,
            "evidence": [{"claim": "CVE-2026-1234 is exploited in the wild.", "state": "confirmed", "url": "https://cisa.test/kev"},
                         {"claim": "A survey reports 42% of teams skip MFA on service accounts.", "state": "reported",
                          "url": "https://press.test/survey"}],
-           "analysis": "Exposure lasts longer than the patch window when identities stay weak.",
-           "recommendations": ["Inventory service accounts without MFA.", "Track exposure time, not patch time."],
-           "verdict": {"position": "Measure exposure, not patch speed.", "question": "What do you measure today?"},
+           "limits": "Where every asset patches automatically within hours, patch speed and exposure converge.",
+           "recommendations": ["Report time to exposure reduction for KEV entries next to patch SLAs.",
+                               "Map which service accounts lack MFA on internet-facing paths.",
+                               "Pre-approve two containment changes per critical service."],
+           "verdict": {"position": "Measure exposure reduced, not tickets closed.", "question": "What do you measure today?"},
            "references": [{"title": "CISA KEV", "url": "https://cisa.test/kev"},
-                          {"title": "Survey", "url": "https://press.test/survey"}]}
+                          {"title": "Survey", "url": "https://press.test/survey"}],
+           "linkedin": "Your patch dashboard is not a defense strategy.\n\nMeasure exposure reduced.\n\n"
+                       "What do you measure today?\n\n#Cybersecurity #SecurityArchitecture #VulnerabilityManagement"}
     pkg.update(over)
     return json.dumps(pkg)
 
 
-def _ez_review(total_each=18, issues=None, flag=False):
-    return json.dumps({"counterargument": "Fast patching still removes the most common entry point.",
-                       "issues": issues or [], "employer_risk": {"flag": flag, "why": "leadership topic" if flag else ""},
-                       "rubric": {k: total_each for k in ("challenge", "evidence", "counterargument", "recommendations", "clarity")}})
+def _ez_review(each=0.9, disputes=True, **over):
+    from digest.editorial import RUBRIC
+    r = {"thesis": "Judge programs by exposure reduced.",
+         "counterargument": "Emergency changes break production; disciplined change control prevents outages that hurt more.",
+         "counter_disputes_thesis": disputes, "valid_when": "When containment changes are untested.",
+         "evidence_issues": [], "repeats": "", "generic": [], "org_safety": {"flag": False, "why": ""},
+         "rubric": {k: round(top * each) for k, top in RUBRIC.items()}, "revise": []}
+    r.update(over)
+    return json.dumps(r)
 
 
 def _ez_models(monkeypatch, answers):
@@ -2773,49 +2789,105 @@ def _ez_models(monkeypatch, answers):
     monkeypatch.setattr(llm, "chain", lambda lc: ["groq"])
     monkeypatch.setattr(llm, "any_json", lambda c: c)
     monkeypatch.setattr(verify, "pick_verifier", lambda cfg, writer: "cloudflare" if writer != "cloudflare" else None)
+    monkeypatch.setattr(E, "recent", lambda limit=8: [])
     it = iter(answers)
-    monkeypatch.setattr(llm, "complete", lambda name, cfg, system, user: calls.append((name, system[:20], user)) or next(it))
+    monkeypatch.setattr(llm, "complete", lambda name, cfg, system, user: calls.append((name, system, user)) or next(it))
     return E, calls
 
 
 def test_editorial_two_calls_when_the_review_is_good(monkeypatch):
-    E, calls = _ez_models(monkeypatch, [_ez_author(), _ez_review(18)])
-    pkg, rev, removed = E.build("Security Mythbusters", EZ_ITEMS, EZ_CFG)
+    E, calls = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.9)])
+    pkg, rev, changed = E.build("Challenge the Status Quo", EZ_ITEMS, EZ_CFG)
     assert [c[0] for c in calls] == ["groq", "cloudflare"]               # author, then a different reviewer
-    assert rev["calls"] == 2 and not rev["rewritten"] and rev["score"] == 90
-    assert pkg["counterargument"].startswith("Fast patching") and not E.missing(pkg) and removed == []
+    assert rev["calls"] == 2 and not rev["rewritten"] and rev["gates"] == [] and rev["score"] >= 80
+    assert pkg["counterargument"].startswith("Emergency changes") and not E.missing(pkg) and changed == []
+    assert "opinion editorial, not a news summary" in calls[0][1] and "No first person anywhere" in calls[0][1]
 
 
-def test_editorial_low_score_gets_one_rewrite_by_the_same_author(monkeypatch):
-    E, calls = _ez_models(monkeypatch, [_ez_author(), _ez_review(10), _ez_author(analysis="Sharper analysis.")])
-    pkg, rev, _ = E.build("Security Mythbusters", EZ_ITEMS, EZ_CFG)
+def test_editorial_rubric_has_seven_weighted_parts_clamped_in_code():
+    from digest import editorial as E
+    assert E.RUBRIC == {"accuracy": 25, "originality": 20, "argument": 15, "depth": 15, "voice": 10, "actions": 10,
+                        "discussion": 5} and sum(E.RUBRIC.values()) == 100
+    assert E.score({"accuracy": 99, "originality": -5, "argument": "12", "depth": None}) == 37
+
+
+def test_editorial_low_score_or_gate_gets_one_revision_by_the_same_author(monkeypatch):
+    E, calls = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.5, repeats="Patching is not defense"),
+                                        _ez_author(hook="Sharper hook. It takes a side.")])
+    pkg, rev, _ = E.build("Challenge the Status Quo", EZ_ITEMS, EZ_CFG)
     assert [c[0] for c in calls] == ["groq", "cloudflare", "groq"] and rev["calls"] == 3 and rev["rewritten"]
-    assert rev["score"] == 50 and "scored it 50/100" in calls[2][2] and "Fast patching" in calls[2][2]
-    assert pkg["analysis"] == "Sharper analysis."                         # never more than three calls
+    fb = calls[2][2]
+    assert "repeats a recent editorial: Patching is not defense" in fb and "/100" in fb
+    assert "IN YOUR OWN WORDS" in fb and "never copy it" in fb and pkg["hook"].startswith("Sharper")
+
+
+def test_editorial_rejects_a_counterargument_that_agrees(monkeypatch):
+    E, calls = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.95, disputes=False)])
+    with pytest.raises(SystemExit, match="no genuinely opposing view"):
+        E.build("Challenge the Status Quo", EZ_ITEMS, EZ_CFG)
+    assert len(calls) == 2                                                # no third call wasted on it
+    from digest.editorial import gates
+    pkg = json.loads(_ez_author())
+    echo = {"thesis": "x", "counter_disputes_thesis": True, "counterargument": EZ_BODY[1]["markdown"] + " " + EZ_BODY[2]["markdown"]}
+    assert "the counterargument does not dispute the thesis" in gates(pkg, echo)   # an echo is caught in code too
+
+
+def test_editorial_hard_gates_beat_a_high_score():
+    from digest.editorial import gates
+    pkg = json.loads(_ez_author())
+    rev = json.loads(_ez_review(1.0, repeats="Old one", evidence_issues=[{"quote": "x", "why": "y"}],
+                                generic=[r for r in pkg["recommendations"]]))
+    g = "; ".join(gates(pkg, rev))
+    assert "repeats a recent editorial" in g and "unsupported" in g and "generic-only" in g
+    assert gates({**pkg, "thesis": ""}, rev)[0] == "no distinct thesis"
 
 
 def test_editorial_code_checks_catch_what_the_rules_forbid():
     from digest import editorial as E
     bad = json.loads(_ez_author(
-        analysis="I saw 77% of breaches start here. The " + "land" + "scape shifts.",
-        evidence=[{"claim": "Survey says so.", "state": "confirmed", "url": "https://press.test/survey"},
-                  {"claim": "Made up.", "state": "reported", "url": "https://elsewhere.test/x"}],
-        references=[{"title": "x", "url": "https://elsewhere.test/x"}], recommendations=["Only one."]))
+        body=EZ_BODY[:2] + [{"heading": "x", "markdown": "I saw 77% of breaches start here. The " + "land" + "scape shifts. "
+                             "See [this](https://elsewhere.test/y)."}],
+        evidence=[{"claim": "Survey says so.", "state": "confirmed", "url": "https://press.test/survey"}],
+        references=[{"title": "x", "url": "https://elsewhere.test/x"}], recommendations=["Only one."],
+        linkedin="x" * 1400 + " https://s.test #one"))
     problems = "\n".join(E.check(bad, EZ_ITEMS, with_counter=False))
-    for want in ("77% is not in the items", "evidence url not among the items", "marked confirmed",
-                 "reference not among the items", "banned word", "first person ('I')", "recommendations (at least two)"):
+    for want in ("77% is not in the items", "inline link not among the items", "marked confirmed",
+                 "reference not among the items", "banned word", "first person ('I')",
+                 "recommendations (at least three)", "characters; keep it under 1300", "no links", "three to five hashtags"):
         assert want in problems, want
-    assert "missing: counterargument" in "\n".join(E.check(bad, EZ_ITEMS))   # needed once the reviewer has run
+    assert "missing: counterargument" in "\n".join(E.check(bad, EZ_ITEMS))
 
 
-def test_editorial_scrub_removes_ungrounded_sentences_and_downgrades():
+def test_owner_position_allows_first_person_only_in_verdict_and_linkedin():
     from digest import editorial as E
-    pkg = json.loads(_ez_author(analysis="Weak identities matter. Breaches cost 9,999 dollars.",
-                                evidence=[{"claim": "Survey says so.", "state": "confirmed", "url": "https://press.test/survey"}]))
+    mine = json.loads(_ez_author(verdict={"position": "I would measure exposure.", "question": "And you?"},
+                                 linkedin="I propose three measures.\n\n#a #b #c"))
+    assert not [p for p in E.check(mine, EZ_ITEMS, owner_position=True, with_counter=False) if "first person" in p]
+    assert [p for p in E.check(mine, EZ_ITEMS, owner_position=False, with_counter=False) if "first person" in p]
+    leak = json.loads(_ez_author(hook="I think so. Really."))
+    assert [p for p in E.check(leak, EZ_ITEMS, owner_position=True, with_counter=False) if "first person" in p]
+
+
+def test_editorial_drops_paragraphs_that_copy_the_counterargument():
+    from digest import editorial as E
+    counter = ("A seasoned practitioner would note that the catalog flags exploits already weaponized in the wild "
+               "and that agencies deploy interim mitigations until a fix is available.")
+    pkg = json.loads(_ez_author())
+    pkg["body"][1]["markdown"] = "Our own point stands.\n\n" + counter
+    pkg["counterargument"] = counter
+    notes = E.drop_repeats(pkg)
+    assert pkg["body"][1]["markdown"] == "Our own point stands." and "repeating the counterargument" in notes[0]
+
+
+def test_editorial_scrub_grounds_figures_links_and_states():
+    from digest import editorial as E
+    pkg = json.loads(_ez_author(evidence=[{"claim": "Survey says so.", "state": "confirmed", "url": "https://press.test/survey"}]))
+    pkg["body"][0]["markdown"] = "Weak identities matter. Breaches cost 9,999 dollars. See [here](https://elsewhere.test/z)."
     pkg["counterargument"] = "Patch first."
     notes = E.scrub(pkg, EZ_ITEMS)
-    assert pkg["analysis"] == "Weak identities matter." and pkg["evidence"][0]["state"] == "reported"
-    assert any("9999" in n or "9,999" in n for n in notes) and any("downgraded" in n for n in notes)
+    assert pkg["body"][0]["markdown"].startswith("Weak identities matter.") and "9,999" not in pkg["body"][0]["markdown"]
+    assert "elsewhere.test" not in pkg["body"][0]["markdown"] and pkg["evidence"][0]["state"] == "reported"
+    assert any("downgraded" in n for n in notes)
 
 
 def test_editorial_needs_a_second_model(monkeypatch):
@@ -2825,36 +2897,54 @@ def test_editorial_needs_a_second_model(monkeypatch):
     monkeypatch.setattr(llm, "complete", lambda *a: _ez_author())
     monkeypatch.setattr(verify, "pick_verifier", lambda cfg, writer: None)
     with pytest.raises(SystemExit, match="second model"):
-        E.build("Security Mythbusters", EZ_ITEMS, EZ_CFG)
+        E.build("Challenge the Status Quo", EZ_ITEMS, EZ_CFG)
 
 
-def test_editorial_score_is_clamped_in_code():
-    from digest import editorial as E
-    assert E.score({"challenge": 99, "evidence": -5, "counterargument": "17", "recommendations": None}) == 37
-
-
-def test_editorial_markdown_has_the_nine_parts_and_a_proposed_verdict(monkeypatch):
+def test_press_article_reads_as_an_essay_and_keeps_linkedin_private(monkeypatch):
     from datetime import date
     import yaml
-    E, _ = _ez_models(monkeypatch, [_ez_author(), _ez_review(18)])
+    E, _ = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.9)])
     pkg, rev, _ = E.build("Beyond Compliance", EZ_ITEMS, EZ_CFG)
     slug, md = E.to_markdown(pkg, "Beyond Compliance", date(2026, 12, 8), rev)
-    assert slug == "2026-12-08-ez-patching-fast-is-not-the-same-as-being-safe"
+    assert slug == "2026-12-08-press-your-patch-dashboard-is-not-a-defense-strategy"
     fm = yaml.safe_load(md.split("---", 2)[1])
-    assert fm["title"] == pkg["headline"] and fm["summary"] == pkg["hook"] and fm["series"] == "Beyond Compliance"
-    assert fm["verdict_status"] == "proposed" and len(fm["sources"]) == 2 and "Cloudflare" in fm["drafted_by"]
+    assert fm["content_type"] == "opinion" and fm["series"] == "Beyond Compliance" and fm["thesis"].startswith("Vulnerability")
+    assert fm["verdict_status"] == "proposed" and fm["status"][0]["state"] == "confirmed" and "Cloudflare" in fm["drafted_by"]
     heads = [ln for ln in md.splitlines() if ln.startswith("## ")]
-    assert heads == ["## The assumption", "## What the evidence shows", "## Analysis",
-                     "## The strongest counterargument", "## What to do", "## Architect's Verdict"]
-    assert "(Confirmed: [CISA KEV](https://cisa.test/kev))" in md and "**Your view:** What do you measure today?" in md
+    assert heads[:3] == [f"## {s['heading']}" for s in EZ_BODY]                    # the model's own subheads
+    assert heads[3:] == ["## The other side", "## Where this doesn't hold", "## What to do differently",
+                         "## Architect's Verdict"]
+    assert "## Analysis" not in md and "What the evidence shows" not in md and "#Cybersecurity" not in md
+    assert "*Where that view is right:*" in md and "**Your view:** What do you measure today?" in md
+    slug2, _ = E.to_markdown(pkg, "Beyond Compliance", date(2026, 12, 8), rev, kind="expert")
+    assert "-ez-" in slug2
+
+
+def test_editorial_series_are_the_v48_list():
+    from digest import editorial as E
+    assert E.SERIES == ["Challenge the Status Quo", "Incident to Architecture", "The Architect's Debate",
+                        "Uncomfortable Security Questions", "Beyond Compliance", "Securing Autonomous AI"]
+
+
+def test_novelty_memory_reads_recent_press_pieces(tmp_path, monkeypatch):
+    from digest import editorial as E
+    notes, drafts = tmp_path / "data" / "notes", tmp_path / "drafts"
+    notes.mkdir(parents=True); drafts.mkdir()
+    (notes / "2026-12-01-press-a.md").write_text("---\ntitle: A\ndate: 2026-12-01\nthesis: TA\n---\nx")
+    (drafts / "2026-12-03-press-b.md").write_text("---\ntitle: B\ndate: 2026-12-03\nthesis: TB\n---\nx")
+    (notes / "2026-12-02-ai-daily-c.md").write_text("---\ntitle: C\n---\nx")
+    monkeypatch.setattr(E, "ROOT", tmp_path)
+    monkeypatch.setattr(E.A, "DRAFTS", drafts)
+    assert E.recent() == [{"date": "2026-12-03", "headline": "B", "thesis": "TB"},
+                          {"date": "2026-12-01", "headline": "A", "thesis": "TA"}]
 
 
 def test_editorial_ids_are_accepted_by_publish_store_and_desk():
     from digest import ai_notes, drafts_store, linkedin
-    slug = "2026-12-08-ez-patching-fast-is-not-the-same-as-being-safe"
-    assert ai_notes.SLUG_RE.fullmatch(slug) and drafts_store.NAME.fullmatch(slug)
-    assert linkedin.NOTE_CMD.match(f"/note ok {slug}")
-    assert not ai_notes.SLUG_RE.fullmatch("2026-12-08-ezz-x") and not ai_notes.SLUG_RE.fullmatch("2026-12-08-ez-")
+    for slug in ("2026-12-08-press-patching-is-not-defense", "2026-12-08-ez-a-guide"):
+        assert ai_notes.SLUG_RE.fullmatch(slug) and drafts_store.NAME.fullmatch(slug)
+        assert linkedin.NOTE_CMD.match(f"/note ok {slug}")
+    assert not ai_notes.SLUG_RE.fullmatch("2026-12-08-pressx-x") and not ai_notes.SLUG_RE.fullmatch("2026-12-08-press-")
 
 
 def test_publishing_an_editorial_approves_its_verdict(tmp_path, monkeypatch):
@@ -2991,3 +3081,24 @@ def test_site_publishes_press_separately_with_opinion_labels(tmp_path, monkeypat
     assert ">Press</a>" in home and "Latest from Press" in home
     if (out / "sitemap.xml").exists():
         assert "/press/2026-12-08-press-patching-is-not-defense/" in (out / "sitemap.xml").read_text()
+
+
+def test_editorial_run_saves_the_linkedin_version_privately(tmp_path, monkeypatch, capsys):
+    from datetime import date
+    E, _ = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.9), _ez_author(), _ez_review(0.9)])
+    monkeypatch.setattr(E, "pick_items", lambda days, query, today=None: EZ_ITEMS)
+    monkeypatch.setattr(E, "load_config", lambda: EZ_CFG)
+    monkeypatch.setattr(E, "LOG", tmp_path / "editorial.jsonl")
+    monkeypatch.setattr(E.A, "DRAFTS", tmp_path / "drafts")          # never the developer's real drafts
+    sent = []
+    monkeypatch.setattr(E.A, "telegram", lambda msg, buttons=None: sent.append(msg) or True)
+    monkeypatch.setattr(E.A.drafts_store, "push", lambda *a: True)
+    f = E.run("Challenge the Status Quo", today=date(2026, 12, 8))
+    md = f.read_text()
+    li = (E.A.DRAFTS / f".{f.stem}.linkedin.txt").read_text()
+    assert li.startswith("Your patch dashboard") and li not in md and "#Cybersecurity" not in md   # never public
+    assert "Reviewer score:" in sent[0] and "LinkedIn version (approved separately" in sent[0]
+    assert '"score": ' in (tmp_path / "editorial.jsonl").read_text()
+    E.run("Challenge the Status Quo", dry=True, today=date(2026, 12, 8))
+    out = capsys.readouterr()
+    assert "----- LinkedIn version" in out.out and "Reviewer score:" in out.err and "Model calls: 2" in out.err

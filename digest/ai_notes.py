@@ -334,7 +334,7 @@ def run(kind: str, dry: bool = False, today: date | None = None) -> Path | None:
     return f
 
 
-SLUG_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(ai-(daily|spotlight|topic)|ez)-[a-z0-9-]+")   # ez: editorials
+SLUG_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(ai-(daily|spotlight|topic)|ez|press)-[a-z0-9-]+")   # ez: editorials
 CLOUD_ART = re.compile(r"note-drafts-[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
