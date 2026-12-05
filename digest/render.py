@@ -160,7 +160,9 @@ def validate(digest: dict, items: list[dict], tiers: dict | None = None) -> tupl
         problems += ground_facts(e, known)
         if (note := fix_cve_product(e, kmap)):
             problems.append(note)
-        e["corroborating_sources"] = [u for u in (e.get("corroborating_sources") or []) if u in allowed]
+        # collected URLs only, each once, never the item's own main source (5 Dec: it could be listed twice)
+        e["corroborating_sources"] = [u for u in dict.fromkeys(e.get("corroborating_sources") or [])
+                                      if u in allowed and u != e["primary_source"]]
         # Cite the official record first when one was collected for the same CVE
         primary_tier = {tiers.get(it["source_name"], "press") for it in by_url.get(e["primary_source"], [])}
         if not primary_tier & CAN_CONFIRM:
