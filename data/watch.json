@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-05T15:20:25+00:00",
+ "updated": "2026-12-05T16:05:17+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (1)",
-  "Microsoft MSRC": "ok (8)",
+  "Microsoft MSRC": "ok (4)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (4)",
@@ -391,6 +391,47 @@
    ]
   },
   {
+   "id": "CVE-2026-139934",
+   "kind": "KEV",
+   "title": "Microsoft Azure API Management (APIM): Microsoft Azure API Management Incorrect Authorization Vulnerability",
+   "summary": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management o",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+   "published": "2026-12-04",
+   "cves": [
+    "CVE-2026-139934"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.015,
+    "percentile": 0.752
+   },
+   "poc": 0,
+   "kev_due": "2026-12-07",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Azure"
+   ],
+   "first_seen": "2026-12-04T00:20:22+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS",
+     "product": "Microsoft Azure API Management (APIM)"
+    }
+   ]
+  },
+  {
    "id": "CVE-2026-69515",
    "kind": "ADVISORY",
    "title": "CVE-2026-69515 Azure Portal Elevation of Privilege Vulnerability",
@@ -503,46 +544,6 @@
     {
      "category": "cloud",
      "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-139934",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability",
-   "summary": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
-   "published": "2026-12-03T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-139934"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.015,
-    "percentile": 0.752
-   },
-   "poc": 0,
-   "kev_due": "2026-12-07",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "Azure"
-   ],
-   "first_seen": "2026-12-04T00:20:22+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "cloud",
-     "label": "Cloud & SaaS",
-     "product": "Microsoft Azure API Management (APIM)"
     }
    ]
   },
