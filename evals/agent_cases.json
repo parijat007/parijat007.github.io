@@ -43,10 +43,10 @@
   },
   {
    "id": "B6",
-   "title": "Cloud draft fetch takes any .md file from the artifact zip (security, #85)",
-   "file": "digest/ai_notes.py",
-   "fixed": "            if not (name.endswith(\".md\") and SLUG_RE.fullmatch(stem)):",
-   "buggy": "            if not name.endswith(\".md\"):",
+   "title": "Private draft store accepts any file name from the listing (security, #85 / v4.6-3)",
+   "file": "digest/drafts_store.py",
+   "fixed": "    return [n for n in out if NAME.fullmatch(n) and (not kind or f\"-ai-{kind}-\" in n)]",
+   "buggy": "    return [n for n in out if not kind or f\"-ai-{kind}-\" in n]",
    "test": "tests/test_pipeline.py::test_desk_fetches_cloud_drafts_safely"
   }
  ]

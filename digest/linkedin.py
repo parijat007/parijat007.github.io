@@ -857,6 +857,7 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                     watch_live(url)
                 else:
                     (ai_notes.DRAFTS / f"{did}.md").rename(ai_notes.DRAFTS / f"{did}.dropped")
+                    ai_notes.drafts_store.remove(did, "dropped")
                     say(f"Dropped note {did}. Nothing was published.")
             except (SystemExit, OSError) as e:
                 say(f"Note {did}: {e}")
