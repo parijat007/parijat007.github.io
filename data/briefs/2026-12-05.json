@@ -1,0 +1,303 @@
+{
+ "run_date": "2026-12-05",
+ "quiet_day": false,
+ "executive_pulse": "CISA added three KEV items: Azure API Management (CVE-2026-139934) and two PingIDM flaws (CVE-2026-80325, CVE-2026-80326). A cluster of Istio control-plane DoS and identity bypass flaws was disclosed alongside npm supply-chain and LLM tooling updates.",
+ "notes": "Istio CVEs are high-volume; stack_match covers Kubernetes. Azure APIM KEV due 2026-12-07. PingIDM KEV due 2026-12-07. Root0ne/gguf-radar and capture0x/redwitness are new repos; superj0107/dsh-pojia excluded (jailbreak PoC).",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV: Azure API Management Incorrect Authorization",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Microsoft Azure API Management (APIM)",
+   "identifiers": [
+    "CVE-2026-139934"
+   ],
+   "kev_due_date": "2026-12-07",
+   "summary": "Unauthenticated attacker can send crafted requests to APIM Classic instances to perform unauthorized administrative and secrets-management operations.",
+   "action": "Apply vendor mitigations per CISA BOD 26-04; prioritize patching for federal agencies by 2026-12-07.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.015,
+     "percentile": 0.752
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "CISA KEV: PingIDM Permission Assignment & Preservation",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Ping Identity PingIDM",
+   "identifiers": [
+    "CVE-2026-80325",
+    "CVE-2026-80326"
+   ],
+   "kev_due_date": "2026-12-07",
+   "summary": "CVE-2026-80325: Authenticated user can execute arbitrary scripts via policy object validation. CVE-2026-80326: Lower-privileged user can bypass field-level access controls through managed object copying.",
+   "action": "Apply vendor mitigations per CISA BOD 26-04; prioritize patching for federal agencies by 2026-12-07.",
+   "hunt": "PingIDM audit logs: policy validation script execution or managed object copy operations by low-priv users.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.015,
+     "percentile": 0.752
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 3,
+   "headline": "Istio: Multiple Control-Plane DoS and Identity Bypass",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "target": "Istio (istiod)",
+   "identifiers": [
+    "CVE-2026-145368",
+    "CVE-2026-145366",
+    "CVE-2026-145364",
+    "CVE-2026-145371",
+    "CVE-2026-145370",
+    "CVE-2026-145238"
+   ],
+   "kev_due_date": null,
+   "summary": "Multiple Istio flaws: xDS NACK crash (CVE-2026-145368), mis-encoded SAN identity impersonation (CVE-2026-145366), ambient mTLS bypass (CVE-2026-145364), endpointless DNS ServiceEntry crash (CVE-2026-145371), unbounded JWKS fetch DoS (CVE-2026-145370), malformed debug request crash (CVE-2026-145238).",
+   "action": "Upgrade Istio to patched versions; restrict xDS port 15010 access; validate ServiceEntry configurations.",
+   "hunt": "Kubernetes events: istiod OOMKilled or crash-loop; xDS protocol errors on port 15010.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/advisories/GHSA-r567-vfff-9c27",
+   "corroborating_sources": [
+    "https://github.com/advisories/GHSA-jjv7-h974-mjch"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 4
+  },
+  {
+   "rank": 4,
+   "headline": "npm: PraisonAI Insecure Defaults and cross-spawn Injection",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "npm: praisonai, praisonaiagents, cross-spawn",
+   "identifiers": [
+    "CVE-2026-145055",
+    "CVE-2026-137197"
+   ],
+   "kev_due_date": null,
+   "summary": "CVE-2026-145055: PraisonAI servers bind all interfaces or accept requests without token; helpers lack confinement. CVE-2026-137197: cross-spawn command injection on Windows via improper escaping of batch file arguments.",
+   "action": "Upgrade praisonai to >=4.8.0 (pip) and >=1.8.0 (npm); upgrade cross-spawn to patched version; restrict server binding.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-145055",
+   "corroborating_sources": [
+    "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0082,
+     "percentile": 0.587
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "LLM Security Tooling: gguf-radar and redwitness",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "LLM model files, LLM apps, RAG, agents",
+   "identifiers": [
+    "Root0ne/gguf-radar",
+    "capture0x/redwitness"
+   ],
+   "kev_due_date": null,
+   "summary": "Root0ne/gguf-radar: Checks GGUF models for hidden malware and poisoned chat templates without execution. capture0x/redwitness: AI pentesting platform for prompt injection, jailbreaks, data leaks, and poisoned MCP tools.",
+   "action": "Evaluate gguf-radar for pre-deployment model scanning; use redwitness for LLM app red-teaming.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [
+    "https://github.com/capture0x/redwitness"
+   ],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-05T10:45:28+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-04 04:45 UTC",
+  "window_end": "2026-12-05 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "hunt: removed a sentence with 200, 401, 403 (not in inputs): CISA KEV: Azure API Management Incorrect Auth"
+  ],
+  "sources": {
+   "CISA KEV": "ok (3 new)",
+   "NVD": "ok (7)",
+   "GitHub Advisory": "ok (26)",
+   "GitHub": "ok (11)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (4)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (10)",
+   "The Hacker News": "ok (9)",
+   "SecurityWeek": "ok (8)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 2,
+     "headline": "CISA KEV: PingIDM Permission Assignment & Preservation",
+     "unsupported": [
+      "Authenticated user can execute arbitrary scripts via policy object validation.",
+      "Lower-privileged user can bypass field-level access controls through managed object copying."
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Istio: Multiple Control-Plane DoS and Identity Bypass",
+     "unsupported": [
+      "ambient mTLS bypass (CVE-2026-145364)",
+      "endpointless DNS ServiceEntry crash (CVE-2026-145371)",
+      "unbounded JWKS fetch DoS (CVE-2026-145370)",
+      "malformed debug request crash (CVE-2026-145238)"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 18.1,
+   "llm_s": 82.7,
+   "total_s": 100.8,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 81.2,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
