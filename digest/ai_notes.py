@@ -266,7 +266,7 @@ def slug_for(k: str) -> str | None:
 
 
 # ---- approvals bound to the exact text (plan v4.7 P1) ---------------------------------------------------------
-# A Publish button carries the draft's handle AND a fingerprint of the text the message showed. If the draft changes
+# A Publish button carries the draft's handle AND a short digest of the text the message showed. If the draft changes
 # afterwards (an edited verdict, a re-draft), that button no longer publishes: the desk sends the current version
 # instead. An approval is written down before the push, so a failed push keeps it for a retry on the next run.
 MAX_ATTEMPTS = 3
@@ -276,13 +276,13 @@ def _approvals() -> Path:
     return DRAFTS / ".approvals"          # follows DRAFTS (tests and WF_NOTES_DIR move it)
 
 
-def fingerprint(text: str) -> str:
+def text_digest(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
 def buttons(slug: str, md: str) -> list[list[tuple[str, str]]]:
     k = key(slug)
-    return [[("Publish", f"no:{k}:{fingerprint(md)}"), ("Drop", f"nd:{k}")]]
+    return [[("Publish", f"no:{k}:{text_digest(md)}"), ("Drop", f"nd:{k}")]]
 
 
 def done_for(k: str) -> tuple[str, str] | None:
@@ -312,7 +312,7 @@ def resend(slug: str, why: str) -> bool:
 def record_approval(slug: str, fp: str) -> None:
     _approvals().mkdir(parents=True, exist_ok=True)
     (_approvals() / f"{slug}.json").write_text(json.dumps(
-        {"slug": slug, "fp": fp, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "attempts": 0}))
+        {"slug": slug, "digest": fp, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "attempts": 0}))
 
 
 def clear_approval(slug: str) -> None:
@@ -320,11 +320,11 @@ def clear_approval(slug: str) -> None:
 
 
 def approve_and_publish(slug: str, fp: str | None) -> tuple[str, str]:
-    """The one path for a Publish tap and a typed /note ok. fp is the fingerprint the owner saw (None for a typed
+    """The one path for a Publish tap and a typed /note ok. fp is the digest of the text the owner saw (None for a typed
     command, which approves the draft as it is now). Returns (outcome, detail):
     published (url) | changed (nothing published; a fresh message was sent) | kept (push failed; approval kept)."""
     md = (DRAFTS / f"{slug}.md").read_text()
-    now = fingerprint(md)
+    now = text_digest(md)
     if fp is not None and fp != now:
         resend(slug, "This draft changed after that message, so that button no longer publishes. Current version:")
         return "changed", ""
@@ -334,7 +334,7 @@ def approve_and_publish(slug: str, fp: str | None) -> tuple[str, str]:
 
 def _push(slug: str, fp: str) -> tuple[str, str]:
     rec_f = _approvals() / f"{slug}.json"
-    rec = json.loads(rec_f.read_text()) if rec_f.exists() else {"slug": slug, "fp": fp, "attempts": 0}
+    rec = json.loads(rec_f.read_text()) if rec_f.exists() else {"slug": slug, "digest": fp, "attempts": 0}
     rec["attempts"] = int(rec.get("attempts", 0)) + 1
     try:
         url = publish(slug)
@@ -358,11 +358,11 @@ def retry_approved() -> list[tuple[str, str, str]]:
         if not SLUG_RE.fullmatch(slug) or not f.exists():
             rec_f.unlink(missing_ok=True)
             continue
-        if fingerprint(f.read_text()) != rec.get("fp"):
+        if text_digest(f.read_text()) != rec.get("digest"):
             rec_f.unlink(missing_ok=True)
             out.append((slug, "void", "the draft changed after you approved it; approve the new version"))
             continue
-        out.append((slug, *_push(slug, rec["fp"])))
+        out.append((slug, *_push(slug, rec["digest"])))
     return out
 
 

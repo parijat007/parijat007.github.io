@@ -2934,24 +2934,24 @@ def test_publish_button_carries_the_text_fingerprint_and_fits_telegram(tmp_path,
     A, slug, _, _ = _ap_draft(tmp_path, monkeypatch)
     md = (tmp_path / f"{slug}.md").read_text()
     pub, drop = A.buttons(slug, md)[0]
-    assert pub[1] == f"no:{A.key(slug)}:{A.fingerprint(md)}" and drop[1] == f"nd:{A.key(slug)}"
+    assert pub[1] == f"no:{A.key(slug)}:{A.text_digest(md)}" and drop[1] == f"nd:{A.key(slug)}"
     long_slug = "2026-12-05-ez-" + "x" * 60
     assert all(len(d.encode()) <= 64 for _, d in A.buttons(long_slug, md)[0])
     own = {"id": 42, "type": "private"}
     tap = lambda data: {"callback_query": {"id": "1", "from": {"id": 42}, "message": {"chat": own}, "data": data}}
     assert L.owner_commands([tap(pub[1]), tap(f"no:{A.key(slug)}")], "42") == [
-        ("note-ok", f"#{A.key(slug)}:{A.fingerprint(md)}"), ("note-ok", f"#{A.key(slug)}:")]   # old button: no fp
+        ("note-ok", f"#{A.key(slug)}:{A.text_digest(md)}"), ("note-ok", f"#{A.key(slug)}:")]   # old button: no fp
 
 
 def test_approval_publishes_only_the_text_that_was_shown(tmp_path, monkeypatch):
     A, slug, sent, pushed = _ap_draft(tmp_path, monkeypatch)
-    shown = A.fingerprint((tmp_path / f"{slug}.md").read_text())
+    shown = A.text_digest((tmp_path / f"{slug}.md").read_text())
     (tmp_path / f"{slug}.md").write_text("---\ntitle: T\nsummary: S\n---\n\nEdited body.\n")   # changed after sending
     assert A.approve_and_publish(slug, shown) == ("changed", "") and pushed == []
-    assert "changed after that message" in sent[0][0] and sent[0][1][0][0][1].endswith(A.fingerprint(
+    assert "changed after that message" in sent[0][0] and sent[0][1][0][0][1].endswith(A.text_digest(
         (tmp_path / f"{slug}.md").read_text()))                                                # fresh, current buttons
     assert A.approve_and_publish(slug, "") == ("changed", "") and pushed == []          # pre-fingerprint button
-    new = A.fingerprint((tmp_path / f"{slug}.md").read_text())
+    new = A.text_digest((tmp_path / f"{slug}.md").read_text())
     assert A.approve_and_publish(slug, new) == ("published", f"https://s/expert-zone/{slug}/")
     assert pushed == [slug] and not list((tmp_path / ".approvals").glob("*.json"))
 
@@ -2963,7 +2963,7 @@ def test_typed_note_ok_approves_the_draft_as_it_is_now(tmp_path, monkeypatch):
 
 def test_failed_push_keeps_the_approval_and_retries_unchanged_drafts_only(tmp_path, monkeypatch):
     A, slug, sent, _ = _ap_draft(tmp_path, monkeypatch)
-    fp = A.fingerprint((tmp_path / f"{slug}.md").read_text())
+    fp = A.text_digest((tmp_path / f"{slug}.md").read_text())
     monkeypatch.setattr(A, "publish", lambda s: (_ for _ in ()).throw(SystemExit("publish failed: push rejected")))
     outcome, detail = A.approve_and_publish(slug, fp)
     assert outcome == "kept" and "attempt 1 of 3" in detail and (tmp_path / ".approvals" / f"{slug}.json").exists()
@@ -2972,7 +2972,7 @@ def test_failed_push_keeps_the_approval_and_retries_unchanged_drafts_only(tmp_pa
     A.record_approval(slug, fp)
     (tmp_path / f"{slug}.md").write_text("---\ntitle: T\n---\n\nChanged after approval.\n")
     assert A.retry_approved() == [(slug, "void", "the draft changed after you approved it; approve the new version")]
-    A.record_approval(slug, A.fingerprint((tmp_path / f"{slug}.md").read_text()))
+    A.record_approval(slug, A.text_digest((tmp_path / f"{slug}.md").read_text()))
     monkeypatch.setattr(A, "publish", lambda s: f"https://s/expert-zone/{s}/")
     assert A.retry_approved() == [(slug, "published", f"https://s/expert-zone/{slug}/")]
 
