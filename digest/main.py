@@ -388,6 +388,14 @@ def run(args) -> int:
 
     if args.no_deliver:
         return 0
+    if getattr(args, "fence", False) and not args.dry_run:
+        # Same check the publish step runs, but before anything is sent: a run that will be fenced (the other
+        # runner published today's brief while this one was working) must not send a second copy (5 Dec).
+        from .run import fence  # noqa: PLC0415
+        ok, why = fence()
+        if not ok:
+            log.info("fence: %s; not sending this run's brief", why)
+            return 0
     errors = send(blocks, cfg, f"Watchfloor brief {run_date}", dry_run=args.dry_run, digest=digest, run_date=run_date)
     if not args.llm_fixture:   # public channel: after the brief is written, once per date (digest/channel.py)
         from .channel import post as post_channel
@@ -419,6 +427,7 @@ def main() -> None:
     ap.add_argument("--items-fixture")
     ap.add_argument("--fallback", action="store_true", help="deterministic brief, no LLM")
     ap.add_argument("--no-deliver", action="store_true", help="write data files only")
+    ap.add_argument("--fence", action="store_true", help="before sending, re-check GitHub; send nothing if today's brief is already someone else's")
     ap.add_argument("--skip-if-exists", action="store_true", help="skip if an analyst brief exists today; retry if only a facts-only brief exists")
     args = ap.parse_args()
     try:

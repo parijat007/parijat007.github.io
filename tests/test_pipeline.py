@@ -2149,7 +2149,7 @@ def test_site_builds_a_month_with_no_kevs_yet(tmp_path, monkeypatch):
     assert "(to date)" in index and (out / "trends" / "2026-12" / "index.html").exists()
 def test_mac_forced_brief_rewrites_and_skips_the_fence_only_when_asked():
     sh = (HERE.parent / "mac" / "run_brief.sh").read_text()
-    assert 'WRITER_ARGS=(--skip-if-exists)' in sh and '"${WRITER_ARGS[@]}"' in sh     # normal runs still skip
+    assert 'WRITER_ARGS=(--skip-if-exists --fence)' in sh and '"${WRITER_ARGS[@]}"' in sh     # normal runs still skip
     assert '[[ "${WF_FORCE:-}" == 1 ]] || FENCE=' in sh                              # fence only bypassed when forced
     assert '[[ "${WF_FORCE:-}" == 1 ]] && PREFER=theirs' in sh                       # a forced run wins a conflict
 
@@ -2447,3 +2447,24 @@ def test_drafts_store_never_runs_without_a_token(monkeypatch):
     monkeypatch.setattr(S, "_token", lambda: "")
     monkeypatch.setattr(S.requests, "request", lambda *a, **k: (_ for _ in ()).throw(AssertionError("called")))
     assert S.push("2026-12-04-ai-daily-x", "t") is False and S.names() == [] and S.get("2026-12-04-ai-daily-x") is None
+
+
+def test_a_fenced_run_sends_nothing(tmp_path, monkeypatch):
+    """The brief goes out only after the fence clears, so a slow runner never sends a second copy (5 Dec)."""
+    import argparse
+    from digest import main as m, run as r
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    (tmp_path / "state").mkdir()
+    here = Path(__file__).parent
+    sent = []
+    monkeypatch.setattr(m, "send", lambda blocks, *a, **k: sent.append(blocks) or [])
+    monkeypatch.delenv("TELEGRAM_CHANNEL_ID", raising=False)
+    args = lambda **k: argparse.Namespace(**{"skip_if_exists": False, "fallback": False, "dry_run": False,
+                                            "no_deliver": False, "fence": True,
+                                            "items_fixture": str(here / "sample_items.json"),
+                                            "llm_fixture": str(here / "sample_llm.json"), **k})
+    monkeypatch.setattr(r, "fence", lambda: (False, "GitHub already has today's analyst brief"))
+    assert m.run(args()) == 0 and sent == []
+    monkeypatch.setattr(r, "fence", lambda: (True, "no brief on GitHub yet"))
+    assert m.run(args()) == 0 and len(sent) == 1
+    assert m.run(args(fence=False)) == 0 and len(sent) == 2          # forced runs skip the fence
