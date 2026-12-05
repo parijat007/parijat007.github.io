@@ -86,9 +86,11 @@ def _openai_compat(name: str, pc: dict, system: str, user: str) -> tuple[str, di
     body = {
         "model": os.environ.get(f"WF_{name.upper()}_MODEL", pc["model"]),
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "temperature": pc.get("temperature", 0.2),
-        "max_tokens": pc.get("max_output_tokens", 4000),
+        # reasoning models (OpenAI GPT-5.x) take max_completion_tokens and only their default temperature
+        pc.get("max_tokens_param", "max_tokens"): pc.get("max_output_tokens", 4000),
     }
+    if not pc.get("no_temperature"):
+        body["temperature"] = pc.get("temperature", 0.2)
     if pc.get("json") == "schema":
         # llama-server compiles the schema to a grammar: output cannot be malformed JSON
         body["response_format"] = {"type": "json_schema",
@@ -428,10 +430,47 @@ def local_limit(pc: dict) -> dict:
     return {"timeout_seconds": min(pc.get("timeout_seconds", 180), left)}
 
 
+def spent_this_month(name: str, pc: dict) -> float:
+    """Estimated US dollars spent on a paid provider this calendar month (UTC), from this machine's usage log and
+    the list prices in config (price_per_mtok: in, cached, out). Reasoning tokens are billed as output."""
+    import json  # noqa: PLC0415
+    from datetime import datetime, timezone  # noqa: PLC0415
+    price = pc.get("price_per_mtok") or {}
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    total = 0.0
+    try:
+        lines = (_state_dir() / "llm_usage.jsonl").read_text().splitlines()
+    except OSError:
+        return 0.0
+    for ln in lines:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if r.get("provider") != name or r.get("status") != "ok" or not str(r.get("t", "")).startswith(month):
+            continue
+        cached = r.get("cached", 0) or 0
+        total += ((r.get("in", 0) - cached) * price.get("in", 0) + cached * price.get("cached", price.get("in", 0))
+                  + r.get("out", 0) * price.get("out", 0)) / 1_000_000
+    return total
+
+
+def over_budget(name: str, pc: dict) -> str | None:
+    """A paid provider's monthly spending cap (config monthly_budget_usd). Checked before every call: once the
+    estimate reaches the cap, the call is refused and the caller queues or holds the work."""
+    cap = pc.get("monthly_budget_usd")
+    if cap is None:
+        return None
+    spent = spent_this_month(name, pc)
+    return f"${spent:.2f} of ${cap:.2f} this month" if spent >= cap else None
+
+
 def complete(name: str, cfg: dict, system: str, user: str) -> str:
     pc = cfg["providers"][name]
     if (cap := over_cap(name, pc)):
         raise RuntimeError(f"{name}: internal daily cap reached ({cap}); skipped until it resets")
+    if (spent := over_budget(name, pc)):
+        raise RuntimeError(f"{name}: monthly budget reached ({spent}); not called until next month")
     limit = local_limit(pc) if name == "local" else {}
     fn = _anthropic if pc.get("kind") == "anthropic" else _openai_compat
     models = pc.get("models") or [pc.get("model", "local")]

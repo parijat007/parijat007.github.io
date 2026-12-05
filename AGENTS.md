@@ -28,7 +28,9 @@ actionlint                                              # if you touched a workf
   "Go ahead" is not a merge approval. Agents open PRs with the `hold` label; they never merge.
 - **Keys:** never print, log, commit or ask for a key. They live only in GitHub secrets and the Mac Keychain
   (account `watchfloor`).
-- **Models:** free providers only, no card, no paid tiers. Never automate a chat UI.
+- **Models:** free providers only, no card, no paid tiers, with one owner-approved exception (5 Dec 2026): the
+  OpenAI executive reviewer (`llm.providers.openai`), Press and escalations only, capped at its
+  `monthly_budget_usd`. Add no other paid provider. Never automate a chat UI.
 - **Content:** facts only, no invented numbers. Every claim cites a collected source. No employer details
   on the public site. No brand logos.
 - **Words:** never use testament, substrate, landscape, delve, elevate, paradigm, furthermore, moreover,
