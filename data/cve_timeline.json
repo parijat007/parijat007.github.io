@@ -6138,7 +6138,9 @@
      "score": 0.015
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-05"
+   ],
    "detections": [],
    "title": "CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability"
   },
@@ -6174,7 +6176,9 @@
      "score": 0.007
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-05"
+   ],
    "detections": [],
    "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability"
   },
@@ -6210,7 +6214,9 @@
      "score": 0.006
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-05"
+   ],
    "detections": [],
    "title": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability"
   },
@@ -6306,8 +6312,157 @@
    "briefs": [],
    "detections": [],
    "title": "Chromium: CVE-2025-6558 Incorrect validation of untrusted input in ANGLE and GPU"
+  },
+  "CVE-2026-145366": {
+   "cve": "CVE-2026-145366",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-12-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145366"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "Istio: Multiple Control-Plane DoS and Identity Bypass"
+  },
+  "CVE-2026-145238": {
+   "cve": "CVE-2026-145238",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-12-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145238"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "Istio: Multiple Control-Plane DoS and Identity Bypass"
+  },
+  "CVE-2026-145364": {
+   "cve": "CVE-2026-145364",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-12-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145364"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "Istio: Multiple Control-Plane DoS and Identity Bypass"
+  },
+  "CVE-2026-145368": {
+   "cve": "CVE-2026-145368",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-12-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145368"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "Istio: Multiple Control-Plane DoS and Identity Bypass"
+  },
+  "CVE-2026-145370": {
+   "cve": "CVE-2026-145370",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-12-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145370"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "Istio: Multiple Control-Plane DoS and Identity Bypass"
+  },
+  "CVE-2026-145371": {
+   "cve": "CVE-2026-145371",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-12-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145371"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "Istio: Multiple Control-Plane DoS and Identity Bypass"
+  },
+  "CVE-2026-137197": {
+   "cve": "CVE-2026-137197",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-11-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137197"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-05",
+     "score": 0.0082
+    }
+   ],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "npm: PraisonAI Insecure Defaults and cross-spawn Injection"
+  },
+  "CVE-2026-145055": {
+   "cve": "CVE-2026-145055",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-05"
+    },
+    "published": {
+     "date": "2026-12-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145055"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-05"
+   ],
+   "detections": [],
+   "title": "npm: PraisonAI Insecure Defaults and cross-spawn Injection"
   }
  },
  "detections_checked": "2026-12-05",
- "updated": "2026-12-05T10:20:26+00:00"
+ "updated": "2026-12-05T11:04:48+00:00"
 }
