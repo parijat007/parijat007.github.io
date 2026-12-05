@@ -218,6 +218,8 @@ def topic_rss(t: dict, slug: str, p: dict, base: str) -> str:
 
 MD = MarkdownIt("commonmark", {"html": False, "linkify": False}).enable("table")   # raw HTML in notes is escaped
 NOTES_DIR, OLD_NOTES_DIR = "expert-zone", "notes"   # same values as digest.render (a test checks they match)
+PRESS_DIR = "press"                                 # opinion editorials (v4.8), ids <date>-press-...
+PRESS_ID = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}-press-")
 SERIES_BY_SLUG = (("-ai-daily-", "AI Daily"), ("-ai-spotlight-", "AI Spotlight"), ("-ai-topic-", "AI Topic"))
 DEFAULT_SERIES = "Analyst note"
 
@@ -265,8 +267,10 @@ def load_notes() -> list[dict]:
         rendered = rendered.replace("</table>", "</table></div>").replace("<pre>", '<pre tabindex="0">')
         # ^ keyboard users can scroll wide tables and code; each region gets a unique label
         series = note_series(f.stem, meta)
+        press = bool(PRESS_ID.match(f.stem))         # one copy per piece: the id decides the section
         meta.update(slug=f.stem, html=Markup(rendered), tags=meta.get("tags", []), tlp=meta.get("tlp", "CLEAR"),
-                    series=series, series_slug=slugify(series))
+                    series=series, series_slug=slugify(series), kind="press" if press else "expert",
+                    section=PRESS_DIR if press else NOTES_DIR)
         notes.append(meta)
     return sorted(notes, key=lambda n: n["date"], reverse=True)
 
@@ -428,7 +432,8 @@ def build(out: Path) -> None:
     if base:
         ld["url"] = base + "/"
     page("home.html", "", "", og_type="profile", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
-         brief_count=len(briefs), latest_note=(load_notes() or [None])[0], person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
+         brief_count=len(briefs), latest_note=next((n for n in load_notes() if n["kind"] == "expert"), None),
+         latest_press=next((n for n in load_notes() if n["kind"] == "press"), None), person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
     page("today.html", "today/", "today/", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
          og_image=f"og/brief-{today['run_date']}.png" if today else None)
     sys.path.insert(0, str(SITE / "og"))
@@ -448,7 +453,14 @@ def build(out: Path) -> None:
     health = json.loads((DATA / "sources.json").read_text()) if (DATA / "sources.json").exists() else {}
     page("method.html", "method/", "method/", sources=cfg["sources"]["apis"] + cfg["sources"]["feeds"],
          health={k: v.get("status", "–") if isinstance(v, dict) else v for k, v in health.get("status", {}).items()})
-    notes = load_notes()
+    allnotes = load_notes()
+    notes = [n for n in allnotes if n["kind"] == "expert"]
+    press = [n for n in allnotes if n["kind"] == "press"]
+    page("press.html", f"{PRESS_DIR}/", f"{PRESS_DIR}/", pieces=press)
+    for n in press:
+        card(out / "og" / f"note-{n['slug']}.png", "Press · Opinion", n["title"], n.get("summary", ""), accent=TOOLING)
+        page("note.html", f"{PRESS_DIR}/{n['slug']}/", f"{PRESS_DIR}/", lastmod=str(n["date"]), og_type="article",
+             n=n, og_image=f"og/note-{n['slug']}.png")
     zone = f"{NOTES_DIR}/"
     series = {}                                   # series slug -> {"name", "notes"}, notes newest first
     for n in notes:

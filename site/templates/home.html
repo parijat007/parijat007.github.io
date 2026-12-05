@@ -72,6 +72,18 @@
   </div>
 </section>
 
+{% if latest_press %}
+<section class="block two" aria-labelledby="press-h">
+  <h2 id="press-h">Latest from Press</h2>
+  <div>
+    <p class="live-date"><span class="opinion-label">Opinion</span> · {{ latest_press.date | longdate }}</p>
+    <p class="note-teaser"><a class="plain" href="{{ root }}press/{{ latest_press.slug }}/">{{ latest_press.title }}</a></p>
+    <p class="prose">{{ latest_press.summary }}</p>
+    <p><a href="{{ root }}press/">All editorials</a></p>
+  </div>
+</section>
+{% endif %}
+
 {% if latest_note %}
 <section class="block two" aria-labelledby="note-h">
   <h2 id="note-h">Latest in the Expert Zone</h2>
