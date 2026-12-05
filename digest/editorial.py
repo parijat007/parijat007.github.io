@@ -109,7 +109,7 @@ ITEMS (the only allowed evidence), the DRAFT, and RECENT editorials by the same 
    rule, invented frequency, a cause the items do not give).
 4. Novelty: if the thesis repeats one of the RECENT editorials, name it.
 5. Quote any generic or repeated text, and any recommendation a reader could not act on this quarter.
-6. Employer risk: true if the draft could be read as describing a specific organization's systems, incidents or
+6. Organization safety (org_safety): flag true if the draft could be read as describing a specific organization's systems, incidents or
    leadership, or if its topic needs the author's own framing before it is safe.
 7. Score: accuracy 0-25, originality 0-20, argument 0-15, depth 0-15, voice 0-10, actions 0-10, discussion 0-5.
 8. Give at most five precise revision instructions.
@@ -117,7 +117,7 @@ ITEMS (the only allowed evidence), the DRAFT, and RECENT editorials by the same 
 Return JSON only:
 {"thesis": "...", "counterargument": "<markdown>", "counter_disputes_thesis": true, "valid_when": "...",
  "evidence_issues": [{"quote": "<exact words>", "why": "..."}], "repeats": "<recent headline or empty>",
- "generic": ["<exact words>"], "employer_risk": {"flag": false, "why": ""},
+ "generic": ["<exact words>"], "org_safety": {"flag": false, "why": ""},
  "rubric": {"accuracy": 0, "originality": 0, "argument": 0, "depth": 0, "voice": 0, "actions": 0, "discussion": 0},
  "revise": ["..."]}"""
 
@@ -387,7 +387,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
     user = (A._user(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")  # noqa: SLF001
             + "\n</draft>\n\n<recent>\n" + json.dumps(recent(), ensure_ascii=False) + "\n</recent>\n\nReview it.")
     ans = parse_json(llm.complete(name, llm.any_json(cfg["llm"]), REVIEWER, user))
-    risk = ans.get("employer_risk") or {}
+    risk = ans.get("org_safety") or {}
     rubric = {k: (ans.get("rubric") or {}).get(k, 0) for k in RUBRIC}
     return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name),
             "thesis": str(ans.get("thesis") or "").strip(),
@@ -398,7 +398,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
                                 for i in ans.get("evidence_issues") or [] if isinstance(i, dict)],
             "repeats": str(ans.get("repeats") or "").strip(),
             "generic": [str(g)[:200] for g in ans.get("generic") or []][:10],
-            "employer_risk": {"flag": bool(risk.get("flag")), "why": str(risk.get("why") or "")[:300]},
+            "org_safety": {"flag": bool(risk.get("flag")), "why": str(risk.get("why") or "")[:300]},
             "revise": [str(r)[:300] for r in ans.get("revise") or []][:5],
             "rubric": rubric, "score": score(rubric)}
 
@@ -476,8 +476,8 @@ def summary(pkg: dict, rev: dict, changed: list[str]) -> str:
     if rev["gates"]:
         lines.append("Hard gates raised by the review" + (" (sent back once)" if rev["rewritten"] else "") + ": "
                      + "; ".join(rev["gates"]))
-    if rev["employer_risk"]["flag"]:
-        lines.append(f"EMPLOYER-SAFETY FLAG: {rev['employer_risk']['why'] or 'check the framing'}")
+    if rev["org_safety"]["flag"]:
+        lines.append(f"EMPLOYER-SAFETY FLAG: {rev['org_safety']['why'] or 'check the framing'}")
     if changed:
         lines.append(f"Changed by the code before you see it: {len(changed)} (e.g. {changed[0]})")
     if rev.get("remaining"):
@@ -489,7 +489,7 @@ def record(slug: str, series: str, rev: dict, changed: list[str]) -> None:
     """The rubric and review per piece, kept privately on the Mac (four-week calibration)."""
     LOG.parent.mkdir(parents=True, exist_ok=True)
     row = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "slug": slug, "series": series,
-           **{k: rev[k] for k in ("writer", "reviewer", "score", "rubric", "calls", "rewritten", "employer_risk",
+           **{k: rev[k] for k in ("writer", "reviewer", "score", "rubric", "calls", "rewritten", "org_safety",
                                   "gates")},
            "issues": len(rev["evidence_issues"]), "changed": len(changed)}
     with LOG.open("a") as f:

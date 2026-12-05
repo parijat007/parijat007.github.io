@@ -2777,7 +2777,7 @@ def _ez_review(each=0.9, disputes=True, **over):
     r = {"thesis": "Judge programs by exposure reduced.",
          "counterargument": "Emergency changes break production; disciplined change control prevents outages that hurt more.",
          "counter_disputes_thesis": disputes, "valid_when": "When containment changes are untested.",
-         "evidence_issues": [], "repeats": "", "generic": [], "employer_risk": {"flag": False, "why": ""},
+         "evidence_issues": [], "repeats": "", "generic": [], "org_safety": {"flag": False, "why": ""},
          "rubric": {k: round(top * each) for k, top in RUBRIC.items()}, "revise": []}
     r.update(over)
     return json.dumps(r)
