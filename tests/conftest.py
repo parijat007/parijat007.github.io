@@ -5,6 +5,11 @@ import pytest
 def _private_state_dir(tmp_path, monkeypatch):
     """Model-call logs and quota notes go to a temporary folder, never the developer's ~/.watchfloor."""
     monkeypatch.setenv("WF_STATE_DIR", str(tmp_path / "wf-state"))
+    # The desk re-sends waiting drafts when it starts listening: never the developer's real drafts or bot.
+    from digest import ai_notes
+    monkeypatch.setattr(ai_notes, "DRAFTS", tmp_path / "wf-drafts")
+    for var in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
+        monkeypatch.delenv(var, raising=False)
 
 
 @pytest.fixture

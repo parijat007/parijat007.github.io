@@ -94,3 +94,10 @@ Each weekday there is also an **AI Security Topics** explainer: the next topic i
 about seven weeks per cycle), written only from that topic's official text. Same approval: `/note ok ID`.
 
 Published notes say they were drafted by a model from the cited sources and approved by you.
+
+**Publish approves the exact text in that message.** If the draft changes afterwards (for example an editorial
+verdict you replaced), that button no longer publishes: the desk sends the current version with fresh buttons.
+Buttons disappear once a draft is published or dropped, and a repeat tap says "Already published". If the push
+fails, your approval is kept and retried on the next run (three attempts). Drafts waiting more than a day are
+sent again once a day, in case a tap was lost while the Mac was off. The typed `/note ok ID` approves the draft as
+it is at that moment.
