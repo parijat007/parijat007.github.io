@@ -2,7 +2,7 @@
 
     python -m digest.run note [auto|daily|weekly|publish ID]   # AI Security note (default: auto)
     python -m digest.run topic [--topic ID]                      # AI Security Topics explainer
-    python -m digest.run editorial draft --series NAME [--query RE]   # Expert Zone editorial (v4.6-5a)
+    python -m digest.run editorial draft --series NAME [--query RE] [--position "..."]   # Press editorial (v4.8)
     python -m digest.run linkedin <args>                         # LinkedIn agent: autopilot, draft, publish, ...
     python -m digest.run linkedin-mcp                            # LinkedIn MCP server (stdio; logs go to stderr)
     python -m digest.run doctor [--notify]                       # pre-flight checks (digest/doctor.py)
