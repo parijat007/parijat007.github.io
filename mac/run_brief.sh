@@ -78,7 +78,7 @@ export WF_BRIEF_WINDOW_UTC="9-17"    # 4 AM-noon EST / 5 AM-1 PM EDT: covers the
 say "brief: starting the writer${WF_SKIP_PROVIDERS:+ (skipping $WF_SKIP_PROVIDERS)}"
 # WF_FORCE=1 zsh mac/run_brief.sh: rewrite today's brief on this Mac and publish it over the one already out
 # (e.g. a weak cloud brief). Owner use only; it skips the fence and the note and topic drafts.
-WRITER_ARGS=(--skip-if-exists)
+WRITER_ARGS=(--skip-if-exists --fence)   # --fence: send nothing if the cloud published today's brief meanwhile
 [[ "${WF_FORCE:-}" == 1 ]] && { WRITER_ARGS=(); say "brief: forced run: replacing today's brief"; }
 caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.main "${WRITER_ARGS[@]}"
 say "brief: writer finished; publishing"
