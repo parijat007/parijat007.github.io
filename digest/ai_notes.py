@@ -45,6 +45,7 @@ log = logging.getLogger("digest.ai_notes")
 AI = re.compile(r"\b(AI|LLMs?|large language models?|agents?|agentic|MCP|model context protocol|prompt injection|"
                 r"jailbreak|copilot|langflow|langchain|llama|openai|anthropic|claude|gemini|chatgpt|gpt-\d|"
                 r"hugging ?face|machine learning|model (?:poisoning|theft|weights)|RAG|vector (?:db|database))\b", re.I)
+PENDING = "awaiting the owner's approval"     # draft metadata; publish() turns it into "approved by the owner"
 BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|substrate|furthermore|moreover|in conclusion|game-?changer)\b", re.I)
 
 SYSTEM = """You are a senior detection and response architect writing an AI Security {kind} note for practitioners.
@@ -217,7 +218,7 @@ def to_markdown(note: dict, kind: str, day: date, provider: str, extra: dict | N
     fm = {"title": title, "date": day.isoformat(), "summary": note["summary"], "tlp": "CLEAR",
           "tags": [label, "AI security", *(extra or {}).pop("tags", [])], **(extra or {}), "visual": visual,
           "status": note.get("status") or [], "sources": note.get("sources") or [],
-          "drafted_by": f"{provider} (model), approved by the owner"}
+          "drafted_by": f"{provider} (model), {PENDING}"}
     body = []
     for sec in note.get("body") or []:
         if sec.get("markdown", "").strip():
@@ -360,6 +361,27 @@ def fetch_cloud_drafts() -> int:
     return added
 
 
+def press_cleared(slug: str, text: str) -> None:
+    """A Press editorial publishes only with an executive PASS for this exact text, whatever route asked (button,
+    /note ok, CLI): no bypass for a failed, held or edited draft. Raises SystemExit with the reason otherwise."""
+    if "-press-" not in slug:
+        return
+    f = DRAFTS / f".{slug}.review.json"
+    try:
+        rv = json.loads(f.read_text())
+    except (OSError, ValueError):
+        raise SystemExit(f"{slug}: no review record; run: python -m digest.run editorial review {slug}") from None
+    ex = rv.get("executive") or {}
+    if ex.get("status") == "off":
+        return                                  # no executive reviewer configured at all
+    if ex.get("status") != "pass":
+        raise SystemExit(f"{slug}: executive review is {str(ex.get('status') or 'missing').upper()}; it cannot be "
+                         f"published until it passes")
+    if rv.get("draft_sha256") != hashlib.sha256(text.encode()).hexdigest():
+        raise SystemExit(f"{slug}: the text changed after the executive review; re-run: "
+                         f"python -m digest.run editorial review {slug}")
+
+
 def publish(slug: str) -> str:
     """Move an approved draft into data/notes/ and push it (tools/publish.sh records it in the ledger)."""
     if not SLUG_RE.fullmatch(slug):
@@ -369,7 +391,12 @@ def publish(slug: str) -> str:
         raise SystemExit(f"no draft {slug}")
     dest = ROOT / "data" / "notes" / f"{slug}.md"
     # An editorial's proposed verdict is approved by this very step: the owner saw it in full before tapping.
-    dest.write_text(src.read_text().replace("\nverdict_status: proposed\n", "\nverdict_status: approved\n", 1))
+    text = src.read_text()
+    press_cleared(slug, text)
+    # Draft metadata said "awaiting the owner's approval" (v4.9 decision: no false approval in a draft); this step
+    # is the approval, so it is recorded here and nowhere earlier.
+    text = text.replace(PENDING, "approved by the owner", 1)
+    dest.write_text(text.replace("\nverdict_status: proposed\n", "\nverdict_status: approved\n", 1))
     env = {**os.environ, "PYTHON": str(ROOT / ".venv" / "bin" / "python"), "PUBLISH_PREFER": "ours"}
     r = subprocess.run(["bash", "tools/publish.sh", f"note: {slug}"], cwd=ROOT, env=env, capture_output=True, text=True)
     if r.returncode != 0:

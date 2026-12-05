@@ -117,6 +117,16 @@ Telegram shows the reviewer's score (advisory), any hard gate, the verdict and t
 approves the site article; the LinkedIn version is approved separately once the page is live. With
 `--position`, the verdict and the LinkedIn version are in your voice; otherwise nothing is written as "I".
 
+**Press quality gate (v4.9 Press PR decision, 5 Dec 2026).** Press drafts on AI security topics by default
+(`--query REGEX` picks another topic, `--any-topic` drops the filter). The author is Groq gpt-oss-120b, then the local
+model; if neither answers, nothing is drafted. Code checks run before any paid call: a 600-word floor, dates, versions,
+scores and CVEs only from the sources (KEV dates and days worked out in code), citations as links rather than bare
+URLs, clean LinkedIn lists, and nothing in the LinkedIn version that the article does not say. Both reviewers use one
+eight-part rubric. On an executive FAIL the author gets one revision guided by the findings, and the exact final text is
+reviewed again: at most two executive calls and $0.20 a run. Publishing a Press piece, by button, `/note ok` or the
+command line, needs an executive PASS on the current text: any edit after the review means re-running it. A draft
+says "awaiting the owner's approval" until you publish it.
+
 **Executive review (paid, capped; owner-approved 5 Dec 2026).** Every Press draft also goes to OpenAI GPT-5.5 before
 it can be approved: hard failures (unsupported facts, wrong versions or fixes, a false counterargument, employer
 details, a LinkedIn line the article does not support) or a score under 85 mean no Publish button on any route. If

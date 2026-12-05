@@ -15,9 +15,14 @@ Calls: two normally, three at most.
 1. The author model writes the column from the collected items only.
 2. A different model (the verifier chain, never the author) names the thesis, writes the strongest position that
    genuinely DISPUTES it and says when that position is right, tests the evidence, checks novelty against recent
-   editorials, flags generic or repeated text and employer risk, and scores the 7-part rubric (100 points).
+   editorials, flags generic or repeated text and employer risk, and scores the 8-part rubric (100 points), the
+   same rubric the executive reviewer uses.
 3. One targeted revision by the author, only if the score is under 80, a hard gate failed, or the code checks
    or the reviewer found problems.
+Press only (v4.9 Press PR decision, 5 Dec 2026): the code checks must be clean before the paid executive review
+runs; if it fails, one executive-guided revision, then the exact final text is reviewed again. At most two
+executive calls and $0.20 per run, inside the monthly cap. Anything else holds the draft with no Publish button,
+and publish() itself refuses a Press draft whose executive pass does not match its current text.
 Hard gates (no score overrides them): missing parts, no thesis, a counterargument that agrees with the thesis,
 generic-only advice, a repeated thesis, figures or sources not in the items, banned words, unearned first person.
 The score is advisory.
@@ -51,7 +56,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SERIES = ["Challenge the Status Quo", "Incident to Architecture", "The Architect's Debate",
           "Uncomfortable Security Questions", "Beyond Compliance", "Securing Autonomous AI"]   # v4.8
 PREFIX = {"press": "press", "expert": "ez"}          # press: opinion -> /press/; expert: technical -> /expert-zone/
-RUBRIC = {"accuracy": 25, "originality": 20, "argument": 15, "depth": 15, "voice": 10, "actions": 10, "discussion": 5}
+# One rubric for the local and the executive reviewer (v4.9 decision: the local 7-part version had drifted).
+RUBRIC = {"accuracy": 25, "originality": 20, "architecture": 15, "argument": 10, "actions": 10, "writing": 10,
+          "discussion": 5, "ai_relevance": 5}
+WORDS_FLOOR = 600                                   # hard: under this the argument is too thin to publish
 REWRITE_BELOW = 80
 WORDS = (700, 1000)                                  # argument length asked for; outside 500-1,300 is noted
 LINKEDIN_MAX = 1300
@@ -111,27 +119,75 @@ ITEMS (the only allowed evidence), the DRAFT, and RECENT editorials by the same 
 5. Quote any generic or repeated text, and any recommendation a reader could not act on this quarter.
 6. Organization safety (org_safety): flag true if the draft could be read as describing a specific organization's systems, incidents or
    leadership, or if its topic needs the author's own framing before it is safe.
-7. Score: accuracy 0-25, originality 0-20, argument 0-15, depth 0-15, voice 0-10, actions 0-10, discussion 0-5.
+7. Score: accuracy (factual accuracy and sources) 0-25, originality 0-20, architecture (architecture insight) 0-15,
+   argument (argument and counterargument) 0-10, actions (practical recommendations) 0-10, writing 0-10,
+   discussion (discussion potential) 0-5, ai_relevance (AI security relevance) 0-5.
 8. Give at most five precise revision instructions.
 
 Return JSON only:
 {"thesis": "...", "counterargument": "<markdown>", "counter_disputes_thesis": true, "valid_when": "...",
  "evidence_issues": [{"quote": "<exact words>", "why": "..."}], "repeats": "<recent headline or empty>",
  "generic": ["<exact words>"], "org_safety": {"flag": false, "why": ""},
- "rubric": {"accuracy": 0, "originality": 0, "argument": 0, "depth": 0, "voice": 0, "actions": 0, "discussion": 0},
+ "rubric": {"accuracy": 0, "originality": 0, "architecture": 0, "argument": 0, "actions": 0, "writing": 0,
+            "discussion": 0, "ai_relevance": 0},
  "revise": ["..."]}"""
 
 
 # ---- inputs -------------------------------------------------------------------------------------------------
+PRESS_QUERY = A.AI.pattern          # Press defaults to AI security; --query overrides, --any-topic drops the filter
+KEV_SCOPE = ("CISA's KEV due dates are binding on U.S. federal civilian executive branch agencies under BOD 22-01; "
+             "for everyone else the catalog is a prioritisation input, not a deadline")
+
+
+def _d(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10])
+    except ValueError:
+        return None
+
+
+def facts(it: dict, today: date) -> dict:
+    """Source-bound structured facts for one item, with dates worked out in code (a model never does arithmetic
+    on dates: the failed 5 Dec KEV draft did). Only fields the collectors actually gathered appear."""
+    out: dict = {}
+    if it.get("cves"):
+        out["cves"] = [str(c).upper() for c in it["cves"]][:5]
+    kev = it.get("kev") if isinstance(it.get("kev"), dict) else None
+    if it.get("source_type") == "kev":
+        kev = {"listed": True, "dateAdded": it.get("published"), "required_action": it.get("required_action")}
+    if kev:
+        k = {"listed": True, "date_added": str(kev.get("dateAdded") or "")[:10] or None,
+             "due_date": str(kev.get("dueDate") or "")[:10] or None,
+             "known_ransomware_use": kev.get("ransomware") or None,
+             "required_action": kev.get("required_action") or None, "directive_scope": KEV_SCOPE}
+        if (a := _d(k["date_added"])):
+            k["days_since_added"] = (today - a).days
+        if (a := _d(k["date_added"])) and (b := _d(k["due_date"])):
+            k["days_allowed"] = (b - a).days
+        if (b := _d(k["due_date"])):
+            k["days_to_due"] = (b - today).days
+        out["kev"] = {x: y for x, y in k.items() if y is not None}
+    for f in ("cvss", "cvss_score", "severity", "epss", "affected_versions", "fixed_versions", "vendor", "product"):
+        if it.get(f) not in (None, "", [], {}):
+            out[f] = it[f]
+    return out
+
+
 def pick_items(days: int, query: str | None, today: date | None = None) -> list[dict]:
-    """The brief's collected items from the last `days` days, matching `query` if given, best sources first."""
+    """The brief's collected items from the last `days` days, matching `query` if given, best sources first. Each
+    item carries its structured facts (`facts`), which the author, the checks and the executive reviewer share."""
+    today = today or datetime.now(timezone.utc).date()
     items = A.load_items(days, today)
     if query:
         rx = re.compile(query, re.I)
         items = [it for it in items if rx.search(f"{it.get('title', '')} {str(it.get('text', ''))[:1500]}")]
     rank = {"authority": 0, "vendor": 1, "research": 2, "press": 3}
     items = [it for it in items if it.get("source_type") != "github_repo"]
-    return sorted(items, key=lambda it: rank.get(it.get("source_tier"), 4))[:12]
+    items = sorted(items, key=lambda it: rank.get(it.get("source_tier"), 4))[:12]
+    for it in items:
+        if (f := facts(it, today)):
+            it["facts"] = f
+    return items
 
 
 def recent(limit: int = 8) -> list[dict]:
@@ -224,6 +280,8 @@ def check(pkg: dict, items: list[dict], owner_position: bool = False, with_count
     text = _reader_text(pkg)
     for t in sorted(tokens(text) - _known(items)):
         problems.append(f"{t} is not in the items: remove it or the sentence carrying it")
+    for d in sorted(dates(text) - dates(json.dumps(items, ensure_ascii=False))):
+        problems.append(f"the date {d} (month-day) is not in the items; dates come only from the sources")
     if (m := A.BANNED.search(text)):
         problems.append(f"banned word: {m[0]}")
     # first person only in the owner's own words: the verdict and the LinkedIn version, when he gave the position
@@ -231,7 +289,14 @@ def check(pkg: dict, items: list[dict], owner_position: bool = False, with_count
     if (m := FIRST_PERSON.search(rest)):
         problems.append(f"first person ('{m[0]}') outside "
                         + ("the verdict and the LinkedIn version" if owner_position else "the owner's own words"))
+    words = _words(pkg)
+    if _sections(pkg) and words < WORDS_FLOOR:
+        problems.append(f"the argument is {words} words; at least {WORDS_FLOOR} (aim for {WORDS[0]}-{WORDS[1]:,})")
+    for s in _sections(pkg):
+        for u in URL.findall(LINK.sub("", str(s.get("markdown", "")))):
+            problems.append(f"bare URL in the text, cite it as [words](url) instead: {u}")
     li = str(pkg.get("linkedin") or "")
+    problems += linkedin_problems(li, _reader_text(pkg, with_linkedin=False))
     if len(li) > LINKEDIN_MAX:
         problems.append(f"LinkedIn version is {len(li)} characters; keep it under {LINKEDIN_MAX}")
     if URL.search(li):
@@ -239,6 +304,39 @@ def check(pkg: dict, items: list[dict], owner_position: bool = False, with_count
     if li and not 3 <= len(HASHTAG.findall(li)) <= 5:
         problems.append("LinkedIn version: three to five hashtags")
     return problems
+
+
+MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov",
+                                      "dec"), 1)}
+ISO_DATE = re.compile(r"\b(?:19|20)\d\d-(\d\d)-(\d\d)\b")
+MD_DATE = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?!\d)", re.I)
+DM_DATE = re.compile(r"\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b", re.I)
+
+
+def dates(text: str) -> set[str]:
+    """Calendar dates in a text as MM-DD (ISO, "December 19", "19 Dec"): a due date is a fact like a version."""
+    out = {f"{m}-{d}" for m, d in ISO_DATE.findall(text)}
+    out |= {f"{MONTHS[m.lower()[:3]]:02d}-{int(d):02d}" for m, d in MD_DATE.findall(text) if 1 <= int(d) <= 31}
+    out |= {f"{MONTHS[m.lower()[:3]]:02d}-{int(d):02d}" for d, m in DM_DATE.findall(text) if 1 <= int(d) <= 31}
+    return out
+
+
+NUMBERED = re.compile(r"^\s*(\d+)[.)]\s+\S")
+INLINE_LIST = re.compile(r"(?:^|\s)1[.)]\s+\S.*\s2[.)]\s+\S")
+
+
+def linkedin_problems(li: str, article: str) -> list[str]:
+    """LinkedIn-only checks: lists a feed renders cleanly, and no fact the article does not carry (the LinkedIn
+    version is derived from the reviewed article, never a place for new claims)."""
+    out = []
+    nums = [int(m[1]) for line in li.splitlines() if (m := NUMBERED.match(line))]
+    if nums and nums != list(range(1, len(nums) + 1)):
+        out.append(f"LinkedIn version: numbered list runs {nums}; number it 1 to {len(nums)} with one item per line")
+    if any(INLINE_LIST.search(line) for line in li.splitlines()):
+        out.append("LinkedIn version: list items run together on one line; put each on its own line")
+    for t in sorted((tokens(li) - tokens(article)) | (dates(li) - dates(article))):
+        out.append(f"LinkedIn version: {t} is not in the article; the LinkedIn version may only repeat the article")
+    return out
 
 
 def _shingles(text: str, n: int = 5) -> set[tuple[str, ...]]:
@@ -348,6 +446,25 @@ def gates(pkg: dict, rev: dict) -> list[str]:
 
 
 # ---- model calls --------------------------------------------------------------------------------------------
+def user_items(items: list[dict], limit: int = 12, chars: int | None = None) -> str:
+    """The items as the author sees them: the AI notes' format plus the structured facts."""
+    rows = [{k: it.get(k) for k in ("title", "url", "source_name", "source_tier", "published", "facts")}
+            | {"text": str(it.get("text", ""))[:chars or (9000 if it.get("source_type") == "reference" else 2500)]}
+            for it in items[:limit]]
+    return "<items>\n" + json.dumps(rows, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</items>"
+
+
+def _for_author(name: str, lc: dict, items: list[dict]) -> tuple[dict, str]:
+    """Per-provider settings for the author call (providers.<name>.editorial in config): Groq's free tier allows
+    about 8K tokens a minute, so it gets fewer, shorter items and a larger answer budget than its brief default."""
+    o = (lc["providers"].get(name) or {}).get("editorial") or {}
+    pcfg = lc
+    if o.get("max_output_tokens"):
+        pcfg = {**lc, "providers": {**lc["providers"], name: {**lc["providers"][name],
+                                                               "max_output_tokens": o["max_output_tokens"]}}}
+    return pcfg, user_items(items, o.get("max_items", 12), o.get("item_chars"))
+
+
 def author(series: str, items: list[dict], cfg: dict, position: str | None = None, feedback: str = "",
            writer: str | None = None, previous: dict | None = None) -> tuple[dict, str]:
     """One author call (the first model in the job's chain that answers), or one revision by the same model."""
@@ -355,9 +472,9 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
     system = AUTHOR.format(series=series, words=f"{WORDS[0]} to {WORDS[1]:,}", linkedin=f"{LINKEDIN_MAX:,}",
                            voice=VOICE_OWNER if position else VOICE_IMPERSONAL,
                            position=f"\nThe author's position: {position.strip()}\n" if position else "")
-    user = A._user(items)  # noqa: SLF001  same item format as the AI notes
+    feedback_text = ""
     if feedback:
-        user += ("\n\nAn editor sent your column back. Make each change below, keep what works, and answer the "
+        feedback_text = ("\n\nAn editor sent your column back. Make each change below, keep what works, and answer the "
                  "opposing view IN YOUR OWN WORDS where the evidence allows: never copy it. Return the whole JSON "
                  f"again.\n{feedback}\n\n<previous>\n"
                  + json.dumps({k: v for k, v in (previous or {}).items() if k != "counterargument"}, ensure_ascii=False)
@@ -366,8 +483,11 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
     for name in ([writer] if writer else llm.chain(lc)):
         if name == "local" and not llm.local_up(lc):
             continue
+        pcfg, user = _for_author(name, lc, items)
+        if feedback:
+            user += feedback_text
         try:
-            pkg = parse_json(llm.complete(name, lc, system, user))
+            pkg = parse_json(llm.complete(name, pcfg, system, user))
             if not isinstance(pkg, dict) or not pkg.get("headline"):
                 raise RuntimeError("no headline in the answer")
             return pkg, name
@@ -384,7 +504,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
     if not name:
         raise SystemExit("no second model for the review: an editorial needs one")
     draft = {k: v for k, v in pkg.items() if k != "linkedin"}
-    user = (A._user(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")  # noqa: SLF001
+    user = (user_items(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")
             + "\n</draft>\n\n<recent>\n" + json.dumps(recent(), ensure_ascii=False) + "\n</recent>\n\nReview it.")
     ans = parse_json(llm.complete(name, llm.any_json(cfg["llm"]), REVIEWER, user))
     risk = ans.get("org_safety") or {}
@@ -501,7 +621,7 @@ def executive_review(md: str, linkedin: str, evidence: list[dict], local: dict, 
 
 
 def exec_lines(ex: dict) -> str:
-    if ex["status"] in ("held", "off"):
+    if ex["status"] in ("held", "off", "blocked"):
         return f"Executive review: {ex['status'].upper()} - {ex['why']}"
     out = [f"Executive review ({ex['model']}): {ex['status'].upper()}, {ex['score']}/100 (pass at {EXEC_PASS})"]
     out += [f"  HARD FAILURE: {h}" for h in ex["hard_failures"]]
@@ -509,6 +629,70 @@ def exec_lines(ex: dict) -> str:
     out += [f"  unsupported: {c}" for c in unsupported[:3]]
     out += [f"  edit: {e}" for e in ex["edits"][:3]]
     return "\n".join(out)
+
+
+EXEC_MAX_CALLS = 2
+RUBRIC_VERSION = "v4.9-8part"
+
+
+def _sha(text: str) -> str:
+    return __import__("hashlib").sha256(text.encode()).hexdigest()
+
+
+def _exec_feedback(ex: dict) -> str:
+    return "\n".join([f"- hard failure: {h}" for h in ex["hard_failures"]]
+                     + [f"- unsupported: {c.get('claim', '')}" for c in ex["claims"] if c.get("supported") is False][:5]
+                     + [f"- {e}" for e in ex["edits"]]
+                     + ["- Correct or remove every unsupported statement; add nothing the items do not say."])
+
+
+def press_gate(pkg: dict, rev: dict, changed: list[str], items: list[dict], series: str, cfg: dict,
+               position: str | None, today: date, kind: str = "press") -> tuple[str, str, list[dict]]:
+    """Code checks first; only a clean draft reaches the paid executive review. On a fail, one executive-guided
+    revision by the same author, the code checks again, then the exact final text is reviewed again. At most
+    EXEC_MAX_CALLS calls and providers.openai.per_run_usd per run. Never raises for the reviewer's sake."""
+    slug, md = to_markdown(pkg, series, today, rev, kind, position)
+    rev.update(executive_calls=0, executive_cost=0.0)
+    blocked = rev.get("remaining", []) + [f"hard gate: {g}" for g in rev.get("gates", [])]
+    if blocked:
+        rev["executive"] = {"status": "blocked", "why": "fix before the executive review: " + "; ".join(blocked[:3])}
+        return slug, md, evidence_packet(md, items)
+    pc = cfg["llm"]["providers"].get("openai") or {}
+    cap = float(pc.get("per_run_usd", 0.20))
+    start = llm.spent_this_month("openai", pc) if pc else 0.0
+
+    def spent() -> float:
+        return round(llm.spent_this_month("openai", pc) - start, 4) if pc else 0.0
+
+    evidence = evidence_packet(md, items)
+    ex = executive_review(md, pkg["linkedin"], evidence, rev, cfg)
+    rev["executive_calls"] = int(ex["status"] in ("pass", "fail"))
+    if ex["status"] == "fail" and rev["executive_calls"] < EXEC_MAX_CALLS:
+        if spent() >= cap:
+            ex["edits"] = [f"no revision: this run's executive spend reached ${cap:.2f}", *ex["edits"]][:8]
+        else:
+            new, _ = author(series, items, cfg, position, feedback=_exec_feedback(ex), writer=rev["writer"],
+                            previous=pkg)
+            new["counterargument"], new["valid_when"] = pkg["counterargument"], pkg.get("valid_when", "")
+            changed += drop_repeats(new) + scrub(new, items)
+            if (gone := missing(new)):
+                raise SystemExit(f"editorial rejected: missing {', '.join(gone)} after the executive revision")
+            pkg.clear()
+            pkg.update(new)
+            rev.update(calls=rev["calls"] + 1, exec_rewritten=True)
+            rev["remaining"] = [p for p in check(pkg, items, bool(position)) if not p.startswith("missing")]
+            slug, md = to_markdown(pkg, series, today, rev, kind, position)
+            evidence = evidence_packet(md, items)
+            if rev["remaining"]:
+                ex = {"status": "blocked", "why": "the executive revision failed the code checks: "
+                                                  + "; ".join(rev["remaining"][:3])}
+            elif spent() >= cap:
+                ex = {"status": "held", "why": f"this run's executive spend reached ${cap:.2f}; re-run the review"}
+            else:
+                ex = executive_review(md, pkg["linkedin"], evidence, rev, cfg)   # the exact final text
+                rev["executive_calls"] += int(ex["status"] in ("pass", "fail"))
+    rev["executive"], rev["executive_cost"] = ex, spent()
+    return slug, md, evidence
 
 
 def _private(slug: str, what: str):
@@ -528,7 +712,7 @@ def to_markdown(pkg: dict, series: str, day: date, rev: dict, kind: str = "press
           "status": [{"claim": e["claim"], "state": e["state"], "note": titles.get(e["url"], "")}
                      for e in pkg["evidence"]],
           "sources": [{"title": t, "url": u} for u, t in titles.items()],
-          "drafted_by": f"{rev['writer']} (model), reviewed by {rev['reviewer']}, approved by the owner",
+          "drafted_by": f"{rev['writer']} (model), reviewed by {rev['reviewer']}, {A.PENDING}",
           "verdict_status": "owner" if position else "proposed"}
     v = pkg["verdict"]
     body = []
@@ -552,6 +736,9 @@ def summary(pkg: dict, rev: dict, changed: list[str]) -> str:
              f"Model calls: {rev['calls']} ({'one revision' if rev['rewritten'] else 'no revision'}); "
              f"author {rev['writer']}, reviewer {rev['reviewer']}",
              f"Thesis (reviewer's reading): {rev['thesis'] or '(none)'}",
+             *([f"Executive calls: {rev['executive_calls']} (about ${rev.get('executive_cost', 0):.2f})"
+                + (", one executive-guided revision" if rev.get("exec_rewritten") else "")]
+               if "executive_calls" in rev else []),
              f"Length: {words} words in the argument"
              + ("" if 500 <= words <= 1300 else f" (asked for {WORDS[0]}-{WORDS[1]:,}; check)")]
     if rev["gates"]:
@@ -610,20 +797,23 @@ def notify(slug: str, md: str, rev: dict, pkg: dict, changed: list[str]) -> bool
 
 
 def run(series: str, query: str | None = None, days: int = 7, dry: bool = False, today: date | None = None,
-        position: str | None = None, kind: str = "press") -> Path | None:
+        position: str | None = None, kind: str = "press", any_topic: bool = False) -> Path | None:
     if series not in SERIES:
         raise SystemExit(f"unknown series {series!r}; one of: {', '.join(SERIES)}")
     today = today or datetime.now(timezone.utc).date()
+    if query is None and kind == "press" and not any_topic:
+        query = PRESS_QUERY                      # AI security first (v4.9); --query or --any-topic override it
     items = pick_items(days, query, today)
     if not items:
         log.info("no collected items%s: no editorial", f" match {query!r}" if query else "")
         return None
     cfg = load_config()
     pkg, rev, changed = build(series, items, cfg, position)
-    slug, md = to_markdown(pkg, series, today, rev, kind, position)
-    evidence = evidence_packet(md, items)
-    if kind == "press":                          # weekly Press: executive review before any approval
-        rev["executive"] = executive_review(md, pkg["linkedin"], evidence, rev, cfg)
+    if kind == "press":                          # weekly Press: code checks, then the executive review
+        slug, md, evidence = press_gate(pkg, rev, changed, items, series, cfg, position, today, kind)
+    else:
+        slug, md = to_markdown(pkg, series, today, rev, kind, position)
+        evidence = evidence_packet(md, items)
     if dry:
         print(md)
         print("\n----- LinkedIn version (separate approval) -----\n" + pkg["linkedin"])
@@ -635,9 +825,11 @@ def run(series: str, query: str | None = None, days: int = 7, dry: bool = False,
     f.write_text(md)
     (A.DRAFTS / f".{slug}.linkedin.txt").write_text(pkg["linkedin"])    # private; LinkedIn approval comes later
     _private(slug, "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False))   # for a later re-review
+    ev_json = json.dumps(evidence, ensure_ascii=False)
     _private(slug, "review.json").write_text(json.dumps(
         {k: rev[k] for k in ("score", "rubric", "gates", "thesis", "remaining", "writer", "reviewer", "calls")}
-        | {"executive": rev.get("executive"), "draft_sha256": __import__("hashlib").sha256(md.encode()).hexdigest()},
+        | {k: rev.get(k) for k in ("executive", "executive_calls", "executive_cost")}
+        | {"rubric_version": RUBRIC_VERSION, "draft_sha256": _sha(md), "evidence_sha256": _sha(ev_json)},
         ensure_ascii=False))
     A.drafts_store.push(slug, md)
     record(slug, series, rev, changed)
@@ -658,7 +850,8 @@ def rereview(slug: str) -> dict:
     ex = executive_review(md, li_f.read_text() if li_f.exists() else "",
                           json.loads(ev_f.read_text()) if ev_f.exists() else [], local, load_config())
     local["executive"] = ex
-    local["draft_sha256"] = __import__("hashlib").sha256(md.encode()).hexdigest()
+    local["draft_sha256"] = _sha(md)
+    local["rubric_version"] = RUBRIC_VERSION
     rv_f.write_text(json.dumps(local, ensure_ascii=False))
     title = yaml.safe_load(md.split("---", 2)[1])["title"]
     if ex["status"] == "pass":
@@ -702,7 +895,8 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("draft")
     d.add_argument("--series", required=True, choices=SERIES)
-    d.add_argument("--query")
+    d.add_argument("--query", help="regex over title and text; Press defaults to AI security topics")
+    d.add_argument("--any-topic", action="store_true", help="Press: no topic filter")
     d.add_argument("--days", type=int, default=7)
     d.add_argument("--position", help="your one-line thesis; the verdict is then written in your voice")
     d.add_argument("--kind", choices=list(PREFIX), default="press", help="press: opinion; expert: technical guide")
@@ -721,7 +915,7 @@ def main() -> None:
         print(exec_lines(rereview(a.id)))
         return
     try:
-        run(a.series, a.query, a.days, a.dry_run, position=a.position, kind=a.kind)
+        run(a.series, a.query, a.days, a.dry_run, position=a.position, kind=a.kind, any_topic=a.any_topic)
     except (Exception, SystemExit) as e:  # noqa: BLE001  a failed draft must reach the owner
         if isinstance(e, SystemExit) and e.code in (0, None):
             raise

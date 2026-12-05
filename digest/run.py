@@ -35,7 +35,7 @@ REPO = Path(__file__).resolve().parent.parent
 JOBS = {
     "note": {"module": "digest.ai_notes", "wf_job": "notes", "model": True, "args": ["auto"]},
     "topic": {"module": "digest.ai_topics", "wf_job": "notes", "model": True, "args": []},
-    "editorial": {"module": "digest.editorial", "wf_job": "notes", "model": True, "args": []},
+    "editorial": {"module": "digest.editorial", "wf_job": "editorial", "model": True, "args": []},
     "linkedin": {"module": "digest.linkedin", "wf_job": "linkedin", "model": False, "args": [], "background": True},
     "linkedin-mcp": {"module": "digest.linkedin_mcp", "wf_job": "linkedin", "model": False, "args": [],
                      "background": True},
