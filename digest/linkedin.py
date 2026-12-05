@@ -614,7 +614,7 @@ def status() -> None:
 CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
 BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
-NOTE_CMD = re.compile(r"^/note\s+(ok|drop)\s+([0-9]{4}-[0-9]{2}-[0-9]{2}-ai-(?:daily|spotlight|topic)-[a-z0-9-]{1,60})\s*$")
+NOTE_CMD = re.compile(r"^/note\s+(ok|drop)\s+([0-9]{4}-[0-9]{2}-[0-9]{2}-(?:ai-(?:daily|spotlight|topic)|ez)-[a-z0-9-]{1,60})\s*$")
 
 
 def _tg(method: str, **kw) -> dict:

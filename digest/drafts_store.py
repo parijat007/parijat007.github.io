@@ -22,7 +22,7 @@ import requests
 log = logging.getLogger("digest.drafts")
 REPO = os.environ.get("WF_DRAFTS_REPO", "parijat007/watchfloor-drafts")
 API = "https://api.github.com"
-NAME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-ai-(daily|spotlight|topic)-[a-z0-9-]+")
+NAME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(ai-(daily|spotlight|topic)|ez)-[a-z0-9-]+")
 
 
 def _token() -> str:

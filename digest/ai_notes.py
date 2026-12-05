@@ -334,7 +334,7 @@ def run(kind: str, dry: bool = False, today: date | None = None) -> Path | None:
     return f
 
 
-SLUG_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-ai-(daily|spotlight|topic)-[a-z0-9-]+")
+SLUG_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(ai-(daily|spotlight|topic)|ez)-[a-z0-9-]+")   # ez: editorials
 CLOUD_ART = re.compile(r"note-drafts-[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
@@ -368,7 +368,8 @@ def publish(slug: str) -> str:
     if not src.exists():
         raise SystemExit(f"no draft {slug}")
     dest = ROOT / "data" / "notes" / f"{slug}.md"
-    dest.write_text(src.read_text())
+    # An editorial's proposed verdict is approved by this very step: the owner saw it in full before tapping.
+    dest.write_text(src.read_text().replace("\nverdict_status: proposed\n", "\nverdict_status: approved\n", 1))
     env = {**os.environ, "PYTHON": str(ROOT / ".venv" / "bin" / "python"), "PUBLISH_PREFER": "ours"}
     r = subprocess.run(["bash", "tools/publish.sh", f"note: {slug}"], cwd=ROOT, env=env, capture_output=True, text=True)
     if r.returncode != 0:

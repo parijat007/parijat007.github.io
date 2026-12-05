@@ -2,6 +2,7 @@
 
     python -m digest.run note [auto|daily|weekly|publish ID]   # AI Security note (default: auto)
     python -m digest.run topic [--topic ID]                      # AI Security Topics explainer
+    python -m digest.run editorial draft --series NAME [--query RE]   # Expert Zone editorial (v4.6-5a)
     python -m digest.run linkedin <args>                         # LinkedIn agent: autopilot, draft, publish, ...
     python -m digest.run linkedin-mcp                            # LinkedIn MCP server (stdio; logs go to stderr)
     python -m digest.run doctor [--notify]                       # pre-flight checks (digest/doctor.py)
@@ -34,6 +35,7 @@ REPO = Path(__file__).resolve().parent.parent
 JOBS = {
     "note": {"module": "digest.ai_notes", "wf_job": "notes", "model": True, "args": ["auto"]},
     "topic": {"module": "digest.ai_topics", "wf_job": "notes", "model": True, "args": []},
+    "editorial": {"module": "digest.editorial", "wf_job": "notes", "model": True, "args": []},
     "linkedin": {"module": "digest.linkedin", "wf_job": "linkedin", "model": False, "args": [], "background": True},
     "linkedin-mcp": {"module": "digest.linkedin_mcp", "wf_job": "linkedin", "model": False, "args": [],
                      "background": True},
