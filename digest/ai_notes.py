@@ -1,5 +1,5 @@
 """AI Security notes on autopilot: a short daily note and a weekly Spotlight, drafted by the local model (cloud
-models if it is down), approved by the owner in Telegram, then published to /notes/ (and from there to LinkedIn).
+models if it is down), approved by the owner in Telegram, then published to /expert-zone/ (and from there to LinkedIn).
 
     python -m digest.ai_notes auto        # daily, or the weekly Spotlight on Wednesdays (Mac, after the brief)
     python -m digest.ai_notes daily|weekly [--dry-run]
@@ -35,7 +35,7 @@ from . import llm
 from . import drafts_store
 from .config import load_config
 from .post_judge import tokens
-from .render import CAN_CONFIRM, ground_facts, parse_json
+from .render import CAN_CONFIRM, ground_facts, note_url, parse_json
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUTS = ROOT / "state" / "inputs"
@@ -376,7 +376,7 @@ def publish(slug: str) -> str:
     src.rename(src.with_suffix(".published"))
     drafts_store.remove(slug, "published")
     from .linkedin import _site  # noqa: PLC0415
-    return f"{_site(load_config())}/notes/{slug}/"
+    return note_url(_site(load_config()), slug)
 
 
 def main() -> None:

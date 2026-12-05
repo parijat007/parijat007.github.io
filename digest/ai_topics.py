@@ -7,7 +7,7 @@ The rotation is data/topics/ai_security.yaml (OWASP Top 10 for LLM Applications 
 techniques with their mitigations). The reference text comes from OWASP's and MITRE's own published files
 (cached in state/topic_refs/); the model may use nothing else, and every figure, id and version must appear
 in that text. Drafts go through the same Telegram approval as the other AI notes (/note ok ID), then to
-theparijat.com/notes/ and LinkedIn.
+theparijat.com/expert-zone/ and LinkedIn.
 """
 from __future__ import annotations
 

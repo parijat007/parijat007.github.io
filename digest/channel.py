@@ -15,7 +15,7 @@ from pathlib import Path
 
 import requests
 
-from .render import EXPLOIT_LABEL
+from .render import EXPLOIT_LABEL, note_url
 
 log = logging.getLogger(__name__)
 MAX = 3500
@@ -64,7 +64,7 @@ def post(digest: dict, run_date: str, base: str, root: Path, dry_run: bool = Fal
 def note_message(note: dict, base: str) -> str:
     kind = "AI Security Spotlight" if "AI Security Spotlight" in (note.get("tags") or []) else "Analyst note"
     title = str(note.get("title", "")).removeprefix("AI Security Spotlight: ").strip()
-    text = f"{kind}: {title}\n\n{' '.join(str(note.get('summary', '')).split())}\n\nRead it: {base}/notes/{note['slug']}/"
+    text = f"{kind}: {title}\n\n{' '.join(str(note.get('summary', '')).split())}\n\nRead it: {note_url(base, note['slug'])}"
     return text if len(text) <= MAX else text[:MAX - 1] + "…"
 
 

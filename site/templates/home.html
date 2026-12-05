@@ -74,12 +74,12 @@
 
 {% if latest_note %}
 <section class="block two" aria-labelledby="note-h">
-  <h2 id="note-h">Latest analyst note</h2>
+  <h2 id="note-h">Latest in the Expert Zone</h2>
   <div>
-    <p class="live-date">{{ latest_note.date | longdate }}</p>
-    <p class="note-teaser"><a class="plain" href="{{ root }}notes/{{ latest_note.slug }}/">{{ latest_note.title }}</a></p>
+    <p class="live-date">{{ latest_note.series }}, {{ latest_note.date | longdate }}</p>
+    <p class="note-teaser"><a class="plain" href="{{ root }}expert-zone/{{ latest_note.slug }}/">{{ latest_note.title }}</a></p>
     <p class="prose">{{ latest_note.summary }}</p>
-    <p><a href="{{ root }}notes/">All analyst notes</a></p>
+    <p><a href="{{ root }}expert-zone/">Everything in the Expert Zone</a></p>
   </div>
 </section>
 {% endif %}

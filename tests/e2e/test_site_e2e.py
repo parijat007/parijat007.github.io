@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlparse
 
 import pytest
 
-KEY_PAGES = ["/", "/today/", "/watch/", "/notes/", "/archive/", "/method/", "/trends/", "/cve/", "/feeds/",
+KEY_PAGES = ["/", "/today/", "/watch/", "/expert-zone/", "/archive/", "/method/", "/trends/", "/cve/", "/feeds/",
              "/status/", "/security/", "/corrections/"]
 
 
@@ -174,14 +174,42 @@ def test_cve_anatomy_and_trends_render(base_url, page_with_checks):
 @pytest.mark.live
 def test_note_share_and_comments(base_url, page_with_checks):
     page = page_with_checks
-    page.goto(base_url + "/notes/", wait_until="load")
-    page.goto(urljoin(base_url + "/notes/", page.locator("main a[href*='notes/2']").first.get_attribute("href")),
+    page.goto(base_url + "/expert-zone/", wait_until="load")
+    page.goto(urljoin(base_url + "/expert-zone/", page.locator("main a[href*='expert-zone/2']").first.get_attribute("href")),
               wait_until="load")
+    assert "/expert-zone/" in page.url and page.locator(".series-label").count() >= 1
     assert page.locator(".share a").count() >= 2
     btn = page.locator("button[data-comments]")
     if btn.count():                                  # comments configured: nothing from giscus until clicked
         assert not [s for s in page.eval_on_selector_all("script", "ss => ss.map(s => s.src)") if "giscus" in s]
     assert not (page.problems + page.evaluate("window.__problems || []"))
+
+
+@pytest.mark.live
+def test_old_note_url_lands_on_the_new_page(base_url, page_with_checks):
+    """v4.6-4: notes moved from /notes/ to /expert-zone/; an old link must still reach the same note."""
+    page = page_with_checks
+    page.goto(base_url + "/expert-zone/", wait_until="load")
+    href = page.locator("main a[href*='expert-zone/2']").first.get_attribute("href")
+    slug = href.rstrip("/").rsplit("/", 1)[-1]
+    page.goto(base_url + f"/notes/{slug}/", wait_until="load")
+    page.wait_for_url(f"**/expert-zone/{slug}/")
+    assert page.locator("h1").count() == 1 and page.locator(".series-label").count() >= 1
+    page.goto(base_url + "/notes/", wait_until="load")
+    page.wait_for_url("**/expert-zone/")
+    assert not (page.problems + page.evaluate("window.__problems || []"))
+
+
+def test_old_note_urls_are_redirect_stubs_not_in_sitemap(site_dir):
+    if not site_dir:
+        pytest.skip("needs E2E_SITE_DIR")
+    stubs = list((site_dir / "notes").rglob("index.html"))
+    assert stubs, "no redirect pages under /notes/"
+    for f in stubs:
+        html = f.read_text()
+        assert 'http-equiv="refresh"' in html and 'rel="canonical"' in html and "expert-zone/" in html
+        assert "<script" not in html and "style=" not in html and "<style" not in html
+    assert not [p for p in sitemap_paths(site_dir) if p.startswith("/notes/")]
 
 
 @pytest.mark.live

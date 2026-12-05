@@ -14,7 +14,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):  # noqa: D102
         pass
 
-PAGES = ["/", "/today/", "/watch/", "/notes/", "/trends/", "/cve/", "/status/"]
+PAGES = ["/", "/today/", "/watch/", "/expert-zone/", "/trends/", "/cve/", "/status/"]
 
 
 def main(site: str, out: str) -> None:
