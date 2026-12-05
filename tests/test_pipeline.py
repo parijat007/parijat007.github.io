@@ -3296,3 +3296,18 @@ def test_press_draft_without_a_passing_executive_review_has_no_publish_button(tm
     assert E.rereview(f.stem)["status"] == "pass"
     msg, buttons = sent[-1]
     assert "Executive review passed" in msg and buttons[0][0][0] == "Publish"
+
+
+def test_corrected_notes_are_listed_on_the_corrections_page(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    sb = _site_build("site_build_note_fixes")
+    monkeypatch.setattr(sb, "NOW", datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc))
+    _note(tmp_path / "data" / "notes", "2026-12-03-ai-daily-x", "Fixed note",
+          "updated: '2026-12-05'\ncorrections:\n- date: '2026-12-05'\n  text: The fixed version was wrong.\n")
+    _note(tmp_path / "data" / "notes", "2026-12-04-ai-daily-y", "Clean note")
+    monkeypatch.setattr(sb, "DATA", tmp_path / "data")
+    out = tmp_path / "_site"
+    sb.build(out)
+    page = (out / "corrections" / "index.html").read_text()
+    assert "Notes and editorials" in page and "Fixed note" in page and "The fixed version was wrong." in page
+    assert "expert-zone/2026-12-03-ai-daily-x/" in page and "Clean note" not in page
