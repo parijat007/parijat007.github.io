@@ -44,7 +44,7 @@ Structure:
 Status: these are framework definitions, so status may be empty; never invent incidents to fill it.
 
 Voice: confident, specific, plain. No hype, no emojis, no rhetorical questions. Never use: landscape, delve,
-elevate, paradigm, testament, furthermore, moreover, game-changer.
+elevate, paradigm, testament, substrate, furthermore, moreover, in conclusion, game-changer.
 
 Return JSON only:
 {{"title": "AI Security Topics: {name}", "summary": "<2 sentences: what it is and why a defender should care>",

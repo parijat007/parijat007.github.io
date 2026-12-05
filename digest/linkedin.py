@@ -62,7 +62,7 @@ EMPLOYMENT_RISK = re.compile(
 SYSTEM = """You write LinkedIn posts for {name}, {headline}
 Voice: a senior practitioner briefing other defenders. Confident, specific, plain. No hype, no emojis,
 no "I'm excited", no motivational lines, no rhetorical questions, no engagement bait.
-Never use: landscape, delve, elevate, paradigm, testament, furthermore, moreover, game-changer.
+Never use: landscape, delve, elevate, paradigm, testament, substrate, furthermore, moreover, in conclusion, game-changer.
 
 Facts (non-negotiable):
 - Use ONLY facts in <source>. Do not add numbers, names, CVEs, versions, dates or claims that are not there.

@@ -16,7 +16,7 @@ EXPLOIT_LABEL = {
 }
 CAT_LABEL = {"ACTIVE_ATTACK": "Active attack", "VULNERABILITY": "Vulnerability",
              "SUPPLY_CHAIN": "Supply chain", "AI_THREAT": "AI threat", "GITHUB_REPO": "GitHub repo"}
-BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|substrate|furthermore|moreover)\b", re.I)
+BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|substrate|furthermore|moreover|in conclusion)\b", re.I)
 
 
 def parse_json(text: str) -> dict:
