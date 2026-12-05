@@ -2956,3 +2956,38 @@ def test_drafts_smoke_reports_a_bad_read_and_a_missing_token(monkeypatch):
     assert rows["write"] and not rows["read back"] and rows["delete"] and files == {}   # still cleaned up
     monkeypatch.setattr(D, "_token", lambda: "")
     assert D.smoke("t") == [("token", False, "no DRAFTS_TOKEN in the environment")]
+
+
+# ---- v4.8: Press section -------------------------------------------------------------------------------------
+def test_press_ids_route_to_press_everything_else_to_expert_zone():
+    from digest.render import is_press, note_url, PRESS_DIR
+    assert PRESS_DIR == "press" and is_press("2026-12-08-press-patching-is-not-defense")
+    assert note_url("https://s/", "2026-12-08-press-x") == "https://s/press/2026-12-08-press-x/"
+    assert note_url("https://s", "2026-12-08-ai-daily-x") == "https://s/expert-zone/2026-12-08-ai-daily-x/"
+    assert not is_press("2026-12-08-ai-daily-press-freedom") and not is_press("press-2026-12-08")
+    sb = _site_build("site_build_press_dirs")
+    assert sb.PRESS_DIR == PRESS_DIR and sb.PRESS_ID.pattern == __import__("digest.render").render.PRESS_ID.pattern
+
+
+def test_site_publishes_press_separately_with_opinion_labels(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    sb = _site_build("site_build_press")
+    monkeypatch.setattr(sb, "NOW", datetime(2026, 12, 9, 12, 0, tzinfo=timezone.utc))
+    notes = tmp_path / "data" / "notes"
+    _note(notes, "2026-12-08-press-patching-is-not-defense", "Patching is not defense", "series: Challenge the Status Quo\n")
+    _note(notes, "2026-12-07-ai-daily-one", "Daily one")
+    monkeypatch.setattr(sb, "DATA", tmp_path / "data")
+    out = tmp_path / "_site"
+    sb.build(out)
+    art = (out / "press" / "2026-12-08-press-patching-is-not-defense" / "index.html").read_text()
+    assert "Opinion · Editorial" in art and "By " in art and "Not news reporting" in art and "Challenge the Status Quo" in art
+    assert "<script>" not in art and "style=" not in art                                  # CSP: no inline code
+    assert not (out / "expert-zone" / "2026-12-08-press-patching-is-not-defense").exists()  # one copy only
+    idx = (out / "press" / "index.html").read_text()
+    assert "Patching is not defense" in idx and "Daily one" not in idx and "not news coverage" in idx
+    zone = (out / "expert-zone" / "index.html").read_text()
+    assert "Daily one" in zone and "Patching is not defense" not in zone
+    home = (out / "index.html").read_text()
+    assert ">Press</a>" in home and "Latest from Press" in home
+    if (out / "sitemap.xml").exists():
+        assert "/press/2026-12-08-press-patching-is-not-defense/" in (out / "sitemap.xml").read_text()

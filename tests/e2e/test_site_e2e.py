@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlparse
 
 import pytest
 
-KEY_PAGES = ["/", "/today/", "/watch/", "/expert-zone/", "/archive/", "/method/", "/trends/", "/cve/", "/feeds/",
+KEY_PAGES = ["/", "/today/", "/watch/", "/expert-zone/", "/press/", "/archive/", "/method/", "/trends/", "/cve/", "/feeds/",
              "/status/", "/security/", "/corrections/"]
 
 

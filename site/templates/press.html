@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Press: Cybersecurity Perspectives & Editorials — {{ p.brand }}{% endblock %}
+{% block desc %}Opinion editorials by {{ p.name }}: evidence-led arguments about what in security practice needs to change.{% endblock %}
+{% block main %}
+<section class="page-head"><p class="hero-date"><span class="opinion-label">Opinion · Editorial</span></p><h1>Press</h1><p class="lede">Cybersecurity perspectives and editorials by {{ p.name }}: arguments about what in security practice needs to change, built on cited sources and open to debate. These are opinion pieces, not news coverage.</p></section>
+{% if pieces %}<ul class="archive">
+{% for n in pieces %}<li><time datetime="{{ n.date }}">{{ n.date | longdate }}</time><a href="{{ root }}press/{{ n.slug }}/">{{ n.title }}</a><span class="count"><span class="series-label">{{ n.series }}</span></span></li>{% endfor %}
+</ul>{% else %}<p class="empty">The first editorial is on its way.</p>{% endif %}
+<p class="muted">Technical guides and incident deep dives are in the <a href="{{ root }}expert-zone/">Expert Zone</a>; daily facts are in <a href="{{ root }}today/">Today's brief</a>.</p>
+{% endblock %}

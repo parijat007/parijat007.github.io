@@ -36,10 +36,19 @@ NOTES_DIR = "expert-zone"      # where notes are published (v4.6-4)
 OLD_NOTES_DIR = "notes"        # before v4.6-4; the site keeps redirect pages there
 
 
+PRESS_DIR = "press"            # opinion editorials (v4.8); ids carry -press- right after the date
+PRESS_ID = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}-press-")
+
+
+def is_press(slug: str) -> bool:
+    return bool(PRESS_ID.match(slug or ""))
+
+
 def note_url(base: str, slug: str, old: bool = False) -> str:
-    """The public link to a note: {base}/expert-zone/<slug>/, or the old {base}/notes/<slug>/ with old=True.
-    The one place the pipeline builds note links (ai_notes, channel, linkedin)."""
-    return f"{(base or '').rstrip('/')}/{OLD_NOTES_DIR if old else NOTES_DIR}/{slug}/"
+    """The public link to a piece: {base}/press/<slug>/ for an editorial, else {base}/expert-zone/<slug>/
+    (or the old {base}/notes/<slug>/ with old=True). The one place the pipeline builds these links."""
+    section = OLD_NOTES_DIR if old else (PRESS_DIR if is_press(slug) else NOTES_DIR)
+    return f"{(base or '').rstrip('/')}/{section}/{slug}/"
 
 
 def _nullish(v):
