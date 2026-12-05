@@ -116,3 +116,12 @@ Questions, Beyond Compliance, Securing Autonomous AI. `--kind expert` sends a te
 Telegram shows the reviewer's score (advisory), any hard gate, the verdict and the LinkedIn version. Publish
 approves the site article; the LinkedIn version is approved separately once the page is live. With
 `--position`, the verdict and the LinkedIn version are in your voice; otherwise nothing is written as "I".
+
+**Executive review (paid, capped; owner-approved 5 Dec 2026).** Every Press draft also goes to OpenAI GPT-5.5 before
+it can be approved: hard failures (unsupported facts, wrong versions or fixes, a false counterargument, employer
+details, a LinkedIn line the article does not support) or a score under 85 mean no Publish button on any route. If
+the reviewer is unavailable or the month's budget ($5, estimated from logged tokens) is spent, the draft is HELD,
+never passed. Re-run it with `python -m digest.run editorial review ID`. One-time setup: create a key in your
+OpenAI account, set the account's monthly limit to $5 as a second stop, and save the key (never paste it in chat):
+
+    security add-generic-password -U -a watchfloor -s openai-apikey -w

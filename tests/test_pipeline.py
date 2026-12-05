@@ -3203,3 +3203,96 @@ def test_only_a_full_listening_run_sends_the_heartbeat(tmp_path, monkeypatch):
     monkeypatch.setenv("WF_DESK_LISTEN_S", "540")
     L.autopilot({"site": {"url": "https://s"}})
     assert beats == [1]
+
+
+# ---- owner-approved paid executive reviewer (OpenAI, capped) -------------------------------------------------
+OA = {"base_url": "https://api.openai.test/v1", "model": "gpt-5.5", "label": "OpenAI GPT-5.5 (paid, capped)",
+      "api_key_env": ["OPENAI_API_KEY"], "paid": True, "monthly_budget_usd": 5,
+      "price_per_mtok": {"in": 5.0, "cached": 0.5, "out": 30.0}, "json": "object",
+      "max_tokens_param": "max_completion_tokens", "no_temperature": True, "max_output_tokens": 6000}
+
+
+def test_openai_request_uses_reasoning_model_parameters(monkeypatch):
+    from digest import llm
+    seen = {}
+
+    class R:
+        status_code, headers = 200, {}
+
+        def json(self):
+            return {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}], "usage": {}}
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    monkeypatch.setattr(llm.requests, "post", lambda url, json, headers, timeout, allow_redirects: seen.update(
+        url=url, body=json, auth=headers["Authorization"]) or R())
+    llm._openai_compat("openai", OA, "s", "u")
+    assert seen["body"]["max_completion_tokens"] == 6000 and "max_tokens" not in seen["body"]
+    assert "temperature" not in seen["body"] and seen["url"].endswith("/chat/completions")
+
+
+def test_monthly_budget_is_counted_from_the_log_and_stops_calls(tmp_path, monkeypatch):
+    import json as _j
+    from datetime import datetime, timezone
+    from digest import llm
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    rows = [{"t": f"{month}-02T10:00:00+00:00", "provider": "openai", "status": "ok", "in": 400_000, "out": 100_000},
+            {"t": f"{month}-03T10:00:00+00:00", "provider": "openai", "status": "HTTP 429", "in": 0, "out": 0},
+            {"t": "1999-01-01T00:00:00+00:00", "provider": "openai", "status": "ok", "in": 9_000_000, "out": 0},
+            {"t": f"{month}-03T10:00:00+00:00", "provider": "groq", "status": "ok", "in": 9_000_000, "out": 0}]
+    d = llm._state_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "llm_usage.jsonl").write_text("\n".join(_j.dumps(r) for r in rows) + "\n")
+    assert round(llm.spent_this_month("openai", OA), 2) == 5.00                 # 0.4M x $5 + 0.1M x $30
+    assert llm.over_budget("openai", OA) == "$5.00 of $5.00 this month"
+    called = []
+    monkeypatch.setattr(llm, "_openai_compat", lambda *a: called.append(1) or ("{}", {}))
+    with pytest.raises(RuntimeError, match="monthly budget reached"):
+        llm.complete("openai", {"providers": {"openai": OA}}, "s", "u")
+    assert called == [] and llm.over_budget("openai", {**OA, "monthly_budget_usd": 10}) is None
+
+
+def test_executive_review_holds_rather_than_passes_when_unavailable(monkeypatch):
+    from digest import editorial as E, llm
+    cfg = {"llm": {"providers": {"openai": OA}}}
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert E.executive_review("md", "li", [], {}, cfg)["status"] == "held"
+    assert E.executive_review("md", "li", [], {}, {"llm": {"providers": {}}})["status"] == "off"
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    monkeypatch.setattr(llm, "over_budget", lambda n, pc: "$5.00 of $5.00 this month")
+    assert "monthly budget" in E.executive_review("md", "li", [], {}, cfg)["why"]
+    monkeypatch.setattr(llm, "over_budget", lambda n, pc: None)
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "complete", lambda *a: (_ for _ in ()).throw(RuntimeError("openai: HTTP 500")))
+    assert E.executive_review("md", "li", [], {}, cfg)["status"] == "held"
+    monkeypatch.setattr(llm, "complete", lambda *a: json.dumps({"score": 97, "hard_failures": ["wrong fixed version"]}))
+    ex = E.executive_review("md", "li", [], {}, cfg)
+    assert ex["status"] == "fail" and ex["hard_failures"] == ["wrong fixed version"]   # a high score never passes it
+    monkeypatch.setattr(llm, "complete", lambda *a: json.dumps({"score": 84, "hard_failures": []}))
+    assert E.executive_review("md", "li", [], {}, cfg)["status"] == "fail"             # under 85
+    monkeypatch.setattr(llm, "complete", lambda *a: json.dumps({"score": 91, "hard_failures": [], "edits": ["x"]}))
+    assert E.executive_review("md", "li", [], {}, cfg)["status"] == "pass"
+
+
+def test_press_draft_without_a_passing_executive_review_has_no_publish_button(tmp_path, monkeypatch):
+    from datetime import date
+    E, _ = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.9)])
+    monkeypatch.setattr(E, "pick_items", lambda days, query, today=None: EZ_ITEMS)
+    monkeypatch.setattr(E, "load_config", lambda: {"llm": {"providers": {**EZ_CFG["llm"]["providers"], "openai": OA}}})
+    monkeypatch.setattr(E, "LOG", tmp_path / "editorial.jsonl")
+    monkeypatch.setattr(E.A, "DRAFTS", tmp_path / "drafts")
+    monkeypatch.setattr(E.A.drafts_store, "push", lambda *a: True)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    sent = []
+    monkeypatch.setattr(E.A, "telegram", lambda msg, buttons=None: sent.append((msg, buttons)) or True)
+    f = E.run("Challenge the Status Quo", today=date(2026, 12, 8))
+    msg, buttons = sent[-1]
+    assert "NOT READY" in msg and "HELD" in msg and [b[0] for b in buttons[0]] == ["Drop"]
+    review = json.loads((tmp_path / "drafts" / f".{f.stem}.review.json").read_text())
+    assert review["executive"]["status"] == "held" and len(review["draft_sha256"]) == 64
+    assert json.loads((tmp_path / "drafts" / f".{f.stem}.evidence.json").read_text())[0]["url"].startswith("https://")
+    # the reviewer comes back: a passing re-review sends Publish bound to the exact text
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    monkeypatch.setattr(E, "executive_review", lambda *a: {"status": "pass", "score": 92, "hard_failures": [],
+                                                           "claims": [], "edits": [], "model": "OpenAI GPT-5.5"})
+    assert E.rereview(f.stem)["status"] == "pass"
+    msg, buttons = sent[-1]
+    assert "Executive review passed" in msg and buttons[0][0][0] == "Publish"

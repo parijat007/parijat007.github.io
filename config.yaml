@@ -49,6 +49,23 @@ llm:
       max_items: 40
       max_text_chars: 400
       timeout_seconds: 75         # per model; a healthy Gemini Flash answers in ~15 s
+    openai:         # PAID, owner-approved 5 Dec 2026: executive reviewer for Press pieces and escalations only.
+                    # NOT IN ANY CHAIN: digest/editorial.py calls it directly. Key: Keychain openai-apikey (never chat).
+                    # Code stops at monthly_budget_usd (estimated from logged tokens x list prices); set the same
+                    # limit in the OpenAI account as a second stop. Prices: openai.com/api/pricing (5 Dec 2026).
+      base_url: https://api.openai.com/v1
+      model: gpt-5.5
+      label: OpenAI GPT-5.5 (paid, capped)
+      api_key_env: [OPENAI_API_KEY]
+      paid: true
+      monthly_budget_usd: 5
+      price_per_mtok: {in: 5.00, cached: 0.50, out: 30.00}
+      json: object
+      max_tokens_param: max_completion_tokens
+      no_temperature: true
+      reasoning_effort: low
+      max_output_tokens: 6000
+      timeout_seconds: 180
     ovh:            # NOT IN ANY CHAIN: anonymous OVHcloud answers short requests but returns HTTP 429 for brief-sized
                     # ones (27 Nov self-test, even after waiting). A key (400/min) needs an OVHcloud Public Cloud project.
                     # OVHcloud AI Endpoints (EU), states no training on inputs.
