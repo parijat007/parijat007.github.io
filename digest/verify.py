@@ -36,12 +36,14 @@ def _has_key(pc: dict) -> bool:
     return not envs or any(os.environ.get(e) for e in envs)
 
 
-def pick_verifier(cfg: dict, writer: str | None) -> str | None:
+def pick_verifier(cfg: dict, writer: str | list[str] | None) -> str | None:
+    """The first verify-chain model other than the writer (or any of a list of models already tried)."""
     from .llm import chain, prioritise  # noqa: PLC0415
+    skip = set(writer) if isinstance(writer, list) else {writer}
     order = prioritise(cfg.get("verify", {}).get("chain") or [p for p in chain(cfg["llm"])], cfg["llm"])
     for name in order:
         pc = cfg["llm"]["providers"].get(name)
-        if name != writer and pc and _has_key(pc) and (name != "local" or os.environ.get("WF_LOCAL_OK")):
+        if name not in skip and pc and _has_key(pc) and (name != "local" or os.environ.get("WF_LOCAL_OK")):
             return name
     return None
 
