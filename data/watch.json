@@ -1,16 +1,53 @@
 {
- "updated": "2026-12-05T07:20:32+00:00",
+ "updated": "2026-12-05T08:04:38+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (2)",
-  "Microsoft MSRC": "ok (4)",
+  "Microsoft MSRC": "ok (5)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (5)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "CVE-2025-10502",
+   "kind": "ADVISORY",
+   "title": "Chromium: CVE-2025-10502 Heap buffer overflow in ANGLE",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-10502",
+   "published": "2026-12-05T09:17:18+00:00",
+   "cves": [
+    "CVE-2025-10502"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0029,
+    "percentile": 0.226
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-05T08:04:38+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
   {
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r",
    "kind": "ADVISORY",
