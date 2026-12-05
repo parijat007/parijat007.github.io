@@ -3168,3 +3168,38 @@ def test_live_receipt_says_press_linkedin_needs_its_own_approval(tmp_path, monke
     said = []
     L.check_live(said.append)
     assert said == ["Live: https://s/press/x/\nThe LinkedIn draft follows within 10 minutes, for your separate approval."]
+
+# ---- v4.7 P2: desk heartbeat ---------------------------------------------------------------------------------
+def test_desk_heartbeat_pings_only_a_saved_https_url_and_never_logs_it(monkeypatch, caplog):
+    import logging
+    from digest import linkedin as L
+    got = []
+    monkeypatch.setattr(L.requests, "get", lambda url, timeout: got.append(url) or type("R", (), {"ok": True})())
+    monkeypatch.setattr(L, "secret", lambda name: None)
+    L.heartbeat()
+    assert got == []                                                     # no URL saved: nothing happens
+    monkeypatch.setattr(L, "secret", lambda name: "http://hc-ping.test/abc" if name == "healthcheck-url-desk" else None)
+    L.heartbeat()
+    assert got == []                                                     # plain http is refused
+    monkeypatch.setattr(L, "secret", lambda name: "https://hc-ping.test/uuid-secret")
+    with caplog.at_level(logging.INFO, logger="digest.linkedin"):
+        L.heartbeat()
+    assert got == ["https://hc-ping.test/uuid-secret"] and "uuid-secret" not in caplog.text and "sent" in caplog.text
+
+
+def test_only_a_full_listening_run_sends_the_heartbeat(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    beats = []
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(L, "ROOT", tmp_path)                             # no notes to draft
+    monkeypatch.setattr(L, "heartbeat", lambda: beats.append(1))
+    monkeypatch.setattr(L, "listen", lambda cfg, chat, say, seconds: None)
+    monkeypatch.setattr(L, "trends_step", lambda cfg: None)
+    monkeypatch.setattr(L, "setting", lambda name: None)
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    monkeypatch.delenv("WF_DESK_LISTEN_S", raising=False)
+    L.autopilot({"site": {"url": "https://s"}})
+    assert beats == []                                                   # a hand run is not a heartbeat
+    monkeypatch.setenv("WF_DESK_LISTEN_S", "540")
+    L.autopilot({"site": {"url": "https://s"}})
+    assert beats == [1]

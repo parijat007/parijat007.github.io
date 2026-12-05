@@ -46,6 +46,10 @@ def checks() -> list[tuple[str, str, str]]:
         out.append(("WARN", "dead-man's switch", "healthcheck-url-brief not in the Keychain: a Mac that never "
                     "wakes is caught only by the cloud watchdog"))
     os.environ.pop("HC_URL_BRIEF", None)                # checked for presence only; jobs never need it
+    if load_keys(["HC_URL_DESK"]):
+        out.append(("WARN", "desk heartbeat", "healthcheck-url-desk not in the Keychain: a desk that stops "
+                    "listening (Mac off, crash loop) goes unnoticed; see mac/LINKEDIN.md"))
+    os.environ.pop("HC_URL_DESK", None)
     if not missing:
         out.append(("OK", "keys", "every key the jobs use is present"))
     for var, jobs in missing.items():
