@@ -2910,3 +2910,49 @@ def test_every_banned_word_list_has_the_owner_nine():
     for name, rx in (("render", render.BANNED), ("ai_notes", ai_notes.BANNED), ("linkedin", linkedin.BANNED)):
         missed = [w for w in words if not rx.search(f"x {w}, y")]
         assert not missed, (name, missed)
+
+
+# ---- v4.7 P4: drafts store smoke test ------------------------------------------------------------------------
+def _fake_store(monkeypatch, corrupt=False):
+    import base64 as b64
+    from digest import drafts_store as D
+    files, seen = {}, []
+
+    class R:
+        def __init__(self, status, body=None, text=""):
+            self.status_code, self._body, self.text = status, body, text
+
+        def json(self):
+            return self._body
+
+    def call(method, path, raw=False, **kw):
+        seen.append((method, path))
+        if method == "PUT":
+            files[path] = b64.b64decode(kw["json"]["content"]).decode()
+            return R(201)
+        if method == "DELETE":
+            return R(200) if files.pop(path, None) is not None else R(404)
+        if path not in files:
+            return R(404)
+        return R(200, text=files[path] + ("x" if corrupt else "")) if raw else R(200, {"sha": "abc"})
+    monkeypatch.setattr(D, "_call", call)
+    monkeypatch.setattr(D, "_token", lambda: "secret-token-value")
+    return D, files, seen
+
+
+def test_drafts_smoke_writes_reads_back_and_cleans_up(monkeypatch, capsys):
+    D, files, seen = _fake_store(monkeypatch)
+    rows = D.smoke("gha-123")
+    assert [r[0] for r in rows] == ["write", "read back", "delete", "gone"] and all(r[1] for r in rows)
+    assert files == {} and {p for _, p in seen} == {"selftest/smoke-gha-123.txt"}    # never notes/
+    monkeypatch.setattr("sys.argv", ["drafts_store", "smoke", "gha-123"])
+    assert D.main() == 0
+    assert "secret-token-value" not in capsys.readouterr().out
+
+
+def test_drafts_smoke_reports_a_bad_read_and_a_missing_token(monkeypatch):
+    D, files, _ = _fake_store(monkeypatch, corrupt=True)
+    rows = dict((s, ok) for s, ok, _ in D.smoke("t"))
+    assert rows["write"] and not rows["read back"] and rows["delete"] and files == {}   # still cleaned up
+    monkeypatch.setattr(D, "_token", lambda: "")
+    assert D.smoke("t") == [("token", False, "no DRAFTS_TOKEN in the environment")]

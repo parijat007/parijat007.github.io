@@ -1,0 +1,33 @@
+name: Drafts store smoke test
+
+# Run by hand from the Actions tab (plan v4.7 P4). Proves the cloud's DRAFTS_TOKEN can write, read back and
+# delete one synthetic file under selftest/ in the private drafts repository. It touches no brief, no draft,
+# no topic memory, no site and no LinkedIn, and prints HTTP statuses only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drafts-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install --require-hashes -r requirements.lock
+      - name: Write, read back, delete
+        env:
+          DRAFTS_TOKEN: ${{ secrets.DRAFTS_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -o pipefail
+          python -m digest.drafts_store smoke "gha-$RUN_ID" | tee smoke.txt
+          { echo "### Drafts store smoke test"; echo '```'; cat smoke.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
