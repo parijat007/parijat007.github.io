@@ -96,7 +96,11 @@ def asset(ref: str, root: Path | None = None) -> dict:
     rel = (sk.get("prompts") or {}).get(key)
     if not rel:
         raise Hold(f"skill {name} has no prompt '{key}'")
-    meta, body = _front(sk["dir"] / rel)
+    path = (sk["dir"] / rel).resolve()
+    base = (root or SKILLS).resolve()
+    if base not in path.parents:                 # a symlink or ../ can never pull instructions from elsewhere
+        raise Hold(f"{ref} resolves outside the repository's skills folder")
+    meta, body = _front(path)
     if meta.get("id") != ref:
         raise Hold(f"{name}/{rel} declares id {meta.get('id')!r}, expected {ref!r}")
     declared = set(meta.get("fields") or [])
