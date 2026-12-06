@@ -16,6 +16,11 @@ a prompt stays Not started.
 | 5 | Reader engagement and feedback | 2, 6, 8 | PR 2b: `digest/memory.py` (private records, compare-and-swap in the drafts store), capture in `ai_notes.publish`, the Telegram drop, and Press imports | A rejected generic post creates a scoped lesson the next relevant draft applies; engagement cannot weaken factual gates; unknown metrics stay unknown; no self-modified prompts | PR 2b: approvals, drops and failed imports recorded; only approved records retrieved; promotion is a skill PR; recorded lessons block repeats (unit tests). Engagement metrics: not built (unknown by default, S2). Outputs: not run | Built (PR 2b, #113) |
 | 6 | Professional editorial benchmarking | 2, 6 | PR 2b: approved pieces become examples (max two per package); `press_desk bundle` for independent assessment. Reference editorials: PR 2c | Three original reference editorials (different formats) approved by the owner; blinded comparison of current vs proposed pipeline and retrieval off vs on; recall, citation correctness, originality, voice, first-pass acceptance, tokens, latency, cost per accepted piece recorded | Not run | Not started |
 
+PR 2c (6 Dec): the native `editorial-craft` skill (investigation, originality, fact and inference kept apart,
+architectural reasoning, counterarguments, LinkedIn thought leadership) is loaded for the Press author (desk
+package), the internal writer and the reviewer. It supports capabilities 1-3 and 5; their status changes only when
+real pilot outputs pass.
+
 ## Cross-cutting requirements (v5.0 plan)
 
 | Requirement | PR | Evidence | Status |
@@ -35,4 +40,8 @@ a prompt stays Not started.
 | Persistent editorial memory and lightweight retrieval (SQLite FTS5, no service) | 2b | `test_memory_retrieves_only_approved_records_and_merges_with_compare_and_swap`, `test_publishing_records_an_approved_example` | Built (PR 2b, #113) |
 | Structured verdict, objection and recommendations instead of fixed headings (S1) | 2b | Press imports: front matter fields, "What to do" box on the page; `test_desk_import_passes_...` asserts no fixed headings | Built (PR 2b, #113) |
 | Retrieval benchmark before any vector database | 6 | - | Not started |
+| Advisory readability notes (sentence length, passive voice, plain words, unhedged certainty); never part of a decision | 2c | `test_readability_findings_are_advisory_...`, `test_readability_never_changes_the_desk_decision` | In progress (PR 2c) |
+| Every failed pilot is a permanent regression test | 2c | `tests/fixtures/editorial/PILOTS.md`; `test_pilot_sandbox_mirage_...`, `test_every_failed_pilot_fixture_still_fails`, `press_desk regress` | In progress (PR 2c) |
+| An issue in flight keeps the instructions its package carried | 2c | `test_desk_import_rejects_...` (instructions case) | In progress (PR 2c) |
+| No imported plugin or skill can become an editorial instruction | 2c (#115) | `test_editorial_instructions_load_only_from_the_repository_skills` | Built (#115) |
 | Budgets, approvals and daily brief unchanged | all | Full unit suite and site e2e on every PR | Ongoing |

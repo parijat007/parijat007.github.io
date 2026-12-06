@@ -3661,7 +3661,9 @@ def test_registry_loads_every_role_and_the_rubric():
                               position="", linkedin="1,300")
     ids = [a["id"] for a in meta["assets"]]
     assert ids == ["editorial-voice/charter", "editorial-voice/profile-press", "editorial-voice/linkedin",
-                   "editorial-writer/writer"]
+                   "editorial-craft/method", "editorial-writer/writer"]
+    assert [a["id"] for a in R.assemble("reviewer")[1]["assets"]][:2] == ["editorial-voice/charter",
+                                                                          "editorial-craft/checklist"]
     assert system.startswith("WATCHFLOOR EDITORIAL CHARTER") and "{" not in system.split("Return JSON")[0]
     assert R.assemble("reviewer")[1]["assets"][0]["id"] == "editorial-voice/charter"     # reviewers judge by it too
     assert R.assemble("executive")[1]["assets"][0]["id"] == "editorial-voice/charter"
@@ -4121,7 +4123,7 @@ def test_desk_import_passes_offers_the_exact_text_and_publish_checks_it(desk, mo
 
 @pytest.mark.parametrize("change,why", [
     ({"fm": {"package_sha256": "0" * 64}}, "package_sha256 does not match"),
-    ({"fm": {"instructions_sha256": "f" * 64}}, "not the current editorial instructions"),
+    ({"fm": {"instructions_sha256": "f" * 64}}, "not the instructions this package carried"),
     ({"fm": {"format": "listicle"}}, "format must be one of"),
     ({"Claims": "| # | Claim | Evidence |\n|---|---|---|\n| 1 | x | E9 |"}, "cites E9"),
     ({"article": "### A\n\nSee [blog](https://elsewhere.test/x). " + DESK_FILL}, "not in the exported evidence"),
@@ -4436,7 +4438,7 @@ def test_editorial_instructions_load_only_from_the_repository_skills(tmp_path):
     from digest import registry as R
     m = R.manifest()
     assert set(m["skills"]) == {"editorial-voice", "editorial-writer", "editorial-qa", "editorial-strategist",
-                                "editorial-desk"}
+                                "editorial-desk", "editorial-craft"}
     for refs in m["roles"].values():
         for ref in refs:
             assert ref.split("/")[0] in m["skills"]
@@ -4448,3 +4450,106 @@ def test_editorial_instructions_load_only_from_the_repository_skills(tmp_path):
     charter.symlink_to(outside)
     with pytest.raises(R.Hold, match="outside the repository's skills folder"):
         R.assemble("reviewer", root)
+
+
+# ---- PR 2c: failed pilots are permanent regression tests; readability is advisory only ------------------------
+def test_pilot_sandbox_mirage_is_short_and_cites_bare_urls():
+    import re
+    """5 Dec local Press draft "The Sandbox Mirage": blocked for 568 words and [https://...] citations."""
+    from digest import editorial as E
+    body = (FIXTURES / "sandbox_mirage_5dec.md").read_text()
+    secs = [{"heading": h, "markdown": m.strip()} for h, m in re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", body, re.M | re.S)]
+    pkg = json.loads(_ez_author()) | {"body": secs}
+    p = E.check(pkg, [])
+    assert any("at least 600" in x for x in p) and any(x.startswith("bare URL in the text") for x in p)
+    fixed, n = E.cite_links(secs[0]["markdown"], {"https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html":
+                                                  {"source_name": "The Hacker News"}})
+    assert n >= 1 and "[The Hacker News](https://thehackernews.com/" in fixed
+
+
+def test_every_failed_pilot_fixture_still_fails():
+    """Fixtures written by `press_desk regress` from failed ChatGPT pilots: each must keep failing on the same
+    deterministic findings, whatever changes in the skills or checks."""
+    from digest import editorial as E, press_desk as D
+    files = sorted((FIXTURES / "pilots").glob("*.json"))
+    for f in files:
+        fx = json.loads(f.read_text())
+        fm, secs = D.parse(fx["raw"])
+        pkg = D.to_pkg(fm, secs, fx["records"])
+        items = [r | {"source_name": r.get("source"), "source_tier": r.get("tier")} for r in fx["records"]]
+        found = E.check(pkg, items, with_counter=False) + E.flat_problems(E.flat_signals(pkg, items))
+        for want in fx["expected"]:
+            assert any(p.startswith(want) for p in found), (f.name, want)
+
+
+def test_readability_findings_are_advisory_and_skip_the_false_positive_families():
+    from digest import readability as RD
+    text = ("A program that reports closure rates was designed in order to reward the easy fixes, and it was "
+            "built by teams who were measured on tickets rather than on the reachable paths that attackers actually "
+            "use when they move from one compromised identity to the next system in the environment. "
+            "The fix is utilized everywhere. Patching will always win. It's own goal is not unclear. "
+            "We use agentic exfiltration allowlists.")
+    f = "\n".join(RD.findings(text))
+    assert "over 35 words" in f and "passive" in f and "in order to -> to" in f and "utilize" not in f.split(
+        "plainer words:")[0]
+    assert "will always" in f
+    for absent in ("spelling", "double negative", "it's", "agentic", "allowlist"):
+        assert absent not in f.lower() or absent == "it's" and "it's" not in f
+    assert RD.findings("") == []
+
+
+def test_readability_never_changes_the_desk_decision(desk, monkeypatch):
+    D, E = desk["D"], desk["E"]
+    _desk_review(monkeypatch, E)
+    monkeypatch.setattr(D.readability, "findings", lambda md: ["12 sentence(s) over 35 words"] * 3)
+    f = desk["tmp"] / "r.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    assert o["decision"] == "pass" and o["advisories"] == ["12 sentence(s) over 35 words"] * 3
+
+
+def test_regress_pins_a_failed_pilots_deterministic_findings(desk, monkeypatch):
+    D, E = desk["D"], desk["E"]
+    _desk_review(monkeypatch, E)
+    f = desk["tmp"] / "v1.md"
+    f.write_text(_desk_reply(desk["st"], Limitations="The threat landscape changes. Moreover, it grows."))
+    o = D.import_draft(f, notify=False)
+    assert o["decision"] == "fail"
+    out = D.regress("2026-W49", 1)
+    fx = json.loads(out.read_text())
+    assert fx["expected"] == ["banned word"] and fx["raw"] == f.read_text()
+    with pytest.raises(SystemExit, match="did not fail"):
+        D.regress("2026-W49", 7)
+
+
+def test_textchecker_bench_flags_suggestions_that_change_facts(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tc_bench", Path(__file__).parents[1] / "tools" / "eval" / "tc_bench.py")
+    tc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tc)
+    tcdir = tmp_path / "tc" / "src" / "lib" / "ai"
+    tcdir.mkdir(parents=True)
+    (tcdir / "prompts.ts").write_text("export const GRAMMAR_CHECK_SYSTEM_PROMPT = `Check it.`;\n"
+                                      "export function createGrammarCheckPrompt(text: string, language: string): string {\n"
+                                      "  return `${languageInstruction}\n\"\"\"\n${text}\n\"\"\"`;\n}\n")
+    monkeypatch.setattr(tc, "TC", tmp_path / "tc")
+    draft = tmp_path / "d.md"
+    draft.write_text("Upgrade the server to 0.1.10 now. Its very slow.")
+    answer = {"suggestions": [
+        {"original": "0.1.10", "replacement": "0.1.1", "type": "spelling", "startIndex": 22, "endIndex": 28},
+        {"original": "Its", "replacement": "It's", "type": "grammar", "startIndex": 34, "endIndex": 37}]}
+
+    class R:
+        def __init__(self, *a, **k):
+            pass
+    monkeypatch.setattr(tc.urllib.request, "Request", R)
+    monkeypatch.setattr(tc.urllib.request, "urlopen", lambda req, timeout=0: __import__("io").StringIO(json.dumps(
+        {"choices": [{"message": {"content": json.dumps(answer)}}], "usage": {"total_tokens": 99}})))
+    out = __import__("io").StringIO()
+    monkeypatch.setattr(tc.sys, "stdout", out)
+    tc._bench([str(draft)], "http://127.0.0.1:1/v1")
+    res = json.loads(out.getvalue())[str(draft)]
+    assert res["suggestions"] == 2 and res["fact_altering"] == 1 and res["positions_exact"] == 2
+    assert res["detail"][0]["fact_changed"] and not res["detail"][1]["fact_changed"]
+    with pytest.raises(SystemExit, match="at most 3"):
+        tc._bench(["a", "b", "c", "d"], "http://x")
