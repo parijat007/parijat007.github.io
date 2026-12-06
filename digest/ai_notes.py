@@ -371,6 +371,12 @@ def press_cleared(slug: str, text: str) -> None:
         rv = json.loads(f.read_text())
     except (OSError, ValueError):
         raise SystemExit(f"{slug}: no review record; run: python -m digest.run editorial review {slug}") from None
+    if rv.get("decision"):                      # ChatGPT-led desk (v5.0 PR 2b): a non-OpenAI reviewer decides
+        if rv["decision"] != "pass":
+            raise SystemExit(f"{slug}: the review decision is {str(rv['decision']).upper()}; it cannot be published")
+        if rv.get("draft_sha256") != hashlib.sha256(text.encode()).hexdigest():
+            raise SystemExit(f"{slug}: the text changed after the review; import the corrected draft again")
+        return
     ex = rv.get("executive") or {}
     if ex.get("status") == "off":
         return                                  # no executive reviewer configured at all
@@ -403,6 +409,8 @@ def publish(slug: str) -> str:
         raise SystemExit(f"publish failed: {(r.stderr or r.stdout)[-300:]}")
     src.rename(src.with_suffix(".published"))
     drafts_store.remove(slug, "published")
+    from . import memory  # noqa: PLC0415
+    memory.on_published(slug, text)                  # an approved example for editorial memory (v5.0 PR 2b)
     from .linkedin import _site  # noqa: PLC0415
     return note_url(_site(load_config()), slug)
 

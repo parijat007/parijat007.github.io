@@ -539,6 +539,9 @@ def _call(role: str, name: str, lc: dict, system: str, meta: dict, user: str, **
     return out
 
 
+OPENAI_MODEL = re.compile(r"gpt|openai|\bo[1-9]\b", re.I)
+
+
 def _models(lc: dict, name: str) -> list[str]:
     pc = lc["providers"].get(name) or {}
     return list(pc.get("models") or [pc.get("model", name)])
@@ -705,6 +708,8 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
         tried.append(name)
         # independence: never the writer's model, even when another provider serves the same weights
         ok = [m for m in _models(lc, name) if not wfam or family(lc, name, m) != wfam]
+        if RUN.get("writer_vendor") == "openai":    # a ChatGPT draft is never judged by an OpenAI model (option b)
+            ok = [] if name == "openai" else [m for m in ok if not OPENAI_MODEL.search(m)]
         if not ok:
             log.info("reviewer %s skipped: it serves only the writer's model", name)
             continue
@@ -719,7 +724,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
                          + (f" (last: {str(last)[:160]})" if last else ""))
     risk = ans.get("org_safety") or {}
     rubric = {k: (ans.get("rubric") or {}).get(k, 0) for k in RUBRIC}
-    return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name),
+    return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name), "reviewer_provider": name,
             "thesis": str(ans.get("thesis") or "").strip(),
             "counterargument": str(ans.get("counterargument") or "").strip(),
             "counter_disputes_thesis": ans.get("counter_disputes_thesis") is True,

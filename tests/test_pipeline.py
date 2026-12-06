@@ -3993,3 +3993,260 @@ def test_a_request_over_the_tokens_a_minute_limit_is_skipped_not_sent(tmp_path, 
     with pytest.raises(RuntimeError, match="tokens a minute"):
         E._call("revision", "groq", lc, "s" * 6000, meta, "u" * 9000)
     assert sent == [] and _trace_rows(tmp_path)[-1]["reason"] == "tpm"
+
+
+# ---- v5.0 PR 2b: ChatGPT-led Press desk and private editorial memory -------------------------------------
+DESK_ITEMS = [
+    {"url": "https://www.cisa.gov/kev/langflow", "title": "CISA adds Langflow CVE-2026-1111 to KEV",
+     "source_name": "CISA", "source_tier": "authority", "published": "2026-12-03", "kev": True, "cves": ["CVE-2026-1111"],
+     "text": "CISA added CVE-2026-1111, a code injection flaw in the Langflow AI agent builder, to the KEV catalog. "
+             "Langflow OSS 1.0.0 through 1.13.0 is affected; upgrade to 1.13.1."},
+    {"url": "https://vendor.example/langflow-bulletin", "title": "Langflow security bulletin", "source_name": "IBM",
+     "source_tier": "vendor", "published": "2026-12-02",
+     "text": "Langflow 1.13.1 fixes CVE-2026-1111. Agent flows run with the service account's permissions."},
+]
+DESK_FILL = ("A flow builder that holds credentials for every connected system turns one injection into access to "
+             "all of them, which is the architectural point security teams keep missing when they treat these "
+             "builders as developer tools rather than as privileged middleware. ") * 5
+
+
+def _desk_reply(st, **over):
+    import yaml
+    from digest import press_desk as D
+    fm = {"schema": D.DRAFT_SCHEMA, "issue": st["issue"], "package_sha256": st["package_sha256"],
+          "instructions_sha256": st["instructions_sha256"], "draft_version": 1, "model": "GPT-5.x (ChatGPT)",
+          "format": "architectural-critique", "slug": "agent-builders-are-privileged-middleware",
+          "headline": "Agent builders are privileged middleware", "dek": "Treat Langflow like an identity broker.",
+          "thesis": "AI agent builders should be governed as privileged middleware, not developer tools."} | over.pop("fm", {})
+    art = over.pop("article", None) or "\n\n".join(
+        [f"### The flaw is the architecture\n\nThe [CISA catalog entry](https://www.cisa.gov/kev/langflow) for "
+         f"CVE-2026-1111 matters less than what it exposes. {DESK_FILL}",
+         f"### Why patching is not the control\n\nThe [Langflow bulletin](https://vendor.example/langflow-bulletin) "
+         f"ships a fix in 1.13.1, yet the design stays the same. {DESK_FILL}",
+         f"### What changes\n\nBrokering credentials per flow narrows the blast radius. {DESK_FILL}"])
+    secs = {"Article": art, "Objection": "Builders are internal tools behind SSO, so the exposure is small.",
+            "Limitations": "This does not hold for builders with no stored credentials.",
+            "Recommendations": "- Inventory agent builders as privileged systems\n- Broker credentials per flow\n"
+                               "- Upgrade Langflow to 1.13.1",
+            "Question": "Who owns the credentials your agent builder holds?",
+            "LinkedIn": "Your agent builder is privileged middleware.\n\nGovern it like one.\n\n#AISecurity #Langflow #ZeroTrust",
+            "Claims": "| # | Claim | Evidence |\n|---|---|---|\n| 1 | CVE-2026-1111 is in KEV | E1 |\n"
+                      "| 2 | 1.13.1 fixes it | E2 |\n| 3 | Flows run with service permissions | E2 |",
+            "Disclosures": "The credential-broker design is a proposal, not a tested control."} | over
+    return ("---\n" + yaml.safe_dump(fm, sort_keys=False) + "---\n"
+            + "".join(f"## {k}\n{v}\n" for k, v in secs.items()))
+
+
+@pytest.fixture
+def desk(tmp_path, monkeypatch):
+    from datetime import date
+    from digest import ai_notes as A, editorial as E, memory, press_desk as D
+    repo = tmp_path / "repo"
+    (repo / "data" / "notes").mkdir(parents=True)
+    (repo / "docs").mkdir()
+    (repo / "docs" / "TRACEABILITY.md").write_text("# matrix\n")
+    monkeypatch.setattr(A, "ROOT", repo)
+    monkeypatch.setattr(A, "DRAFTS", tmp_path / "drafts")
+    monkeypatch.setattr(A.drafts_store, "push", lambda *a: True)
+    monkeypatch.setattr(memory.drafts_store, "get_file", lambda p: None)
+    monkeypatch.setattr(memory.drafts_store, "put_file", lambda p, t, s: None)
+    monkeypatch.setattr(E, "pick_items", lambda days, query, today=None: [dict(i) for i in DESK_ITEMS])
+    sent = []
+    monkeypatch.setattr(A, "telegram", lambda msg, buttons=None: sent.append((msg, buttons)) or True)
+    monkeypatch.setattr(D, "send_document", lambda path, caption: sent.append(("doc", path.name)) or True)
+    monkeypatch.setattr(D, "load_config", lambda: {"llm": {"providers": {"local": {"label": "Local model"},
+                                                                        "openai": OA}},
+                                                  "editorial": {"final_reviewers": ["local", "gemini"]}})
+    d = D.export("2026-W49", today=date(2026, 12, 6))
+    return {"D": D, "E": E, "A": A, "memory": memory, "dir": d, "st": D._state("2026-W49"), "sent": sent,
+            "tmp": tmp_path}
+
+
+def _desk_review(monkeypatch, E, score=0.95, provider="local"):
+    def fake(pkg, items, cfg, writer):
+        r = json.loads(_ez_review(score))
+        return {
+            "reviewer": "Local model" if provider == "local" else provider, "reviewer_provider": provider,
+            "score": round(100 * score), "rubric": r["rubric"], "thesis": r["thesis"], "counterargument": r["counterargument"],
+            "valid_when": "", "counter_disputes_thesis": True, "evidence_issues": [], "generic": [], "repeats": [],
+            "org_safety": [], "actions_ok": True, "verdict_supported": True}
+    monkeypatch.setattr(E, "review", fake)
+    monkeypatch.setattr(E, "executive_review", lambda *a: {"status": "pass", "score": 90, "hard_failures": [],
+                                                           "claims": [], "edits": [], "model": "OpenAI GPT-5.5"})
+
+
+def test_desk_export_carries_the_versioned_instructions_evidence_and_memory(desk):
+    from digest import registry as R
+    pkg = (desk["dir"] / "package.md").read_text()
+    st = desk["st"]
+    assert "WATCHFLOOR EDITORIAL CHARTER" in pkg and "YOUR ROLE: you write this week's Watchfloor Press column" in pkg
+    assert st["instructions_sha256"] == desk["D"].desk_instructions()[1]["system_sha"]
+    assert [a["id"] for a in desk["D"].desk_instructions()[1]["assets"]][-1] == "editorial-desk/author"
+    assert "## E1 (anchor): CISA adds Langflow" in pkg and "None recorded. Do not attribute any view to him." in pkg
+    assert st["package_sha256"] in (desk["dir"] / "prompt.txt").read_text()
+    with pytest.raises(SystemExit, match="already has a package"):
+        desk["D"].export("2026-W49")
+
+
+def test_desk_import_passes_offers_the_exact_text_and_publish_checks_it(desk, monkeypatch):
+    import yaml
+    D, E, A = desk["D"], desk["E"], desk["A"]
+    _desk_review(monkeypatch, E)
+    f = desk["tmp"] / "reply.md"
+    f.write_text("```markdown\n" + _desk_reply(desk["st"]) + "```")          # fenced replies are accepted
+    o = D.import_draft(f, today=__import__("datetime").date(2026, 12, 7), notify=True)
+    assert o["decision"] == "pass", (o["problems"], o["gates"])
+    slug = o["slug"]
+    assert slug == "2026-12-07-press-agent-builders-are-privileged-middleware"
+    md = (A.DRAFTS / f"{slug}.md").read_text()
+    fm = yaml.safe_load(md.split("---", 2)[1])
+    assert fm["format"] == "architectural-critique" and fm["recommendations"][0].startswith("Inventory")
+    assert "## The other side" not in md and "## Architect's Verdict" not in md          # S1: no fixed headings
+    assert "ChatGPT (GPT-5.x (ChatGPT))" in fm["drafted_by"] and A.PENDING in fm["drafted_by"]
+    rv = json.loads((A.DRAFTS / f".{slug}.review.json").read_text())
+    assert rv["decision"] == "pass" and rv["decided_by"] == "Local model" and rv["supplementary"]["status"] == "pass"
+    assert (A.DRAFTS / f".{slug}.linkedin.txt").read_text().startswith("Your agent builder")
+    assert any(isinstance(m, str) and "READY" in m for m, _ in desk["sent"]) and ("doc", f"{slug}.md") in desk["sent"]
+    A.press_cleared(slug, md)                                                            # exact text: allowed
+    with pytest.raises(SystemExit, match="text changed after the review"):
+        A.press_cleared(slug, md + "\nedited")
+    with pytest.raises(SystemExit, match="already imported"):
+        D.import_draft(f)
+
+
+@pytest.mark.parametrize("change,why", [
+    ({"fm": {"package_sha256": "0" * 64}}, "package_sha256 does not match"),
+    ({"fm": {"instructions_sha256": "f" * 64}}, "not the current editorial instructions"),
+    ({"fm": {"format": "listicle"}}, "format must be one of"),
+    ({"Claims": "| # | Claim | Evidence |\n|---|---|---|\n| 1 | x | E9 |"}, "cites E9"),
+    ({"article": "### A\n\nSee [blog](https://elsewhere.test/x). " + DESK_FILL}, "not in the exported evidence"),
+    ({"Disclosures": "token sk-abcdefghijklmnopqrstuvwxyz123456"}, "looks like a key"),
+    ({"Disclosures": "<script>alert(1)</script>"}, "raw HTML"),
+    ({"Recommendations": "- only one"}, "at least three items"),
+])
+def test_desk_import_rejects_malformed_or_untraceable_replies_without_using_a_round(desk, monkeypatch, change, why):
+    D, E = desk["D"], desk["E"]
+    _desk_review(monkeypatch, E)
+    f = desk["tmp"] / "reply.md"
+    f.write_text(_desk_reply(desk["st"], **change))
+    with pytest.raises(SystemExit, match=why):
+        D.import_draft(f)
+    assert D._state("2026-W49")["imports"] == []
+
+
+def test_desk_correction_round_then_hold(desk, monkeypatch):
+    D, E, memory = desk["D"], desk["E"], desk["memory"]
+    _desk_review(monkeypatch, E, score=0.7)                       # under 85: fails the decision
+    f = desk["tmp"] / "v1.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o1 = D.import_draft(f, notify=False)
+    assert o1["decision"] == "fail" and not o1.get("slug")
+    corr = (desk["dir"] / "correction-v1.md").read_text()
+    assert "set draft_version: 2" in corr and "under the minimum" in corr
+    assert any(r["type"] == "revision" and r["status"] == "proposed" for r in memory.load(remote=False).values())
+    f2 = desk["tmp"] / "v2.md"
+    f2.write_text(_desk_reply(desk["st"], fm={"draft_version": 2}))
+    o2 = D.import_draft(f2, notify=False)
+    assert o2["decision"] == "held" and "is HELD" in (desk["dir"] / "correction-v2.md").read_text()
+    f3 = desk["tmp"] / "v3.md"
+    f3.write_text(_desk_reply(desk["st"], fm={"draft_version": 3}))
+    with pytest.raises(SystemExit, match="HOLD"):
+        D.import_draft(f3, notify=False)
+
+
+def test_desk_final_decision_needs_a_qualified_non_openai_reviewer(desk, monkeypatch):
+    D, E = desk["D"], desk["E"]
+    _desk_review(monkeypatch, E, provider="zai")
+    f = desk["tmp"] / "r.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    assert o["decision"] == "fail" and any("not a qualified final reviewer" in p for p in o["problems"])
+
+
+def test_review_of_a_chatgpt_draft_skips_every_openai_model(monkeypatch):
+    from digest import editorial as E, llm, verify
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
+    monkeypatch.setattr(verify, "_has_key", lambda pc: True)
+    monkeypatch.setenv("WF_LOCAL_OK", "1")
+    cfg = {"verify": {"chain": ["openai", "cloudflare", "local"]},
+           "llm": {"providers": {"openai": OA, "cloudflare": {"label": "CF", "models": ["@cf/openai/gpt-oss-120b"]},
+                                 "local": {"label": "Local model"}}}}
+    seen = []
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: seen.append(n) or _ez_review(0.9))
+    E.RUN.update(writer_model=("chatgpt", "GPT-5.x"), writer_vendor="openai")
+    try:
+        rev = E.review(json.loads(_ez_author()), EZ_ITEMS, cfg, "chatgpt")
+    finally:
+        E.RUN.update(writer_model=None, writer_vendor=None)
+    assert seen == ["local"] and rev["reviewer_provider"] == "local"
+
+
+def test_desk_recorded_lessons_and_duplicates_block_an_import(desk, monkeypatch):
+    D, E, memory = desk["D"], desk["E"], desk["memory"]
+    _desk_review(monkeypatch, E)
+    r = memory.add("correction_lesson", "Never call a builder 'just a dev tool'", check=r"just a dev tool")
+    memory.set_status(r["id"], "approved")
+    notes = desk["A"].ROOT / "data" / "notes"
+    (notes / "2026-11-30-press-old.md").write_text(
+        "---\ntitle: Agent builders are privileged middleware\nthesis: AI agent builders should be governed as "
+        "privileged middleware, not developer tools.\n---\nBody\n")
+    f = desk["tmp"] / "r.md"
+    f.write_text(_desk_reply(desk["st"], Objection="Some call it just a dev tool behind SSO."))
+    o = D.import_draft(f, notify=False)
+    p = "\n".join(o["problems"])
+    assert "repeats a recorded mistake" in p and "repeats the argument of 2026-11-30-press-old" in p
+
+
+def test_memory_retrieves_only_approved_records_and_merges_with_compare_and_swap(monkeypatch):
+    from digest import memory
+    store = {"text": "", "sha": None, "conflicts": 1}
+
+    def get_file(path):
+        return (store["text"], store["sha"]) if store["sha"] else None
+
+    def put_file(path, text, sha):
+        if store["conflicts"]:
+            store["conflicts"] -= 1
+            store.update(text=json.dumps({"id": "m-remote", "type": "preference", "scope": "permanent",
+                                          "status": "approved", "channel": "press", "text": "Lead with the decision",
+                                          "tags": [], "created": "2026-12-01", "rev": 1}) + "\n", sha="s1")
+            return False                                         # someone else wrote first
+        store.update(text=text, sha="s2")
+        return True
+    monkeypatch.setattr(memory.drafts_store, "get_file", get_file)
+    monkeypatch.setattr(memory.drafts_store, "put_file", put_file)
+    ex = memory.add("approved_article", "Langflow builders as privileged middleware", status="approved",
+                    channel="press", tags=["langflow"], confirmed_by="owner")
+    prop = memory.add("viewpoint", "Agent builders are identity brokers", tags=["langflow"])
+    recs = memory.load()
+    assert {"m-remote", ex["id"], prop["id"]} <= set(recs) and "m-remote" in store["text"]   # merged, not lost
+    got = memory.relevant("Langflow agent builder CVE", "press")
+    assert [r["id"] for r in got["examples"]] == [ex["id"]]
+    assert "m-remote" in [r["id"] for r in got["guidance"]] and prop["id"] not in [r["id"] for r in got["guidance"]]
+    memory.set_status(prop["id"], "approved")
+    assert prop["id"] in [r["id"] for r in memory.relevant("Langflow builder", "press")["guidance"]]
+
+
+def test_publishing_records_an_approved_example(tmp_path, monkeypatch):
+    from digest import memory
+    monkeypatch.setattr(memory.drafts_store, "get_file", lambda p: None)
+    monkeypatch.setattr(memory.drafts_store, "put_file", lambda p, t, s: None)
+    memory.on_published("2026-12-07-press-x-y-z", "---\ntitle: X\nthesis: Y\n---\nbody")
+    memory.on_dropped("2026-12-07-ez-a-b-c")
+    recs = list(memory.load(remote=False).values())
+    assert {(r["type"], r["status"]) for r in recs} == {("approved_article", "approved"), ("rejection", "proposed")}
+
+
+def test_desk_pilot_bundle_has_everything_for_independent_assessment(desk, monkeypatch):
+    import zipfile
+    D, E = desk["D"], desk["E"]
+    _desk_review(monkeypatch, E)
+    f = desk["tmp"] / "reply.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    names = zipfile.ZipFile(D.bundle("2026-W49")).namelist()
+    for want in ("2026-W49/package.md", "2026-W49/prompt.txt", "2026-W49/draft-v1.md", "2026-W49/state.json",
+                 f"2026-W49/offered/{o['slug']}.md", f"2026-W49/offered/{o['slug']}.review.json",
+                 f"2026-W49/offered/{o['slug']}.linkedin.txt", "2026-W49/TRACEABILITY.md"):
+        assert want in names, want
