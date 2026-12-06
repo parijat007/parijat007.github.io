@@ -6497,7 +6497,8 @@
     }
    ],
    "briefs": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
    ],
    "detections": [],
    "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability"
@@ -7076,8 +7077,85 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2021-24112 .NET Core Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-145672": {
+   "cve": "CVE-2026-145672",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "published": {
+     "date": "2026-12-06",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-06"
+   ],
+   "detections": [],
+   "title": "LiteLLM Enterprise Proxy Unauthenticated File Read"
+  },
+  "CVE-2026-145659": {
+   "cve": "CVE-2026-145659",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "published": {
+     "date": "2026-12-06",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-06"
+   ],
+   "detections": [],
+   "title": "ARTEX IP Pinning Bypass via Proxy Routed Requests"
+  },
+  "CVE-2026-140229": {
+   "cve": "CVE-2026-140229",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140229"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.008
+    }
+   ],
+   "briefs": [
+    "2026-12-06"
+   ],
+   "detections": [],
+   "title": "npm tar DoS via Unbounded Memory Allocation"
+  },
+  "CVE-2026-145654": {
+   "cve": "CVE-2026-145654",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "published": {
+     "date": "2026-12-06",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-06"
+   ],
+   "detections": [],
+   "title": "Obot MCP Authorization Bypass via Anonymous Rename"
   }
  },
  "detections_checked": "2026-12-06",
- "updated": "2026-12-06T10:20:54+00:00"
+ "updated": "2026-12-06T11:18:41+00:00"
 }
