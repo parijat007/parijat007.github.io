@@ -1,0 +1,75 @@
+{
+ "items": [
+  {
+   "id": "E1",
+   "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+   "source_name": "CISA",
+   "source_tier": "authority",
+   "text": "CISA has observed cyber threat actors using agentic offensive frameworks (AOFs) to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. These LLM-driven frameworks automate stages of offensive cyber activities."
+  },
+  {
+   "id": "E2",
+   "title": "Threat actors use AI-assisted framework to target Linux systems",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+   "source_name": "Microsoft",
+   "source_tier": "vendor",
+   "text": "Threat actors use AI-assisted frameworks to target Linux systems, accelerating server intrusions."
+  },
+  {
+   "id": "E3",
+   "title": "Black October and This Moment in Cybersecurity",
+   "url": "https://unit42.paloaltonetworks.com/black-october/",
+   "source_name": "Unit 42",
+   "source_tier": "research",
+   "text": "AI is increasing the speed and volume of cyberattacks; organizations should adopt AI-powered defenses."
+  },
+  {
+   "id": "E4",
+   "title": "Docker Sandboxes bug could leak AI API keys via malicious updates",
+   "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+   "source_name": "BleepingComputer",
+   "source_tier": "press",
+   "text": "A vulnerability in Docker Sandboxes could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits."
+  },
+  {
+   "id": "E5",
+   "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys",
+   "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+   "source_name": "The Hacker News",
+   "source_tier": "press",
+   "text": "After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt."
+  }
+ ],
+ "pkg": {
+  "headline": "Agentic offense outpaces the sandbox",
+  "hook": "Attackers automate. Sandboxes do not stop it.",
+  "thesis": "Security architectures must enforce strict zero-trust boundaries for agent tool invocations.",
+  "assumption": "Sandboxing alone isolates agents.",
+  "body": [
+   {
+    "heading": "The Speed of Aggressive Automation",
+    "markdown": "The primary shift is the automation of offensive campaigns at scale. CISA has observed cyber threat actors using agentic offensive frameworks (AOFs) to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns [Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks). These LLM-driven frameworks automate stages of offensive cyber activities. Microsoft Security also reported that threat actors use AI-assisted frameworks to target Linux systems [Threat actors use AI-assisted framework](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/). Unit 42 addressed how AI is increasing the speed and volume of cyberattacks [Black October](https://unit42.paloaltonetworks.com/black-october/). This acceleration means that manual review or static perimeter defenses are insufficient."
+   },
+   {
+    "heading": "Isolation Is Not a Control",
+    "markdown": "A common architectural assumption is that running AI agents in isolated environments provides sufficient security. BleepingComputer reported that a vulnerability in Docker Sandboxes could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits [Docker Sandboxes bug](https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/). The Hacker News reported that after one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt [Docker Sandboxes Flaw](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html). Security architects must treat the agent's runtime environment as untrusted, regardless of containerization."
+   },
+   {
+    "heading": "Privilege Escalation and Credential Leakage",
+    "markdown": "When agents execute code they inherit privileges. Microsoft disclosed CVE-2026-118743 in Microsoft Copilot [CVE-2026-118743](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118743). AWS disclosed CVE-2026-142134 in HealthOmics MCP Server [CVE-2026-142134](https://aws.amazon.com/security/security-bulletins/rss/2026-208-aws/). AWS also disclosed CVE-2026-144226 in Kiro Crew [CVE-2026-144226](https://aws.amazon.com/security/security-bulletins/rss/2026-209-aws/). AWS reported CVE-2026-137930 in Strands Agents Tools [CVE-2026-137930](https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/). These are structural flaws in how agents interact with their host environments."
+   }
+  ],
+  "evidence": [],
+  "limits": "Read-only models.",
+  "recommendations": [
+   "Audit agent configurations."
+  ],
+  "verdict": {
+   "position": "Treat agents as untrusted actors.",
+   "question": "How will you detect an escalated agent?"
+  },
+  "references": [],
+  "linkedin": "Thesis: agents are untrusted.\n\nFramework: enforce consent.\n\n#AI #Security #ZeroTrust"
+ }
+}

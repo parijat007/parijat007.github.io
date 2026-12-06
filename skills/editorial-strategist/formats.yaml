@@ -1,0 +1,11 @@
+# Editorial formats (Editorial Press Standard, capability 3). The strategist picks one by topic, evidence and audience.
+version: 1
+formats:
+  opinion-column: "Takes a side on one practice or assumption and defends it against the strongest objection."
+  investigative-analysis: "Follows one question through the evidence: what happened, what the sources disagree on, what remains unknown."
+  architectural-critique: "Examines a design pattern or control and shows where its architecture fails and what replaces it."
+  industry-debate: "Sets two credible positions against each other, weighs them on the evidence and says which holds where."
+  forward-scenario: "A bounded, labelled projection from current evidence: what would have to be true, and the signals to watch."
+  ciso-viewpoint: "The decision a security leader faces this quarter: trade-offs, costs of acting and of waiting."
+  incident-lessons: "What one incident or disclosure teaches about how systems fail, beyond the patch."
+  original-framework: "A practical decision model built from the evidence, presented as a proposal with its limits."

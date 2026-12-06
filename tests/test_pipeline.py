@@ -2742,6 +2742,20 @@ EZ_ITEMS = [
     {"title": "Survey: 42% of teams skip MFA on service accounts", "url": "https://press.test/survey",
      "source_name": "Press", "source_tier": "press", "text": "A survey reports 42% of teams skip MFA on service accounts."},
 ]
+EZ_OUTLINE = {
+    "research_question": "Does patch speed measure how exposed an organization really is?",
+    "competing_explanations": ["Fast patching closes the risk window", "Exposure persists through weak identities"],
+    "favoured": "Exposure persists through weak identities", "format": "opinion-column",
+    "format_reason": "A practice worth challenging", "thesis": "Patch speed is the wrong scoreboard for exposure.",
+    "challenged_assumption": "Faster patching means lower risk", "opening_tension": "A board asks why the patch "
+    "rate is high while incidents continue", "beats": [
+        {"point": "Attackers exploit what stays reachable after the patch window", "evidence": ["E1"]},
+        {"point": "Service identities keep paths open after fixes land", "evidence": ["E1"]},
+        {"point": "Measure exposure reduction alongside remediation time", "evidence": ["E1"]}],
+    "objection": "Emergency change control exists for good reasons and slows exposure work",
+    "limits": "It does not hold where every asset is patched automatically within hours",
+    "architectural_choice": "Track reachable attack paths as the primary exposure metric",
+    "question": "What would your board say if you reported paths instead of patches?"}
 EZ_CFG = {"llm": {"providers": {"groq": {"label": "Groq"}, "cloudflare": {"label": "Cloudflare"}}}}
 EZ_BODY = [{"heading": "Patch speed is the wrong scoreboard",
             "markdown": "Teams report patch percentages. Attackers measure exposure, as the [KEV entry](https://cisa.test/kev) shows."},
@@ -2797,7 +2811,13 @@ def _ez_models(monkeypatch, answers):
     monkeypatch.setattr(verify, "pick_verifier", lambda cfg, writer: "cloudflare" if writer != "cloudflare" else None)
     monkeypatch.setattr(E, "recent", lambda limit=8: [])
     it = iter(answers)
-    monkeypatch.setattr(llm, "complete", lambda name, cfg, system, user: calls.append((name, system, user)) or next(it))
+
+    def complete(name, cfg, system, user):
+        if "You are the strategist for a Watchfloor editorial" in system:   # v5.0: the outline comes first
+            return json.dumps(EZ_OUTLINE)
+        calls.append((name, system, user))
+        return next(it)
+    monkeypatch.setattr(llm, "complete", complete)
     return E, calls
 
 
@@ -2906,7 +2926,8 @@ def test_editorial_needs_a_second_model(monkeypatch):
     from digest import editorial as E, llm, verify
     monkeypatch.setattr(llm, "chain", lambda lc: ["groq"])
     monkeypatch.setattr(llm, "any_json", lambda c: c)
-    monkeypatch.setattr(llm, "complete", lambda *a: _ez_author())
+    monkeypatch.setattr(llm, "complete", lambda n, c, system, u: json.dumps(EZ_OUTLINE)
+                        if "You are the strategist" in system else _ez_author())
     monkeypatch.setattr(verify, "pick_verifier", lambda cfg, writer: None)
     with pytest.raises(SystemExit, match="second model"):
         E.build("Challenge the Status Quo", EZ_ITEMS, EZ_CFG)
@@ -3769,3 +3790,206 @@ def test_reviewers_and_executive_get_the_charter_and_the_policy_from_the_registr
     assert ex["status"] == "pass" and got["system"] == R.assemble("executive")[0]
     assert R.text("editorial-qa/policy") in got["user"] and "EDITORIAL CHARTER" not in got["user"]
     assert _trace_rows(tmp_path)[0]["role"] == "executive"
+
+
+# ---- v5.0 PR 2a: angle-first Press slice ------------------------------------------------------------------
+FIXTURES = Path(__file__).parent / "fixtures" / "editorial"
+
+
+def test_evidence_selection_picks_one_anchor_and_related_support():
+    from datetime import date
+    from digest import evidence as EV
+    items = [
+        {"url": "https://p/1", "title": "Blog roundup of AI news", "source_tier": "press", "text": "AI agents everywhere."},
+        {"url": "https://c/kev", "title": "CISA adds CVE-2026-1111 in Langflow to KEV", "source_tier": "authority",
+         "kev": True, "text": "Langflow AI agent builder flaw CVE-2026-1111 is exploited.", "published": "2026-12-04"},
+        {"url": "https://v/ibm", "title": "IBM bulletin: Langflow OSS", "source_tier": "vendor",
+         "text": "CVE-2026-1111 affects Langflow OSS 1.0.0 through 1.13.0."},
+        {"url": "https://p/2", "title": "Langflow exploitation seen in the wild", "source_tier": "press",
+         "text": "Researchers saw Langflow attacks."},
+    ] + [{"url": f"https://p/x{i}", "title": f"Unrelated AI item {i}", "source_tier": "press", "text": "LLM news."}
+         for i in range(6)]
+    sel = EV.select(items, date(2026, 12, 6))
+    assert sel[0]["url"] == "https://c/kev" and sel[0]["id"] == "E1" and sel[0]["role"] == "anchor"
+    assert [s["url"] for s in sel[1:3]] == ["https://v/ibm", "https://p/2"]     # shared CVE first, then shared name
+    assert len(sel) == 5 and [s["id"] for s in sel] == ["E1", "E2", "E3", "E4", "E5"]
+    assert {s["role"] for s in sel[1:3]} == {"supporting"}
+
+
+def test_outline_is_accepted_only_when_complete_and_evidence_bound():
+    from digest import editorial as E
+    items = [{"id": "E1"}, {"id": "E2"}]
+    assert E.outline_problems(EZ_OUTLINE, items) == []
+    bad = dict(EZ_OUTLINE, format="listicle", question="Thoughts", competing_explanations=["only one"],
+               beats=[{"point": "x", "evidence": ["E9"]}, {"point": "y", "evidence": []}])
+    p = "\n".join(E.outline_problems(bad, items))
+    for want in ("format must be one of", "end on one genuine question", "two competing explanations",
+                 "2 beats", "beat 1 cites unknown evidence E9", "beat 2 must rest on one or two"):
+        assert want in p
+    assert len(E.FORMATS) == 8 and "investigative-analysis" in E.FORMATS
+
+
+def test_plan_retries_a_rejected_outline_once_then_stops_before_drafting(monkeypatch):
+    from digest import editorial as E, llm
+    monkeypatch.setattr(llm, "chain", lambda lc: ["groq"])
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    users = []
+    answers = iter([json.dumps(dict(EZ_OUTLINE, format="listicle")), json.dumps(EZ_OUTLINE)])
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: users.append(u) or next(answers))
+    o, who = E.plan("Challenge the Status Quo", [{"id": "E1", "url": "https://c/1"}], EZ_CFG)
+    assert o["format"] == "opinion-column" and who == "groq" and "format must be one of" in users[1]
+    answers = iter([json.dumps({"thesis": "x"})] * 2)
+    with pytest.raises(SystemExit, match="outline not accepted"):
+        E.plan("Challenge the Status Quo", [{"id": "E1", "url": "https://c/1"}], EZ_CFG)
+
+
+def test_writer_argues_from_the_accepted_outline_and_evidence_ids(monkeypatch):
+    E, calls = _ez_models(monkeypatch, [_ez_author(), _ez_review(0.9)])
+    pkg, rev, _ = E.build("Challenge the Status Quo", EZ_ITEMS, EZ_CFG)
+    writer_user = calls[0][2]
+    assert "<outline>" in writer_user and EZ_OUTLINE["thesis"] in writer_user and '"id": "E1"' in writer_user
+    assert "binding: write in its format" in calls[0][1]
+    assert rev["format"] == "opinion-column" and rev["arm"] == "A" and rev["outline"] == EZ_OUTLINE
+
+
+def test_arm_b_uses_the_paid_strategist_and_leaves_room_for_one_executive_review(monkeypatch):
+    from datetime import date
+    from digest import editorial as E, llm
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(SystemExit, match="HOLD: arm B needs the OpenAI strategist"):
+        E.strategist("S", [{"id": "E1"}], {"llm": {"providers": {"openai": OA}}}, arm="B")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-not-a-key")
+    monkeypatch.setattr(llm, "over_budget", lambda n, pc: None)
+    seen = []
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: seen.append(n) or json.dumps(EZ_OUTLINE))
+    assert E.strategist("S", [{"id": "E1"}], {"llm": {"providers": {"openai": OA}}}, arm="B")[1] == "openai"
+    assert seen == ["openai"]
+    E2, calls, execs, pkg, rev, cfg = _gate_setup(monkeypatch, [_ex("fail", 60)], [_ez_author()])
+    rev["arm"] = "B"
+    E2.press_gate(pkg, rev, [], EZ_ITEMS, "Challenge the Status Quo", cfg, None, date(2026, 12, 8))
+    assert len(execs) == 1 and calls == [] and "paid calls are used up" in rev["executive"]["edits"][0]
+
+
+def test_replay_the_58_point_draft_fails_as_a_roundup_with_copied_sentences():
+    """5 Dec dry run: a correct but flat news roundup (58/100). It must never reach the paid review."""
+    from digest import editorial as E
+    d = json.loads((FIXTURES / "flat_roundup_58.json").read_text())
+    fl = E.flat_signals(d["pkg"], d["items"])
+    probs = E.flat_problems(fl)
+    assert fl["attributed"] == fl["paragraphs"] == 3
+    assert any(p.startswith("reads as a news roundup") for p in probs)
+    assert any(p.startswith("copies source sentences") for p in probs)
+    assert E.gates(d["pkg"] | {"thesis": "t"}, {"thesis": "t", "counter_disputes_thesis": True,
+                                                "counterargument": "Different view entirely.", "flat": fl,
+                                                "rubric": {k: v for k, v in E.RUBRIC.items()}})
+    li = E.linkedin_problems(d["pkg"]["linkedin"], "")
+    assert any('template label "Thesis:"' in p for p in li) and any('"Framework:"' in p for p in li)
+
+
+def test_an_argued_draft_is_not_called_a_roundup():
+    from digest import editorial as E
+    fl = E.flat_signals(json.loads(_ez_author()), EZ_ITEMS)
+    assert fl["attributed"] == 0 and E.flat_problems(fl) == []
+
+
+def test_every_banned_word_is_reported_not_just_the_first():
+    from digest import editorial as E
+    pkg = json.loads(_ez_author())
+    pkg["body"][0]["markdown"] += " The threat landscape shifts. Furthermore, it grows. Moreover, it spreads."
+    p = E.check(pkg, EZ_ITEMS)
+    assert {"banned word: landscape", "banned word: furthermore", "banned word: moreover"} <= set(p)
+
+
+def test_rubric_minimums_are_hard_gates():
+    from digest import editorial as E
+    rev = {"thesis": "t", "counter_disputes_thesis": True, "counterargument": "A different view entirely.",
+           "rubric": {k: round(v * 0.9) for k, v in E.RUBRIC.items()} | {"originality": 12, "writing": 7}}
+    g = E.gates({"thesis": "t"}, rev)
+    assert "originality 12/20 is under the minimum of 16" in g and "writing 7/10 is under the minimum of 8" in g
+    assert E.MINIMUMS == {"originality": 16, "architecture": 12, "argument": 8, "writing": 8}
+
+
+@pytest.mark.parametrize("remedy,bad", [
+    ("Upgrading the HealthOmics MCP Server to anything above 0.0.9 leaves you safe.", True),
+    ("HealthOmics was fixed in 0.0.10.", True),
+    ("Upgrade the HealthOmics MCP Server to 0.1.10 or later.", False),
+    ("Upgrade Langflow to 1.13.1.", False),
+    ("Upgrade Langflow to 1.5.0.", True),
+])
+def test_replay_the_healthomics_version_range_error(remedy, bad):
+    """3 Dec: the note called "anything above 0.0.9" safe; the source said 0.0.9 up to, but not including, 0.1.10."""
+    from digest import editorial as E, factcheck as FC
+    src = ("AWS HealthOmics MCP Server versions 0.0.9 up to, but not including, 0.1.10 are affected. "
+           "HealthOmics is fixed in 0.1.10. IBM: Langflow OSS 1.0.0 through 1.13.0 are affected; upgrade to 1.13.1.")
+    assert bool(FC.version_problems(remedy, src)) is bad
+    items = [{"url": "https://aws.test/b", "title": "AWS bulletin", "text": src}]
+    pkg = json.loads(_ez_author())
+    pkg["body"][0]["markdown"] += " " + remedy
+    assert any(p.startswith("version claim") for p in E.check(pkg, items)) is bad
+
+
+def test_strategist_role_and_formats_load_from_versioned_skills():
+    from digest import registry as R
+    system, meta = R.assemble("strategist", kind="press", series="S", formats="- a: b")
+    assert [a["id"] for a in meta["assets"]] == ["editorial-voice/charter", "editorial-voice/profile-press",
+                                                 "editorial-strategist/strategist"]
+    assert "Research question" in system and R.skill("editorial-writer")["version"] == 2
+
+
+FAM_CFG = {"llm": {"families": {"gpt-oss-120b": {"groq": "openai/gpt-oss-120b", "cloudflare": "@cf/openai/gpt-oss-120b"}},
+                   "providers": {"groq": {"label": "Groq", "models": ["openai/gpt-oss-120b", "qwen/qwen3.8-27b",
+                                                                      "openai/gpt-oss-20b"], "tpm": 8000,
+                                          "editorial": {"max_items": 8, "item_chars": 1200, "max_output_tokens": 3500}},
+                                 "cloudflare": {"label": "Cloudflare", "models": ["@cf/openai/gpt-oss-120b"]},
+                                 "local": {"label": "Local model"}}}}
+
+
+def test_revision_stays_on_the_writers_model_across_providers(monkeypatch):
+    """5 Dec: Groq's tokens-a-minute limit refused the revision; Groq then fell to weaker models, which dropped the
+    recommendations. Now the revision runs on the same weights elsewhere, never a different model."""
+    from digest import editorial as E, llm
+    monkeypatch.setattr(llm, "chain", lambda lc: ["groq"])
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    seen = []
+
+    def complete(name, c, system, user):
+        pc = c["providers"][name]
+        seen.append((name, list(pc.get("models") or [])))
+        if name == "groq" and len(seen) > 1:
+            raise RuntimeError("groq: HTTP 429 Rate limit reached ... tokens per minute (TPM): Limit 8000")
+        pc["_used_model"] = pc["models"][0]
+        return _ez_author()
+    monkeypatch.setattr(llm, "complete", complete)
+    E.RUN["writer_model"] = None
+    E.author("S", EZ_ITEMS, FAM_CFG, kind="press")
+    assert E.RUN["writer_model"] == ("groq", "openai/gpt-oss-120b")
+    E.author("S", EZ_ITEMS, FAM_CFG, kind="press", writer="groq", feedback="- add a recommendation", previous={})
+    assert seen[1:] == [("groq", ["openai/gpt-oss-120b"]), ("cloudflare", ["@cf/openai/gpt-oss-120b"])]
+
+
+def test_reviewer_never_uses_the_writers_model_even_on_another_provider(monkeypatch):
+    from digest import editorial as E, llm, verify
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
+    monkeypatch.setattr(verify, "_has_key", lambda pc: True)
+    monkeypatch.setenv("WF_LOCAL_OK", "1")
+    cfg = FAM_CFG | {"verify": {"chain": ["groq", "cloudflare", "local"]}}
+    seen = []
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: seen.append(n) or _ez_review(0.9))
+    E.RUN["writer_model"] = ("groq", "openai/gpt-oss-120b")
+    rev = E.review(json.loads(_ez_author()), EZ_ITEMS, cfg, "groq")
+    assert seen == ["local"] and rev["reviewer"] == "Local model"     # Cloudflare serves only the same 120b
+    E.RUN["writer_model"] = None
+
+
+def test_a_request_over_the_tokens_a_minute_limit_is_skipped_not_sent(tmp_path, monkeypatch):
+    from digest import editorial as E, llm
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    sent = []
+    monkeypatch.setattr(llm, "complete", lambda *a: sent.append(1) or "{}")
+    lc = {"providers": {"groq": {"tpm": 8000, "max_output_tokens": 3500, "context_tokens": 131072}}}
+    meta = {"assets": [], "system_sha": "x", "system_chars": 10}
+    with pytest.raises(RuntimeError, match="tokens a minute"):
+        E._call("revision", "groq", lc, "s" * 6000, meta, "u" * 9000)
+    assert sent == [] and _trace_rows(tmp_path)[-1]["reason"] == "tpm"
