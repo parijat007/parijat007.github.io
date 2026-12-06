@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T22:52:37+00:00",
+ "updated": "2026-12-06T22:58:00+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
@@ -9,10 +9,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 1001,
+   "lcp_ms": 1005,
    "cls": 0,
-   "tbt_ms": 45,
-   "bytes": 165121
+   "tbt_ms": 7,
+   "bytes": 165101
   },
   "today": {
    "url": "https://theparijat.com/today/",
@@ -22,10 +22,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 806,
+   "lcp_ms": 808,
    "cls": 0,
-   "tbt_ms": 3,
-   "bytes": 109626
+   "tbt_ms": 46,
+   "bytes": 109618
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
@@ -35,10 +35,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 918,
+   "lcp_ms": 917,
    "cls": 0,
-   "tbt_ms": 14,
-   "bytes": 155985
+   "tbt_ms": 10,
+   "bytes": 157145
   }
  },
  "pipeline": {
@@ -48,41 +48,39 @@
    "p50_s": 22,
    "max_s": 405,
    "scheduled_runs": 21,
-   "schedule_delay_p50_min": 442,
+   "schedule_delay_p50_min": 443,
    "schedule_delay_max_min": 1299
   },
   "watch": {
    "runs": 100,
-   "success_rate": 0.94,
-   "p50_s": 201,
-   "max_s": 903,
-   "scheduled_runs": 6,
-   "schedule_delay_p50_min": 10,
-   "schedule_delay_max_min": 41
+   "success_rate": 0.98,
+   "p50_s": 197,
+   "max_s": 442,
+   "scheduled_runs": 8,
+   "schedule_delay_p50_min": 13,
+   "schedule_delay_max_min": 40
   },
   "health": {
    "runs": 100,
    "success_rate": 0.99,
-   "p50_s": 26,
-   "max_s": 41,
-   "scheduled_runs": 7,
-   "schedule_delay_p50_min": 38,
+   "p50_s": 25,
+   "max_s": 40,
+   "scheduled_runs": 10,
+   "schedule_delay_p50_min": 34,
    "schedule_delay_max_min": 51
   }
  },
  "models": {
-  "briefs": 15,
+  "briefs": 16,
   "written_by": {
    "gemini": 6,
-   "local": 7,
+   "local": 8,
    "groq": 2
   },
   "analyst_rate": 1.0,
   "llm_s_p50": 83,
-  "total_s_p50": 105,
+  "total_s_p50": 107,
   "top_failures": {}
  },
- "alerts": [
-  "Hourly watch: 94% of runs succeeded in the last 7 days"
- ]
+ "alerts": []
 }
