@@ -26,6 +26,7 @@ a prompt stays Not started.
 | Private per-call trace, no prompt text | 1 | Trace tests assert no charter, instruction or source text in the file | Built (PR 1, #111) |
 | Angle-first workflow: accepted outline before drafting | 2a | `test_plan_retries_a_rejected_outline_once_then_stops_before_drafting`, `test_writer_argues_from_the_accepted_outline_and_evidence_ids` | In progress (PR 2a) |
 | A correct but flat roundup fails | 2a | `test_replay_the_58_point_draft_fails_as_a_roundup_with_copied_sentences` (5 Dec 58/100 draft) | In progress (PR 2a) |
+| Revisions stay on the writer's model; reviews never use it (same weights on another provider count as the same model) | 2a | `test_revision_stays_on_the_writers_model_across_providers`, `test_reviewer_never_uses_the_writers_model_even_on_another_provider`, `test_a_request_over_the_tokens_a_minute_limit_is_skipped_not_sent` (5 Dec Mac run) | In progress (PR 2a) |
 | Rubric minimums 16/12/8/8 enforced | 2a | `test_rubric_minimums_are_hard_gates` | In progress (PR 2a) |
 | A/B strategist with the two-paid-call cap (C1) | 2a | `test_arm_b_uses_the_paid_strategist_and_leaves_room_for_one_executive_review` | In progress (PR 2a) |
 | Persistent editorial memory and lightweight retrieval | 2b | - | Not started |

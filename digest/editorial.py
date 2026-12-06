@@ -525,6 +525,9 @@ def _call(role: str, name: str, lc: dict, system: str, meta: dict, user: str, **
     if not ok:
         R.trace(row | {"outcome": "skipped", "reason": "context"})
         raise RuntimeError(f"{name}: request of about {need:,} tokens does not fit its {limit:,}-token context")
+    if pc.get("tpm") and need > int(pc["tpm"]):     # Groq counts prompt + requested answer against tokens/minute
+        R.trace(row | {"outcome": "skipped", "reason": "tpm"})
+        raise RuntimeError(f"{name}: request of about {need:,} tokens exceeds its {int(pc['tpm']):,} tokens a minute")
     try:
         out = llm.complete(name, lc, system, user)
     except Exception as e:
@@ -534,6 +537,40 @@ def _call(role: str, name: str, lc: dict, system: str, meta: dict, user: str, **
     R.trace(row | {"model": pc.get("_used_model"), "outcome": "ok", "tokens_in": u.get("prompt_tokens"),
                    "tokens_out": u.get("completion_tokens")})
     return out
+
+
+def _models(lc: dict, name: str) -> list[str]:
+    pc = lc["providers"].get(name) or {}
+    return list(pc.get("models") or [pc.get("model", name)])
+
+
+def family(lc: dict, name: str, model: str | None) -> str:
+    """The model behind a provider's model ID: Groq's openai/gpt-oss-120b and Cloudflare's @cf/openai/gpt-oss-120b
+    are the same weights (llm.families)."""
+    for fam, by in (lc.get("families") or {}).items():
+        if by.get(name) == model:
+            return fam
+    return str(model or name)
+
+
+def _pin(lc: dict, name: str, models: list[str]) -> dict:
+    return {**lc, "providers": {**lc["providers"], name: {**lc["providers"][name], "models": models,
+                                                           "model": models[0]}}}
+
+
+def _revision_routes(lc: dict, writer: str) -> list[tuple[str, dict]]:
+    """A revision stays with the writer's model: first on the writer's provider, then on another provider that
+    serves the same weights (5 Dec: Groq's 8K tokens a minute refused the revision and its next models, weaker
+    ones, wrote it instead and dropped the recommendations)."""
+    wp, wm = RUN.get("writer_model") or (writer, None)
+    if wp != writer or not wm:
+        return [(writer, lc)]
+    routes = [(wp, _pin(lc, wp, [wm]))]
+    fam = family(lc, wp, wm)
+    for p, m in ((lc.get("families") or {}).get(fam) or {}).items():
+        if p != wp and p in lc["providers"]:
+            routes.append((p, _pin(lc, p, [m])))
+    return routes
 
 
 def outline_problems(o: dict, items: list[dict]) -> list[str]:
@@ -621,7 +658,8 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
                  + json.dumps({k: v for k, v in (previous or {}).items() if k != "counterargument"}, ensure_ascii=False)
                  + "\n</previous>")
     last, _tried = None, []
-    for name in ([writer] if writer else llm.chain(lc)):
+    routes = _revision_routes(lc, writer) if writer else [(n, lc) for n in llm.chain(lc)]
+    for name, rlc in routes:
         _tried.append(name)
         if name == "local" and not llm.local_up(lc):
             continue
@@ -629,7 +667,7 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
             log.info("author %s skipped: %s", name, short)
             last = RuntimeError(f"{name}: {short}")
             continue
-        pcfg, user = _for_author(name, lc, items)
+        pcfg, user = _for_author(name, rlc, items)
         if outline:
             user += ("\n\n<outline>\n" + json.dumps(outline, ensure_ascii=False).replace("</", "<\\/")
                      + "\n</outline>")
@@ -640,6 +678,8 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
                                    attempt=len(_tried) + 1, items=min(len(items), _limit(name, lc))))
             if not isinstance(pkg, dict) or not pkg.get("headline"):
                 raise RuntimeError("no headline in the answer")
+            if not writer:                       # remember the exact model: revisions and reviews depend on it
+                RUN["writer_model"] = (name, pcfg["providers"][name].get("_used_model"))
             return pkg, name
         except Exception as e:  # noqa: BLE001
             last = e
@@ -655,12 +695,22 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
     user = (user_items(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")
             + "\n</draft>\n\n<recent>\n" + json.dumps(recent(), ensure_ascii=False) + "\n</recent>\n\nReview it.")
     system, meta = R.assemble("reviewer")
+    lc = llm.any_json(cfg["llm"])
+    wp, wm = RUN.get("writer_model") or (writer, None)
+    wfam = family(lc, wp, wm) if wm else None
+    if writer != "local" and llm.local_up(lc):
+        os.environ["WF_LOCAL_OK"] = "1"         # the Mac's own model (a different model) may review this piece
     tried, ans, last = [writer], None, None
     while ans is None and (name := pick_verifier(cfg, tried)):
         tried.append(name)
+        # independence: never the writer's model, even when another provider serves the same weights
+        ok = [m for m in _models(lc, name) if not wfam or family(lc, name, m) != wfam]
+        if not ok:
+            log.info("reviewer %s skipped: it serves only the writer's model", name)
+            continue
         try:
-            ans = parse_json(_call("reviewer", name, llm.any_json(cfg["llm"]), system, meta, user,
-                                   attempt=len(tried) - 1))
+            ans = parse_json(_call("reviewer", name, _pin(lc, name, ok) if name in lc["providers"] else lc,
+                                   system, meta, user, attempt=len(tried) - 1))
         except Exception as e:  # noqa: BLE001  quota, timeout, malformed answer: try the next reviewer
             log.warning("reviewer %s failed: %s", name, str(e)[:160])
             last = e
@@ -688,6 +738,7 @@ def build(series: str, items: list[dict], cfg: dict, position: str | None = None
     """Outline (accepted by code), author from the outline, review, and at most one revision. Returns (package,
     review, notes on what the code changed)."""
     items = [it if it.get("id") else it | {"id": f"E{i}"} for i, it in enumerate(items, 1)]
+    RUN["writer_model"] = None
     outline, strategist_by = plan(series, items, cfg, arm)
     pkg, writer = author(series, items, cfg, position, outline=outline)
     rev = review(pkg, items, cfg, writer)

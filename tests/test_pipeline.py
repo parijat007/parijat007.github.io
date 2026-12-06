@@ -3935,3 +3935,61 @@ def test_strategist_role_and_formats_load_from_versioned_skills():
     assert [a["id"] for a in meta["assets"]] == ["editorial-voice/charter", "editorial-voice/profile-press",
                                                  "editorial-strategist/strategist"]
     assert "Research question" in system and R.skill("editorial-writer")["version"] == 2
+
+
+FAM_CFG = {"llm": {"families": {"gpt-oss-120b": {"groq": "openai/gpt-oss-120b", "cloudflare": "@cf/openai/gpt-oss-120b"}},
+                   "providers": {"groq": {"label": "Groq", "models": ["openai/gpt-oss-120b", "qwen/qwen3.8-27b",
+                                                                      "openai/gpt-oss-20b"], "tpm": 8000,
+                                          "editorial": {"max_items": 8, "item_chars": 1200, "max_output_tokens": 3500}},
+                                 "cloudflare": {"label": "Cloudflare", "models": ["@cf/openai/gpt-oss-120b"]},
+                                 "local": {"label": "Local model"}}}}
+
+
+def test_revision_stays_on_the_writers_model_across_providers(monkeypatch):
+    """5 Dec: Groq's tokens-a-minute limit refused the revision; Groq then fell to weaker models, which dropped the
+    recommendations. Now the revision runs on the same weights elsewhere, never a different model."""
+    from digest import editorial as E, llm
+    monkeypatch.setattr(llm, "chain", lambda lc: ["groq"])
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    seen = []
+
+    def complete(name, c, system, user):
+        pc = c["providers"][name]
+        seen.append((name, list(pc.get("models") or [])))
+        if name == "groq" and len(seen) > 1:
+            raise RuntimeError("groq: HTTP 429 Rate limit reached ... tokens per minute (TPM): Limit 8000")
+        pc["_used_model"] = pc["models"][0]
+        return _ez_author()
+    monkeypatch.setattr(llm, "complete", complete)
+    E.RUN["writer_model"] = None
+    E.author("S", EZ_ITEMS, FAM_CFG, kind="press")
+    assert E.RUN["writer_model"] == ("groq", "openai/gpt-oss-120b")
+    E.author("S", EZ_ITEMS, FAM_CFG, kind="press", writer="groq", feedback="- add a recommendation", previous={})
+    assert seen[1:] == [("groq", ["openai/gpt-oss-120b"]), ("cloudflare", ["@cf/openai/gpt-oss-120b"])]
+
+
+def test_reviewer_never_uses_the_writers_model_even_on_another_provider(monkeypatch):
+    from digest import editorial as E, llm, verify
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
+    monkeypatch.setattr(verify, "_has_key", lambda pc: True)
+    monkeypatch.setenv("WF_LOCAL_OK", "1")
+    cfg = FAM_CFG | {"verify": {"chain": ["groq", "cloudflare", "local"]}}
+    seen = []
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: seen.append(n) or _ez_review(0.9))
+    E.RUN["writer_model"] = ("groq", "openai/gpt-oss-120b")
+    rev = E.review(json.loads(_ez_author()), EZ_ITEMS, cfg, "groq")
+    assert seen == ["local"] and rev["reviewer"] == "Local model"     # Cloudflare serves only the same 120b
+    E.RUN["writer_model"] = None
+
+
+def test_a_request_over_the_tokens_a_minute_limit_is_skipped_not_sent(tmp_path, monkeypatch):
+    from digest import editorial as E, llm
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    sent = []
+    monkeypatch.setattr(llm, "complete", lambda *a: sent.append(1) or "{}")
+    lc = {"providers": {"groq": {"tpm": 8000, "max_output_tokens": 3500, "context_tokens": 131072}}}
+    meta = {"assets": [], "system_sha": "x", "system_chars": 10}
+    with pytest.raises(RuntimeError, match="tokens a minute"):
+        E._call("revision", "groq", lc, "s" * 6000, meta, "u" * 9000)
+    assert sent == [] and _trace_rows(tmp_path)[-1]["reason"] == "tpm"
