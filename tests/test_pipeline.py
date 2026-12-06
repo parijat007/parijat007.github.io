@@ -3598,3 +3598,24 @@ def test_editorial_review_moves_to_the_next_reviewer_when_one_is_capped(monkeypa
     with pytest.raises(SystemExit, match="no second model for the review.*down"):
         E.review(json.loads(_ez_author()), EZ_ITEMS, cfg, "local")
     assert verify.pick_verifier(cfg, ["local", "groq"]) == "cloudflare" and verify.pick_verifier(cfg, "local") == "groq"
+
+
+def test_scrub_turns_bare_and_bracketed_urls_into_source_links():
+    """5 Dec local Press draft cited sources as [https://...]; the code check blocked it before the paid review."""
+    from digest import editorial as E
+    by = {"https://thehackernews.com/a": {"source_name": "The Hacker News"}}
+    md, n = E.cite_links("Keys leaked [https://thehackernews.com/a]. Also https://thehackernews.com/a, "
+                         "and [kept](https://thehackernews.com/a); gone https://evil.test/x.", by)
+    assert n == 3
+    assert md == ("Keys leaked [The Hacker News](https://thehackernews.com/a). Also "
+                  "[The Hacker News](https://thehackernews.com/a), and [kept](https://thehackernews.com/a); gone.")
+    pkg = json.loads(_ez_author())
+    pkg["body"][0]["markdown"] += f" See [{EZ_ITEMS[0]['url']}]."
+    notes = E.scrub(pkg, EZ_ITEMS)
+    assert any("bare URL" in x for x in notes)
+    assert not any(p.startswith("bare URL") for p in E.check(pkg, EZ_ITEMS))
+
+
+def test_author_prompt_states_the_word_floor_and_reviewer_keeps_valid_when_separate():
+    from digest import editorial as E
+    assert "never fewer than {floor}" in E.AUTHOR and "in valid_when only" in E.REVIEWER

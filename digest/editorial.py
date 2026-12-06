@@ -74,7 +74,8 @@ Series: "{series}". Write as an experienced enterprise security architect, witho
 - Start with a provocative but defensible headline and a two-sentence hook that takes a side.
 - Identify one established practice worth challenging and state ONE specific thesis.
 - Argue it in three to five short sections, each with its own subhead that advances the argument (never generic
-  labels like "Analysis" or "Background"). {words} words in those sections.
+  labels like "Analysis" or "Background"). {words} words in those sections, never fewer than {floor}: a
+  shorter piece is rejected, so give each section two or three full paragraphs.
 - Support the position only with the items in <items>. Never add a fact, number, CVE, version, product, date or
   name that is not in them; link a source inline as [words](url) using an item url exactly. Distinguish fact,
   inference and opinion. Say who a rule or directive applies to only as an item states it. Make no general claim
@@ -112,7 +113,8 @@ ITEMS (the only allowed evidence), the DRAFT, and RECENT editorials by the same 
 1. State the draft's thesis in one sentence.
 2. Write the strongest position that genuinely DISPUTES that thesis: the case a thoughtful practitioner would make
    against it, one or two paragraphs, in your own words. It must disagree with the thesis, not restate or
-   soften it. Use no fact, number or name that is not in the items. Then say when that opposing view is right.
+   soften it. Use no fact, number or name that is not in the items. Then say when that opposing view is right,
+   in valid_when only: the counterargument itself must not say when it applies (it would print twice).
 3. Test the evidence: list every statement the items do not support or that overstates them (wrong scope of a
    rule, invented frequency, a cause the items do not give).
 4. Novelty: if the thesis repeats one of the RECENT editorials, name it.
@@ -369,6 +371,32 @@ def _ground(text: str, known: set[str]) -> tuple[str, list[str]]:
     return e["summary"] or "", notes
 
 
+BARE = re.compile(r"\[(https?://[^\]\s]+)\]|(?<![(\[])(https?://[^\s)\]>\"']+)")
+
+
+def cite_links(md: str, by_url: dict) -> tuple[str, int]:
+    """Turn bare or bracketed URLs ("[https://...]", 5 Dec local draft) into [source name](url) links. Formatting
+    only: the label is the collected item's source name and nothing is added to the claim; an uncollected URL goes."""
+    n = 0
+
+    def fix(m):
+        nonlocal n
+        u = (m[1] or m[2]).rstrip(".,;:")
+        tail = (m[1] or m[2])[len(u):]
+        n += 1
+        if u not in by_url:
+            return tail
+        it = by_url[u]
+        return f"[{it.get('source_name') or 'source'}]({u}){tail}"
+    parts = LINK.split(md)          # [text, label, url, text, ...]: leave existing links alone
+    out = []
+    for i in range(0, len(parts), 3):
+        out.append(BARE.sub(fix, parts[i]))
+        if i + 2 < len(parts):
+            out.append(f"[{parts[i + 1]}]({parts[i + 2]})")
+    return re.sub(r" +([.,;:])", r"\1", "".join(out)), n
+
+
 def scrub(pkg: dict, items: list[dict]) -> list[str]:
     """Last line of defence: drop uncollected sources and links, downgrade unbacked "confirmed", and remove any
     sentence still carrying a figure that is not in the items."""
@@ -391,7 +419,10 @@ def scrub(pkg: dict, items: list[dict]) -> list[str]:
             ev.append(e)
     pkg["evidence"] = ev
     for s in _sections(pkg):
-        md = LINK.sub(lambda m: m[0] if m[2] in allowed else m[1], str(s["markdown"]))   # unknown link -> words
+        md, c = cite_links(str(s["markdown"]), {u: it for it in items for u in [it["url"], *it.get("refs", [])]})
+        if c:
+            notes.append(f"turned {c} bare URL(s) into source links")
+        md = LINK.sub(lambda m: m[0] if m[2] in allowed else m[1], md)   # unknown link -> words
         s["markdown"], n = _ground(md, known)
         notes += n
     pkg["body"] = _sections(pkg)
@@ -481,7 +512,8 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
            writer: str | None = None, previous: dict | None = None) -> tuple[dict, str]:
     """One author call (the first model in the job's chain that answers), or one revision by the same model."""
     lc = llm.any_json(cfg["llm"])
-    system = AUTHOR.format(series=series, words=f"{WORDS[0]} to {WORDS[1]:,}", linkedin=f"{LINKEDIN_MAX:,}",
+    system = AUTHOR.format(series=series, words=f"{WORDS[0]} to {WORDS[1]:,}", floor=WORDS_FLOOR,
+                           linkedin=f"{LINKEDIN_MAX:,}",
                            voice=VOICE_OWNER if position else VOICE_IMPERSONAL,
                            position=f"\nThe author's position: {position.strip()}\n" if position else "")
     feedback_text = ""
