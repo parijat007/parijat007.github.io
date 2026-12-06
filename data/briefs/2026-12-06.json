@@ -1,0 +1,355 @@
+{
+ "run_date": "2026-12-06",
+ "quiet_day": false,
+ "executive_pulse": "CISA added CVE-2026-80325 (PingIDM) to KEV with a 24-hour patch deadline. Critical LLM proxy flaws in LiteLLM and ARTEX allow data exfiltration and IP pinning bypasses. npm tar package has a high-severity DoS bypass.",
+ "notes": "CVE-2026-80325 is a new KEV listing for a previously reported ID. TOTOLINK router vulnerabilities are excluded due to lack of stack match to the reader's priority infrastructure.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV: PingIDM CVE-2026-80325 Active Exploitation",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": true,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Ping Identity PingIDM",
+   "identifiers": [
+    "CVE-2026-80325"
+   ],
+   "kev_due_date": "2026-12-07",
+   "summary": "CISA added CVE-2026-80325 to KEV. Federal agencies must patch by December 7, 2026. Active exploitation confirmed.",
+   "action": "Patch PingIDM immediately. Deadline is 2026-12-07.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.007,
+     "percentile": 0.544
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "LiteLLM Enterprise Proxy Unauthenticated File Read",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "BerriAI LiteLLM < 1.103.10, 1.104.x < 1.104.8, 1.105.x < 1.105.6, 1.106.x < 1.106.5",
+   "identifiers": [
+    "CVE-2026-145672"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated file read on Enterprise-licensed proxies. Callback parameters like gcs_path_service_account control local file paths sent to attacker-chosen URLs.",
+   "action": "Upgrade LiteLLM to 1.103.10, 1.104.8, 1.105.6, or 1.106.5.",
+   "hunt": null,
+   "fixed_versions": "1.103.10, 1.104.8, 1.105.6, 1.106.5",
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": "1.103.10, 1.104.8, 1.105.6, 1.106.5"
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "ARTEX IP Pinning Bypass via Proxy Routed Requests",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "BaaRai ARTEX 0.6.0 to 0.7.0",
+   "identifiers": [
+    "CVE-2026-145659"
+   ],
+   "kev_due_date": null,
+   "summary": "IP pinning bypass allows proxy-routed requests to skip target gate approved-address checks. DNS rebinding or misdirecting proxies can reach unapproved addresses.",
+   "action": "Upgrade ARTEX to 0.7.0 or later.",
+   "hunt": null,
+   "fixed_versions": "0.7.0",
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Server-side request forgery",
+    "compensating_controls": [
+     "Restrict the server's outbound traffic to required destinations only",
+     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
+    ],
+    "verify": "Review egress and metadata-service access logs from the affected host",
+    "fixed_versions": "0.7.0"
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "npm tar DoS via Unbounded Memory Allocation",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "npm:tar",
+   "identifiers": [
+    "CVE-2026-140229",
+    "GHSA-9239-v992-p74f"
+   ],
+   "kev_due_date": null,
+   "summary": "maxDecompressionRatio guard evaluated after node zlib materializes inflated output. Remote unauthenticated DoS possible with 65,608 bytes.",
+   "action": "Update npm tar package to patched version.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-9239-v992-p74f",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.008,
+     "percentile": 0.579
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "Obot MCP Authorization Bypass via Anonymous Rename",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "obot 0.21.1 to 0.28.2",
+   "identifiers": [
+    "CVE-2026-145654"
+   ],
+   "kev_due_date": null,
+   "summary": "Authenticated users can skip MCP server access checks by renaming to anonymous. Allows bypassing ownership, access rules, and API key scopes.",
+   "action": "Upgrade Obot to 0.28.2 or later.",
+   "hunt": null,
+   "fixed_versions": "0.28.2",
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": "0.28.2"
+   },
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "Root0ne/gguf-radar: LLM Model Malware Scanner",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Root0ne/gguf-radar",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them. Builds clean copies of GGUF files.",
+   "action": "Evaluate for integration into model supply chain verification.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 7,
+   "headline": "capture0x/redwitness: AI Penetration Testing Platform",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "capture0x/redwitness",
+   "identifiers": [
+    "capture0x/redwitness"
+   ],
+   "kev_due_date": null,
+   "summary": "AI pentesting platform for prompt injection, jailbreaks, data leaks, and poisoned MCP tools in LLM apps, RAG, and agents.",
+   "action": "Evaluate for LLM application security testing.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/capture0x/redwitness",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 8,
+   "headline": "inwpu/shadownet-benchmark: Agentic Pentest Benchmark",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "inwpu/shadownet-benchmark",
+   "identifiers": [
+    "inwpu/shadownet-benchmark"
+   ],
+   "kev_due_date": null,
+   "summary": "Agentic penetration-testing benchmark: 96-container enterprise shadow network with 103 dynamic flags for autonomous security agents.",
+   "action": "Evaluate for testing autonomous security agent capabilities.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/inwpu/shadownet-benchmark",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-06T10:45:14+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-05 04:45 UTC",
+  "window_end": "2026-12-06 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "PoC label removed (no PoC evidence in sources): LiteLLM Enterprise Proxy Unauthenticated File Read",
+   "PoC label removed (no PoC evidence in sources): ARTEX IP Pinning Bypass via Proxy Routed Requests",
+   "PoC label removed (no PoC evidence in sources): npm tar DoS via Unbounded Memory Allocation",
+   "PoC label removed (no PoC evidence in sources): Obot MCP Authorization Bypass via Anonymous Rename"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (12)",
+   "GitHub Advisory": "ok (1)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (4)",
+   "The Hacker News": "ok (7)",
+   "SecurityWeek": "ok (1)",
+   "The Record": "ok (0)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 8,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CISA KEV: PingIDM CVE-2026-80325 Active Exploitation",
+     "unsupported": [
+      "Active exploitation confirmed",
+      "Active Exploitation"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 23.8,
+   "llm_s": 83.1,
+   "total_s": 106.9,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 81.1,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
