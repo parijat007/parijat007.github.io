@@ -4063,7 +4063,11 @@ def desk(tmp_path, monkeypatch):
 
 
 def _desk_review(monkeypatch, E, score=0.95, provider="local"):
-    def fake(pkg, items, cfg, writer):
+    monkeypatch.setattr(E.llm, "local_up", lambda lc: True)
+    seen_routes = []
+
+    def fake(pkg, items, cfg, writer, routes=None):
+        seen_routes.append(routes)
         r = json.loads(_ez_review(score))
         return {
             "reviewer": "Local model" if provider == "local" else provider, "reviewer_provider": provider,
@@ -4073,6 +4077,7 @@ def _desk_review(monkeypatch, E, score=0.95, provider="local"):
     monkeypatch.setattr(E, "review", fake)
     monkeypatch.setattr(E, "executive_review", lambda *a: {"status": "pass", "score": 90, "hard_failures": [],
                                                            "claims": [], "edits": [], "model": "OpenAI GPT-5.5"})
+    return seen_routes
 
 
 def test_desk_export_carries_the_versioned_instructions_evidence_and_memory(desk):
@@ -4154,13 +4159,25 @@ def test_desk_correction_round_then_hold(desk, monkeypatch):
         D.import_draft(f3, notify=False)
 
 
-def test_desk_final_decision_needs_a_qualified_non_openai_reviewer(desk, monkeypatch):
+def test_desk_final_decision_is_routed_only_to_qualified_non_openai_reviewers(desk, monkeypatch):
     D, E = desk["D"], desk["E"]
-    _desk_review(monkeypatch, E, provider="zai")
+    routes = _desk_review(monkeypatch, E)
+    cfg = {"llm": {"providers": {"local": {"label": "Local model"}, "openai": OA,
+                                 "cloudflare": {"label": "CF", "api_key_env": ["CF_T"],
+                                                "models": ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-x"]}}},
+           "editorial": {"final_reviewers": ["openai", "cloudflare:@cf/openai/gpt-oss-120b", "local",
+                                             "cloudflare:@cf/meta/llama-x", "zai"]}}
+    monkeypatch.setattr(D, "load_config", lambda: cfg)
+    monkeypatch.setenv("CF_T", "test-not-a-key")
+    rows = {r["reviewer"]: r for r in D.eligibility(cfg)}
+    assert not rows["openai"]["eligible"] and "never eligible" in rows["openai"]["reason"]
+    assert not rows["cloudflare:@cf/openai/gpt-oss-120b"]["eligible"]
+    assert rows["local"]["eligible"] and rows["cloudflare:@cf/meta/llama-x"]["eligible"]
+    assert rows["zai"]["reason"] == "not configured in llm.providers"
     f = desk["tmp"] / "r.md"
     f.write_text(_desk_reply(desk["st"]))
-    o = D.import_draft(f, notify=False)
-    assert o["decision"] == "fail" and any("not a qualified final reviewer" in p for p in o["problems"])
+    assert D.import_draft(f, notify=False)["decision"] == "pass"
+    assert routes[-1] == [("local", None), ("cloudflare", ["@cf/meta/llama-x"])]
 
 
 def test_review_of_a_chatgpt_draft_skips_every_openai_model(monkeypatch):
@@ -4250,3 +4267,162 @@ def test_desk_pilot_bundle_has_everything_for_independent_assessment(desk, monke
                  f"2026-W49/offered/{o['slug']}.md", f"2026-W49/offered/{o['slug']}.review.json",
                  f"2026-W49/offered/{o['slug']}.linkedin.txt", "2026-W49/TRACEABILITY.md"):
         assert want in names, want
+
+
+# ---- PR 2b follow-up: reviewer outages are not editorial failures (6 Dec pilot) ---------------------------------
+DESK_REV_CFG = {"llm": {"providers": {
+    "local": {"label": "Local model"},
+    "gemini": {"label": "Gemini", "api_key_env": ["GEMINI_API_KEY"], "models": ["gemini-3.8-flash"], "daily_cap": 4},
+    "cloudflare": {"label": "Cloudflare", "api_key_env": ["CLOUDFLARE_API_TOKEN"],
+                   "base_url": "https://cf.test/{CLOUDFLARE_ACCOUNT_ID}",
+                   "models": ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]},
+    "openai": OA}},
+    "editorial": {"final_reviewers": ["local", "gemini", "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"]}}
+
+
+def _desk_real_review(desk, monkeypatch, answer, local=True, keys=True):
+    """The real review routing with mocked model calls: answer(name, model) returns JSON text or raises."""
+    from digest import llm
+    D = desk["D"]
+    monkeypatch.setattr(D, "load_config", lambda: DESK_REV_CFG)
+    monkeypatch.setattr(llm, "local_up", lambda lc: local)
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    for k in ("GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"):
+        if keys:
+            monkeypatch.setenv(k, "test-not-a-key")
+        else:
+            monkeypatch.delenv(k, raising=False)
+    calls = []
+
+    def complete(name, c, system, user):
+        model = (c["providers"][name].get("models") or [name])[0]
+        calls.append((name, model))
+        return answer(name, model)
+    monkeypatch.setattr(llm, "complete", complete)
+    monkeypatch.setattr(desk["E"], "executive_review", lambda *a: {"status": "off"})
+    return calls
+
+
+def _down(name, model):
+    raise RuntimeError(f"{name}: HTTP 503 unavailable")
+
+
+def test_reviewer_outage_holds_review_unavailable_with_no_score_and_no_round_used(desk, monkeypatch):
+    D, memory = desk["D"], desk["memory"]
+    calls = _desk_real_review(desk, monkeypatch, _down)
+    f = desk["tmp"] / "reply-v1.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    assert o["decision"] == "review_unavailable" and o["score"] is None and o["gates"] == []
+    assert [a["reviewer"] for a in o["reviewer_attempts"]] == [
+        "local", "gemini", "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+    assert ("cloudflare", "@cf/openai/gpt-oss-120b") not in calls                 # independence kept
+    assert not list(desk["dir"].glob("correction-*.md"))                           # no correction request
+    assert not [r for r in memory.load(remote=False).values() if r["type"] == "revision"]   # nothing remembered
+    assert (desk["dir"] / "draft-v1.md").read_text() == f.read_text()              # original preserved
+    with pytest.raises(SystemExit, match="waiting for a reviewer: run python -m digest.press_desk retry-review"):
+        D.import_draft(f, notify=False)
+
+
+def test_no_eligible_reviewer_reports_why_each_one_is_unavailable(desk, monkeypatch):
+    D = desk["D"]
+    calls = _desk_real_review(desk, monkeypatch, _down, local=False, keys=False)
+    f = desk["tmp"] / "r.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    why = {a["reviewer"]: a["reason"] for a in o["reviewer_attempts"]}
+    assert o["decision"] == "review_unavailable" and calls == []
+    assert "local model is not running" in why["local"] and "GEMINI_API_KEY" in why["gemini"]
+    assert "CLOUDFLARE_API_TOKEN" in why["cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+
+
+def test_quota_exhaustion_falls_back_to_the_next_qualified_reviewer(desk, monkeypatch):
+    from digest import llm
+    D = desk["D"]
+    monkeypatch.setattr(llm, "over_cap", lambda name, pc: "4 of 4 calls today" if name == "gemini" else None)
+
+    def answer(name, model):
+        if name == "local":
+            raise RuntimeError("local: timed out after 600 s")
+        return _ez_review(0.95)
+    calls = _desk_real_review(desk, monkeypatch, answer)
+    f = desk["tmp"] / "r.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    assert o["decision"] == "pass" and o["reviewer"] == "Cloudflare"
+    assert calls == [("local", "local"), ("cloudflare", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")]
+    assert {a["reviewer"]: a["reason"] for a in o["reviewer_attempts"]}["gemini"].startswith("daily cap")
+
+
+def test_an_unusable_review_is_an_outage_not_a_score(desk, monkeypatch):
+    D = desk["D"]
+    _desk_real_review(desk, monkeypatch, lambda n, m: json.dumps({"score": 99, "thesis": "x"}))   # no rubric
+    f = desk["tmp"] / "r.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    assert o["decision"] == "review_unavailable" and o["score"] is None
+    assert all("rubric" in a["reason"] for a in o["reviewer_attempts"])
+
+
+def test_retry_review_recovers_from_the_stored_draft_and_its_fingerprints(desk, monkeypatch):
+    D = desk["D"]
+    _desk_real_review(desk, monkeypatch, _down)
+    f = desk["tmp"] / "reply-v1.md"
+    f.write_text(_desk_reply(desk["st"]))
+    assert D.import_draft(f, notify=False)["decision"] == "review_unavailable"
+    f.write_text("tampered after the import")                       # the original upload is not used
+    _desk_real_review(desk, monkeypatch, lambda n, m: _ez_review(0.95))
+    o = D.retry_review("2026-W49", notify=False)
+    assert o["decision"] == "pass" and o["version"] == 1 and o["retry_of"]
+    st = D._state("2026-W49")
+    assert [i["decision"] for i in st["imports"]] == ["pass"]        # the outage record is replaced, not counted
+    with pytest.raises(SystemExit, match="no draft is waiting for a review"):
+        D.retry_review("2026-W49")
+
+
+def test_retry_review_refuses_a_stored_draft_that_changed(desk, monkeypatch):
+    D = desk["D"]
+    _desk_real_review(desk, monkeypatch, _down)
+    f = desk["tmp"] / "r.md"
+    f.write_text(_desk_reply(desk["st"]))
+    D.import_draft(f, notify=False)
+    (desk["dir"] / "draft-v1.md").write_text(_desk_reply(desk["st"], Question="Edited later?"))
+    with pytest.raises(SystemExit, match="changed since it was imported"):
+        D.retry_review("2026-W49")
+
+
+def test_retry_review_repairs_the_first_pilot_record_that_counted_an_outage_as_a_failure(desk, monkeypatch):
+    """6 Dec pilot: before this fix an outage was recorded as FAIL, wrote correction-v1.md, and used the round."""
+    D, memory = desk["D"], desk["memory"]
+    raw = _desk_reply(desk["st"])
+    (desk["dir"] / "draft-v1.md").write_text(raw)
+    (desk["dir"] / "correction-v1.md").write_text("1. no qualified non-OpenAI reviewer answered")
+    m = memory.add("revision", "Press 2026-W49 v1 needed corrections: no qualified...", channel="press",
+                   source={"issue": "2026-W49", "version": 1})
+    st = D._state("2026-W49")
+    st["imports"] = [{"issue": "2026-W49", "version": 1, "payload_sha256": D.sha(raw), "decision": "fail",
+                      "score": 0, "problems": ["no qualified non-OpenAI reviewer answered (no second model for the "
+                                               "review: an editorial needs one)"], "gates": [], "at": "2026-12-06"}]
+    D._save_state("2026-W49", st)
+    _desk_real_review(desk, monkeypatch, lambda n, m: _ez_review(0.95))
+    o = D.retry_review("2026-W49", notify=False)
+    assert o["decision"] == "pass"
+    assert not (desk["dir"] / "correction-v1.md").exists() and (desk["dir"] / "correction-v1.void.md").exists()
+    assert memory.load(remote=False)[m["id"]]["status"] == "retired"
+
+
+def test_the_local_model_is_an_eligible_independent_reviewer_and_the_desk_loads_its_keys(desk, monkeypatch):
+    from digest import llm, run
+    D = desk["D"]
+    monkeypatch.setattr(llm, "local_up", lambda lc: True)
+    rows = {r["reviewer"]: r for r in D.eligibility(DESK_REV_CFG)}
+    assert rows["local"]["eligible"] and rows["local"]["reason"] == "eligible"
+    asked = []
+    monkeypatch.setattr(run, "load_keys", lambda names: asked.extend(names) or [])
+    monkeypatch.setattr(run, "load_env_file", lambda p: None)
+    monkeypatch.setattr(run, "load_config", lambda: {"llm": {"jobs": {"editorial": ["groq"]}, "chain": ["groq"],
+                                                             "providers": DESK_REV_CFG["llm"]["providers"]}})
+    run.prepare("editorial", ["local", "gemini", "cloudflare"], extra=["OPENAI_API_KEY"])
+    for k in ("GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "OPENAI_API_KEY",
+              "TELEGRAM_BOT_TOKEN"):
+        assert k in asked

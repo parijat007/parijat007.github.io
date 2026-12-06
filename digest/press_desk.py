@@ -20,6 +20,13 @@ Verification of an import, in order (any failure: nothing is offered for approva
 3. Independent review by a qualified non-OpenAI model (editorial.final_reviewers); GPT-5.5 adds a supplementary
    review inside the existing $5 a month and two-paid-calls caps. The non-OpenAI reviewer's result decides.
 One correction round is allowed (draft_version 2); a second failure holds the issue.
+
+Reviewer outages are not editorial failures (6 Dec pilot): when no qualified reviewer gives a usable review, the
+result is HOLD - REVIEW_UNAVAILABLE with no score, no correction request and no round used, and
+`retry-review <issue>` re-reviews the stored draft once a reviewer is back:
+
+    python -m digest.press_desk reviewers [--probe]     # who may decide, and why each one can or cannot now
+    python -m digest.press_desk retry-review <issue>
 """
 from __future__ import annotations
 
@@ -40,7 +47,7 @@ import yaml
 from . import ai_notes as A
 from . import editorial as E
 from . import evidence as EV
-from . import llm, memory
+from . import llm, localmodel, memory
 from . import registry as R
 from .config import load_config
 
@@ -285,6 +292,86 @@ def duplicate_problems(pkg: dict) -> list[str]:
     return out
 
 
+# ---- qualified non-OpenAI reviewers ---------------------------------------------------------------------------
+INFRA = re.compile(r"no qualified non-OpenAI reviewer answered|is not a qualified final reviewer|"
+                   r"no second model for the review")
+
+
+def final_reviewers(cfg: dict) -> list[tuple[str, list[str] | None, str]]:
+    """editorial.final_reviewers as (provider, [model] or None, label). Entries are "provider" or "provider:model";
+    the order is the fallback order."""
+    out = []
+    for spec in (cfg.get("editorial") or {}).get("final_reviewers") or ["local", "gemini"]:
+        name, _, model = str(spec).partition(":")
+        out.append((name, [model] if model else None, str(spec)))
+    return out
+
+
+def _env_ok(pc: dict) -> str | None:
+    need = list(pc.get("api_key_env") or []) + re.findall(r"\{([A-Z0-9_]+)\}", pc.get("base_url", ""))
+    missing = [n for n in need if not os.environ.get(n)]
+    return f"missing {', '.join(missing)} (Keychain)" if missing else None
+
+
+def eligibility(cfg: dict) -> list[dict]:
+    """Each configured final reviewer, whether it may decide right now, and why not. Independence is never relaxed:
+    an OpenAI model (or the OpenAI provider) is ineligible whatever the configuration says."""
+    lc = cfg["llm"]
+    rows = []
+    for name, only, label in final_reviewers(cfg):
+        pc = lc["providers"].get(name)
+        models = only or (E._models(lc, name) if pc else [])
+        why = None
+        if not pc:
+            why = "not configured in llm.providers"
+        elif name == "openai" or any(E.OPENAI_MODEL.search(m) for m in models):
+            why = "an OpenAI model: never eligible to judge a ChatGPT draft"
+        elif (miss := _env_ok(pc)):
+            why = miss
+        elif name == "local" and not llm.local_up(lc):
+            why = "local model is not running (start it, or run through the desk, which starts it)"
+        elif (cap := llm.over_cap(name, pc)):
+            why = f"daily cap: {cap}"
+        elif models and all(llm.is_exhausted(name, m) for m in models):
+            why = "provider quota exhausted until its reset"
+        rows.append({"reviewer": label, "provider": name, "models": only, "eligible": why is None,
+                     "reason": why or "eligible"})
+    return rows
+
+
+def desk_review(pkg: dict, items: list[dict], cfg: dict) -> dict:
+    """Review by the first eligible qualified non-OpenAI reviewer that gives a usable review; otherwise
+    E.ReviewUnavailable carrying every reviewer's reason (ineligible ones included)."""
+    rows = eligibility(cfg)
+    routes = [(r["provider"], r["models"]) for r in rows if r["eligible"]]
+    skipped = [{"reviewer": r["reviewer"], "reason": r["reason"]} for r in rows if not r["eligible"]]
+    if not routes:
+        raise E.ReviewUnavailable(skipped)
+    try:
+        rev = E.review(pkg, items, cfg, "chatgpt", routes=routes)
+        E.RUN["review_attempts"] = skipped + E.RUN.get("review_attempts", [])
+        return rev
+    except E.ReviewUnavailable as e:
+        raise E.ReviewUnavailable(skipped + e.attempts) from None
+
+
+def probe(cfg: dict) -> list[dict]:
+    """A tiny live request to each eligible reviewer (does it answer JSON now?). Costs one small call each."""
+    out = []
+    lc = llm.any_json(cfg["llm"])
+    for r in eligibility(cfg):
+        if not r["eligible"]:
+            out.append(r)
+            continue
+        try:
+            got = E.parse_json(llm.complete(r["provider"], E._pin(lc, r["provider"], r["models"] or E._models(
+                lc, r["provider"])), "Reply with JSON only.", 'Return {"ok": true}.'))
+            out.append(r | {"probe": "answered" if isinstance(got, dict) else "unusable answer"})
+        except Exception as e:  # noqa: BLE001
+            out.append(r | {"probe": f"failed: {str(e)[:120]}"})
+    return out
+
+
 # ---- import: verify, review, decide ------------------------------------------------------------------------
 def desk_markdown(pkg: dict, fm: dict, today: date, rev: dict) -> tuple[str, str]:
     """Site article (S1): the author's own headings; objection, limits, recommendations and the verdict travel as
@@ -314,10 +401,6 @@ def desk_markdown(pkg: dict, fm: dict, today: date, rev: dict) -> tuple[str, str
     return slug, md
 
 
-def qualified(provider: str | None, cfg: dict) -> bool:
-    return provider in ((cfg.get("editorial") or {}).get("final_reviewers") or ["local", "gemini"])
-
-
 def import_draft(path: Path, issue: str | None = None, today: date | None = None, notify: bool = True) -> dict:
     """Verify, review and decide one ChatGPT reply. Returns the outcome record (also kept in state.json)."""
     today = today or datetime.now(timezone.utc).date()
@@ -333,17 +416,32 @@ def import_draft(path: Path, issue: str | None = None, today: date | None = None
         raise SystemExit(f"no exported package for issue {issue}")
     records = json.loads((d / "evidence.json").read_text())
     payload = sha(raw)
-    if any(i["payload_sha256"] == payload for i in st["imports"]):
-        raise SystemExit("rejected: this exact reply was already imported")
+    for i in st["imports"]:
+        if i["payload_sha256"] == payload:
+            if i["decision"] == "review_unavailable" or _infra_only(i):
+                raise SystemExit(f"this reply is already stored and waiting for a reviewer: run "
+                                 f"python -m digest.press_desk retry-review {issue}")
+            raise SystemExit("rejected: this exact reply was already imported")
     if (bad := structure_problems(raw, fm, secs, st, records)):
         # structural problems consume no correction round: the reply is not stored as a version
         raise SystemExit("rejected (fix and re-import; no correction round used):\n- " + "\n- ".join(bad))
     v = fm["draft_version"]
-    if st["imports"] and v <= max(i["version"] for i in st["imports"]):
-        raise SystemExit(f"rejected: draft_version {v} is not newer than the last import")
+    done = [i for i in _completed(st) if not _infra_only(i)]     # outages never count as a round
+    if done and v <= max(i["version"] for i in done):
+        raise SystemExit(f"rejected: draft_version {v} is not newer than the last reviewed import")
     if v > MAX_VERSION or any(i["decision"] == "held" for i in st["imports"]):
         raise SystemExit(f"HOLD: issue {issue} used its correction round; nothing more is reviewed for it")
     (d / f"draft-v{v}.md").write_text(raw)
+    outcome = _evaluate(issue, d, st, raw, fm, secs, records, payload, today, notify)
+    st["imports"] = [i for i in st["imports"] if i["version"] != v] + [outcome]   # a waiting same version is replaced
+    _save_state(issue, st)
+    return outcome
+
+
+def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, records: list[dict], payload: str,
+              today: date, notify: bool) -> dict:
+    """Checks, review and decision for one stored draft version (import and retry-review share it)."""
+    v = fm["draft_version"]
     pkg = to_pkg(fm, secs, records)
     items = [r | {"source_name": r.get("source"), "source_tier": r.get("tier")} for r in records]
     text = E._reader_text(pkg, with_linkedin=True)
@@ -352,15 +450,15 @@ def import_draft(path: Path, issue: str | None = None, today: date | None = None
     cfg = load_config()
     E.RUN.update(id=f"desk-{issue}-v{v}", kind="press", writer_model=("chatgpt", str(fm.get("model"))),
                  writer_vendor="openai")
-    rev = {"reviewer": None, "score": 0, "rubric": {}, "gates": [], "evidence_issues": []}
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
-        rev = E.review(pkg, items, cfg, "chatgpt")
-    except SystemExit as e:
-        problems.append(f"no qualified non-OpenAI reviewer answered ({str(e)[:120]})")
-    rev["gates"] = E.gates(pkg, rev) if rev.get("reviewer") else []
-    decided_by = rev.get("reviewer_provider")
-    if rev.get("reviewer") and not qualified(decided_by, cfg):
-        problems.append(f"reviewer {rev.get('reviewer')} is not a qualified final reviewer (editorial.final_reviewers)")
+        rev = desk_review(pkg, items, cfg)
+    except E.ReviewUnavailable as e:
+        # infrastructure, not editorial quality: no score, no correction request, no round used, nothing remembered
+        return {"issue": issue, "version": v, "payload_sha256": payload, "decision": "review_unavailable",
+                "score": None, "reviewer": None, "problems": problems, "gates": [], "evidence_issues": [],
+                "reviewer_attempts": e.attempts, "supplementary": {"status": "off"}, "at": now}
+    rev["gates"] = E.gates(pkg, rev)
     score_ok = int(rev.get("score") or 0) >= E.EXEC_PASS
     decision = "pass" if not problems and not rev["gates"] and score_ok else "fail"
     slug, md = desk_markdown(pkg, fm, today, rev)
@@ -368,10 +466,10 @@ def import_draft(path: Path, issue: str | None = None, today: date | None = None
     if decision == "pass" and st.get("paid_calls", 0) < E.EXEC_MAX_CALLS:       # supplementary, inside the caps
         ex = E.executive_review(md, pkg["linkedin"], E.evidence_packet(md, items), rev, cfg)
         st["paid_calls"] = st.get("paid_calls", 0) + int(ex["status"] in ("pass", "fail"))
-    outcome = {"issue": issue, "version": v, "payload_sha256": payload, "decision": decision, "score": rev.get("score"),
-               "reviewer": rev.get("reviewer"), "problems": problems, "gates": rev["gates"],
-               "evidence_issues": rev.get("evidence_issues", []), "supplementary": ex,
-               "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    outcome = {"issue": issue, "version": v, "payload_sha256": payload, "decision": decision,
+               "score": rev.get("score"), "reviewer": rev.get("reviewer"), "problems": problems,
+               "gates": rev["gates"], "evidence_issues": rev.get("evidence_issues", []), "supplementary": ex,
+               "reviewer_attempts": E.RUN.get("review_attempts", []), "at": now}
     if decision == "fail":
         if v >= MAX_VERSION:
             outcome["decision"] = "held"
@@ -381,7 +479,52 @@ def import_draft(path: Path, issue: str | None = None, today: date | None = None
     else:
         _offer(slug, md, pkg, rev, outcome, fm, st, items, notify)
         outcome["slug"] = slug
-    st["imports"].append(outcome)
+    return outcome
+
+
+def _completed(st: dict) -> list[dict]:
+    """Imports that reached an editorial decision (outages are not rounds)."""
+    return [i for i in st.get("imports", []) if i["decision"] in ("pass", "fail", "held")]
+
+
+def _infra_only(o: dict) -> bool:
+    """A record from before 6 Dec that called a reviewer outage a failure."""
+    return (o["decision"] == "fail" and not o.get("gates") and bool(o.get("problems"))
+            and any(INFRA.search(p) for p in o["problems"]))
+
+
+def retry_review(issue: str, version: int | None = None, today: date | None = None, notify: bool = True) -> dict:
+    """Re-review a stored draft whose review was unavailable, from the exact stored file: its payload hash, package
+    and instruction fingerprints must still match. Also repairs a pre-6 Dec record that counted an outage as a
+    failure (its correction request is voided and its memory record retired)."""
+    today = today or datetime.now(timezone.utc).date()
+    d = issue_dir(issue)
+    st = _state(issue)
+    cands = [i for i in st.get("imports", []) if i["decision"] == "review_unavailable" or _infra_only(i)]
+    if version is not None:
+        cands = [i for i in cands if i["version"] == version]
+    if not cands:
+        raise SystemExit(f"issue {issue}: no draft is waiting for a review")
+    rec = cands[-1]
+    v = rec["version"]
+    raw = (d / f"draft-v{v}.md").read_text(errors="replace")
+    if sha(raw) != rec["payload_sha256"]:
+        raise SystemExit(f"draft-v{v}.md changed since it was imported: not reviewed (import a new version instead)")
+    fm, secs = parse(raw)
+    records = json.loads((d / "evidence.json").read_text())
+    if (bad := structure_problems(raw, fm, secs, st, records)):
+        raise SystemExit("HOLD: the stored draft no longer matches the package or the current instructions:\n- "
+                         + "\n- ".join(bad))
+    if rec["decision"] == "fail":                    # legacy outage recorded as a failure: undo its side effects
+        cf = d / f"correction-v{v}.md"
+        if cf.exists():
+            cf.rename(d / f"correction-v{v}.void.md")
+        for r in memory.load(remote=False).values():
+            if r["type"] == "revision" and r.get("source") == {"issue": issue, "version": v} and r["status"] != "retired":
+                memory.set_status(r["id"], "retired")
+    outcome = _evaluate(issue, d, st, raw, fm, secs, records, rec["payload_sha256"], today, notify)
+    outcome["retry_of"] = rec.get("at")
+    st["imports"] = [i for i in st["imports"] if i is not rec] + [outcome]
     _save_state(issue, st)
     return outcome
 
@@ -470,6 +613,43 @@ def bundle(issue: str) -> Path:
     return out
 
 
+class _desk_env:  # noqa: N801  context manager: keys from the Keychain and the local model for the review
+    def __enter__(self):
+        from . import run  # noqa: PLC0415
+        cfg = load_config()
+        providers = [n for n, _, _ in final_reviewers(cfg)]
+        self.cfg = run.prepare("editorial", providers, extra=["OPENAI_API_KEY"])
+        self.lease = localmodel.lease(self.cfg["llm"]) if "local" in providers else None
+        state = self.lease.__enter__() if self.lease else "unused"
+        if state not in ("ready", "unused"):
+            log.info("local model %s: the other final reviewers are tried", state)
+        return self.cfg
+
+    def __exit__(self, *exc):
+        if self.lease:
+            self.lease.__exit__(*exc)
+        return False
+
+
+def _report(o: dict) -> None:
+    if o["decision"] == "review_unavailable":
+        print(f"draft v{o['version']}: HOLD - REVIEW_UNAVAILABLE (no score; no correction round used)")
+        for at in o.get("reviewer_attempts", []):
+            print(f"- {at['reviewer']}: {at['reason']}")
+        print(f"Fix the reviewer (python -m digest.press_desk reviewers), then: "
+              f"python -m digest.press_desk retry-review {o['issue']}")
+        return
+    print(f"draft v{o['version']}: {o['decision'].upper()} (reviewer {o['reviewer']}, {o['score']}/100)")
+    for p in o["problems"] + o["gates"]:
+        print(f"- {p}")
+    if o["decision"] in ("fail", "held"):
+        print(f"{'Correction request' if o['decision'] == 'fail' else 'Held; findings'}: "
+              f"{issue_dir(o['issue']) / ('correction-v' + str(o['version']) + '.md')}"
+              + (" (paste it into ChatGPT)" if o["decision"] == "fail" else ""))
+    elif o["decision"] == "pass":
+        print(f"Offered for approval on Telegram: {o['slug']}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m digest.press_desk")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -481,6 +661,10 @@ def main(argv: list[str] | None = None) -> int:
     im = sub.add_parser("import")
     im.add_argument("path")
     im.add_argument("--issue")
+    rr = sub.add_parser("retry-review")
+    rr.add_argument("issue")
+    rr.add_argument("--version", type=int)
+    sub.add_parser("reviewers").add_argument("--probe", action="store_true")
     sub.add_parser("status").add_argument("issue")
     sub.add_parser("bundle").add_argument("issue")
     a = ap.parse_args(argv)
@@ -489,17 +673,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Package: {d / 'package.md'}\nPrompt:  {d / 'prompt.txt'}\n"
               "Upload package.md to ChatGPT with the text of prompt.txt; save the reply as a .md file and run:\n"
               f"  python -m digest.press_desk import <reply.md>")
-    elif a.cmd == "import":
-        o = import_draft(Path(a.path), a.issue)
-        print(f"draft v{o['version']}: {o['decision'].upper()} (reviewer {o['reviewer']}, {o['score']}/100)")
-        for p in o["problems"] + o["gates"]:
-            print(f"- {p}")
-        if o["decision"] in ("fail", "held"):
-            print(f"{'Correction request' if o['decision'] == 'fail' else 'Held; findings'}: "
-                  f"{issue_dir(o['issue']) / ('correction-v' + str(o['version']) + '.md')}"
-                  + (" (paste it into ChatGPT)" if o["decision"] == "fail" else ""))
-        elif o["decision"] == "pass":
-            print(f"Offered for approval on Telegram: {o['slug']}")
+    elif a.cmd in ("import", "retry-review", "reviewers"):
+        with _desk_env() as cfg:
+            if a.cmd == "reviewers":
+                for r in (probe(cfg) if a.probe else eligibility(cfg)):
+                    print(f"{r['reviewer']:45} {'ELIGIBLE' if r['eligible'] else 'not eligible':13} {r['reason']}"
+                          + (f" | probe: {r['probe']}" if r.get("probe") else ""))
+                return 0
+            o = import_draft(Path(a.path), a.issue) if a.cmd == "import" else retry_review(a.issue, a.version)
+        _report(o)
     elif a.cmd == "status":
         st = _state(a.issue)
         print(json.dumps({k: st.get(k) for k in ("issue", "paid_calls")}

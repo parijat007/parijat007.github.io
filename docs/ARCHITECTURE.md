@@ -135,3 +135,7 @@ flowchart LR
   lessons in `memory/records.jsonl` of the private drafts store (compare-and-swap writes, local copy). Only approved
   records are retrieved (SQLite FTS5 in memory); promotion to a permanent rule is a skill PR.
 - The internal writer (strategist + writer) remains as a benchmark route; Expert Zone and the brief are unchanged.
+- Reviewer outages (6 Dec pilot) are infrastructure outcomes, never verdicts: `HOLD - REVIEW_UNAVAILABLE`, no score,
+  no correction request, no round used; `press_desk retry-review` re-reviews the stored draft once a qualified
+  reviewer answers. The desk commands load the Keychain keys and lease the local model themselves
+  (`run.prepare`), and route only to `editorial.final_reviewers` that are eligible now (`press_desk reviewers`).
