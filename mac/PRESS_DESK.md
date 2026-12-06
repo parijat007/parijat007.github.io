@@ -29,6 +29,20 @@ This writes `~/.watchfloor/press/<issue>/package.md` and `prompt.txt`.
    - **Rejected** (format, hashes, links, secrets): nothing is stored and no round is used. Ask ChatGPT to return
      the document in the package's format and import again.
 
+   - **HOLD - REVIEW_UNAVAILABLE**: no qualified reviewer could review it (model not running, missing key, quota,
+     outage). This is not an editorial verdict: no score, no correction request, no round used. Check who can
+     review, fix it, then re-review the stored draft (the same file and fingerprints; nothing to re-import):
+     ```zsh
+     .venv/bin/python -m digest.press_desk reviewers --probe
+     .venv/bin/python -m digest.press_desk retry-review <issue>
+     ```
+     `retry-review` also repairs the first pilot's record from before this fix (it voids `correction-v1.md` and
+     gives the round back).
+
+Final reviewers, in order (`editorial.final_reviewers`): the Mac's local model, Gemini (free tier), then Llama 3.3
+70B and Qwen3 30B on Cloudflare's free allocation. OpenAI models are never eligible. `import` and `retry-review`
+load the Keychain keys and start the local model themselves.
+
 Other commands:
 ```zsh
 .venv/bin/python -m digest.press_desk status <issue>

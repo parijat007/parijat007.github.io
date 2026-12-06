@@ -95,6 +95,23 @@ def load_keys(names: list[str]) -> list[str]:
     return missing
 
 
+def prepare(wf_job: str, providers: list[str] | None = None, extra: list[str] | None = None) -> dict:
+    """The environment every Mac model job needs: brief.env, the job name, the local model's address and the
+    Keychain keys for its providers (names only are ever logged). Returns the config. Used by run() and by
+    commands that are not launched through it (the Press desk: 6 Dec, its import ran with no keys and no model)."""
+    os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
+    load_env_file(REPO / "mac" / "brief.env")
+    os.environ["WF_JOB"] = wf_job
+    if os.environ.get("LLAMA_PORT"):
+        os.environ.setdefault("WF_LOCAL_BASE_URL", f"http://127.0.0.1:{os.environ['LLAMA_PORT']}/v1")
+    cfg = load_config()
+    names = keys_for(cfg["llm"], providers if providers is not None else cfg.get("verify", {}).get("chain", []))
+    missing = load_keys(list(dict.fromkeys(names + (extra or []))))
+    if missing:
+        log.info("%s: not set: %s (those providers are skipped)", wf_job, ", ".join(missing))
+    return cfg
+
+
 def run(job: str, args: list[str]) -> None:
     spec = JOBS[job]
     os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
