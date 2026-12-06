@@ -6827,8 +6827,231 @@
    "briefs": [],
    "detections": [],
    "title": "Chromium: CVE-2026-1220 Race in V8"
+  },
+  "CVE-2023-50387": {
+   "cve": "CVE-2023-50387",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387"
+    },
+    "poc_first_seen": {
+     "date": "2024-02-18",
+     "count": 3,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2023/CVE-2023-50387.json"
+    },
+    "published": {
+     "date": "2024-02-14",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-50387"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.9999
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers"
+  },
+  "CVE-2024-21626": {
+   "cve": "CVE-2024-21626",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21626"
+    },
+    "poc_first_seen": {
+     "date": "2024-02-01",
+     "count": 23,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2024/CVE-2024-21626.json"
+    },
+    "published": {
+     "date": "2024-01-31",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.1908
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2024-21626 GitHub: CVE-2024-21626 Container breakout through process.cwd trickery and leaked fds"
+  },
+  "CVE-2024-21907": {
+   "cve": "CVE-2024-21907",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21907"
+    },
+    "poc_first_seen": {
+     "date": "2026-05-18",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2024/CVE-2024-21907.json"
+    },
+    "published": {
+     "date": "2024-01-03",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21907"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.3291
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2024-21907 VulnCheck: CVE-2024-21907 Improper Handling of Exceptional Conditions in Newtonsoft.Json"
+  },
+  "CVE-2026-87612": {
+   "cve": "CVE-2026-87612",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87612"
+    },
+    "published": {
+     "date": "2026-09-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87612"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.0039
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-87612: Type confusion in V8"
+  },
+  "CVE-2026-87587": {
+   "cve": "CVE-2026-87587",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87587"
+    },
+    "published": {
+     "date": "2026-09-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87587"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.0037
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-87587: Use after free in V8"
+  },
+  "CVE-2026-91728": {
+   "cve": "CVE-2026-91728",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-91728"
+    },
+    "published": {
+     "date": "2026-09-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-91728"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.0041
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-91728: Integer overflow"
+  },
+  "CVE-2026-87625": {
+   "cve": "CVE-2026-87625",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87625"
+    },
+    "published": {
+     "date": "2026-09-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87625"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.0033
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-87625: Use after free in V8"
+  },
+  "CVE-2026-87601": {
+   "cve": "CVE-2026-87601",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-06"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-06",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87601"
+    },
+    "published": {
+     "date": "2026-09-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87601"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-06",
+     "score": 0.0018
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-87601: Race condition in V8"
   }
  },
  "detections_checked": "2026-12-06",
- "updated": "2026-12-06T08:02:53+00:00"
+ "updated": "2026-12-06T08:20:25+00:00"
 }

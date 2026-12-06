@@ -1,16 +1,312 @@
 {
- "updated": "2026-12-06T08:02:53+00:00",
+ "updated": "2026-12-06T08:20:25+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (1)",
-  "Microsoft MSRC": "ok (6)",
+  "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (2)",
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2023-50387",
+   "kind": "ADVISORY",
+   "title": "CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387",
+   "published": "2026-12-06T09:07:57+00:00",
+   "cves": [
+    "CVE-2023-50387"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.9999,
+    "percentile": 1.0
+   },
+   "poc": 3,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-21626",
+   "kind": "ADVISORY",
+   "title": "CVE-2024-21626 GitHub: CVE-2024-21626 Container breakout through process.cwd trickery and leaked fds",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21626",
+   "published": "2026-12-06T09:10:05+00:00",
+   "cves": [
+    "CVE-2024-21626"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.1908,
+    "percentile": 0.974
+   },
+   "poc": 23,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-21907",
+   "kind": "ADVISORY",
+   "title": "CVE-2024-21907 VulnCheck: CVE-2024-21907 Improper Handling of Exceptional Conditions in Newtonsoft.Json",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21907",
+   "published": "2026-12-06T09:10:11+00:00",
+   "cves": [
+    "CVE-2024-21907"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.3291,
+    "percentile": 0.984
+   },
+   "poc": 1,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-87612",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-87612: Type confusion in V8",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87612",
+   "published": "2026-12-06T09:28:00+00:00",
+   "cves": [
+    "CVE-2026-87612"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0039,
+    "percentile": 0.353
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-87587",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-87587: Use after free in V8",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87587",
+   "published": "2026-12-06T09:27:49+00:00",
+   "cves": [
+    "CVE-2026-87587"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0037,
+    "percentile": 0.333
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-91728",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-91728: Integer overflow",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-91728",
+   "published": "2026-12-06T09:31:54+00:00",
+   "cves": [
+    "CVE-2026-91728"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0041,
+    "percentile": 0.371
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-87625",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-87625: Use after free in V8",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87625",
+   "published": "2026-12-06T09:28:06+00:00",
+   "cves": [
+    "CVE-2026-87625"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0033,
+    "percentile": 0.282
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-87601",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-87601: Race condition in V8",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87601",
+   "published": "2026-12-06T09:27:55+00:00",
+   "cves": [
+    "CVE-2026-87601"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0018,
+    "percentile": 0.081
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T08:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-1220",
    "kind": "ADVISORY",
@@ -92,7 +388,7 @@
    "summary": "Information published.",
    "source": "Microsoft MSRC",
    "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-6558",
-   "published": "2026-12-05T09:14:58+00:00",
+   "published": "2026-12-06T09:14:34+00:00",
    "cves": [
     "CVE-2025-6558"
    ],
@@ -130,7 +426,7 @@
    "summary": "Information published.",
    "source": "Microsoft MSRC",
    "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-1531",
-   "published": "2026-12-05T09:14:29+00:00",
+   "published": "2026-12-06T09:24:38+00:00",
    "cves": [
     "CVE-2023-1531"
    ],
