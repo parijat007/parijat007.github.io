@@ -78,13 +78,24 @@ flowchart LR
   SK1[editorial-voice<br/>charter · channel profiles] --> REG
   SK2[editorial-writer<br/>method · JSON contract] --> REG
   SK3[editorial-qa<br/>reviewer · executive · policy · rubric] --> REG
+  SK4[editorial-strategist<br/>research question · formats] --> REG
+  EVS[digest/evidence.py<br/>anchor E1 + up to 4] --> ST
+  REG --> ST[strategist outline<br/>accepted by code]
+  ST --> W
   REG -->|same system prompt on<br/>every provider and fallback| W[writer / revision]
   REG --> RV[local reviewer]
   REG --> EX[executive reviewer]
   W & RV & EX --> TR[(private trace<br/>~/.watchfloor/prompt_trace.jsonl<br/>IDs, hashes, tokens, outcome)]
 ```
 
-- **Roles.** writer = charter + channel profile (press or expert) + LinkedIn profile + writer method; reviewer and
+- **Angle first (PR 2a).** `evidence.select` picks one anchor source (E1) and up to four supporting ones. The
+  strategist (arm A: free chain; arm B: GPT-5.5, Press only, leaving one paid review) returns an outline: research
+  question, competing explanations, one of eight formats, thesis, three or four beats each resting on one or two
+  evidence IDs, objection, limits, architectural choice and question. Code accepts it (`outline_problems`; one
+  retry) before the writer starts; the writer argues from it. Code gates then reject news roundups (half the
+  paragraphs are attribution chains), copied source sentences, every banned word, rubric parts under their minimums
+  and remedies that call affected versions safe (`digest/factcheck.py`).
+- **Roles.** strategist = charter + channel profile + strategist method; writer = charter + channel profile (press or expert) + LinkedIn profile + writer method; reviewer and
   executive = charter + their review prompt. The executive reviewer gets only the final text, the evidence, the house
   policy and the local findings, in a fresh call.
 - **Fail closed.** A missing asset, a skill version other than the pinned one, a malformed rubric, or placeholders

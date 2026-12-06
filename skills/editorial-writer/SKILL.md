@@ -1,6 +1,6 @@
 ---
 name: editorial-writer
-version: 1
+version: 2
 description: "The editorial author's method and output contract for Press and Expert Zone."
 prompts: {writer: prompts/writer.md}
 ---

@@ -45,6 +45,8 @@ import yaml
 
 from . import ai_notes as A
 from . import llm
+from . import evidence as EV
+from . import factcheck as FC
 from . import registry as R
 from .config import load_config
 from .post_judge import tokens
@@ -62,6 +64,9 @@ PREFIX = {"press": "press", "expert": "ez"}          # press: opinion -> /press/
 _RUB = R.rubric()                                    # editorial-qa/rubric.yaml; missing or malformed HOLDS the job
 RUBRIC = _RUB["weights"]
 WORDS_FLOOR = 600                                   # hard: under this the argument is too thin to publish
+MINIMUMS = _RUB.get("minimums") or {}               # release gate: per-part floors (v5.0)
+FORMATS = R.formats()                               # editorial-strategist/formats.yaml
+ROUNDUP_SHARE = 0.5                                  # this share of attribution-chain paragraphs = a news roundup
 REWRITE_BELOW = int(_RUB.get("rewrite_below", 80))
 WORDS = (700, 1000)                                  # argument length asked for; outside 500-1,300 is noted
 LINKEDIN_MAX = 1300
@@ -225,8 +230,9 @@ def check(pkg: dict, items: list[dict], owner_position: bool = False, with_count
         problems.append(f"{t} is not in the items: remove it or the sentence carrying it")
     for d in sorted(dates(text) - dates(json.dumps(items, ensure_ascii=False))):
         problems.append(f"the date {d} (month-day) is not in the items; dates come only from the sources")
-    if (m := A.BANNED.search(text)):
-        problems.append(f"banned word: {m[0]}")
+    for w in sorted({m[0].lower() for m in A.BANNED.finditer(text)}):
+        problems.append(f"banned word: {w}")
+    problems += FC.version_problems(text, " ".join(f"{it.get('title', '')}. {it.get('text', '')}" for it in items))
     # first person only in the owner's own words: the verdict and the LinkedIn version, when he gave the position
     rest = _reader_text(pkg, with_linkedin=not owner_position, with_verdict=not owner_position)
     if (m := FIRST_PERSON.search(rest)):
@@ -268,10 +274,15 @@ NUMBERED = re.compile(r"^\s*(\d+)[.)]\s+\S")
 INLINE_LIST = re.compile(r"(?:^|\s)1[.)]\s+\S.*\s2[.)]\s+\S")
 
 
+TEMPLATE_LABEL = re.compile(r"^\s*(Thesis|Framework|Analysis|Background|Conclusion|Verdict|Hook)\s*:", re.M | re.I)
+
+
 def linkedin_problems(li: str, article: str) -> list[str]:
     """LinkedIn-only checks: lists a feed renders cleanly, and no fact the article does not carry (the LinkedIn
     version is derived from the reviewed article, never a place for new claims)."""
     out = []
+    for lab in sorted(set(TEMPLATE_LABEL.findall(li))):
+        out.append(f"LinkedIn version: template label \"{lab}:\"; write it as a post, not a form")
     nums = [int(m[1]) for line in li.splitlines() if (m := NUMBERED.match(line))]
     if nums and nums != list(range(1, len(nums) + 1)):
         out.append(f"LinkedIn version: numbered list runs {nums}; number it 1 to {len(nums)} with one item per line")
@@ -414,13 +425,60 @@ def gates(pkg: dict, rev: dict) -> list[str]:
         out.append(f"repeats a recent editorial: {rev['repeats']}")
     if rev.get("evidence_issues"):
         out.append(f"{len(rev['evidence_issues'])} unsupported or overstated statement(s)")
+    for k, floor in MINIMUMS.items():
+        try:
+            got = int(float((rev.get("rubric") or {}).get(k, 0)))
+        except (TypeError, ValueError):
+            got = 0
+        if got < floor:
+            out.append(f"{k} {got}/{RUBRIC.get(k)} is under the minimum of {floor}")
+    return out + flat_problems(rev.get("flat") or {})
+
+
+def flat_problems(fl: dict) -> list[str]:
+    out = []
+    if fl.get("paragraphs") and fl["attributed"] / fl["paragraphs"] >= ROUNDUP_SHARE:
+        out.append(f"reads as a news roundup: {fl['attributed']} of {fl['paragraphs']} paragraphs report sources "
+                   "one after another instead of arguing from them")
+    if len(fl.get("copied") or []) >= 2:
+        out.append(f"copies source sentences ({len(fl['copied'])}): rewrite them in your own words")
     return out
+
+
+ATTRIB = re.compile(r"\baccording to\b|\b[A-Z][A-Za-z0-9.&-]*(?:\s+[A-Z0-9][A-Za-z0-9.&-]*)*\s+(?:also\s+|has\s+|have\s+|"
+                    r"had\s+)*(?:reported|reports|observed|observes|said|says|announced|disclosed|published|warned|"
+                    r"noted|revealed|urged|highlighted|identified|showed|found|addressed|confirmed)\b")
+SENT = re.compile(r"(?<=[.!?])\s+")
+
+
+def _shingle_set(text: str, n: int = 8) -> set[tuple]:
+    w = re.findall(r"[a-z0-9]+", text.lower())
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def flat_signals(pkg: dict, items: list[dict]) -> dict:
+    """How much of the body reports sources instead of arguing from them (Editorial Press Standard): paragraphs
+    that are attribution chains (half their sentences attribute or link, or three or more sources in one paragraph),
+    and sentences copied from the items (an 8-word run shared with a source)."""
+    paras = [p for sec in _sections(pkg) for p in re.split(r"\n\s*\n", str(sec.get("markdown", "")))
+             if len(p.split()) >= 25]
+    attributed = 0
+    for p in paras:
+        sents = [x for x in SENT.split(p) if x.strip()]
+        hits = sum(1 for x in sents if ATTRIB.search(x) or LINK.search(x))
+        if (sents and hits / len(sents) >= 0.5) or len({u for _, u in LINK.findall(p)}) >= 3:
+            attributed += 1
+    src = set().union(*(_shingle_set(str(it.get("text", ""))) for it in items)) if items else set()
+    copied = [x.strip()[:120] for p in paras for x in SENT.split(LINK.sub(r"\1", p))
+              if _shingle_set(x) & src]
+    return {"paragraphs": len(paras), "attributed": attributed, "copied": copied[:10]}
 
 
 # ---- model calls --------------------------------------------------------------------------------------------
 def user_items(items: list[dict], limit: int = 12, chars: int | None = None) -> str:
     """The items as the author sees them: the AI notes' format plus the structured facts."""
-    rows = [{k: it.get(k) for k in ("title", "url", "source_name", "source_tier", "published", "facts")}
+    rows = [{k: it.get(k) for k in ("id", "role", "title", "url", "source_name", "source_tier", "published", "facts")
+             if it.get(k) is not None}
             | {"text": str(it.get("text", ""))[:chars or (9000 if it.get("source_type") == "reference" else 2500)]}
             for it in items[:limit]]
     return "<items>\n" + json.dumps(rows, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</items>"
@@ -478,8 +536,76 @@ def _call(role: str, name: str, lc: dict, system: str, meta: dict, user: str, **
     return out
 
 
+def outline_problems(o: dict, items: list[dict]) -> list[str]:
+    """Code acceptance of the strategist's outline: nothing is drafted from an outline that fails these."""
+    ids = {it.get("id") for it in items if it.get("id")}
+    out = []
+    for k in ("research_question", "thesis", "opening_tension", "objection", "limits", "architectural_choice"):
+        if len(str(o.get(k) or "").split()) < 5:
+            out.append(f"outline: {k} is missing or too thin")
+    if len([c for c in o.get("competing_explanations") or [] if str(c).strip()]) < 2:
+        out.append("outline: give at least two competing explanations")
+    if o.get("format") not in FORMATS:
+        out.append(f"outline: format must be one of {', '.join(FORMATS)}")
+    beats = [b for b in o.get("beats") or [] if isinstance(b, dict)]
+    if not 3 <= len(beats) <= 4:
+        out.append(f"outline: {len(beats)} beats; the argument needs three or four")
+    for i, b in enumerate(beats, 1):
+        ev = [str(e) for e in b.get("evidence") or []]
+        if not str(b.get("point") or "").strip():
+            out.append(f"outline: beat {i} has no point")
+        if not 1 <= len(ev) <= 2:
+            out.append(f"outline: beat {i} must rest on one or two evidence IDs, not {len(ev)}")
+        if (bad := [e for e in ev if e not in ids]):
+            out.append(f"outline: beat {i} cites unknown evidence {', '.join(bad)}")
+    if not str(o.get("question") or "").strip().endswith("?"):
+        out.append("outline: end on one genuine question")
+    return out
+
+
+def strategist(series: str, items: list[dict], cfg: dict, arm: str = "A", kind: str | None = None,
+               feedback: str = "") -> tuple[dict, str]:
+    """The angle-first outline (v5.0 PR 2a). Arm A: the free chain. Arm B: GPT-5.5 (owner-approved experiment, C1),
+    which then leaves room for only one executive review in the run."""
+    lc = llm.any_json(cfg["llm"])
+    system, meta = R.assemble("strategist", kind=kind or RUN["kind"], series=series,
+                              formats="\n".join(f"   - {k}: {v}" for k, v in FORMATS.items()))
+    user = ("<evidence>\n" + json.dumps([{k: it.get(k) for k in ("id", "role", "title", "url", "source_name",
+                                                                  "source_tier", "published", "facts")}
+                                         | {"text": str(it.get("text", ""))[:2500]} for it in items],
+                                        ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</evidence>")
+    if feedback:
+        user += "\n\nYour last outline was rejected for these reasons; fix every one:\n" + feedback
+    if arm == "B":
+        pc = cfg["llm"]["providers"].get("openai") or {}
+        if not pc or not os.environ.get("OPENAI_API_KEY") or llm.over_budget("openai", pc):
+            raise SystemExit("HOLD: arm B needs the OpenAI strategist (key and budget); not switching arms silently")
+        return parse_json(_call("strategist", "openai", lc, system, meta, user)), "openai"
+    last = None
+    for name in llm.chain(lc):
+        if name == "local" and not llm.local_up(lc):
+            continue
+        try:
+            return parse_json(_call("strategist", name, lc, system, meta, user)), name
+        except Exception as e:  # noqa: BLE001  quota, timeout, malformed answer: next model
+            log.warning("strategist %s failed: %s", name, str(e)[:160])
+            last = e
+    raise SystemExit(f"no model produced an outline ({str(last)[:160] if last else 'no model available'})")
+
+
+def plan(series: str, items: list[dict], cfg: dict, arm: str = "A") -> tuple[dict, str]:
+    """Outline, checked by code; one retry with the problems; otherwise the run stops (nothing is drafted)."""
+    o, who = strategist(series, items, cfg, arm)
+    if (bad := outline_problems(o, items)):
+        o, who = strategist(series, items, cfg, arm, feedback="\n".join(f"- {b}" for b in bad))
+        if (bad := outline_problems(o, items)):
+            raise SystemExit("editorial rejected: outline not accepted (" + "; ".join(bad[:4]) + ")")
+    return o, who
+
+
 def author(series: str, items: list[dict], cfg: dict, position: str | None = None, feedback: str = "",
-           writer: str | None = None, previous: dict | None = None, kind: str | None = None) -> tuple[dict, str]:
+           writer: str | None = None, previous: dict | None = None, kind: str | None = None,
+           outline: dict | None = None) -> tuple[dict, str]:
     """One author call (the first model in the job's chain that answers), or one revision by the same model. The
     system prompt is the registry's writer role: charter, channel profile, LinkedIn profile and writer method."""
     lc = llm.any_json(cfg["llm"])
@@ -504,6 +630,9 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
             last = RuntimeError(f"{name}: {short}")
             continue
         pcfg, user = _for_author(name, lc, items)
+        if outline:
+            user += ("\n\n<outline>\n" + json.dumps(outline, ensure_ascii=False).replace("</", "<\\/")
+                     + "\n</outline>")
         if feedback:
             user += feedback_text
         try:
@@ -554,11 +683,16 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
             "rubric": rubric, "score": score(rubric)}
 
 
-def build(series: str, items: list[dict], cfg: dict, position: str | None = None) -> tuple[dict, dict, list[str]]:
-    """Author, review, and at most one revision. Returns (package, review, notes on what the code changed)."""
-    pkg, writer = author(series, items, cfg, position)
+def build(series: str, items: list[dict], cfg: dict, position: str | None = None,
+          arm: str = "A") -> tuple[dict, dict, list[str]]:
+    """Outline (accepted by code), author from the outline, review, and at most one revision. Returns (package,
+    review, notes on what the code changed)."""
+    items = [it if it.get("id") else it | {"id": f"E{i}"} for i, it in enumerate(items, 1)]
+    outline, strategist_by = plan(series, items, cfg, arm)
+    pkg, writer = author(series, items, cfg, position, outline=outline)
     rev = review(pkg, items, cfg, writer)
-    rev.update(writer=writer, calls=2, rewritten=False)
+    rev.update(writer=writer, calls=2, rewritten=False, outline=outline, arm=arm, strategist=strategist_by,
+               format=outline.get("format"), flat=flat_signals(pkg, items))
     if not rev["counterargument"] or not rev["counter_disputes_thesis"]:
         # a revision cannot fix the reviewer's side: stop here rather than spend a third call
         raise SystemExit("editorial rejected: the review gave no genuinely opposing view (no false counterargument)")
@@ -574,12 +708,14 @@ def build(series: str, items: list[dict], cfg: dict, position: str | None = None
             + ([f"- the reviewer scored it {rev['score']}/100; strengthen: {', '.join(weak) or 'all parts'}"]
                if rev["score"] < REWRITE_BELOW else [])
             + [f"- the strongest opposing view, to answer in your own words:\n{rev['counterargument']}"])
-        pkg, _ = author(series, items, cfg, position, feedback=feedback, writer=writer, previous=pkg)
+        pkg, _ = author(series, items, cfg, position, feedback=feedback, writer=writer, previous=pkg, outline=outline)
         rev.update(calls=3, rewritten=True)
     pkg["counterargument"] = rev["counterargument"]
     pkg["valid_when"] = rev["valid_when"]
     changed = drop_repeats(pkg) + scrub(pkg, items)
-    rev["remaining"] = [p for p in check(pkg, items, bool(position)) if not p.startswith("missing")]
+    rev["flat"] = flat_signals(pkg, items)
+    rev["remaining"] = ([p for p in check(pkg, items, bool(position)) if not p.startswith("missing")]
+                        + flat_problems(rev["flat"]))
     if (gone := missing(pkg)):
         raise SystemExit(f"editorial rejected: missing {', '.join(gone)} after the checks")
     return pkg, rev, changed
@@ -679,12 +815,15 @@ def press_gate(pkg: dict, rev: dict, changed: list[str], items: list[dict], seri
     evidence = evidence_packet(md, items)
     ex = executive_review(md, pkg["linkedin"], evidence, rev, cfg)
     rev["executive_calls"] = int(ex["status"] in ("pass", "fail"))
-    if ex["status"] == "fail" and rev["executive_calls"] < EXEC_MAX_CALLS:
+    max_exec = EXEC_MAX_CALLS - (1 if rev.get("arm") == "B" else 0)   # C1: arm B spent a paid call on the outline
+    if ex["status"] == "fail" and rev["executive_calls"] >= max_exec:
+        ex["edits"] = ["no revision: this run's paid calls are used up (outline + one review)", *ex["edits"]][:8]
+    if ex["status"] == "fail" and rev["executive_calls"] < max_exec:
         if spent() >= cap:
             ex["edits"] = [f"no revision: this run's executive spend reached ${cap:.2f}", *ex["edits"]][:8]
         else:
             new, _ = author(series, items, cfg, position, feedback=_exec_feedback(ex), writer=rev["writer"],
-                            previous=pkg)
+                            previous=pkg, outline=rev.get("outline"))
             new["counterargument"], new["valid_when"] = pkg["counterargument"], pkg.get("valid_when", "")
             changed += drop_repeats(new) + scrub(new, items)
             if (gone := missing(new)):
@@ -692,7 +831,9 @@ def press_gate(pkg: dict, rev: dict, changed: list[str], items: list[dict], seri
             pkg.clear()
             pkg.update(new)
             rev.update(calls=rev["calls"] + 1, exec_rewritten=True)
-            rev["remaining"] = [p for p in check(pkg, items, bool(position)) if not p.startswith("missing")]
+            rev["flat"] = flat_signals(pkg, items)
+            rev["remaining"] = ([p for p in check(pkg, items, bool(position)) if not p.startswith("missing")]
+                                + flat_problems(rev["flat"]))
             slug, md = to_markdown(pkg, series, today, rev, kind, position)
             evidence = evidence_packet(md, items)
             if rev["remaining"]:
@@ -719,6 +860,7 @@ def to_markdown(pkg: dict, series: str, day: date, rev: dict, kind: str = "press
     titles = {r["url"]: r.get("title") or r["url"] for r in pkg["references"]}
     fm = {"title": pkg["headline"], "date": day.isoformat(), "summary": " ".join(pkg["hook"].split()),
           "tlp": "CLEAR", "series": series, "content_type": "opinion" if kind == "press" else "technical",
+          **({"format": rev["format"]} if rev.get("format") else {}),
           "thesis": " ".join(pkg["thesis"].split()), "tags": ["Press" if kind == "press" else "Expert Zone", series],
           "visual": {"kicker": series, "title": pkg["headline"][:60]},
           "status": [{"claim": e["claim"], "state": e["state"], "note": titles.get(e["url"], "")}
@@ -748,6 +890,10 @@ def summary(pkg: dict, rev: dict, changed: list[str]) -> str:
              f"Model calls: {rev['calls']} ({'one revision' if rev['rewritten'] else 'no revision'}); "
              f"author {rev['writer']}, reviewer {rev['reviewer']}",
              f"Thesis (reviewer's reading): {rev['thesis'] or '(none)'}",
+             *([f"Format: {rev['format']} (outline by {rev.get('strategist', '?')}, arm {rev.get('arm', 'A')})"]
+               if rev.get("format") else []),
+             *([f"Roundup check: {rev['flat']['attributed']} of {rev['flat']['paragraphs']} paragraphs report "
+                f"sources in a row; {len(rev['flat']['copied'])} copied sentence(s)"] if rev.get("flat") else []),
              *([f"Executive calls: {rev['executive_calls']} (about ${rev.get('executive_cost', 0):.2f})"
                 + (", one executive-guided revision" if rev.get("exec_rewritten") else "")]
                if "executive_calls" in rev else []),
@@ -809,7 +955,8 @@ def notify(slug: str, md: str, rev: dict, pkg: dict, changed: list[str]) -> bool
 
 
 def run(series: str, query: str | None = None, days: int = 7, dry: bool = False, today: date | None = None,
-        position: str | None = None, kind: str = "press", any_topic: bool = False) -> Path | None:
+        position: str | None = None, kind: str = "press", any_topic: bool = False,
+        arm: str | None = None) -> Path | None:
     if series not in SERIES:
         raise SystemExit(f"unknown series {series!r}; one of: {', '.join(SERIES)}")
     today = today or datetime.now(timezone.utc).date()
@@ -822,8 +969,12 @@ def run(series: str, query: str | None = None, days: int = 7, dry: bool = False,
     if not items:
         log.info("no collected items%s: no editorial", f" match {query!r}" if query else "")
         return None
+    items = EV.select(items, today)              # one anchor (E1) and up to four supporting sources
     cfg = load_config()
-    pkg, rev, changed = build(series, items, cfg, position)
+    arm = arm or str((cfg.get("editorial") or {}).get("strategist_arm", "A")).upper()
+    if arm not in ("A", "B") or (arm == "B" and kind != "press"):
+        raise SystemExit(f"arm {arm!r}: A (free strategist) or B (GPT-5.5 strategist, Press only)")
+    pkg, rev, changed = build(series, items, cfg, position, arm=arm)
     if kind == "press":                          # weekly Press: code checks, then the executive review
         slug, md, evidence = press_gate(pkg, rev, changed, items, series, cfg, position, today, kind)
     else:
@@ -840,10 +991,13 @@ def run(series: str, query: str | None = None, days: int = 7, dry: bool = False,
     f.write_text(md)
     (A.DRAFTS / f".{slug}.linkedin.txt").write_text(pkg["linkedin"])    # private; LinkedIn approval comes later
     _private(slug, "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False))   # for a later re-review
+    _private(slug, "outline.json").write_text(json.dumps(rev.get("outline") or {}, ensure_ascii=False))
     ev_json = json.dumps(evidence, ensure_ascii=False)
     _private(slug, "review.json").write_text(json.dumps(
         {k: rev[k] for k in ("score", "rubric", "gates", "thesis", "remaining", "writer", "reviewer", "calls")}
-        | {k: rev.get(k) for k in ("executive", "executive_calls", "executive_cost")}
+        | {k: rev.get(k) for k in ("executive", "executive_calls", "executive_cost", "arm", "strategist", "format",
+                                    "flat")}
+        | {"evidence_ids": {it["id"]: it["url"] for it in items if it.get("id")}}
         | {"rubric_version": RUBRIC_VERSION, "draft_sha256": _sha(md), "evidence_sha256": _sha(ev_json)},
         ensure_ascii=False))
     A.drafts_store.push(slug, md)
@@ -912,6 +1066,7 @@ def main() -> None:
     d.add_argument("--series", required=True, choices=SERIES)
     d.add_argument("--query", help="regex over title and text; Press defaults to AI security topics")
     d.add_argument("--any-topic", action="store_true", help="Press: no topic filter")
+    d.add_argument("--arm", choices=["A", "B"], help="outline by the free chain (A) or GPT-5.5 (B, Press only)")
     d.add_argument("--days", type=int, default=7)
     d.add_argument("--position", help="your one-line thesis; the verdict is then written in your voice")
     d.add_argument("--kind", choices=list(PREFIX), default="press", help="press: opinion; expert: technical guide")
@@ -930,7 +1085,8 @@ def main() -> None:
         print(exec_lines(rereview(a.id)))
         return
     try:
-        run(a.series, a.query, a.days, a.dry_run, position=a.position, kind=a.kind, any_topic=a.any_topic)
+        run(a.series, a.query, a.days, a.dry_run, position=a.position, kind=a.kind, any_topic=a.any_topic,
+            arm=a.arm)
     except (Exception, SystemExit) as e:  # noqa: BLE001  a failed draft must reach the owner
         if isinstance(e, SystemExit) and e.code in (0, None):
             raise

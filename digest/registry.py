@@ -139,6 +139,27 @@ def text(ref: str, root: Path | None = None) -> str:
     return a["text"]
 
 
+def data(name: str, key: str, root: Path | None = None) -> dict:
+    """A YAML data file a skill declares in its SKILL.md (e.g. formats: formats.yaml)."""
+    sk = skill(name, root)
+    if not sk.get(key):
+        raise Hold(f"skill {name} declares no {key}")
+    try:
+        d = yaml.safe_load((sk["dir"] / sk[key]).read_text()) or {}
+    except (OSError, yaml.YAMLError):
+        raise Hold(f"{name}/{sk[key]} is missing or malformed") from None
+    if not isinstance(d, dict) or not d:
+        raise Hold(f"{name}/{sk[key]} is empty")
+    return d
+
+
+def formats(root: Path | None = None) -> dict[str, str]:
+    f = data("editorial-strategist", "formats", root).get("formats") or {}
+    if len(f) < 2:
+        raise Hold("editorial-strategist/formats.yaml lists no formats")
+    return f
+
+
 def rubric(name: str = "editorial-qa", root: Path | None = None) -> dict:
     sk = skill(name, root)
     if not sk.get("rubric"):
@@ -176,6 +197,7 @@ def trace(rec: dict) -> None:
             "user_chars", "est_tokens", "context_limit", "items", "tokens_in", "tokens_out", "outcome", "reason")
     row = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds")} | {k: rec[k] for k in keep if k in rec}
     try:
+        _state_dir().mkdir(parents=True, exist_ok=True)
         with (_state_dir() / "prompt_trace.jsonl").open("a") as f:
             f.write(json.dumps(row) + "\n")
     except OSError:
@@ -186,7 +208,7 @@ def check(root: Path | None = None) -> list[str]:
     """Every role assembles with placeholder values: the startup and doctor check."""
     problems = []
     dummy = {"kind": "press", "series": "S", "words": "700 to 1,000", "floor": 600, "voice": "V", "position": "",
-             "linkedin": "1,300"}
+             "linkedin": "1,300", "formats": "- f: d"}
     try:
         roles = manifest(root)["roles"]
     except Hold as e:
@@ -198,10 +220,11 @@ def check(root: Path | None = None) -> list[str]:
                 assemble(role, root, **(dummy | ({"kind": k} if k else {})))
             except Hold as e:
                 problems.append(f"{role}{'/' + k if k else ''}: {e.why}")
-    try:
-        rubric(root=root)
-    except Hold as e:
-        problems.append(e.why)
+    for fn in (rubric, formats):
+        try:
+            fn(root=root)
+        except Hold as e:
+            problems.append(e.why)
     return problems
 
 
