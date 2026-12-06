@@ -690,9 +690,31 @@ def author(series: str, items: list[dict], cfg: dict, position: str | None = Non
     raise SystemExit(f"no model produced an editorial ({last})")
 
 
-def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
+class ReviewUnavailable(SystemExit):
+    """No eligible reviewer produced a usable review: an infrastructure outcome, never an editorial verdict."""
+
+    def __init__(self, attempts: list[dict]):
+        super().__init__("no second model for the review: an editorial needs one (" + "; ".join(
+            f"{a['reviewer']}: {a['reason']}" for a in attempts)[:300] + ")")
+        self.attempts = attempts
+
+
+def _usable(ans) -> str | None:
+    """Why a reviewer's answer cannot be used (None when it can): a review must score every rubric part."""
+    if not isinstance(ans, dict):
+        return "answer is not a JSON object"
+    rub = ans.get("rubric")
+    if not isinstance(rub, dict) or any(not isinstance(rub.get(k), (int, float)) for k in RUBRIC):
+        return "answer lacks a numeric score for every rubric part"
+    return None
+
+
+def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
+           routes: list[tuple[str, list[str] | None]] | None = None) -> dict:
     """The reviewer call, on a model other than the author's: the first in the verify chain that answers (5 Dec: the
-    first pick had reached its daily cap and the run crashed instead of trying the next)."""
+    first pick had reached its daily cap and the run crashed instead of trying the next). `routes` replaces the
+    verify chain with an explicit, ordered list of (provider, models or None) - the Press desk's qualified final
+    reviewers. Every attempt is recorded in RUN["review_attempts"]; when none answers usably, ReviewUnavailable."""
     from .verify import pick_verifier  # noqa: PLC0415
     draft = {k: v for k, v in pkg.items() if k != "linkedin"}
     user = (user_items(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")
@@ -704,24 +726,44 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str) -> dict:
     if writer != "local" and llm.local_up(lc):
         os.environ["WF_LOCAL_OK"] = "1"         # the Mac's own model (a different model) may review this piece
     tried, ans, last = [writer], None, None
-    while ans is None and (name := pick_verifier(cfg, tried)):
+    attempts: list[dict] = []
+    RUN["review_attempts"] = attempts
+    queue = list(routes) if routes is not None else None
+
+    def nxt():
+        if queue is None:
+            n = pick_verifier(cfg, tried)
+            return (n, None) if n else None
+        return queue.pop(0) if queue else None
+    while ans is None and (pick := nxt()):
+        name, only = pick
         tried.append(name)
+        label = f"{name}:{only[0]}" if only else name
+        if name not in lc["providers"]:
+            attempts.append({"reviewer": label, "reason": "not configured"})
+            continue
         # independence: never the writer's model, even when another provider serves the same weights
-        ok = [m for m in _models(lc, name) if not wfam or family(lc, name, m) != wfam]
+        ok = [m for m in (only or _models(lc, name)) if not wfam or family(lc, name, m) != wfam]
         if RUN.get("writer_vendor") == "openai":    # a ChatGPT draft is never judged by an OpenAI model (option b)
             ok = [] if name == "openai" else [m for m in ok if not OPENAI_MODEL.search(m)]
         if not ok:
             log.info("reviewer %s skipped: it serves only the writer's model", name)
+            attempts.append({"reviewer": label, "reason": "only the writer's model family"})
             continue
         try:
-            ans = parse_json(_call("reviewer", name, _pin(lc, name, ok) if name in lc["providers"] else lc,
-                                   system, meta, user, attempt=len(tried) - 1))
+            got = parse_json(_call("reviewer", name, _pin(lc, name, ok), system, meta, user, attempt=len(tried) - 1))
+            if (why := _usable(got)):
+                raise RuntimeError(why)
+            ans = got
+            attempts.append({"reviewer": label, "reason": "answered"})
         except Exception as e:  # noqa: BLE001  quota, timeout, malformed answer: try the next reviewer
             log.warning("reviewer %s failed: %s", name, str(e)[:160])
+            attempts.append({"reviewer": label, "reason": str(e)[:160]})
             last = e
     if ans is None:
-        raise SystemExit("no second model for the review: an editorial needs one"
-                         + (f" (last: {str(last)[:160]})" if last else ""))
+        if not attempts and last is None:
+            attempts.append({"reviewer": "(none)", "reason": "no eligible reviewer is configured or has a key"})
+        raise ReviewUnavailable(attempts)
     risk = ans.get("org_safety") or {}
     rubric = {k: (ans.get("rubric") or {}).get(k, 0) for k in RUBRIC}
     return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name), "reviewer_provider": name,
