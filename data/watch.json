@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:20:25+00:00",
+ "updated": "2026-12-06T09:03:04+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,44 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2021-24112",
+   "kind": "ADVISORY",
+   "title": "CVE-2021-24112 .NET Core Remote Code Execution Vulnerability",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112",
+   "published": "2026-12-06T09:18:01+00:00",
+   "cves": [
+    "CVE-2021-24112"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0376,
+    "percentile": 0.902
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-06T09:03:04+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
   {
    "id": "CVE-2023-50387",
    "kind": "ADVISORY",
