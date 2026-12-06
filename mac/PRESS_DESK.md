@@ -41,7 +41,9 @@ This writes `~/.watchfloor/press/<issue>/package.md` and `prompt.txt`.
 
 Final reviewers, in order (`editorial.final_reviewers`): the Mac's local model, Gemini (free tier), then Llama 3.3
 70B and Qwen3 30B on Cloudflare's free allocation. OpenAI models are never eligible. `import` and `retry-review`
-load the Keychain keys and start the local model themselves.
+load the Keychain keys and start the local model themselves. Keychain items (account `watchfloor`) the reviewers
+use: `gemini-apikey`, `cloudflare-account`, `cloudflare-token`; check one with
+`security find-generic-password -a watchfloor -s gemini-apikey -w | wc -c` (prints a length, never the key).
 
 Other commands:
 ```zsh

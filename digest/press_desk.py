@@ -307,10 +307,12 @@ def final_reviewers(cfg: dict) -> list[tuple[str, list[str] | None, str]]:
     return out
 
 
-def _env_ok(pc: dict) -> str | None:
+def _env_ok(name: str, pc: dict) -> str | None:
+    """A fixed message (never a variable's name or value: nothing secret-shaped reaches a log or the terminal)."""
     need = list(pc.get("api_key_env") or []) + re.findall(r"\{([A-Z0-9_]+)\}", pc.get("base_url", ""))
-    missing = [n for n in need if not os.environ.get(n)]
-    return f"missing {', '.join(missing)} (Keychain)" if missing else None
+    if all(os.environ.get(n) for n in need):
+        return None
+    return f"{name}: credentials not loaded (add its Keychain items; see mac/PRESS_DESK.md)"
 
 
 def eligibility(cfg: dict) -> list[dict]:
@@ -326,7 +328,7 @@ def eligibility(cfg: dict) -> list[dict]:
             why = "not configured in llm.providers"
         elif name == "openai" or any(E.OPENAI_MODEL.search(m) for m in models):
             why = "an OpenAI model: never eligible to judge a ChatGPT draft"
-        elif (miss := _env_ok(pc)):
+        elif (miss := _env_ok(name, pc)):
             why = miss
         elif name == "local" and not llm.local_up(lc):
             why = "local model is not running (start it, or run through the desk, which starts it)"

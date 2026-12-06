@@ -4332,8 +4332,9 @@ def test_no_eligible_reviewer_reports_why_each_one_is_unavailable(desk, monkeypa
     o = D.import_draft(f, notify=False)
     why = {a["reviewer"]: a["reason"] for a in o["reviewer_attempts"]}
     assert o["decision"] == "review_unavailable" and calls == []
-    assert "local model is not running" in why["local"] and "GEMINI_API_KEY" in why["gemini"]
-    assert "CLOUDFLARE_API_TOKEN" in why["cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+    assert "local model is not running" in why["local"] and "gemini: credentials not loaded" in why["gemini"]
+    assert "cloudflare: credentials not loaded" in why["cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+    assert not any("API_KEY" in r or "TOKEN" in r for r in why.values())
 
 
 def test_quota_exhaustion_falls_back_to_the_next_qualified_reviewer(desk, monkeypatch):
