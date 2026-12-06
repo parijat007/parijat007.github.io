@@ -47,7 +47,7 @@ import yaml
 from . import ai_notes as A
 from . import editorial as E
 from . import evidence as EV
-from . import llm, localmodel, memory
+from . import llm, localmodel, memory, readability
 from . import registry as R
 from .config import load_config
 
@@ -234,8 +234,10 @@ def structure_problems(raw: str, fm: dict, secs: dict, st: dict, records: list[d
         out.append(f"header issue {fm.get('issue')!r} is not this package's issue {st.get('issue')!r}")
     if fm.get("package_sha256") != st.get("package_sha256"):
         out.append("package_sha256 does not match the exported package: the draft was written from another package")
-    if fm.get("instructions_sha256") != desk_instructions()[1]["system_sha"]:
-        out.append("instructions_sha256 is not the current editorial instructions: export a new package")
+    # the instructions this package carried (a skill change after export does not invalidate an issue in flight;
+    # a new export carries the new instructions and their new hash)
+    if fm.get("instructions_sha256") != st.get("instructions_sha256"):
+        out.append("instructions_sha256 is not the instructions this package carried: use the package's value")
     if not isinstance(fm.get("draft_version"), int) or fm["draft_version"] < 1:
         out.append("draft_version must be a whole number from 1")
     if fm.get("format") not in E.FORMATS:
@@ -445,6 +447,7 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     """Checks, review and decision for one stored draft version (import and retry-review share it)."""
     v = fm["draft_version"]
     pkg = to_pkg(fm, secs, records)
+    advisories = readability.findings(secs.get("Article", ""))     # advisory only: never part of the decision
     items = [r | {"source_name": r.get("source"), "source_tier": r.get("tier")} for r in records]
     text = E._reader_text(pkg, with_linkedin=True)
     problems = ([p for p in E.check(pkg, items, with_counter=False) if not p.startswith("missing")]
@@ -458,6 +461,7 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     except E.ReviewUnavailable as e:
         # infrastructure, not editorial quality: no score, no correction request, no round used, nothing remembered
         return {"issue": issue, "version": v, "payload_sha256": payload, "decision": "review_unavailable",
+                "advisories": advisories,
                 "score": None, "reviewer": None, "problems": problems, "gates": [], "evidence_issues": [],
                 "reviewer_attempts": e.attempts, "supplementary": {"status": "off"}, "at": now}
     rev["gates"] = E.gates(pkg, rev)
@@ -471,7 +475,7 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     outcome = {"issue": issue, "version": v, "payload_sha256": payload, "decision": decision,
                "score": rev.get("score"), "reviewer": rev.get("reviewer"), "problems": problems,
                "gates": rev["gates"], "evidence_issues": rev.get("evidence_issues", []), "supplementary": ex,
-               "reviewer_attempts": E.RUN.get("review_attempts", []), "at": now}
+               "reviewer_attempts": E.RUN.get("review_attempts", []), "advisories": advisories, "at": now}
     if decision == "fail":
         if v >= MAX_VERSION:
             outcome["decision"] = "held"
@@ -541,7 +545,10 @@ def correction_text(issue: str, v: int, o: dict) -> str:
         head = (f"Watchfloor correction request for issue {issue}, draft v{v}.\nFix every numbered finding below, "
                 f"keep everything else, set draft_version: {v + 1}, and return the whole document in the same "
                 "format. Use only the package's evidence.\n")
-    return head + "\n" + "\n".join(f"{i}. {f}" for i, f in enumerate(findings, 1)) + "\n"
+    adv = o.get("advisories") or []
+    return (head + "\n" + "\n".join(f"{i}. {f}" for i, f in enumerate(findings, 1)) + "\n"
+            + ("\nOptional readability notes (advisory; fix only where it helps the argument):\n"
+               + "\n".join(f"- {a}" for a in adv) + "\n" if adv else ""))
 
 
 def _offer(slug, md, pkg, rev, outcome, fm, st, items, notify) -> None:
@@ -566,6 +573,8 @@ def _offer(slug, md, pkg, rev, outcome, fm, st, items, notify) -> None:
                f"{str(sup.get('status', 'off')).upper()}"
                + (f", {len(sup.get('hard_failures') or [])} hard failure(s) to read before approving"
                   if sup.get("hard_failures") else "")
+               + (f"\nReadability notes (advisory): {len(outcome.get('advisories') or [])}"
+                  if outcome.get("advisories") else "")
                + f"\n\nLinkedIn version (separate approval later):\n{pkg['linkedin'][:1500]}\n\n"
                "The full article is attached. Publish puts this exact text on the site.")
         A.telegram(msg, E._buttons(slug, md))
@@ -615,6 +624,30 @@ def bundle(issue: str) -> Path:
     return out
 
 
+STABLE = re.compile(r"^(reads as a news roundup|copies source sentences|banned word|version claim|the argument is|"
+                    r"bare URL|LinkedIn version|repeats|the date|[0-9][^ ]* is not in the items)")
+
+
+def regress(issue: str, version: int) -> Path:
+    """Turn a failed pilot draft into a permanent regression fixture (tests/fixtures/editorial/pilots/): the stored
+    draft, its evidence, and the deterministic findings it must keep failing on. Review the file before committing:
+    it holds the unpublished draft text."""
+    d = issue_dir(issue)
+    st = _state(issue)
+    rec = next((i for i in st.get("imports", []) if i["version"] == version), None)
+    if not rec or rec["decision"] not in ("fail", "held"):
+        raise SystemExit(f"issue {issue} v{version} did not fail an editorial check")
+    expected = sorted({m[0] for p in rec["problems"] if (m := STABLE.match(p))})
+    if not expected:
+        raise SystemExit("its failures came from the reviewer only (not deterministic): nothing to pin in a test")
+    out = A.ROOT / "tests" / "fixtures" / "editorial" / "pilots" / f"{issue}-v{version}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"issue": issue, "version": version, "raw": (d / f"draft-v{version}.md").read_text(),
+                               "records": json.loads((d / "evidence.json").read_text()), "expected": expected},
+                              ensure_ascii=False, indent=1))
+    return out
+
+
 class _desk_env:  # noqa: N801  context manager: keys from the Keychain and the local model for the review
     def __enter__(self):
         from . import run  # noqa: PLC0415
@@ -644,6 +677,8 @@ def _report(o: dict) -> None:
     print(f"draft v{o['version']}: {o['decision'].upper()} (reviewer {o['reviewer']}, {o['score']}/100)")
     for p in o["problems"] + o["gates"]:
         print(f"- {p}")
+    for a in o.get("advisories") or []:
+        print(f"  (advisory) {a}")
     if o["decision"] in ("fail", "held"):
         print(f"{'Correction request' if o['decision'] == 'fail' else 'Held; findings'}: "
               f"{issue_dir(o['issue']) / ('correction-v' + str(o['version']) + '.md')}"
@@ -667,6 +702,9 @@ def main(argv: list[str] | None = None) -> int:
     rr.add_argument("issue")
     rr.add_argument("--version", type=int)
     sub.add_parser("reviewers").add_argument("--probe", action="store_true")
+    rg = sub.add_parser("regress")
+    rg.add_argument("issue")
+    rg.add_argument("--version", type=int, required=True)
     sub.add_parser("status").add_argument("issue")
     sub.add_parser("bundle").add_argument("issue")
     a = ap.parse_args(argv)
@@ -684,6 +722,8 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             o = import_draft(Path(a.path), a.issue) if a.cmd == "import" else retry_review(a.issue, a.version)
         _report(o)
+    elif a.cmd == "regress":
+        print(regress(a.issue, a.version))
     elif a.cmd == "status":
         st = _state(a.issue)
         print(json.dumps({k: st.get(k) for k in ("issue", "paid_calls")}

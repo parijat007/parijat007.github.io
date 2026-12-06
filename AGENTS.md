@@ -27,6 +27,17 @@ Watchfloor: a static site (theparijat.com) plus a daily threat brief and an hour
   that failed any check. Editorial memory lives only in the private drafts store (`digest/memory.py`).
 - Requirement status lives in `docs/TRACEABILITY.md`: a requirement is never "done" because a prompt mentions it.
 
+## Working principles
+Adapted from the Karpathy coding guidelines (multica-ai/andrej-karpathy-skills, MIT); the hard rules below win.
+- **Think before coding.** State your assumptions in the PR. When a request reads two ways and a wrong guess is
+  expensive, ask once; otherwise pick the reading that fits the owner's decisions and say which you took.
+- **Simplicity first.** The least code that solves the stated problem: no speculative options, layers or
+  configuration, no handling for cases that cannot happen. If it could be half the size, make it half the size.
+- **Surgical changes.** Touch only what the task needs; match the surrounding style; do not refactor or reformat
+  unrelated code. Remove what your change made unused; mention other dead code rather than deleting it.
+- **Verify against the goal.** Define done as a check that can fail (a test, a replay of a real failure, a live
+  page), run it, and report what it showed. A prompt change is not done until real outputs pass.
+
 ## Before you open a PR
 ```sh
 python -m pytest -q -p no:cacheprovider tests          # unit tests (must pass)
