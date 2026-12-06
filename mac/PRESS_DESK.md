@@ -1,0 +1,49 @@
+# Weekly Press with ChatGPT (manual desk)
+
+ChatGPT writes the weekly Press column; Watchfloor prepares the evidence, verifies the exact text, keeps editorial
+memory, asks for your approval and publishes. You carry two files each way; nothing automates ChatGPT.
+
+Before the first run, in ChatGPT: Settings → Data controls → turn off "Improve the model for everyone". A ChatGPT
+Project named "Watchfloor Press" keeps the weekly chats together (the package carries the instructions each time).
+
+## Each week (about 15 minutes)
+
+```zsh
+cd ~/watchfloor && git pull
+.venv/bin/python -m digest.press_desk export            # issue = this ISO week, e.g. 2026-W50
+```
+This writes `~/.watchfloor/press/<issue>/package.md` and `prompt.txt`.
+
+1. In ChatGPT, upload `package.md` and paste the text of `prompt.txt`.
+2. Save ChatGPT's reply (the whole Markdown document, starting with `---`) as a file, e.g.
+   `~/.watchfloor/press/<issue>/reply-v1.md`.
+3. Import it:
+   ```zsh
+   .venv/bin/python -m digest.press_desk import ~/.watchfloor/press/<issue>/reply-v1.md
+   ```
+   - **PASS**: Telegram shows the headline, thesis, decision, the GPT-5.5 supplementary result, the LinkedIn text,
+     and the full article as an attachment. Publish puts that exact text on the site. LinkedIn is approved
+     separately afterwards, as before.
+   - **FAIL**: `correction-v1.md` is written in the issue folder. Paste it into the same ChatGPT chat, save the new
+     reply as `reply-v2.md` and import it. One correction round only; a second failure holds the issue.
+   - **Rejected** (format, hashes, links, secrets): nothing is stored and no round is used. Ask ChatGPT to return
+     the document in the package's format and import again.
+
+Other commands:
+```zsh
+.venv/bin/python -m digest.press_desk status <issue>
+.venv/bin/python -m digest.press_desk bundle <issue>     # zip for independent assessment
+.venv/bin/python -m digest.memory list [--all]
+.venv/bin/python -m digest.memory add viewpoint "..." --tags ai-agents   # then: memory approve ID
+.venv/bin/python -m digest.memory add correction_lesson "..." --check "regex the draft must not match"
+```
+
+## What decides
+Code checks first (structure, evidence links, claim map, facts, versions, dates, banned words, roundup and copy
+checks, recorded lessons, duplicates), then an independent non-OpenAI reviewer from `editorial.final_reviewers`
+(local model or Gemini) whose result decides; GPT-5.5 adds a supplementary review within $5 a month and two paid
+calls per issue. Publishing refuses any Press draft whose decision is not PASS for its current text.
+
+## Pilot rule
+Until three pilot issues are reviewed and accepted, ChatGPT uses only the package's evidence, and no schedule runs.
+After acceptance, new sources ChatGPT finds will be allowed only once Watchfloor has fetched and verified them.

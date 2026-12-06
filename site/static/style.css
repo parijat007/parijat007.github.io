@@ -285,6 +285,9 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .note-body li { margin: .3rem 0; }
 .note-sources { margin-top: 2.5rem; max-width: 72ch; }
 .note-sources li { margin: .35rem 0; }
+.takeaways { margin-top: 2rem; max-width: 72ch; padding: 1rem 1.25rem; border-left: 4px solid var(--accent, #1f3a5f); background: var(--panel, #f4f6f9); overflow-wrap: anywhere; }
+.takeaways li { margin: .35rem 0; }
+.takeaways .takeaway-q { margin: .75rem 0 0; }
 @media (max-width: 900px) { .claim { grid-template-columns: 1fr; } .claim .state { grid-row: auto; } }
 
 .page-head h1 { line-height: 1.12; }

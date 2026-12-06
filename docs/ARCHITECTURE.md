@@ -108,3 +108,30 @@ flowchart LR
   hash and size, user size, estimated and actual tokens, outcome and reason. No prompt text, output or keys.
 - **Changes** to an instruction are a PR that edits the asset and bumps the skill version; the hash change shows in
   every later trace row.
+
+## Weekly Press: ChatGPT-led desk (v5.0, 6 Dec 2026)
+
+ChatGPT (run by the owner, no automation) writes the weekly Press column; Watchfloor prepares evidence, verifies the
+exact text, keeps memory, manages approval and publishes (`digest/press_desk.py`, runbook `mac/PRESS_DESK.md`).
+
+```mermaid
+flowchart LR
+  EX[press_desk export<br/>package.md + prompt.txt] -->|owner uploads| CG[ChatGPT]
+  CG -->|owner saves reply.md| IM[press_desk import]
+  IM --> V1[structure · hashes · links · claim map · secrets]
+  V1 --> V2[facts · versions · dates · roundup · lessons · duplicates]
+  V2 --> RV[non-OpenAI reviewer decides<br/>GPT-5.5 supplementary]
+  RV -->|fail| CR[correction-vN.md → ChatGPT, one round, then HOLD]
+  RV -->|pass| TG[Telegram: exact text + LinkedIn] -->|owner Publish| PUB[site; LinkedIn approved separately]
+  MEM[(private memory<br/>drafts store)] --> EX
+  IM --> MEM
+  PUB --> MEM
+```
+
+- The package carries the charter, Press and LinkedIn profiles and the desk brief from versioned skills, with their
+  combined hash; a reply under any other instructions is rejected as stale. ChatGPT may use only the exported
+  evidence in the pilot.
+- Memory (`digest/memory.py`): approved pieces, viewpoints, preferences, rejections, revision requests and correction
+  lessons in `memory/records.jsonl` of the private drafts store (compare-and-swap writes, local copy). Only approved
+  records are retrieved (SQLite FTS5 in memory); promotion to a permanent rule is a skill PR.
+- The internal writer (strategist + writer) remains as a benchmark route; Expert Zone and the brief are unchanged.

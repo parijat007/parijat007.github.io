@@ -92,6 +92,36 @@ def remove(slug: str, why: str) -> None:
         log.warning("drafts store: could not remove a draft (HTTP %s)", getattr(r, "status_code", "none"))
 
 
+FILE = re.compile(r"memory/[a-z0-9-]+\.jsonl")        # private non-draft files the store may hold
+
+
+def get_file(path: str) -> tuple[str, str] | None:
+    """(text, sha) of a private file such as memory/records.jsonl; None if absent or unreachable."""
+    if not FILE.fullmatch(path):
+        return None
+    r = _call("GET", path)
+    if r is None or r.status_code != 200:
+        return None
+    j = r.json()
+    return base64.b64decode(j.get("content", "")).decode(), j.get("sha", "")
+
+
+def put_file(path: str, text: str, sha: str | None) -> bool | None:
+    """Compare-and-swap write: succeeds only if the stored file still has `sha` (None = must not exist). Returns
+    True on success, False on a conflict (someone else wrote first: re-read and merge), None when unreachable."""
+    if not FILE.fullmatch(path):
+        return None
+    body = {"message": f"update {path}", "content": base64.b64encode(text.encode()).decode()}
+    if sha:
+        body["sha"] = sha
+    r = _call("PUT", path, json=body)
+    if r is None:
+        return None
+    if r.status_code in (200, 201):
+        return True
+    return False if r.status_code in (409, 422) else None
+
+
 SMOKE_DIR = "selftest"          # outside notes/: the smoke test never touches drafts or topic memory
 
 

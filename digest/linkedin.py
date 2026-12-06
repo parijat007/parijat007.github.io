@@ -937,6 +937,8 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                 else:
                     (ai_notes.DRAFTS / f"{did}.md").rename(ai_notes.DRAFTS / f"{did}.dropped")
                     ai_notes.drafts_store.remove(did, "dropped")
+                    from . import memory  # noqa: PLC0415
+                    memory.on_dropped(did)               # a proposed lesson; the owner may add the reason later
                     say(f"Dropped note {did}. Nothing was published.")
             except (SystemExit, OSError) as e:
                 say(f"Note {did}: {e}")

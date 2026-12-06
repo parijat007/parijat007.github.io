@@ -22,6 +22,9 @@ Watchfloor: a static site (theparijat.com) plus a daily threat brief and an hour
   PR the owner merges. Never put mandatory rules in retrieved memory or a chat.
 - Every editorial model call writes one row to the private trace (`~/.watchfloor/prompt_trace.jsonl`): asset IDs,
   versions and hashes, sizes, tokens, outcome. Never prompt text, output or keys.
+- Weekly Press is written by ChatGPT through a manual desk (`digest/press_desk.py`, `mac/PRESS_DESK.md`): never
+  automate ChatGPT, never let an OpenAI model make the final decision on a ChatGPT draft, never offer an import
+  that failed any check. Editorial memory lives only in the private drafts store (`digest/memory.py`).
 - Requirement status lives in `docs/TRACEABILITY.md`: a requirement is never "done" because a prompt mentions it.
 
 ## Before you open a PR

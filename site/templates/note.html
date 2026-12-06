@@ -27,6 +27,13 @@
   </section>
   {% endif %}
   <div class="prose note-body">{{ n.html }}</div>
+  {% if n.kind == "press" and n.recommendations %}
+  <section class="takeaways" aria-labelledby="take-h">
+    <h2 id="take-h">What to do</h2>
+    <ul>{% for r in n.recommendations %}<li>{{ r }}</li>{% endfor %}</ul>
+    {% if n.question %}<p class="takeaway-q"><b>Your view:</b> {{ n.question }}</p>{% endif %}
+  </section>
+  {% endif %}
   {% if n.sources %}
   <section class="note-sources" aria-labelledby="src-h">
     <h2 id="src-h">Sources</h2>
