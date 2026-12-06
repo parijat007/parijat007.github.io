@@ -50,6 +50,10 @@ def checks() -> list[tuple[str, str, str]]:
         out.append(("WARN", "desk heartbeat", "healthcheck-url-desk not in the Keychain: a desk that stops "
                     "listening (Mac off, crash loop) goes unnoticed; see mac/LINKEDIN.md"))
     os.environ.pop("HC_URL_DESK", None)
+    from .registry import check as skills_check  # noqa: PLC0415
+    bad = skills_check()
+    out.append(("FAIL", "skills", "; ".join(bad)[:300] + " (editorial jobs will HOLD)") if bad
+               else ("OK", "skills", "every editorial role loads its versioned skills"))
     if not missing:
         out.append(("OK", "keys", "every key the jobs use is present"))
     for var, jobs in missing.items():

@@ -1,0 +1,6 @@
+# Editorial rubric shared by the local and executive reviewers (v4.9; loaded by digest/editorial.py through the registry).
+version: 1
+weights: {accuracy: 25, originality: 20, architecture: 15, argument: 10, actions: 10, writing: 10, discussion: 5, ai_relevance: 5}
+pass: 85                  # executive pass, with zero hard failures
+rewrite_below: 80         # local score under this sends the draft back once
+minimums: {originality: 16, architecture: 12, argument: 8, writing: 8}   # enforced from PR 2 (release gate)

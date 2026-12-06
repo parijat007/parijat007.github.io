@@ -162,7 +162,8 @@ def _next_reset(pc: dict):
     from zoneinfo import ZoneInfo  # noqa: PLC0415
     tz = ZoneInfo(pc.get("quota_reset_tz", "UTC"))
     now = datetime.now(tz)
-    return datetime.combine(now.date() + timedelta(days=1), time(0, 5), tz)
+    today = datetime.combine(now.date(), time(0, 5), tz)
+    return today if now < today else today + timedelta(days=1)   # 00:00-00:05: the reset is still ahead today
 
 
 def _quota() -> dict:
@@ -499,6 +500,7 @@ def complete(name: str, cfg: dict, system: str, user: str) -> str:
             log.info("LLM provider=%s model=%s usage=%s", name, m, usage)
             record(name, m, "ok", usage, _t.monotonic() - t0)
             pc["_used_model"] = m
+            pc["_last_usage"] = usage or {}     # for the caller's private trace (registry.trace): counts only
             return text
         except (RuntimeError, requests.RequestException) as e:
             err = e if isinstance(e, RuntimeError) else RuntimeError(f"{name}: {type(e).__name__} on {m}")

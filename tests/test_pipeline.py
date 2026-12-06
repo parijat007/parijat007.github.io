@@ -2816,10 +2816,11 @@ def test_editorial_rubric_has_eight_weighted_parts_shared_with_the_executive_and
                         "writing": 10, "discussion": 5, "ai_relevance": 5} and sum(E.RUBRIC.values()) == 100
     assert E.score({"accuracy": 99, "originality": -5, "argument": "12", "writing": None}) == 35
     # one rubric (v4.9): the local reviewer and the executive prompt carry the same weights
+    from digest import registry as R
     for text in ("architecture insight 15", "argument and counterargument 10", "AI security relevance 5"):
-        assert text in E.EXECUTIVE
+        assert text in R.text("editorial-qa/executive")
     for k in E.RUBRIC:
-        assert f'"{k}": 0' in E.REVIEWER
+        assert f'"{k}": 0' in R.text("editorial-qa/reviewer")
 
 
 def test_editorial_low_score_or_gate_gets_one_revision_by_the_same_author(monkeypatch):
@@ -3539,7 +3540,7 @@ def test_press_review_record_binds_text_evidence_and_rubric(tmp_path, monkeypatc
     monkeypatch.setattr(E, "executive_review", lambda *a: _ex("pass", 92))
     f = E.run("Challenge the Status Quo", today=date(2026, 12, 8))
     rv = json.loads((tmp_path / "drafts" / f".{f.stem}.review.json").read_text())
-    assert rv["rubric_version"] == "v4.9-8part" and len(rv["evidence_sha256"]) == 64 and rv["executive_calls"] == 1
+    assert rv["rubric_version"] == "editorial-qa rubric v1" and len(rv["evidence_sha256"]) == 64 and rv["executive_calls"] == 1
     assert set(rv["rubric"]) == set(E.RUBRIC)
 
 
@@ -3618,4 +3619,153 @@ def test_scrub_turns_bare_and_bracketed_urls_into_source_links():
 
 def test_author_prompt_states_the_word_floor_and_reviewer_keeps_valid_when_separate():
     from digest import editorial as E
-    assert "never fewer than {floor}" in E.AUTHOR and "in valid_when only" in E.REVIEWER
+    from digest import registry as R
+    assert "never fewer than {floor}" in R.asset("editorial-writer/writer")["text"]
+    assert "in valid_when only" in R.text("editorial-qa/reviewer")
+
+
+# ---- v5.0 PR 1: prompt and skill registry, context assembly, private trace ----------------------------------
+def _skills_copy(tmp_path):
+    import shutil
+    from digest import registry as R
+    root = tmp_path / "skills"
+    shutil.copytree(R.SKILLS, root)
+    return root
+
+
+def test_registry_loads_every_role_and_the_rubric():
+    from digest import registry as R
+    assert R.check() == []
+    system, meta = R.assemble("writer", kind="press", series="S", words="700 to 1,000", floor=600, voice="V",
+                              position="", linkedin="1,300")
+    ids = [a["id"] for a in meta["assets"]]
+    assert ids == ["editorial-voice/charter", "editorial-voice/profile-press", "editorial-voice/linkedin",
+                   "editorial-writer/writer"]
+    assert system.startswith("WATCHFLOOR EDITORIAL CHARTER") and "{" not in system.split("Return JSON")[0]
+    assert R.assemble("reviewer")[1]["assets"][0]["id"] == "editorial-voice/charter"     # reviewers judge by it too
+    assert R.assemble("executive")[1]["assets"][0]["id"] == "editorial-voice/charter"
+    assert "weekly Press" in system and "Expert Zone (practitioner" in R.assemble(
+        "writer", kind="expert", series="S", words="w", floor=1, voice="v", position="", linkedin="1")[0]
+
+
+@pytest.mark.parametrize("breakage,why", [
+    ("rm charter", "missing skill asset"),
+    ("version", "the manifest pins 1"),
+    ("placeholder", "differ from declared fields"),
+    ("manifest", "manifest.yaml is missing"),
+    ("rubric", "weights must total 100"),
+])
+def test_registry_holds_on_missing_or_mismatched_assets(tmp_path, breakage, why):
+    from digest import registry as R
+    root = _skills_copy(tmp_path)
+    if breakage == "rm charter":
+        (root / "editorial-voice" / "prompts" / "charter.md").unlink()
+    elif breakage == "version":
+        f = root / "editorial-qa" / "SKILL.md"
+        f.write_text(f.read_text().replace("version: 1", "version: 2", 1))
+    elif breakage == "placeholder":
+        f = root / "editorial-writer" / "prompts" / "writer.md"
+        f.write_text(f.read_text().replace('Series: "{series}"', 'Series: "{serie}"'))
+    elif breakage == "manifest":
+        (root / "manifest.yaml").unlink()
+    else:
+        f = root / "editorial-qa" / "rubric.yaml"
+        f.write_text(f.read_text().replace("accuracy: 25", "accuracy: 20"))
+    assert any(why in p for p in R.check(root))
+    with pytest.raises(R.Hold, match="HOLD"):
+        if breakage == "rubric":
+            R.rubric(root=root)
+        elif breakage == "version":
+            R.assemble("reviewer", root)
+        else:
+            R.assemble("writer", root, kind="press", series="S", words="w", floor=1, voice="v", position="",
+                       linkedin="1")
+
+
+def test_registry_reads_current_files_so_a_charter_change_changes_the_hash(tmp_path):
+    from digest import registry as R
+    root = _skills_copy(tmp_path)
+    before = R.assemble("reviewer", root)[1]
+    f = root / "editorial-voice" / "prompts" / "charter.md"
+    f.write_text(f.read_text() + "\n9. One more owner-approved rule.\n")
+    after = R.assemble("reviewer", root)[1]
+    assert before["assets"][0]["sha"] != after["assets"][0]["sha"] and before["system_sha"] != after["system_sha"]
+
+
+def _trace_rows(tmp_path):
+    f = tmp_path / "prompt_trace.jsonl"
+    return [json.loads(x) for x in f.read_text().splitlines()] if f.exists() else []
+
+
+def test_every_route_and_fallback_carries_identical_instructions_and_is_traced(tmp_path, monkeypatch):
+    """Groq fails, local writes, local revises: the same system prompt (same hash) on all three, recorded privately
+    with no prompt text."""
+    from digest import editorial as E, llm, registry as R
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    monkeypatch.setattr(llm, "chain", lambda lc: ["groq", "local"])
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "local_up", lambda lc: True)
+    seen = []
+
+    def complete(name, c, system, user):
+        seen.append((name, R.sha(system)))
+        if name == "groq":
+            raise RuntimeError("groq: HTTP 429")
+        c["providers"][name]["_last_usage"] = {"prompt_tokens": 100, "completion_tokens": 50}
+        return _ez_author()
+    monkeypatch.setattr(llm, "complete", complete)
+    cfg = {"llm": {"providers": {"groq": {"context_tokens": 131072}, "local": {"context_tokens": 32768}}}}
+    E.author("Securing Autonomous AI", EZ_ITEMS, cfg, kind="press")
+    E.author("Securing Autonomous AI", EZ_ITEMS, cfg, feedback="- fix", writer="local", previous={}, kind="press")
+    assert len({h for _, h in seen}) == 1 and [n for n, _ in seen] == ["groq", "local", "local"]
+    rows = _trace_rows(tmp_path)
+    assert [(r["role"], r["provider"], r["outcome"]) for r in rows] == [
+        ("writer", "groq", "error"), ("writer", "local", "ok"), ("revision", "local", "ok")]
+    assert len({r["system_sha"] for r in rows}) == 1 and rows[1]["tokens_in"] == 100
+    assert rows[0]["assets"][0]["id"] == "editorial-voice/charter"
+    raw = (tmp_path / "prompt_trace.jsonl").read_text()
+    assert "EDITORIAL CHARTER" not in raw and "Return JSON" not in raw and EZ_ITEMS[0]["url"] not in raw
+
+
+def test_a_request_that_does_not_fit_skips_the_provider_and_never_cuts_the_policy(tmp_path, monkeypatch):
+    from digest import editorial as E, llm, registry as R
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    monkeypatch.setattr(llm, "chain", lambda lc: ["tiny", "local"])
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "local_up", lambda lc: True)
+    systems = []
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: systems.append((n, s)) or _ez_author())
+    cfg = {"llm": {"providers": {"tiny": {"context_tokens": 2000}, "local": {"context_tokens": 32768}}}}
+    _, name = E.author("Securing Autonomous AI", EZ_ITEMS, cfg, kind="press")
+    assert name == "local" and [n for n, _ in systems] == ["local"]
+    full = R.assemble("writer", kind="press", series="Securing Autonomous AI", words=f"{E.WORDS[0]} to {E.WORDS[1]:,}",
+                      floor=E.WORDS_FLOOR, linkedin=f"{E.LINKEDIN_MAX:,}", voice=E.VOICE_IMPERSONAL, position="")[0]
+    assert systems[0][1] == full                                         # policy sent whole
+    skipped = _trace_rows(tmp_path)[0]
+    assert skipped["provider"] == "tiny" and skipped["outcome"] == "skipped" and skipped["reason"] == "context"
+
+
+def test_editorial_run_holds_when_a_mandatory_asset_is_missing(monkeypatch):
+    from datetime import date
+    from digest import editorial as E
+    monkeypatch.setattr(E.R, "check", lambda root=None: ["writer/press: missing skill asset charter.md"])
+    called = []
+    monkeypatch.setattr(E, "pick_items", lambda *a, **k: called.append(1) or [])
+    with pytest.raises(E.R.Hold, match="HOLD: writer/press: missing skill asset"):
+        E.run("Securing Autonomous AI", today=date(2026, 12, 8))
+    assert called == []                                                  # nothing collected, nothing called
+
+
+def test_reviewers_and_executive_get_the_charter_and_the_policy_from_the_registry(tmp_path, monkeypatch):
+    from digest import editorial as E, llm, registry as R
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    monkeypatch.setenv("OPENAI_API_KEY", "test-not-a-key")
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "over_budget", lambda n, pc: None)
+    got = {}
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: got.update(system=s, user=u) or json.dumps(
+        {"score": 90, "hard_failures": [], "claims": [], "edits": []}))
+    ex = E.executive_review("---\ntitle: t\n---\nBody.", "Post.", [], {"score": 80}, {"llm": {"providers": {"openai": OA}}})
+    assert ex["status"] == "pass" and got["system"] == R.assemble("executive")[0]
+    assert R.text("editorial-qa/policy") in got["user"] and "EDITORIAL CHARTER" not in got["user"]
+    assert _trace_rows(tmp_path)[0]["role"] == "executive"
