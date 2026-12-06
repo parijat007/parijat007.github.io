@@ -66,3 +66,34 @@ flowchart TB
     O4[Report-an-error issues]
   end
   D2 -.-> O3
+
+## Editorial engine: versioned skills and context assembly (v5.0)
+
+Expert Zone and Press pieces (`digest/editorial.py`) get every instruction from versioned skills, never from code
+constants or retrieved memory:
+
+```mermaid
+flowchart LR
+  MAN[skills/manifest.yaml<br/>pins skill versions,<br/>assets per role] --> REG[digest/registry.py<br/>assemble · validate · hash]
+  SK1[editorial-voice<br/>charter · channel profiles] --> REG
+  SK2[editorial-writer<br/>method · JSON contract] --> REG
+  SK3[editorial-qa<br/>reviewer · executive · policy · rubric] --> REG
+  REG -->|same system prompt on<br/>every provider and fallback| W[writer / revision]
+  REG --> RV[local reviewer]
+  REG --> EX[executive reviewer]
+  W & RV & EX --> TR[(private trace<br/>~/.watchfloor/prompt_trace.jsonl<br/>IDs, hashes, tokens, outcome)]
+```
+
+- **Roles.** writer = charter + channel profile (press or expert) + LinkedIn profile + writer method; reviewer and
+  executive = charter + their review prompt. The executive reviewer gets only the final text, the evidence, the house
+  policy and the local findings, in a fresh call.
+- **Fail closed.** A missing asset, a skill version other than the pinned one, a malformed rubric, or placeholders
+  that differ from an asset's declared fields raise `registry.Hold`: the job stops with `HOLD: <reason>` before any
+  model call. `doctor` reports the same check.
+- **Context fit.** Before each call the request plus its answer budget is compared with the provider's
+  `context_tokens`. Items are trimmed per provider (`providers.<name>.editorial`); a request that still does not fit
+  skips that provider (traced as `context`). The charter and method are never truncated.
+- **Trace.** One private row per call: run ID, role, channel, provider, model, asset IDs, versions and hashes, system
+  hash and size, user size, estimated and actual tokens, outcome and reason. No prompt text, output or keys.
+- **Changes** to an instruction are a PR that edits the asset and bumps the skill version; the hash change shows in
+  every later trace row.

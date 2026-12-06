@@ -20,6 +20,7 @@ llm:
     editorial: [groq, local]   # Press author trial (v4.9): Groq first, local model second; none -> held
   providers:
     local:          # llama.cpp llama-server on the M1 Max. $0, nothing leaves the machine.
+      context_tokens: 32768      # registry.fits: request plus answer must fit (v5.0 PR 1)
       base_url: http://127.0.0.1:8080/v1
       model: local
       label: Qwen3.6-35B-A3B (local)
@@ -51,6 +52,7 @@ llm:
       max_text_chars: 400
       timeout_seconds: 75         # per model; a healthy Gemini Flash answers in ~15 s
     openai:         # PAID, owner-approved 5 Dec 2026: executive reviewer for Press pieces and escalations only.
+      context_tokens: 128000      # registry.fits: request plus answer must fit (v5.0 PR 1)
                     # NOT IN ANY CHAIN: digest/editorial.py calls it directly. Key: Keychain openai-apikey (never chat).
                     # Code stops at monthly_budget_usd (estimated from logged tokens x list prices); set the same
                     # limit in the OpenAI account as a second stop. Prices: openai.com/api/pricing (5 Dec 2026).
@@ -110,6 +112,7 @@ llm:
       max_output_tokens: 4000
       timeout_seconds: 180
     groq:           # Groq free tier (no card). Key: console.groq.com/keys. ~8K tokens/min, so a smaller input
+      context_tokens: 131072      # registry.fits: request plus answer must fit (v5.0 PR 1)
       base_url: https://api.groq.com/openai/v1
       models: [openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b]   # each has its own daily limit (1K requests, 200K tokens)
       label: gpt-oss-120b (Groq free tier)
@@ -127,6 +130,7 @@ llm:
         max_output_tokens: 4500
         min_headroom_tokens: 20000   # draft + one revision; less left today -> the local model writes it
     cloudflare:     # Cloudflare Workers AI free allocation: 10,000 neurons/day (~10 briefs), no card, no training.
+      context_tokens: 128000      # registry.fits: request plus answer must fit (v5.0 PR 1)
       base_url: https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1
       models: ["@cf/openai/gpt-oss-120b", "@cf/openai/gpt-oss-20b"]   # a retired model (HTTP 410) is skipped
       label: Cloudflare Workers AI (free allocation)

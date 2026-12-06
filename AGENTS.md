@@ -12,6 +12,18 @@ Watchfloor: a static site (theparijat.com) plus a daily threat brief and an hour
 - `mac/`: launchd scripts for the Mac (local model, 05:45 ET brief). `.github/workflows/`: the cloud side.
 - `config.yaml`: providers, chains per job (`llm.jobs`), daily caps, local time budgets.
 
+## Prompts and skills (v5.0)
+- Editorial instructions live in versioned skills, not in code: `skills/manifest.yaml` pins each skill's version
+  and lists, per role (writer, reviewer, executive), the exact prompt assets in order. `digest/registry.py`
+  assembles them for every call, on every provider and fallback; a missing asset, a version mismatch or a
+  placeholder that differs from the asset's declared `fields` HOLDS the job. Check with
+  `python -m digest.registry check` (also run by `doctor`).
+- To change an instruction, edit the asset and bump its skill's `version` in both SKILL.md and the manifest, in a
+  PR the owner merges. Never put mandatory rules in retrieved memory or a chat.
+- Every editorial model call writes one row to the private trace (`~/.watchfloor/prompt_trace.jsonl`): asset IDs,
+  versions and hashes, sizes, tokens, outcome. Never prompt text, output or keys.
+- Requirement status lives in `docs/TRACEABILITY.md`: a requirement is never "done" because a prompt mentions it.
+
 ## Before you open a PR
 ```sh
 python -m pytest -q -p no:cacheprovider tests          # unit tests (must pass)
