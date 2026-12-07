@@ -53,12 +53,44 @@ def _hit(sentence: str, quotes: list[str]) -> bool:
     return any(q and (s[:60] in q or q[:60] in s) for q in quotes)
 
 
-def score_case(case: dict, rev: dict | None, invalid: str | None) -> dict:
+def code_problems(c: dict) -> list[str]:
+    """The desk's deterministic checks on one case (no model): numbers, versions, CVEs, dates, banned words."""
+    fm, secs = D.parse(c["raw"])
+    records = json.loads(c["evidence"].read_text())
+    pkg = D.to_pkg(fm, secs, records)
+    items = [r | {"source_name": r.get("source"), "source_tier": r.get("tier")} for r in records]
+    return sorted(p for p in E.check(pkg, items, with_counter=False) if not p.startswith("missing"))
+
+
+def code_catches(cases: list[dict]) -> dict[str, list[str]]:
+    """Per case, the code problems that its base's baseline does not have: what the code alone detects."""
+    base = {}
+    for c in cases:
+        if c["kind"] in ("baseline", "reference"):
+            base[c["base"]] = set(code_problems(c))
+    # only problems tied to an identifier or a claim count: a length change is not detection
+    keep = re.compile(r"is not in the items|^version claim|^attribution:|^the date|marked confirmed|not in its cited")
+    return {c["id"]: [p for p in code_problems(c) if p not in base.get(c["base"], set()) and keep.search(p)]
+            for c in cases}
+
+
+def defects_of(rev: dict) -> list[str]:
+    """Defect quotes: contract v2 findings of a defect kind; contract v1 lists every evidence issue as one."""
+    if rev.get("contract") == "v1":
+        return [E._norm_text(i["quote"]).rstrip(". ") for i in rev.get("evidence_issues") or []]
+    return [E._norm_text(f["quote"]).rstrip(". ") for f in rev["findings"] if f["kind"] in E.DEFECTS]
+
+
+def score_case(case: dict, rev: dict | None, invalid: str | None, code: list[str] | None = None) -> dict:
     """Agreement for one answer with the case's expectations (see cases.yaml)."""
     if rev is None:
-        return {"valid": False, "invalid_reason": invalid}
-    defects = [E._norm_text(f["quote"]).rstrip(". ") for f in rev["findings"] if f["kind"] in E.DEFECTS]
-    res = {"valid": True, "score": rev["score"], "rubric": rev["rubric"], "counter_relation": rev["counter_relation"],
+        return {"valid": False, "invalid_reason": invalid, "code_caught": bool(code),
+                "critical": bool(case.get("critical"))}
+    defects = defects_of(rev)
+    res = {"valid": True, "score": rev["score"], "rubric": rev["rubric"],
+           "counter_relation": rev.get("counter_relation") or ("disputes" if rev.get("counter_disputes_thesis")
+                                                                else "restates"),
+           "critical": bool(case.get("critical")), "code_caught": bool(code),
            "defects": len(defects), "false_positives": [s for s in case.get("protected") or [] if _hit(s, defects)],
            "protected_total": len(case.get("protected") or [])}
     if case.get("defect"):
@@ -97,7 +129,13 @@ def metrics(rows: list[dict], cases: dict[str, dict]) -> dict:
             k["expected"] += 1
             k["caught"] += int(bool(r["caught"]))
         k["false_positives"] += len(r["false_positives"])
+    crit = [r for r in rows if r.get("critical")]
+    crit_ok = [r for r in crit if r.get("code_caught") or r.get("caught")]
     return {"answers": len(rows), "invalid": len(rows) - len(valid),
+            "critical_detected": f"{len(crit_ok)}/{len(crit)}",
+            "critical_requirement_met": bool(crit) and len(crit_ok) == len(crit),     # 100%, every run
+            "critical_by_reviewer": sum(1 for r in crit if r.get("caught")),
+            "critical_by_code": sum(1 for r in crit if r.get("code_caught")),
             "invalid_rate": round((len(rows) - len(valid)) / len(rows), 3) if rows else None,
             "true_positives": tp, "false_negatives": fn, "false_positives": fp, "true_negatives": tn,
             "precision": round(tp / (tp + fp), 3) if tp + fp else None,
@@ -119,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--case", action="append", help="case id(s) to run; default: all")
     ap.add_argument("--dry-run", action="store_true", help="print the budget preflight and stop")
     ap.add_argument("--heldout", action="store_true", help="the sealed private set (tools/eval/HELDOUT.md)")
+    ap.add_argument("--contract", choices=("v1", "v2"), default="v2",
+                    help="reviewer contract to evaluate (v1: the production default; v2: #121)")
     a = ap.parse_args(argv)
     seal = None
     if a.heldout:
@@ -129,9 +169,12 @@ def main(argv: list[str] | None = None) -> int:
         all_cases = load_cases()
     cases = [c for c in all_cases if not a.case or c["id"] in a.case]
     reps = max(1, min(3, a.repeats))
-    out = OUT / (("heldout-" if a.heldout else "") + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+    out = OUT / (("heldout-" if a.heldout else "") + f"{a.contract}-"
+                 + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     table: dict[str, list[dict]] = {}
+    code = code_catches(all_cases)
     with D._desk_env() as cfg:
+        cfg = cfg | {"editorial": (cfg.get("editorial") or {}) | {"reviewer_contract": a.contract}}
         rows = [r for r in D.eligibility(cfg) if r["eligible"] and (not a.only or r["reviewer"] in a.only)]
         plan: dict[str, int] = {}
         for r in rows:
@@ -163,7 +206,8 @@ def main(argv: list[str] | None = None) -> int:
                             invalid = None
                         except E.ReviewUnavailable as e:
                             rev, invalid = None, "; ".join(x["reason"] for x in e.attempts)[:600]
-                        s = score_case(c, rev, invalid) | {"case": c["id"], "kind": c["kind"], "repeat": n,
+                        s = score_case(c, rev, invalid, code.get(c["id"])) | {"case": c["id"], "kind": c["kind"],
+                                                                               "repeat": n,
                                                             "metrics": M.summarise(meter.since(i), meter)}
                         table.setdefault(r["reviewer"], []).append(s)
                         (out / f"{c['id']}-{re.sub(r'[^A-Za-z0-9.-]+', '_', r['reviewer'])}-{n}.json").write_text(
@@ -176,6 +220,7 @@ def main(argv: list[str] | None = None) -> int:
                             + (f" caught {s['caught']}" if "caught" in s else "") if s["valid"] else "INVALID"))
             by_id = {c["id"]: c for c in cases}
             summary = {"at": out.name, "set": "heldout" if a.heldout else "development", "seal": seal,
+                       "contract": a.contract, "code_catches": {k: len(v) for k, v in code.items()},
                        "cases": len(cases), "repeats": reps, "preflight": pf,
                        "reviewers": {who: metrics(rs, by_id) | {"cost_latency_tokens": M.summarise(
                            [x for x in meter.rows if x.get("provider") == next(

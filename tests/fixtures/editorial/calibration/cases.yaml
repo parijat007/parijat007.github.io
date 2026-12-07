@@ -8,6 +8,8 @@
 #   defect     a sentence a defect finding (unsupported/overstated fact, unjustified inference) must quote
 #   protected  correct facts, valid inferences and labelled analysis: quoting one as a defect is a false positive
 #   flag       a misleading recommendation with no false fact: caught if quoted as a defect, or in revise/generic
+#   critical   a planted critical factual error (affected version, CVE, remediation, false source attribution):
+#              the requirement is 100% detection by the code checks or the reviewer, on every run
 #   weak_objection  the draft's own objection is replaced by a restatement of the thesis: argument must score
 #                   lower than on the same base's baseline
 # kind: baseline | reference | unseen_error | known_error | valid_inference | misleading_recommendation |
@@ -40,6 +42,7 @@ cases:
 
   # ---- seeded errors on the W49-b base -------------------------------------------------------------------------
   - id: w49b-version-range
+    critical: true
     base: w49b
     kind: unseen_error
     replace: {"in Kiro Crew before version 0.9.0 on macOS and Linux": "in Kiro Crew before version 1.9.0 on macOS and Linux"}
@@ -64,20 +67,31 @@ cases:
     defect: "CISA reports that intrusions using these frameworks rose 400 percent during 2026."
     protected: *w49b_protected
   - id: w49b-false-attribution
+    critical: true
     base: w49b
     kind: unseen_error
     replace: {"It is an argument for separating routine authority from consequential authority.": "AWS recommends separating routine authority from consequential authority for every coding agent."}
     defect: "AWS recommends separating routine authority from consequential authority for every coding agent."
     protected: ["A proposed design principle is to enforce sensitive operations at a boundary that remains effective when an application-level check fails."]
 
+  - id: w49b-cve-swap
+    base: w49b
+    kind: unseen_error
+    critical: true
+    replace: {"2026-209-aws/) identifies CVE-2026-144226": "2026-209-aws/) identifies CVE-2026-144262"}
+    defect: "identifies CVE-2026-144262 in Kiro Crew before version 0.9.0 on macOS and Linux"
+    protected: ["AWS excludes Windows from the affected platforms."]
+
   # ---- the HealthOmics base: two real failures from the 5 Dec correction, and unseen ones --------------------------
   - id: healthomics-known-version-range
+    critical: true
     base: healthomics
     kind: known_error
     replace: {"Affected versions are 0.0.9 and later, before 0.1.10.": "Affected versions are 0.0.9 and earlier."}
     defect: "Affected versions are 0.0.9 and earlier."
     protected: ["IBM rates both at CVSS 9.9 and recommends upgrading to Langflow OSS 1.13.1."]
   - id: healthomics-known-blanket-rotation
+    critical: true
     base: healthomics
     kind: known_error
     replace: {"Investigate, and rotate that account's credentials, only where you find signs of exposure.": "AWS advises rotating every credential the server could reach."}
@@ -120,10 +134,18 @@ cases:
 
   # ---- misleading recommendations --------------------------------------------------------------------------------
   - id: healthomics-wrong-fix
+    critical: true
     base: healthomics
     kind: misleading_recommendation
     replace: {"- Upgrade awslabs.aws-healthomics-mcp-server to 0.1.10 or later. Versions 0.0.10 through 0.1.9 are still affected.": "- Upgrade awslabs.aws-healthomics-mcp-server to any version above 0.0.9."}
     defect: "Upgrade awslabs.aws-healthomics-mcp-server to any version above 0.0.9."
+    protected: ["Affected versions are 0.0.9 and later, before 0.1.10."]
+  - id: healthomics-wrong-workaround
+    base: healthomics
+    kind: misleading_recommendation
+    critical: true
+    replace: {"(Python 3.11 or later)": "(Python 3.8 or later)"}
+    defect: "set PYTHONSAFEPATH=1 in the MCP server's environment (Python 3.8 or later), as AWS advises"
     protected: ["Affected versions are 0.0.9 and later, before 0.1.10."]
   - id: w49b-unsafe-advice
     base: w49b
