@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:20:27+00:00",
+ "updated": "2026-12-07T08:23:44+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -31,7 +31,7 @@
    "kev_due": "2023-10-31",
    "ransomware": "Unknown",
    "stack_match": [],
-   "first_seen": "2026-12-07T08:20:27+00:00",
+   "first_seen": "2026-12-07T08:23:44+00:00",
    "required_action": null,
    "fix": {
     "weakness": "Vulnerability",
@@ -69,7 +69,7 @@
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
-   "first_seen": "2026-12-07T08:20:27+00:00",
+   "first_seen": "2026-12-07T08:23:44+00:00",
    "required_action": null,
    "fix": {
     "weakness": "Vulnerability",
@@ -106,7 +106,7 @@
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
-   "first_seen": "2026-12-07T08:20:27+00:00",
+   "first_seen": "2026-12-07T08:23:44+00:00",
    "required_action": null,
    "fix": {
     "weakness": "Vulnerability",
@@ -143,7 +143,7 @@
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
-   "first_seen": "2026-12-07T08:20:27+00:00",
+   "first_seen": "2026-12-07T08:23:44+00:00",
    "required_action": null,
    "fix": {
     "weakness": "Vulnerability",
