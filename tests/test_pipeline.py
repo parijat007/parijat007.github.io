@@ -5156,3 +5156,15 @@ def test_statements_attributed_to_a_named_source_must_be_in_that_source(sentence
     from digest import factcheck as FC
     items = [{"source_name": "AWS Security Bulletins", "title": "AWS Security Bulletin 2026-208", "text": HO_SRC}]
     assert bool(FC.attribution_problems(sentence, items)) is bad
+
+
+def test_code_checks_alone_catch_every_critical_planted_error_with_no_false_positives():
+    """Owner requirement (7 Dec): 100% detection of planted critical factual errors (affected versions, CVEs,
+    remediation, false source attribution). The deterministic layer must meet it without any model."""
+    from tools.eval import calibrate as C
+    cases = C.load_cases()
+    caught = C.code_catches(cases)
+    critical = [c["id"] for c in cases if c.get("critical")]
+    assert len(critical) >= 7 and all(caught[c] for c in critical), {c: caught[c] for c in critical}
+    clean = [c["id"] for c in cases if c["kind"] in ("baseline", "reference", "valid_inference", "counterargument")]
+    assert not any(caught[c] for c in clean), {c: caught[c] for c in clean if caught[c]}
