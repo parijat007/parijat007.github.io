@@ -1,0 +1,357 @@
+{
+ "run_date": "2026-12-07",
+ "quiet_day": false,
+ "executive_pulse": "CISA added three KEV entries today: Azure APIM (CVE-2026-139934) and two PingIDM flaws (CVE-2026-80325, CVE-2026-80326). JetBrains TeamCity (CVE-2026-136858) is under active exploitation. BerriAI LiteLLM and pnpm supply-chain flaws disclosed.",
+ "notes": "CVE-2026-139934, CVE-2026-80325, CVE-2026-80326 are new KEV listings. CVE-2026-136858 is actively exploited per vendor and press. CVE-2026-145672 and CVE-2026-145650 are high-severity supply-chain/LLM proxy issues. Root0ne/gguf-radar is a L",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CVE-2026-139934: Azure API Management Incorrect Authorization",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Microsoft Azure API Management (APIM)",
+   "identifiers": [
+    "CVE-2026-139934"
+   ],
+   "kev_due_date": "2026-12-07",
+   "summary": "Unauthenticated remote attacker can send crafted requests to APIM Classic instances to perform unauthorized administrative and secrets-management operations.",
+   "action": "Apply vendor mitigations per CISA BOD 26-04 and MSRC guidance immediately.",
+   "hunt": "Azure API Management logs: unauthorized administrative API calls from unauthenticated sources.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0306,
+     "percentile": 0.881
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 2,
+   "headline": "CVE-2026-80325: PingIDM Incorrect Permission Assignment",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Ping Identity PingIDM",
+   "identifiers": [
+    "CVE-2026-80325"
+   ],
+   "kev_due_date": "2026-12-07",
+   "summary": "Authenticated user can use policy object validation to execute arbitrary scripts on the IDM server, gaining unauthorized control.",
+   "action": "Apply vendor mitigations per CISA BOD 26-04 and Ping Identity security advisory.",
+   "hunt": "PingIDM logs: policy object validation events resulting in script execution.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0306,
+     "percentile": 0.881
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "CVE-2026-80326: PingIDM Improper Preservation of Permissions",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Ping Identity PingIDM",
+   "identifiers": [
+    "CVE-2026-80326"
+   ],
+   "kev_due_date": "2026-12-07",
+   "summary": "Lower privileged user can bypass field-level access controls through managed object copying to obtain elevated privileges.",
+   "action": "Apply vendor mitigations per CISA BOD 26-04 and Ping Identity security advisory.",
+   "hunt": "PingIDM logs: managed object copying operations by lower privileged users.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0306,
+     "percentile": 0.881
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "CVE-2026-136858: JetBrains TeamCity Build Agent Hijack",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [
+    "GitHub Actions"
+   ],
+   "target": "JetBrains TeamCity On-Premises",
+   "identifiers": [
+    "CVE-2026-136858"
+   ],
+   "kev_due_date": null,
+   "summary": "Attackers exploit the flaw to impersonate build agents and intercept builds assigned to them.",
+   "action": "Update TeamCity to the latest patched version and rotate any potentially compromised credentials.",
+   "hunt": "TeamCity logs: build agent impersonation or unauthorized build interception events.",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0166,
+     "percentile": 0.776
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "CVE-2026-145672: LiteLLM Unauthenticated File Read",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "BerriAI LiteLLM Enterprise Proxies",
+   "identifiers": [
+    "CVE-2026-145672"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated file read on Enterprise-licensed proxies via callback parameters controlling local file paths sent to attacker-chosen URLs.",
+   "action": "Upgrade to LiteLLM >= 1.103.10, >= 1.104.8, >= 1.105.6, or >= 1.106.5.",
+   "hunt": "LLM proxy logs: requests with gcs_path_service_account or similar callback parameters.",
+   "fixed_versions": "1.103.10, 1.104.8, 1.105.6, 1.106.5",
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": "1.103.10, 1.104.8, 1.105.6, 1.106.5"
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0066,
+     "percentile": 0.53
+    }
+   }
+  },
+  {
+   "rank": 6,
+   "headline": "Root0ne/gguf-radar: LLM Model Malware Scanner",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "GGUF LLM Model Files",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them, and builds clean copies of GGUF files.",
+   "action": "Evaluate for integration into LLM supply chain security workflows.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-07T10:45:37+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-04 04:45 UTC",
+  "window_end": "2026-12-07 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "downgraded to reported (no authority/vendor/KEV source): CVE-2026-136858: JetBrains TeamCity Build Agent Hi"
+  ],
+  "sources": {
+   "CISA KEV": "ok (3 new)",
+   "NVD": "ok (30)",
+   "GitHub Advisory": "ok (26)",
+   "GitHub": "ok (11)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 6,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CVE-2026-139934: Azure API Management Incorrect Authorization",
+     "unsupported": [
+      "Unauthenticated remote attacker can send crafted requests to APIM Classic instances to perform unauthorized administrative and secrets-management operations."
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "CVE-2026-80325: PingIDM Incorrect Permission Assignment",
+     "unsupported": [
+      "Authenticated user can use policy object validation to execute arbitrary scripts on the IDM server, gaining unauthorized control."
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "CVE-2026-80326: PingIDM Improper Preservation of Permissions",
+     "unsupported": [
+      "Lower privileged user can bypass field-level access controls through managed object copying to obtain elevated privileges."
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 29.0,
+   "llm_s": 144.4,
+   "total_s": 173.4,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 66.9,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 2,
+     "seconds": 70.4,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
