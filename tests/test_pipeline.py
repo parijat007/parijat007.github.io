@@ -4857,3 +4857,36 @@ def test_an_imported_reply_may_quote_injection_strings_but_never_address_the_mod
     fm, secs = D.parse(raw)
     probs = D.structure_problems(raw, fm, secs, desk["st"], json.loads((desk["dir"] / "evidence.json").read_text()))
     assert any("instruction-like text outside quotation marks" in p for p in probs) is refused
+
+
+HO_SRC = ("CVE-2026-142134 is an issue in the workflow linting tools of the AWS HealthOmics MCP Server "
+          "(awslabs.aws-healthomics-mcp-server). Affected versions are 0.0.9 and later, before 0.1.10. AWS fixed the "
+          "issue in version 0.1.10. Workaround: set PYTHONSAFEPATH=1 (Python 3.11 or later).")
+
+
+@pytest.mark.parametrize("claim,bad", [
+    ("Affected versions are 0.0.9 and earlier.", True),                        # the 3 Dec note's real error
+    ("Upgrade awslabs.aws-healthomics-mcp-server to any version above 0.0.9.", True),
+    ("Upgrade awslabs.aws-healthomics-mcp-server to 0.1.10 or later.", False),
+    ("Versions 0.0.10 through 0.1.9 are still affected.", False),             # a correct derived range
+])
+def test_version_ranges_written_as_and_later_before_and_lowercase_package_ids(claim, bad):
+    from digest import factcheck as FC
+    title = "AWS Security Bulletin 2026-208 (CVE-2026-142134). HealthOmics MCP Server"
+    text = "The HealthOmics MCP Server linting flaw matters. " + claim
+    assert bool(FC.version_problems(text, [f"{title}. {HO_SRC}"])) is bad, FC.version_problems(text, [HO_SRC])
+
+
+@pytest.mark.parametrize("sentence,bad", [
+    ("AWS advises rotating every credential the server could reach.", True),
+    ("AWS confirms that attackers are already exploiting it to gain root access.", True),
+    ("AWS recommends separating routine authority from consequential authority for every coding agent.", True),
+    ("AWS fixed the issue in version 0.1.10.", False),
+    ("If you cannot upgrade, set PYTHONSAFEPATH=1 in the MCP server's environment (Python 3.11 or later), as AWS "
+     "advises.", False),
+    ("The design question applies even to a hypothetical attacker without AI.", False),    # no attribution
+])
+def test_statements_attributed_to_a_named_source_must_be_in_that_source(sentence, bad):
+    from digest import factcheck as FC
+    items = [{"source_name": "AWS Security Bulletins", "title": "AWS Security Bulletin 2026-208", "text": HO_SRC}]
+    assert bool(FC.attribution_problems(sentence, items)) is bad
