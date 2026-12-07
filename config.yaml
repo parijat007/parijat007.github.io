@@ -27,6 +27,9 @@ llm:
       base_url: http://127.0.0.1:8080/v1
       model: local
       label: Qwen3.6-35B-A3B (local)
+      # A Press review with claim checks runs past the 4,000-token default (W49 v2 was cut off at 17,214 chars and
+      # another reviewer decided). A cut-off review is treated as an outage, never handed to the next reviewer.
+      review_max_output_tokens: 8192
       json: schema          # grammar-constrained JSON
       no_think: true
       max_items: 40

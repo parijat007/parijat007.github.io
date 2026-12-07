@@ -60,6 +60,11 @@ checks, recorded lessons, duplicates), then an independent non-OpenAI reviewer f
 (local model or Gemini) whose result decides; GPT-5.5 adds a supplementary review within $5 a month and two paid
 calls per issue. Publishing refuses any Press draft whose decision is not PASS for its current text.
 
+One reviewer per issue: a corrected version goes to the reviewer that judged the earlier one while it is available.
+A review cut off at its output limit is an outage (retry-review later), never handed to another reviewer. A perfect
+score, a swing of more than 15 points between versions, or a change of reviewer is shown as a review flag in
+`status` and on Telegram; flags never change the decision. First-person and banned-word findings quote the sentence.
+
 ## Pilot rule
 Until three pilot issues are reviewed and accepted, ChatGPT uses only the package's evidence, and no schedule runs.
 After acceptance, new sources ChatGPT finds will be allowed only once Watchfloor has fetched and verified them.
