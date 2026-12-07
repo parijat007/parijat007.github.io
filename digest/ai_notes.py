@@ -395,6 +395,8 @@ def publish(slug: str) -> str:
     src = DRAFTS / f"{slug}.md"
     if not src.exists():
         raise SystemExit(f"no draft {slug}")
+    from . import receipts  # noqa: PLC0415
+    receipts.guard("website", slug)                  # never published twice (7 Dec)
     dest = ROOT / "data" / "notes" / f"{slug}.md"
     # An editorial's proposed verdict is approved by this very step: the owner saw it in full before tapping.
     text = src.read_text()
@@ -410,6 +412,9 @@ def publish(slug: str) -> str:
     if r.returncode != 0:
         raise SystemExit(f"publish failed: {(r.stderr or r.stdout)[-300:]}")
     src.rename(src.with_suffix(".published"))
+    from .linkedin import _site  # noqa: PLC0415
+    receipts.record("website", slug, "accepted", url=note_url(_site(load_config()), slug),
+                    note="pushed; verified when the page answers", text_sha256=receipts.text_sha(text))
     drafts_store.remove(slug, "published")
     from . import memory  # noqa: PLC0415
     memory.on_published(slug, text)                  # an approved example for editorial memory (v5.0 PR 2b)

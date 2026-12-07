@@ -18,6 +18,13 @@ ITEMS = json.loads((HERE / "sample_items.json").read_text())
 LLM_OUT = (HERE / "sample_llm.json").read_text()
 
 
+
+@pytest.fixture(autouse=True)
+def _private_receipts(tmp_path, monkeypatch):
+    """Publication receipts go to a temporary file in every test, never to ~/.watchfloor."""
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "receipts.jsonl"))
+
+
 def test_validate_drops_urls_not_in_input():
     digest, problems = validate(parse_json(LLM_OUT), ITEMS)
     urls = [e["primary_source"] for e in digest["items"]]
@@ -4774,13 +4781,26 @@ def test_architects_perspective_end_to_end_from_telegram_file_to_site_and_linked
     monkeypatch.setattr(L, "run_judge", lambda c, d: {"verdict": "pass", "reasons": []})
     monkeypatch.setattr(L.post_judge, "report", lambda v: "PASS")
     monkeypatch.setattr(L, "post", lambda *a, **k: "urn:li:share:1")
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: type("R", (), {"status_code": 403, "ok": False})())
     L.act(cfg, chat, said.append, [{"update_id": 4, "callback_query": {
         "id": "q2", "from": {"id": int(chat)}, "data": f"p:{li['id']}",
         "message": {"chat": {"id": int(chat), "type": "private"}}}}])
     assert json.loads((L.STORE / f"{li['id']}.json").read_text())["status"] == "published"
     assert said[-1].startswith("Posted to LinkedIn: https://www.linkedin.com/feed/update/urn:li:share:1/")
 
-    # 7. technical verification for the CodeQL finding: the bot token is in no file the flow wrote
+    # 7. receipts, one per channel, checked independently; no duplicate post
+    from digest import receipts as RC
+    assert RC.latest("website", slug)["status"] == "accepted"
+    L.verify_page(f"https://theparijat.com/press/{slug}/", html)                 # the built page, as served
+    assert RC.latest("website", slug)["status"] == "verified"
+    assert RC.latest("linkedin_personal", slug)["status"] in ("verified", "unverifiable")
+    again = L.draft_from_text(cfg, L.source_from_note(cfg, slug), teaser + "\n\nSecond try.", "editorial")
+    with pytest.raises(SystemExit, match="already on linkedin_personal"):
+        L.publish(cfg, again["id"], yes=True)
+    with pytest.raises(SystemExit, match="organization page is not enabled"):
+        L.publish_org(cfg, li["id"], yes=True)
+
+    # 8. technical verification for the CodeQL finding: the bot token is in no file the flow wrote
     written = [f for root in (tmp_path, A.ROOT) for f in root.rglob("*") if f.is_file()]
     assert written and not [f for f in written if TOKEN.encode() in f.read_bytes()]
 
@@ -4817,3 +4837,56 @@ def test_the_architects_perspective_desk_never_uses_the_internal_writer():
     src = inspect.getsource(press_desk) + inspect.getsource(handoff)
     for fn in ("author", "build", "plan", "press_gate", "run", "rereview", "set_verdict", "to_markdown", "scrub"):
         assert f"E.{fn}(" not in src, fn
+
+
+
+def test_linkedin_receipts_verify_by_reading_the_post_back(monkeypatch):
+    from digest import linkedin as L, receipts as RC
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self.ok, self._b = code, code == 200, body or {}
+
+        def json(self):
+            return self._b
+    text = "A post with #hashtags and a link https://theparijat.com/press/x/"
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: R(200, {"author": "urn:li:person:me",
+                                                                     "commentary": L.little_text(text)}))
+    assert L.verify_post("linkedin_personal", "x", "urn:li:share:1", "urn:li:person:me", text, "t", "v")["status"] \
+        == "verified"
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: R(200, {"author": "urn:li:person:me",
+                                                                     "commentary": "edited text"}))
+    assert L.verify_post("linkedin_personal", "y", "urn:li:share:2", "urn:li:person:me", text, "t", "v")["status"] \
+        == "failed"
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: R(403))
+    r = L.verify_post("linkedin_personal", "z", "urn:li:share:3", "urn:li:person:me", text, "t", "v")
+    assert r["status"] == "unverifiable" and "permissions" in r["note"]
+    with pytest.raises(SystemExit, match="already on linkedin_personal"):
+        RC.guard("linkedin_personal", "https://theparijat.com/press/z/")
+
+
+@pytest.mark.parametrize("org,why", [
+    ({}, "not enabled"),
+    ({"enabled": True, "urn": "urn:li:person:x", "name": "Watchfloor"}, "set linkedin.organization.urn"),
+    ({"enabled": True, "urn": "urn:li:organization:1", "name": "Hearst Newspapers"}, "matches never_name"),
+])
+def test_the_organization_page_is_off_by_default_and_never_an_employer_page(org, why):
+    from digest import linkedin as L
+    with pytest.raises(SystemExit, match=why):
+        L.org_page({"linkedin": {"organization": org, "never_name": ["Hearst", "Morgan Stanley"]}})
+
+
+def test_organization_post_has_its_own_receipt_and_is_never_duplicated(tmp_path, monkeypatch):
+    from digest import linkedin as L, receipts as RC
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    (tmp_path / "d1.json").write_text(json.dumps({"id": "d1", "status": "published", "text": "Approved text.",
+                                                  "source": {"link": "https://theparijat.com/press/p/"}}))
+    monkeypatch.setattr(L, "secret", lambda k: "t")
+    monkeypatch.setattr(L, "post", lambda text, token, author, version, image, alt: "urn:li:share:9")
+    monkeypatch.setattr(L, "verify_post", lambda ch, key, urn, author, text, token, version:
+                        RC.record(ch, key, "verified", post_urn=urn))
+    cfg = {"linkedin": {"organization": {"enabled": True, "urn": "urn:li:organization:77", "name": "Watchfloor"},
+                        "never_name": ["Hearst"]}}
+    L.publish_org(cfg, "d1", yes=True)
+    assert RC.latest("linkedin_org", "p")["status"] == "verified" and RC.latest("linkedin_personal", "p") is None
+    with pytest.raises(SystemExit, match="already on linkedin_org"):
+        L.publish_org(cfg, "d1", yes=True)
