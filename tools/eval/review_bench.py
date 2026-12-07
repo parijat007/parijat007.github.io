@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[2]), str(Path.cwd())]   # repo, or run from ~/watchfloor
 from digest import editorial as E  # noqa: E402
 from digest import press_desk as D  # noqa: E402
+from tools.eval import meter as M  # noqa: E402
 
 OUT = Path.home() / "watchfloor-eval" / "review-bench"
 
@@ -125,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--version", type=int, action="append", help="stored version(s); default: all")
     ap.add_argument("--repeats", type=int, default=1, help="runs per reviewer (self-consistency), 1-3")
     ap.add_argument("--gpt55", action="store_true", help="also one GPT-5.5 supplementary call per version (budgeted)")
+    ap.add_argument("--dry-run", action="store_true", help="print the budget preflight and stop")
     a = ap.parse_args(argv)
     st0 = json.loads((D.issue_dir(a.issue) / "state.json").read_text())
     versions = a.version or [i["version"] for i in st0["imports"] if i["decision"] in ("pass", "fail", "held")]
@@ -134,35 +136,60 @@ def main(argv: list[str] | None = None) -> int:
     summary = {"issue": a.issue, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "runs": []}
     with D._desk_env() as cfg:
         rows = D.eligibility(cfg)
-        for v in versions:
-            _, rec, raw, fm, _, pkg, items = _load(a.issue, v)
-            E.RUN.update(id=f"bench-{a.issue}-v{v}", kind="press", writer_model=("chatgpt", str(fm.get("model"))),
-                         writer_vendor="openai")
-            for r in rows:
-                for n in range(1, max(1, min(3, a.repeats)) + 1):
-                    if not r["eligible"]:
-                        res = {"reviewer": r["reviewer"], "skipped": r["reason"]}
-                    else:
-                        res = _one((r["provider"], r["models"]), r["reviewer"], pkg, items, cfg, raw)
-                    res |= {"version": v, "repeat": n}
-                    name = f"v{v}-{re.sub(r'[^A-Za-z0-9.-]+', '_', r['reviewer'])}-{n}.json"
-                    (out / name).write_text(json.dumps(res, ensure_ascii=False, indent=1))
-                    summary["runs"].append({k: res.get(k) for k in (
-                        "version", "reviewer", "repeat", "score", "rubric", "by_category", "gates_as_desk",
-                        "counter_disputes_thesis", "counter_overlap_with_draft", "counter_overlap_with_objection",
-                        "pass_as_desk", "skipped", "seconds")} | {"file": name})
-                    print(f"v{v} {r['reviewer']} #{n}: " + (f"skipped ({res['skipped']})" if "skipped" in res else
-                          f"{res.get('score')} {res.get('by_category')} gates={len(res.get('gates_as_desk') or [])}"
-                          if res.get("score") is not None else f"unavailable {res.get('attempts')}"))
-            if a.gpt55:
-                stored = {"score": rec.get("score"), "gates": rec.get("gates"), "thesis": pkg["thesis"]}
-                _, md = D.desk_markdown(pkg, fm, datetime.now(timezone.utc).date(), {"reviewer": rec.get("reviewer")})
-                ex = E.executive_review(md, pkg["linkedin"], E.evidence_packet(md, items), stored, cfg)
-                (out / f"v{v}-gpt55.json").write_text(json.dumps(ex, ensure_ascii=False, indent=1))
-                summary["runs"].append({"version": v, "reviewer": "GPT-5.5 (supplementary)", "score": ex.get("score"),
-                                        "status": ex.get("status"), "hard_failures": ex.get("hard_failures"),
-                                        "file": f"v{v}-gpt55.json"})
-                print(f"v{v} GPT-5.5 (supplementary): {ex.get('status')} {ex.get('score')}")
+        reps = max(1, min(3, a.repeats))
+        plan: dict[str, int] = {}
+        for r in rows:
+            if r["eligible"]:
+                plan[r["provider"]] = plan.get(r["provider"], 0) + len(versions) * reps
+        if a.gpt55:
+            plan["openai"] = len(versions)
+        pf = M.preflight(plan, cfg)
+        M.print_preflight(pf)
+        summary["preflight"] = pf
+        if a.dry_run:
+            return 0
+        left = {n: x["allowed"] for n, x in pf.items()}
+        with M.Meter(cfg) as meter:
+            for v in versions:
+                _, rec, raw, fm, _, pkg, items = _load(a.issue, v)
+                E.RUN.update(id=f"bench-{a.issue}-v{v}", kind="press",
+                             writer_model=("chatgpt", str(fm.get("model"))), writer_vendor="openai")
+                for r in rows:
+                    for n in range(1, reps + 1):
+                        if not r["eligible"]:
+                            res = {"reviewer": r["reviewer"], "skipped": r["reason"]}
+                        elif left.get(r["provider"], 0) <= 0:
+                            res = {"reviewer": r["reviewer"], "skipped": "budget preflight: not sent"}
+                        else:
+                            left[r["provider"]] -= 1
+                            i = meter.mark()
+                            res = _one((r["provider"], r["models"]), r["reviewer"], pkg, items, cfg, raw)
+                            res["metrics"] = M.summarise(meter.since(i), meter)
+                        res |= {"version": v, "repeat": n}
+                        name = f"v{v}-{re.sub(r'[^A-Za-z0-9.-]+', '_', r['reviewer'])}-{n}.json"
+                        (out / name).write_text(json.dumps(res, ensure_ascii=False, indent=1))
+                        summary["runs"].append({k: res.get(k) for k in (
+                            "version", "reviewer", "repeat", "score", "rubric", "by_category", "gates_as_desk",
+                            "counter_disputes_thesis", "counter_overlap_with_draft", "counter_overlap_with_objection",
+                            "pass_as_desk", "skipped", "metrics")} | {"file": name})
+                        print(f"v{v} {r['reviewer']} #{n}: " + (f"skipped ({res['skipped']})" if "skipped" in res else
+                              f"{res.get('score')} {res.get('by_category')} gates={len(res.get('gates_as_desk') or [])}"
+                              if res.get("score") is not None else f"unavailable {res.get('attempts')}"))
+                if a.gpt55 and left.get("openai", 0) > 0:
+                    left["openai"] -= 1
+                    i = meter.mark()
+                    stored = {"score": rec.get("score"), "gates": rec.get("gates"), "thesis": pkg["thesis"]}
+                    _, md = D.desk_markdown(pkg, fm, datetime.now(timezone.utc).date(), {"reviewer": rec.get("reviewer")})
+                    ex = E.executive_review(md, pkg["linkedin"], E.evidence_packet(md, items), stored, cfg)
+                    ex["metrics"] = M.summarise(meter.since(i), meter)
+                    (out / f"v{v}-gpt55.json").write_text(json.dumps(ex, ensure_ascii=False, indent=1))
+                    summary["runs"].append({"version": v, "reviewer": "GPT-5.5 (supplementary)", "score": ex.get("score"),
+                                            "status": ex.get("status"), "hard_failures": ex.get("hard_failures"),
+                                            "metrics": ex["metrics"], "file": f"v{v}-gpt55.json"})
+                    print(f"v{v} GPT-5.5 (supplementary): {ex.get('status')} {ex.get('score')}")
+            summary["metrics_by_provider"] = {
+                p: M.summarise([x for x in meter.rows if x.get("provider") == p], meter)
+                for p in sorted({x.get("provider") for x in meter.rows if x.get("provider")})}
     if (D.issue_dir(a.issue) / "state.json").read_bytes() != before:
         raise SystemExit("state.json changed during the benchmark: report this; results are not valid")
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))

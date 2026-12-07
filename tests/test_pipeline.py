@@ -4674,3 +4674,15 @@ def test_review_bench_classifies_contradictory_labelled_and_factual_findings():
              "This is a recommendation by the author, not a fact from the items.") == "labeled_analysis"
     assert c("CISA reports observing faster intrusions", "The advisory does not quantify speed.") == "factual"
     assert c("Words the draft never used", "Overstated.") == "not_in_draft"
+
+
+def test_eval_budget_preflight_keeps_production_reserve_and_the_paid_budget(monkeypatch):
+    from tools.eval import meter as M
+    monkeypatch.setattr(M.llm, "used_today", lambda n, pc: (1, 0))
+    monkeypatch.setattr(M.llm, "spent_this_month", lambda n, pc: 4.85)
+    cfg = {"llm": {"providers": {"gemini": {"daily_cap": 4}, "cloudflare": {}, "local": {},
+                                 "openai": {"monthly_budget_usd": 5, "per_run_usd": 0.2}}}}
+    pf = M.preflight({"gemini": 4, "cloudflare": 12, "local": 12, "openai": 2}, cfg)
+    assert pf["gemini"]["allowed"] == 1                      # 4 cap - 1 used - 2 kept for the 05:45 brief
+    assert pf["cloudflare"]["allowed"] == M.EVAL_MAX and pf["local"]["allowed"] == 12
+    assert pf["openai"]["allowed"] == 0                      # $0.15 left is under one $0.20 call
