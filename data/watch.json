@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-07T20:20:34+00:00",
+ "updated": "2026-12-07T21:03:44+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (0)",
+  "CISA Advisories": "ok (1)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
@@ -11,6 +11,41 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "/node/25887",
+   "kind": "ADVISORY",
+   "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+   "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This ty",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "published": "2026-12-07T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-145693"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 1,
+   "kev_due": "2026-12-10",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-07T21:03:44+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Cross-site scripting",
+    "compensating_controls": [
+     "Enforce a strict Content-Security-Policy on the affected application",
+     "Limit administrative sessions and require re-authentication for sensitive actions"
+    ],
+    "verify": "Review web logs for script payloads in parameters"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration",
+     "product": "Microsoft Exchange Server"
+    }
+   ]
+  },
   {
    "id": "GHSA-rh46-vc3j-w2w3",
    "kind": "GHSA",
