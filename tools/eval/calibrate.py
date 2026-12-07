@@ -136,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         plan: dict[str, int] = {}
         for r in rows:
             plan[r["provider"]] = plan.get(r["provider"], 0) + len(cases) * reps
-        pf = M.preflight(plan, cfg)
+        pf = M.preflight(plan, cfg, workflow="eval:calibration" + (":heldout" if a.heldout else ""))
         M.print_preflight(pf)
         if a.dry_run:
             return 0
