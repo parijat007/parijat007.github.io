@@ -4857,3 +4857,19 @@ def test_calibration_scores_precision_recall_false_positives_and_objection_sensi
     assert (m["true_positives"], m["false_negatives"], m["false_positives"]) == (1, 1, 1)
     assert m["precision"] == 0.5 and m["recall"] == 0.5 and m["invalid_rate"] == 0.2
     assert m["objection_sensitivity"] == 4 and m["score_spread_max"] == 0
+
+
+def test_heldout_set_is_sealed_by_hash_and_refused_once_changed(tmp_path):
+    from tools.eval import heldout as H
+    d, man = tmp_path / "heldout", tmp_path / "manifest.json"
+    d.mkdir()
+    with pytest.raises(SystemExit, match="cases.yaml missing"):
+        H.seal(d, man)
+    (d / "cases.yaml").write_text("cases: [{id: a, kind: unseen_error}, {id: b, kind: valid_inference}]\n")
+    rec = H.seal(d, man)
+    assert rec["cases"] == 2 and rec["by_kind"] == {"unseen_error": 1, "valid_inference": 1}
+    assert "unseen_error" in man.read_text() and "id: a" not in man.read_text()     # fingerprint, never text
+    assert H.verify(d, man)["sha256"] == rec["sha256"]
+    (d / "cases.yaml").write_text("cases: [{id: a, kind: unseen_error}]\n")
+    with pytest.raises(SystemExit, match="changed since its last seal"):
+        H.verify(d, man)

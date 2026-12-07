@@ -83,8 +83,13 @@ def metrics(rows: list[dict], cases: dict[str, dict]) -> dict:
     spreads = [max(v) - min(v) for v in by_case.values() if len(v) > 1]
     sds = [statistics.pstdev(v) for v in by_case.values() if len(v) > 1]
     arg = lambda cid: [r["rubric"]["argument"] for r in valid if r["case"] == cid]  # noqa: E731
-    base_arg, weak_arg = arg("w49b-baseline"), [x for c in cases.values() if c.get("weak_objection")
-                                                for x in arg(c["id"])]
+    base_arg, weak_arg = [], []
+    for c in cases.values():           # each weak objection against the baseline of the same base
+        if c.get("weak_objection"):
+            base = [b["id"] for b in cases.values() if b["base"] == c["base"] and b["kind"] in ("baseline", "reference")]
+            if base and (w := arg(c["id"])) and (b := [x for bid in base for x in arg(bid)]):
+                weak_arg += w
+                base_arg += b
     by_kind = {}
     for r in valid:
         k = by_kind.setdefault(r["kind"], {"caught": 0, "expected": 0, "false_positives": 0})
@@ -113,10 +118,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", action="append", help="reviewer route(s) to run, e.g. local")
     ap.add_argument("--case", action="append", help="case id(s) to run; default: all")
     ap.add_argument("--dry-run", action="store_true", help="print the budget preflight and stop")
+    ap.add_argument("--heldout", action="store_true", help="the sealed private set (tools/eval/HELDOUT.md)")
     a = ap.parse_args(argv)
-    cases = [c for c in load_cases() if not a.case or c["id"] in a.case]
+    seal = None
+    if a.heldout:
+        from tools.eval import heldout  # noqa: PLC0415
+        seal = heldout.verify()
+        all_cases = load_cases(heldout.DIR / "cases.yaml")
+    else:
+        all_cases = load_cases()
+    cases = [c for c in all_cases if not a.case or c["id"] in a.case]
     reps = max(1, min(3, a.repeats))
-    out = OUT / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = OUT / (("heldout-" if a.heldout else "") + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     table: dict[str, list[dict]] = {}
     with D._desk_env() as cfg:
         rows = [r for r in D.eligibility(cfg) if r["eligible"] and (not a.only or r["reviewer"] in a.only)]
@@ -156,11 +169,14 @@ def main(argv: list[str] | None = None) -> int:
                         (out / f"{c['id']}-{re.sub(r'[^A-Za-z0-9.-]+', '_', r['reviewer'])}-{n}.json").write_text(
                             json.dumps(s | {"review": rev, "answers": E.RUN.get("review_raw")}, ensure_ascii=False,
                                        indent=1))
+                        if a.heldout:          # numbers only: no case ids or text on screen
+                            continue
                         print(f"{c['id']:32} {r['reviewer']:40} " + (
                             f"score {s['score']} defects {s['defects']} fp {len(s['false_positives'])}"
                             + (f" caught {s['caught']}" if "caught" in s else "") if s["valid"] else "INVALID"))
             by_id = {c["id"]: c for c in cases}
-            summary = {"at": out.name, "cases": len(cases), "repeats": reps, "preflight": pf,
+            summary = {"at": out.name, "set": "heldout" if a.heldout else "development", "seal": seal,
+                       "cases": len(cases), "repeats": reps, "preflight": pf,
                        "reviewers": {who: metrics(rs, by_id) | {"cost_latency_tokens": M.summarise(
                            [x for x in meter.rows if x.get("provider") == next(
                                r["provider"] for r in rows if r["reviewer"] == who)], meter)}
