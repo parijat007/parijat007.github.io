@@ -4450,7 +4450,7 @@ def test_editorial_instructions_load_only_from_the_repository_skills(tmp_path):
     from digest import registry as R
     m = R.manifest()
     assert set(m["skills"]) == {"editorial-voice", "editorial-writer", "editorial-qa", "editorial-strategist",
-                                "editorial-desk", "editorial-craft"}
+                                "editorial-desk", "editorial-craft", "architects-perspective"}
     for refs in m["roles"].values():
         for ref in refs:
             assert ref.split("/")[0] in m["skills"]
@@ -5144,3 +5144,99 @@ def test_statements_attributed_to_a_named_source_must_be_in_that_source(sentence
     from digest import factcheck as FC
     items = [{"source_name": "AWS Security Bulletins", "title": "AWS Security Bulletin 2026-208", "text": HO_SRC}]
     assert bool(FC.attribution_problems(sentence, items)) is bad
+
+
+# ---- The Architect's Perspective, Issue 001: adoption of an externally finished editorial ---------------------
+AP001 = Path(__file__).parent / "fixtures" / "editorial" / "golden" / "ap-001"
+
+
+def _adopt_env(desk, monkeypatch, review_score=0.9, fetch_error=None):
+    import contextlib
+    from digest import adopt, primary
+    D, E = desk["D"], desk["E"]
+    ex = {e["url"]: e["text"] for e in json.loads((AP001 / "evidence-excerpts.json").read_text())}
+    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit: {"error": fetch_error} if fetch_error else
+                        {"text": ex[url], "source_sha256": "0" * 64, "final_url": url, "http_status": 200,
+                         "page_published": None, "redacted": 0})
+    cfg = D.load_config() | {"site": {"url": "https://theparijat.com"}}
+    monkeypatch.setattr(adopt, "load_config", lambda: cfg)
+    monkeypatch.setattr(D, "root", lambda: desk["tmp"] / "press")
+    monkeypatch.setattr(D, "_desk_env", lambda: contextlib.nullcontext(cfg))
+    monkeypatch.setattr(D, "eligibility", lambda c: [{"reviewer": "gemini", "provider": "gemini", "models": None,
+                                                       "eligible": True, "reason": "eligible"}])
+    _desk_review(monkeypatch, E, score=review_score, provider="gemini")
+    return adopt, cfg
+
+
+def test_issue_001_is_staged_word_for_word_with_its_canonical_url_and_both_go_to_telegram(desk, monkeypatch):
+    import subprocess
+    import yaml
+    from digest import ai_notes as A, linkedin as L, post_judge, receipts as RC
+    adopt, cfg = _adopt_env(desk, monkeypatch)
+    ext = desk["tmp"] / "gemini.md"
+    ext.write_text("Reviewer: Gemini\nVerdict: PASS\nScore: 70\n\nFindings: none blocking.\n")
+    rec = adopt.stage(AP001 / "ap-001.md", ext, day="2026-12-07")
+    slug, url = rec["slug"], rec["canonical_url"]
+    assert url == "https://theparijat.com/press/2026-12-07-press-an-ai-agents-identity-is-not-its-authority/"
+    fm, secs = adopt.parse((AP001 / "ap-001.md").read_text())
+    page = (A.DRAFTS / f"{slug}.md").read_text()
+    body = page.split("---", 2)[2].strip()
+    assert body == secs["Article"].replace("\n### ", "\n## ").strip()           # the article, word for word
+    front = yaml.safe_load(page.split("---", 2)[1])
+    assert front["series"] == "The Architect’s Perspective" and front["issue_no"] == 1
+    assert front["canonical_url"] == url and front["title"] == "An AI Agent’s Identity Is Not Its Authority"
+    li = (A.DRAFTS / f".{slug}.linkedin.txt").read_text()
+    assert li == adopt.PLACEHOLDER.sub(url, secs["LinkedIn"]).strip() and li.count(url) == 1
+    assert [x for x in li.splitlines() if x not in secs["LinkedIn"].splitlines()] == [f"Full analysis: {url}"]
+    rv = json.loads((A.DRAFTS / f".{slug}.review.json").read_text())
+    assert rv["decision"] == "pass" and rv["decided_by"] == "gemini" and rv["external_review"]["score"] == 70
+    assert any("score discrepancy: external 70 vs Watchfloor 90" in f for f in rv["review_flags"])
+    A.press_cleared(slug, page)                                              # bound to the exact page text
+    ready = next(m for m, b in desk["sent"] if isinstance(m, str) and "READY" in m)
+    assert url in ready and "Full analysis: " + url in ready and "score discrepancy" in ready
+    # Publish (git push mocked), then the LinkedIn companion through the existing desk: the URL appears once
+    monkeypatch.setattr(A.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(A.drafts_store, "remove", lambda *a: True)
+    monkeypatch.setattr(A, "load_config", lambda: cfg)
+    assert A.publish(slug) == url and RC.latest("website", slug)["status"] == "accepted"
+    monkeypatch.setattr(L, "ROOT", A.ROOT)
+    monkeypatch.setattr(L, "STORE", desk["tmp"] / "li")
+    monkeypatch.setattr(L, "attach_image", lambda d, v: None)
+    monkeypatch.setattr(post_judge, "judge", lambda *a, **k: {"verdict": "pass", "reasons": []})
+    d = L.draft_from_text(cfg, L.source_from_note(cfg, slug), L.press_teaser(slug), "companion")
+    assert d["text"] == li and d["text"].count(url) == 1
+    with pytest.raises(SystemExit, match="already on website"):
+        A.publish(slug)
+
+
+@pytest.mark.parametrize("change,why", [
+    ({"fetch_error": "HTTP 404"}, "sources could not be fetched"),
+    ({"review_score": 0.6}, "independent review is FAIL"),
+])
+def test_issue_001_is_held_when_sources_or_the_independent_review_fail(desk, monkeypatch, change, why):
+    adopt, _ = _adopt_env(desk, monkeypatch, **change)
+    with pytest.raises(SystemExit, match=why):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert not list(desk["A"].DRAFTS.glob("*-press-an-ai-agents-*.md"))          # nothing staged or offered
+
+
+def test_issue_001_is_held_on_a_fact_the_sources_do_not_carry(desk, monkeypatch, tmp_path):
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    bad = tmp_path / "ap.md"
+    bad.write_text((AP001 / "ap-001.md").read_text().replace(
+        "to pursue intrusions faster", "to pursue intrusions 400 percent faster"))
+    with pytest.raises(SystemExit, match="400% is not in the items|400 is not in the items"):
+        adopt.stage(bad, day="2026-12-07")
+
+
+def test_issue_001_is_the_golden_benchmark_and_its_method_is_a_versioned_skill():
+    import yaml
+    from digest import adopt, registry as R
+    fm, secs = adopt.parse((AP001 / "ap-001.md").read_text())
+    golden = yaml.safe_load((AP001 / "golden.yaml").read_text())
+    assert adopt.profile(fm, secs) == golden["profile"] and adopt.compare(golden["profile"]) == []
+    assert golden["source_document_sha256"] == fm["source_document_sha256"]
+    ids = [a["id"] for a in R.assemble("architects_desk", words="700 to 1,000", floor=600, linkedin="1,300")[1]["assets"]]
+    assert ids[:5] == [a["id"] for a in R.assemble("desk", words="x", floor=1, linkedin="x")[1]["assets"]]   # unchanged
+    assert ids[5:] == ["architects-perspective/method", "architects-perspective/editing", "architects-perspective/ledger"]
+    assert R.assemble("architects_review")[1]["assets"][0]["id"] == "architects-perspective/review"
