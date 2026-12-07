@@ -1,16 +1,19 @@
-"""Handoff for externally authored editorials (The Architect's Perspective, written by ChatGPT): the owner moves files
-between ChatGPT and Watchfloor through his own Telegram chat with the desk bot, or a folder on the Mac. Nothing here
-touches ChatGPT: the owner uploads the package and saves the reply himself.
+"""Handoff for externally authored editorials (The Architect's Perspective, written by ChatGPT). Nothing here touches
+ChatGPT: the owner uploads the package and saves the reply himself.
 
-    /press export [ISSUE]   the desk exports this week's package and sends package.md and prompt.txt to the owner
-    (a .md document)        the owner sends ChatGPT's reply to the bot; the desk stores it in the inbox
+    /press export [ISSUE]   the desk sends this week's package.md and prompt.txt to the owner on Telegram
+    (save the reply)        the owner saves ChatGPT's reply as a .md file in the handoff folder (iCloud Drive >
+                            Watchfloor Inbox from the phone's share sheet, or the folder on the Mac)
     /press status ISSUE     the issue's state, as `press_desk status` prints it
+
+Replies are never downloaded from Telegram (7 Dec): Telegram's file API puts the bot token in the download URL, so
+the stored bytes would be data fetched with a secret (CodeQL py/clear-text-storage-sensitive-data). The folder
+route has no token anywhere; a document sent to the bot gets a reply saying where to save it.
 
 The autopilot (launchd, every 10 minutes) imports what is in the inbox after it has listened for taps: the same
 validation, independent review and decision as `press_desk import`. A passing draft is offered on Telegram with
 Publish / Drop; after the page is live, its LinkedIn version comes as a separate Post / Skip (the existing desk).
-Only the owner's private chat counts; only Markdown files up to the desk's size limit are accepted; file names are
-rebuilt, never trusted; the bot token never appears in a log.
+Only Markdown files up to the desk's size limit are imported; the bot token never appears in a log or a file.
 """
 from __future__ import annotations
 
@@ -18,7 +21,6 @@ import logging
 import os
 import re
 import shutil
-from datetime import datetime, timezone
 from pathlib import Path
 
 log = logging.getLogger(__name__)
@@ -33,39 +35,17 @@ def inbox() -> Path:
 
 
 def folders(cfg: dict) -> list[Path]:
-    """The inbox, and the owner's optional handoff folder (editorial.handoff_folder) when it exists."""
+    """The inbox, and the owner's handoff folders (editorial.handoff_folder: one path or a list) that exist."""
     out = [inbox()]
-    extra = (cfg.get("editorial") or {}).get("handoff_folder")
-    if extra and Path(extra).expanduser().is_dir():
-        out.append(Path(extra).expanduser())
+    extra = (cfg.get("editorial") or {}).get("handoff_folder") or []
+    for f in [extra] if isinstance(extra, str) else extra:
+        if Path(f).expanduser().is_dir():
+            out.append(Path(f).expanduser())
     return out
 
 
-def accept(doc: dict) -> str | None:
-    """Why a Telegram document is refused (None when it is accepted)."""
-    from . import press_desk  # noqa: PLC0415
-    name = str(doc.get("file_name") or "")
-    if not name.lower().endswith(EXT):
-        return "send the reply as a Markdown file (.md)"
-    if int(doc.get("file_size") or 0) > press_desk.MAX_BYTES:
-        return f"the file is over {press_desk.MAX_BYTES:,} bytes"
-    return None
-
-
-def receive(doc: dict, tg, download) -> Path:
-    """Store one document from the owner in the inbox under a name built here (never the sender's)."""
-    got = tg("getFile", file_id=doc["file_id"])
-    path = ((got or {}).get("result") or {}).get("file_path")
-    if not path:
-        raise SystemExit("Telegram did not hand over the file; send it again")
-    data = download(path)
-    from . import press_desk  # noqa: PLC0415
-    if len(data) > press_desk.MAX_BYTES:
-        raise SystemExit(f"the file is over {press_desk.MAX_BYTES:,} bytes")
-    inbox().mkdir(parents=True, exist_ok=True)
-    out = inbox() / f"{datetime.now(timezone.utc):%Y%m%dT%H%M%S}-reply.md"
-    out.write_bytes(data)
-    return out
+FOLDER_HELP = ("I don't download files sent here: Telegram puts my token in the download link. Save ChatGPT's reply "
+               "as a .md file in iCloud Drive > Watchfloor Inbox (Share > Save to Files); I check it every 10 minutes.")
 
 
 def _move(p: Path, where: str) -> None:
@@ -162,16 +142,3 @@ def sender(chat: str):
             log.warning("telegram: document not sent")
             return False
     return send
-
-
-def telegram_download(path: str) -> bytes:
-    """Download a file Telegram holds for the bot. The URL carries the token: it is never logged or raised."""
-    import requests  # noqa: PLC0415
-    tok = _token()
-    try:
-        r = requests.get(f"https://api.telegram.org/file/bot{tok}/{path}", timeout=60)
-    except requests.RequestException as e:
-        raise SystemExit(f"download failed ({type(e).__name__}); send the file again") from None
-    if not r.ok:
-        raise SystemExit(f"download failed (HTTP {r.status_code}); send the file again")
-    return r.content

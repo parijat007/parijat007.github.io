@@ -708,14 +708,9 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
         if not _from_owner(m.get("chat") or {}, chat):
             log.info("update %d: ignored a message that did not come from the owner's private chat with the bot", uid)
             continue
-        if (doc := m.get("document")):          # a ChatGPT reply for The Architect's Perspective (handoff.py)
-            from . import handoff  # noqa: PLC0415
-            if (why := handoff.accept(doc)):
-                log.info("update %d: a document from the owner was refused", uid)
-                out.append(("press-refused", why))
-            else:
-                log.info("update %d: a Press reply file accepted for the inbox", uid)
-                out.append(("press-file", json.dumps({"file_id": doc.get("file_id")})))
+        if m.get("document"):     # never downloaded (handoff.py): the reply goes to the handoff folder instead
+            log.info("update %d: a document from the owner; replying with where to save it", uid)
+            out.append(("press-document", ""))
             continue
         text = (m.get("text") or "").strip()
         if (c := PRESS_CMD.match(text)):
@@ -737,8 +732,8 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
 UNKNOWN_BUTTON = "I don't act on that button. Publish / Drop and Post / Skip under a draft do work."
 HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft. Typed commands also work, "
         "in full on one line: /post ID, /skip ID, /note ok ID or /note drop ID. "
-        "The Architect's Perspective: /press export sends you this week's package for ChatGPT; send me ChatGPT's "
-        "reply as a .md file; /press status ISSUE shows where an issue stands. "
+        "The Architect's Perspective: /press export sends you this week's package for ChatGPT; save ChatGPT's reply "
+        "as a .md file in iCloud Drive > Watchfloor Inbox; /press status ISSUE shows where an issue stands. "
         "Tapping a highlighted /post or /note in a message sends only that word, which I cannot act on.")
 
 
@@ -929,7 +924,7 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
     cmds = owner_commands(updates, chat)
     log.info("telegram: %d desk command(s) to act on", len(cmds))
     labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help",
-              "unknown": "unknown button", "press-file": "store a Press reply", "press-refused": "refuse a file",
+              "unknown": "unknown button", "press-document": "explain the handoff folder",
               "press-export": "export a Press package", "press-status": "Press status"}
     for cmd, did in cmds:
         log.info("acting on a '%s' command", labels.get(cmd, "unknown"))
@@ -941,14 +936,8 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             continue
         if cmd.startswith("press-"):
             from . import handoff  # noqa: PLC0415
-            if cmd == "press-refused":
-                say(f"I did not take that file: {did}.")
-            elif cmd == "press-file":
-                try:
-                    handoff.receive(json.loads(did), _tg, handoff.telegram_download)
-                    say("Received the Press reply. I will check it and report here within about 10 minutes.")
-                except SystemExit as e:
-                    say(f"Press reply not stored: {e}")
+            if cmd == "press-document":
+                say(handoff.FOLDER_HELP)
             elif cmd == "press-export":
                 handoff.export(did or None, say, handoff.sender(chat))
             else:

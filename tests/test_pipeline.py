@@ -4706,21 +4706,27 @@ def test_architects_perspective_end_to_end_from_telegram_file_to_site_and_linked
         return {"ok": True, "result": {"file_path": "documents/file_1.md"}} if method == "getFile" else {"ok": True}
     monkeypatch.setattr(L, "_tg", fake_tg)
     reply = _desk_reply(desk["st"]).encode()
-    monkeypatch.setattr(handoff, "telegram_download", lambda path: reply)
+    TOKEN = "123456:SENTINEL-bot-token-never-stored"
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
 
-    # 1. the owner sends the reply as a document in his private chat; a stranger's file is ignored
+    # 1. a document sent to the bot is never downloaded (no getFile, no token-bearing URL): the bot says where to
+    #    save it; the owner saves ChatGPT's reply in the handoff folder (iCloud Drive > Watchfloor Inbox)
     doc = {"file_id": "F1", "file_name": "architects-perspective.md", "file_size": len(reply)}
     updates = [{"update_id": 1, "message": {"chat": {"id": 999, "type": "private"}, "document": doc}},
                {"update_id": 2, "message": {"chat": {"id": int(chat), "type": "private"}, "document": doc}}]
-    assert [c for c, _ in L.owner_commands(updates, chat)] == ["press-file"]
+    assert [c for c, _ in L.owner_commands(updates, chat)] == ["press-document"]
     L.act(cfg, chat, said.append, updates)
-    assert "getFile" in tg and len(list(handoff.inbox().glob("*.md"))) == 1
-    assert "Received the Press reply" in said[-1]
+    assert "getFile" not in tg and said[-1] == handoff.FOLDER_HELP
+    folder = tmp_path / "icloud" / "Watchfloor Inbox"
+    folder.mkdir(parents=True)
+    cfg["editorial"]["handoff_folder"] = [str(folder)]
+    (folder / "Architect's Perspective W49.md").write_bytes(reply)
 
     # 2. the autopilot imports it: real checks, mocked review -> PASS -> Telegram READY with Publish / Drop
     docs = []
     assert handoff.process(cfg, said.append, lambda p, c: docs.append(p.name) or True) == 1
     assert said[-1].startswith("Press 2026-W49 v1: PASS") and list((handoff.inbox() / "done").glob("*.md"))
+    assert not list(folder.glob("*.md"))                             # moved out of the handoff folder
     ready = next((m, b) for m, b in desk["sent"] if isinstance(m, str) and "READY" in m)
     publish_btn = ready[1][0][0][1]
     slug = next(f.stem for f in A.DRAFTS.glob("*-press-*.md"))
@@ -4774,17 +4780,40 @@ def test_architects_perspective_end_to_end_from_telegram_file_to_site_and_linked
     assert json.loads((L.STORE / f"{li['id']}.json").read_text())["status"] == "published"
     assert said[-1].startswith("Posted to LinkedIn: https://www.linkedin.com/feed/update/urn:li:share:1/")
 
+    # 7. technical verification for the CodeQL finding: the bot token is in no file the flow wrote
+    written = [f for root in (tmp_path, A.ROOT) for f in root.rglob("*") if f.is_file()]
+    assert written and not [f for f in written if TOKEN.encode() in f.read_bytes()]
 
-def test_handoff_refuses_non_markdown_and_oversized_files_and_unknown_issues(desk, monkeypatch):
+
+def test_handoff_never_downloads_from_telegram_and_rejects_bad_arguments(desk):
+    """Regression for CodeQL py/clear-text-storage-sensitive-data on #125: no code path fetches Telegram's file API
+    (whose URL carries the bot token) or stores its response."""
+    import inspect
     from digest import handoff, linkedin as L
-    chat = "4242"
-    big = {"file_id": "F", "file_name": "reply.md", "file_size": desk["D"].MAX_BYTES + 1}
-    pdf = {"file_id": "F", "file_name": "reply.pdf", "file_size": 10}
-    ups = [{"update_id": i, "message": {"chat": {"id": int(chat), "type": "private"}, "document": d}}
-           for i, d in enumerate((big, pdf))]
-    got = L.owner_commands(ups, chat)
-    assert [c for c, _ in got] == ["press-refused", "press-refused"] and "over" in got[0][1] and ".md" in got[1][1]
+    src = inspect.getsource(handoff) + inspect.getsource(L)
+    assert "api.telegram.org/file/" not in src and "getFile" not in src
     said = []
     handoff.status("../../etc", said.append)
     handoff.export("W50; rm -rf", said.append, lambda p, c: True)
     assert all(s.startswith("Use /press") for s in said)
+
+
+def test_handoff_imports_only_markdown_from_the_folders_that_exist(desk, tmp_path):
+    from digest import handoff
+    f = tmp_path / "inbox"
+    f.mkdir()
+    (f / "notes.pdf").write_bytes(b"%PDF")
+    cfg = {"editorial": {"handoff_folder": [str(f), str(tmp_path / "missing")]}}
+    assert handoff.folders(cfg)[1:] == [f]
+    assert handoff.process(cfg, lambda m: None, lambda p, c: True) == 0      # a .pdf is not a reply
+
+
+def test_the_architects_perspective_desk_never_uses_the_internal_writer():
+    """Operational independence (7 Dec): the desk and the handoff use the shared checks and the independent
+    reviewer, never the internal writer's planning, drafting, revision or executive-gated publishing path; the
+    internal writer runs only as a printed benchmark."""
+    import inspect
+    from digest import handoff, press_desk
+    src = inspect.getsource(press_desk) + inspect.getsource(handoff)
+    for fn in ("author", "build", "plan", "press_gate", "run", "rereview", "set_verdict", "to_markdown", "scrub"):
+        assert f"E.{fn}(" not in src, fn

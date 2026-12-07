@@ -267,5 +267,7 @@ editorial:
   # The Architect's Perspective (7 Dec): ChatGPT writes the weekly series (research, topic, editorial, LinkedIn
   # version); Watchfloor validates, asks for approval on Telegram, publishes the page and distributes on LinkedIn.
   series: {name: "The Architect's Perspective", author: ChatGPT}
-  handoff_folder: ~/Watchfloor Inbox        # optional: replies saved here are imported like ones sent on Telegram
+  # Where the owner saves ChatGPT's replies (checked every 10 minutes; folders that do not exist are skipped).
+  # iCloud Drive > Watchfloor Inbox is reachable from the phone's share sheet; the token-free handoff (7 Dec).
+  handoff_folder: ["~/Library/Mobile Documents/com~apple~CloudDocs/Watchfloor Inbox", "~/Watchfloor Inbox"]
   internal_press: {enabled: false}           # the internal writer runs only with --benchmark (printed, never offered)

@@ -12,7 +12,10 @@ asks for your approval on Telegram, publishes the page and distributes the Linke
 1. Send `/press export` to the desk bot (or `/press export 2026-W50-b` for a second package in a week). It replies
    with `package.md` and `prompt.txt`.
 2. Upload `package.md` to ChatGPT with the prompt, yourself. Nothing automates ChatGPT.
-3. Save ChatGPT's reply as a `.md` file and send it to the bot (or save it in `~/Watchfloor Inbox` on the Mac).
+3. Save ChatGPT's reply as a `.md` file in iCloud Drive > Watchfloor Inbox (on the phone: Share > Save to Files),
+   or in `~/Watchfloor Inbox` on the Mac. The bot does not download files sent to it: Telegram puts the bot token
+   in the download link. One-time setup: create the folder in iCloud Drive; the first run may ask macOS to allow
+   the desk to read iCloud Drive.
 4. Within about 10 minutes the desk checks it and replies: PASS with the draft and Publish / Drop; FAIL with the
    correction request attached (paste it into ChatGPT and send the new reply); or a hold with the reason.
 5. Publish puts the exact reviewed text on the site. When the page is live, its LinkedIn version arrives as a
