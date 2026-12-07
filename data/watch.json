@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T07:20:32+00:00",
+ "updated": "2026-12-07T08:20:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,155 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2023-44487",
+   "kind": "ADVISORY",
+   "title": "CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487",
+   "published": "2026-12-07T09:15:08+00:00",
+   "cves": [
+    "CVE-2023-44487"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
+   "poc": 38,
+   "kev_due": "2023-10-31",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "IETF HTTP/2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-0464",
+   "kind": "ADVISORY",
+   "title": "CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464",
+   "published": "2026-12-07T09:14:23+00:00",
+   "cves": [
+    "CVE-2023-0464"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0398,
+    "percentile": 0.908
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-38517",
+   "kind": "ADVISORY",
+   "title": "CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517",
+   "published": "2026-12-07T09:19:43+00:00",
+   "cves": [
+    "CVE-2024-38517"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0037,
+    "percentile": 0.335
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-39684",
+   "kind": "ADVISORY",
+   "title": "CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684",
+   "published": "2026-12-07T09:19:52+00:00",
+   "cves": [
+    "CVE-2024-39684"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.382
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD"
+    }
+   ]
+  },
   {
    "id": "CVE-2021-24112",
    "kind": "ADVISORY",

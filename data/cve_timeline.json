@@ -7633,8 +7633,123 @@
    ],
    "detections": [],
    "title": "Obot MCP Authorization Bypass via Anonymous Rename"
+  },
+  "CVE-2023-44487": {
+   "cve": "CVE-2023-44487",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-07"
+    },
+    "kev_added": {
+     "date": "2023-10-10",
+     "due": "2023-10-31",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-07",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487"
+    },
+    "poc_first_seen": {
+     "date": "2023-10-10",
+     "count": 38,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2023/CVE-2023-44487.json"
+    },
+    "published": {
+     "date": "2023-10-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-44487"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-07",
+     "score": 1.0
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack"
+  },
+  "CVE-2023-0464": {
+   "cve": "CVE-2023-0464",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-07"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-07",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464"
+    },
+    "published": {
+     "date": "2023-03-22",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-0464"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-07",
+     "score": 0.0398
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints"
+  },
+  "CVE-2024-38517": {
+   "cve": "CVE-2024-38517",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-07"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-07",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517"
+    },
+    "published": {
+     "date": "2024-07-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38517"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-07",
+     "score": 0.0037
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability"
+  },
+  "CVE-2024-39684": {
+   "cve": "CVE-2024-39684",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-07"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-07",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684"
+    },
+    "published": {
+     "date": "2024-07-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-39684"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-07",
+     "score": 0.0042
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability"
   }
  },
  "detections_checked": "2026-12-07",
- "updated": "2026-12-07T07:20:32+00:00"
+ "updated": "2026-12-07T08:20:27+00:00"
 }
