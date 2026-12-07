@@ -466,7 +466,7 @@ def import_draft(path: Path, issue: str | None = None, today: date | None = None
     payload = sha(raw)
     for i in st["imports"]:
         if i["payload_sha256"] == payload:
-            if i["decision"] == "review_unavailable" or _infra_only(i):
+            if i["decision"] in WAITING or _infra_only(i):
                 raise SystemExit(f"this reply is already stored and waiting for a reviewer: run "
                                  f"python -m digest.press_desk retry-review {issue}")
             raise SystemExit("rejected: this exact reply was already imported")
@@ -504,8 +504,12 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     try:
         rev = desk_review(pkg, items, cfg, prefer=_route_of(prior, cfg) if prior else None)
     except E.ReviewUnavailable as e:
-        # infrastructure, not editorial quality: no score, no correction request, no round used, nothing remembered
-        return {"issue": issue, "version": v, "payload_sha256": payload, "decision": "review_unavailable",
+        # infrastructure, not editorial quality: no score, no correction request, no round used, nothing remembered.
+        # A self-contradictory review is invalid in the same way: it is never an editorial verdict.
+        invalid = any(str(a.get("reason", "")).startswith("invalid review") for a in e.attempts)
+        _keep_review(d, v, now, "review_invalid" if invalid else "review_unavailable", None, e.attempts)
+        return {"issue": issue, "version": v, "payload_sha256": payload,
+                "decision": "review_invalid" if invalid else "review_unavailable",
                 "advisories": advisories,
                 "score": None, "reviewer": None, "problems": problems, "gates": [], "evidence_issues": [],
                 "reviewer_attempts": e.attempts, "supplementary": {"status": "off"}, "at": now}
@@ -518,8 +522,11 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     if decision == "pass" and st.get("paid_calls", 0) < E.EXEC_MAX_CALLS:       # supplementary, inside the caps
         ex = E.executive_review(md, pkg["linkedin"], E.evidence_packet(md, items), rev, cfg)
         st["paid_calls"] = st.get("paid_calls", 0) + int(ex["status"] in ("pass", "fail"))
+    _keep_review(d, v, now, decision, rev, E.RUN.get("review_attempts", []))
     outcome = {"issue": issue, "version": v, "payload_sha256": payload, "decision": decision,
-               "score": rev.get("score"), "reviewer": rev.get("reviewer"),
+               "score": rev.get("score"), "rubric": rev.get("rubric"), "counter_relation": rev.get("counter_relation"),
+               "findings_by_kind": {k: sum(1 for f in rev.get("findings") or [] if f["kind"] == k) for k in E.KINDS},
+               "reviewer": rev.get("reviewer"),
                "reviewer_route": rev.get("reviewer_route"), "review_flags": flags, "problems": problems,
                "gates": rev["gates"], "evidence_issues": rev.get("evidence_issues", []), "supplementary": ex,
                "reviewer_attempts": E.RUN.get("review_attempts", []), "advisories": advisories, "at": now}
@@ -533,6 +540,19 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
         _offer(slug, md, pkg, rev, outcome, fm, st, items, notify)
         outcome["slug"] = slug
     return outcome
+
+
+def _keep_review(d: Path, v: int, at: str, decision: str, rev: dict | None, attempts: list[dict]) -> None:
+    """Append the complete review to the issue's private record (review-v<N>.jsonl): every raw answer, the parsed
+    review with category scores, every finding with its kind and full reason, and every attempt. Append-only, so a
+    retry never overwrites an earlier review. Stays on the Mac with the rest of the issue folder."""
+    rec = {"at": at, "decision": decision, "attempts": attempts, "answers": E.RUN.get("review_raw", []),
+           "review": rev}
+    with (d / f"review-v{v}.jsonl").open("a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+WAITING = ("review_unavailable", "review_invalid")        # no editorial decision: no round used
 
 
 def _completed(st: dict) -> list[dict]:
@@ -553,7 +573,7 @@ def retry_review(issue: str, version: int | None = None, today: date | None = No
     today = today or datetime.now(timezone.utc).date()
     d = issue_dir(issue)
     st = _state(issue)
-    cands = [i for i in st.get("imports", []) if i["decision"] == "review_unavailable" or _infra_only(i)]
+    cands = [i for i in st.get("imports", []) if i["decision"] in WAITING or _infra_only(i)]
     if version is not None:
         cands = [i for i in cands if i["version"] == version]
     if not cands:
@@ -584,7 +604,8 @@ def retry_review(issue: str, version: int | None = None, today: date | None = No
 
 def correction_text(issue: str, v: int, o: dict) -> str:
     findings = o["problems"] + [f"review gate: {g}" for g in o["gates"]] + [
-        f"unsupported or overstated: {x}" for x in o["evidence_issues"]]
+        f"{str(x.get('kind', 'unsupported or overstated')).replace('_', ' ')}: \"{x.get('quote', '')}\" - "
+        f"{x.get('why', '')}" for x in o["evidence_issues"]]
     if o["decision"] == "held":
         head = (f"Issue {issue}: draft v{v} failed after the correction round. The issue is HELD; nothing will be "
                 "offered for approval. Findings for the record:\n")
@@ -716,7 +737,10 @@ def status(issue: str) -> dict:
                      "awaiting approval on Telegram" if (A.DRAFTS / f"{slug}.md").exists() else "draft file missing")
         versions.append({
             "version": i["version"], "decision": i["decision"], "score": i.get("score"), "reviewer": i.get("reviewer"),
-            "review_flags": i.get("review_flags") or [],
+            "review_flags": i.get("review_flags") or [], "rubric": i.get("rubric"),
+            "counter_relation": i.get("counter_relation"), "findings_by_kind": i.get("findings_by_kind"),
+            "review_record": (d / f"review-v{i['version']}.jsonl").name
+            if (d / f"review-v{i['version']}.jsonl").exists() else None,
             "at": i.get("at"), "retry_of": i.get("retry_of"), "slug": slug, "offered_draft": where,
             "draft_file": (d / f"draft-v{i['version']}.md").exists(),
             "correction_file": next((f.name for f in (d / f"correction-v{i['version']}.md",
@@ -736,6 +760,9 @@ def status(issue: str) -> dict:
             "nothing more is reviewed for this issue; export a new issue (e.g. --issue " + issue + "-b) if wanted")
     elif last["decision"] == "review_unavailable":
         state, nxt = "HOLD - REVIEW_UNAVAILABLE", f"fix the reviewers, then retry-review {issue}"
+    elif last["decision"] == "review_invalid":
+        state, nxt = ("HOLD - REVIEW_INVALID (the review contradicted itself; no round used)",
+                      f"read review-v{last['version']}.jsonl, then retry-review {issue}")
     elif last["decision"] == "pass":
         where = versions[-1]["offered_draft"]
         state = f"PASSED (v{last['version']}): {where}"
@@ -767,6 +794,13 @@ def status_text(r: dict) -> str:
         if v["correction_file"]:
             out.append(f"  correction file: {v['correction_file']}")
         out += [f"  [review flag] {x}" for x in v["review_flags"]]
+        if v.get("rubric"):
+            out.append("  rubric: " + ", ".join(f"{k} {n}/{E.RUBRIC[k]}" for k, n in v["rubric"].items()))
+        if v.get("findings_by_kind"):
+            out.append("  findings: " + ", ".join(f"{k.replace('_', ' ')} {n}" for k, n in v["findings_by_kind"].items()
+                                                  if n) + f"; counterargument {v.get('counter_relation')}")
+        if v.get("review_record"):
+            out.append(f"  full review (private): {v['review_record']}")
         f = v["findings"]
         for label, items in (("code", f["code"]), ("review gate", f["review_gates"]),
                              ("unsupported/overstated", f["unsupported_or_overstated"])):
@@ -801,8 +835,8 @@ class _desk_env:  # noqa: N801  context manager: keys from the Keychain and the 
 
 
 def _report(o: dict) -> None:
-    if o["decision"] == "review_unavailable":
-        print(f"draft v{o['version']}: HOLD - REVIEW_UNAVAILABLE (no score; no correction round used)")
+    if o["decision"] in WAITING:
+        print(f"draft v{o['version']}: HOLD - {o['decision'].upper()} (no score; no correction round used)")
         for at in o.get("reviewer_attempts", []):
             print(f"- {at['reviewer']}: {at['reason']}")
         print(f"Fix the reviewer (python -m digest.press_desk reviewers), then: "

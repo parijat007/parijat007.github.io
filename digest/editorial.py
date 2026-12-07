@@ -430,7 +430,7 @@ def gates(pkg: dict, rev: dict) -> list[str]:
     out = []
     if not str(pkg.get("thesis") or "").strip() or not str(rev.get("thesis") or "").strip():
         out.append("no distinct thesis")
-    if not rev.get("counter_disputes_thesis") or overlap(rev.get("counterargument", ""), _reader_text(pkg)) >= 0.4:
+    if not rev.get("counter_disputes_thesis"):      # the reviewer's judgement (counter_relation), not text overlap
         out.append("the counterargument does not dispute the thesis")
     recs = [r for r in pkg.get("recommendations") or [] if isinstance(r, str)]
     generic = " ".join(rev.get("generic") or []).lower()
@@ -438,8 +438,8 @@ def gates(pkg: dict, rev: dict) -> list[str]:
         out.append("generic-only recommendations")
     if str(rev.get("repeats") or "").strip():
         out.append(f"repeats a recent editorial: {rev['repeats']}")
-    if rev.get("evidence_issues"):
-        out.append(f"{len(rev['evidence_issues'])} unsupported or overstated statement(s)")
+    if rev.get("evidence_issues"):                  # defects only: inference, opinion and advice are not defects
+        out.append(f"{len(rev['evidence_issues'])} unsupported or overstated factual statement(s)")
     for k, floor in MINIMUMS.items():
         try:
             got = int(float((rev.get("rubric") or {}).get(k, 0)))
@@ -714,14 +714,65 @@ class ReviewUnavailable(SystemExit):
         self.attempts = attempts
 
 
-def _usable(ans) -> str | None:
-    """Why a reviewer's answer cannot be used (None when it can): a review must score every rubric part."""
+KINDS = ("supported_fact", "unsupported_fact", "overstated_fact", "justified_inference", "unjustified_inference",
+         "opinion", "recommendation", "uncertainty")
+DEFECTS = ("unsupported_fact", "overstated_fact", "unjustified_inference")
+RELATIONS = ("disputes", "restates", "softens", "unrelated")
+SUPPORTIVE = re.compile(r"no issues? found|accurately reflects|correctly reflects|is accurate\b|is supported\b|"
+                        r"is appropriate|which is (good practice|appropriate)|clearly labell?ed|appropriately "
+                        r"(labell?ed|presented|hedged)", re.IGNORECASE)
+DISPUTE = re.compile(r"\bhowever\b|\bbut\b|does not (support|establish|state|quantify|prove|say)|overstat|"
+                     r"not supported|unsupported|stronger than|generali[sz]|exaggerat|no evidence|not in the items|"
+                     r"widens?|invent", re.IGNORECASE)
+
+
+def _usable(ans, pkg: dict | None = None) -> str | None:
+    """Why a reviewer's answer cannot be used (None when it can). A review must score every rubric part, classify
+    its findings with a known kind and judge its counterargument; a review that contradicts itself is invalid
+    ("invalid review: ..."), never an editorial verdict (W49-b v1: three "unsupported" findings said "No issues
+    found" or "appropriately labelled", and the count failed the draft)."""
     if not isinstance(ans, dict):
         return "answer is not a JSON object"
     rub = ans.get("rubric")
     if not isinstance(rub, dict) or any(not isinstance(rub.get(k), (int, float)) for k in RUBRIC):
         return "answer lacks a numeric score for every rubric part"
-    return None
+    fs = ans.get("findings")
+    if not isinstance(fs, list) or any(not isinstance(f, dict) or f.get("kind") not in KINDS
+                                       or not str(f.get("quote") or "").strip() for f in fs):
+        return "answer lacks findings with a known kind and a quote"
+    if ans.get("counter_relation") not in RELATIONS:
+        return "answer lacks a counter_relation"
+    bad = contradictions(ans, pkg or {})
+    return "invalid review: " + "; ".join(bad) if bad else None
+
+
+def contradictions(ans: dict, pkg: dict) -> list[str]:
+    """Deterministic checks that a review is internally consistent. Each one names what contradicts what."""
+    out = []
+    reader = _norm_text(_reader_text(pkg)) if pkg else ""
+    argument = "\n".join(str(s.get("markdown", "")) for s in _sections(pkg))
+    defects = [f for f in ans.get("findings") or [] if isinstance(f, dict) and f.get("kind") in DEFECTS]
+    for f in defects:
+        q, why = str(f.get("quote", "")), str(f.get("why", ""))
+        if SUPPORTIVE.search(why) and not DISPUTE.search(why):
+            out.append(f"'{q[:80]}' is called {f['kind']} but the reason says it is supported or appropriate")
+        nq = _norm_text(q)
+        if reader and nq and nq not in reader and overlap(nq, reader) < 0.5:
+            out.append(f"'{q[:80]}' is not in the draft")
+    counter = str(ans.get("counterargument") or "").strip()
+    if ans.get("counter_relation") == "disputes" and not counter:
+        out.append("counter_relation is 'disputes' but there is no counterargument")
+    if ans.get("counter_relation") == "disputes" and argument and overlap(counter, argument) >= 0.4:
+        out.append("the counterargument repeats the draft's own argument yet is said to dispute it")
+    if defects and (ans.get("rubric") or {}).get("accuracy") == RUBRIC["accuracy"]:
+        out.append(f"accuracy is {RUBRIC['accuracy']}/{RUBRIC['accuracy']} while {len(defects)} factual defect(s) "
+                   "are reported")
+    return out
+
+
+def _norm_text(s: str) -> str:
+    s = LINK.sub(r"\1", s).replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    return " ".join(re.sub(r"[^\w\s'.-]", " ", s.lower()).split())
 
 
 TRUNCATED = re.compile(r"output truncated at max_tokens")
@@ -755,7 +806,9 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
         os.environ["WF_LOCAL_OK"] = "1"         # the Mac's own model (a different model) may review this piece
     tried, ans, last = [writer], None, None
     attempts: list[dict] = []
+    raws: list[dict] = []
     RUN["review_attempts"] = attempts
+    RUN["review_raw"] = raws          # every answer in full, for the private review record (never logged)
     queue = list(routes) if routes is not None else None
 
     def nxt():
@@ -779,15 +832,19 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
             attempts.append({"reviewer": label, "reason": "only the writer's model family"})
             continue
         try:
-            got = parse_json(_call("reviewer", name, _review_budget(_pin(lc, name, ok), name), system, meta, user,
-                                   attempt=len(tried) - 1))
-            if (why := _usable(got)):
+            text = None
+            text = _call("reviewer", name, _review_budget(_pin(lc, name, ok), name), system, meta, user,
+                         attempt=len(tried) - 1)
+            got = parse_json(text)
+            if (why := _usable(got, pkg)):
                 raise RuntimeError(why)
             ans = got
             attempts.append({"reviewer": label, "reason": "answered"})
+            raws.append({"reviewer": label, "outcome": "answered", "raw": text})
         except Exception as e:  # noqa: BLE001  quota, timeout, malformed answer: try the next reviewer
             log.warning("reviewer %s failed: %s", name, str(e)[:160])
-            attempts.append({"reviewer": label, "reason": str(e)[:160]})
+            attempts.append({"reviewer": label, "reason": str(e)[:600]})
+            raws.append({"reviewer": label, "outcome": str(e)[:2000], "raw": text})
             last = e
             if fatal is not None and fatal.search(str(e)):
                 raise ReviewUnavailable(attempts) from None
@@ -797,18 +854,21 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
         raise ReviewUnavailable(attempts)
     risk = ans.get("org_safety") or {}
     rubric = {k: (ans.get("rubric") or {}).get(k, 0) for k in RUBRIC}
+    findings = [{"quote": str(f.get("quote", "")), "kind": f["kind"], "evidence": str(f.get("evidence") or ""),
+                 "why": str(f.get("why", ""))} for f in ans["findings"]]
     return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name), "reviewer_provider": name,
             "reviewer_route": label,
             "thesis": str(ans.get("thesis") or "").strip(),
             "counterargument": str(ans.get("counterargument") or "").strip(),
-            "counter_disputes_thesis": ans.get("counter_disputes_thesis") is True,
+            "counter_relation": ans["counter_relation"], "counter_reason": str(ans.get("counter_reason") or ""),
+            "counter_disputes_thesis": ans["counter_relation"] == "disputes",
             "valid_when": str(ans.get("valid_when") or "").strip(),
-            "evidence_issues": [{"quote": str(i.get("quote", ""))[:200], "why": str(i.get("why", ""))[:300]}
-                                for i in ans.get("evidence_issues") or [] if isinstance(i, dict)],
+            "findings": findings,
+            "evidence_issues": [f for f in findings if f["kind"] in DEFECTS],
             "repeats": str(ans.get("repeats") or "").strip(),
-            "generic": [str(g)[:200] for g in ans.get("generic") or []][:10],
-            "org_safety": {"flag": bool(risk.get("flag")), "why": str(risk.get("why") or "")[:300]},
-            "revise": [str(r)[:300] for r in ans.get("revise") or []][:5],
+            "generic": [str(g)[:300] for g in ans.get("generic") or []][:10],
+            "org_safety": {"flag": bool(risk.get("flag")), "why": str(risk.get("why") or "")[:600]},
+            "revise": [str(r)[:600] for r in ans.get("revise") or []][:5],
             "rubric": rubric, "score": score(rubric)}
 
 

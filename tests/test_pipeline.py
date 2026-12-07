@@ -2796,8 +2796,9 @@ def _ez_review(each=0.9, disputes=True, **over):
     from digest.editorial import RUBRIC
     r = {"thesis": "Judge programs by exposure reduced.",
          "counterargument": "Emergency changes break production; disciplined change control prevents outages that hurt more.",
-         "counter_disputes_thesis": disputes, "valid_when": "When containment changes are untested.",
-         "evidence_issues": [], "repeats": "", "generic": [], "org_safety": {"flag": False, "why": ""},
+         "counter_relation": "disputes" if disputes else "restates", "counter_reason": "It rejects the priority.",
+         "valid_when": "When containment changes are untested.",
+         "findings": [], "repeats": "", "generic": [], "org_safety": {"flag": False, "why": ""},
          "rubric": {k: round(top * each) for k, top in RUBRIC.items()}, "revise": []}
     r.update(over)
     return json.dumps(r)
@@ -2860,8 +2861,10 @@ def test_editorial_rejects_a_counterargument_that_agrees(monkeypatch):
     assert len(calls) == 2                                                # no third call wasted on it
     from digest.editorial import gates
     pkg = json.loads(_ez_author())
-    echo = {"thesis": "x", "counter_disputes_thesis": True, "counterargument": EZ_BODY[1]["markdown"] + " " + EZ_BODY[2]["markdown"]}
-    assert "the counterargument does not dispute the thesis" in gates(pkg, echo)   # an echo is caught in code too
+    # an echo of the draft's own argument, claimed to dispute it, is a contradictory (invalid) review, not a verdict
+    from digest.editorial import _usable
+    echo = json.loads(_ez_review(0.9)) | {"counterargument": EZ_BODY[1]["markdown"] + " " + EZ_BODY[2]["markdown"]}
+    assert "repeats the draft's own argument" in (_usable(echo, pkg) or "")
 
 
 def test_editorial_hard_gates_beat_a_high_score():
@@ -3673,7 +3676,7 @@ def test_registry_loads_every_role_and_the_rubric():
 
 @pytest.mark.parametrize("breakage,why", [
     ("rm charter", "missing skill asset"),
-    ("version", "the manifest pins 1"),
+    ("version", "the manifest pins 2"),
     ("placeholder", "differ from declared fields"),
     ("manifest", "manifest.yaml is missing"),
     ("rubric", "weights must total 100"),
@@ -3685,7 +3688,7 @@ def test_registry_holds_on_missing_or_mismatched_assets(tmp_path, breakage, why)
         (root / "editorial-voice" / "prompts" / "charter.md").unlink()
     elif breakage == "version":
         f = root / "editorial-qa" / "SKILL.md"
-        f.write_text(f.read_text().replace("version: 1", "version: 2", 1))
+        f.write_text(f.read_text().replace("version: 2", "version: 3", 1))
     elif breakage == "placeholder":
         f = root / "editorial-writer" / "prompts" / "writer.md"
         f.write_text(f.read_text().replace('Series: "{series}"', 'Series: "{serie}"'))
@@ -4659,3 +4662,115 @@ def test_first_person_and_banned_word_findings_quote_the_sentence_to_fix():
     p = "\n".join(E.check(pkg, EZ_ITEMS))
     assert "first person ('my') outside the owner's own words: \"In my view the gap is real.\"" in p
     assert "banned word: " + "land" + "scape in \"The threat " + "land" + "scape shifts.\"" in p
+
+
+# ---- reviewer contract v2 (W49-b): verdict kinds, contradictory reviews are invalid, semantic counterargument ----
+W49B = Path(__file__).parent / "fixtures" / "editorial" / "w49b"
+
+
+def _w49b_pkg():
+    from digest import press_desk as D
+    raw = (W49B / "draft-v1.md").read_text()
+    fm, secs = D.parse(raw)
+    return D.to_pkg(fm, secs, json.loads((W49B / "evidence.json").read_text()))
+
+
+def _w49b_answer(findings, relation="disputes", counter=None, accuracy=22):
+    from digest.editorial import RUBRIC
+    rub = {k: round(t * 0.9) for k, t in RUBRIC.items()} | {"accuracy": accuracy}
+    return {"thesis": "Test containment first.", "counterargument": counter or (
+                "Detection investment compounds across every attack path, while each boundary protects one; a team "
+                "that cannot see abuse inside authorised scope gains little from a boundary test."),
+            "counter_relation": relation, "counter_reason": "It rejects containment-first priority.",
+            "valid_when": "When abuse stays inside legitimate permissions.", "findings": findings, "repeats": "",
+            "generic": [], "org_safety": {"flag": False, "why": ""}, "rubric": rub, "revise": []}
+
+
+KIRO = "AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux"
+PRINCIPLE = ("A proposed design principle is to enforce sensitive operations at a boundary that remains effective "
+             "when an application-level check fails.")
+
+
+def test_w49b_a_finding_called_unsupported_while_its_reason_says_accurate_invalidates_the_review():
+    from digest.editorial import _usable
+    old_style = _w49b_answer([
+        {"quote": KIRO, "kind": "unsupported_fact", "why": "The draft accurately reflects the AWS bulletin (E2). "
+                                                           "No issues found."},
+        {"quote": PRINCIPLE, "kind": "unjustified_inference", "why": "This is a recommendation/proposal by the author, "
+                                                                     "clearly labeled as a 'proposed design principle', "
+                                                                     "which is appropriate."}])
+    why = _usable(old_style, _w49b_pkg())
+    assert why.startswith("invalid review:") and why.count("supported or appropriate") == 2
+
+
+def test_w49b_labelled_analysis_and_recommendations_are_not_defects_only_factual_ones_gate():
+    from digest import editorial as E
+    pkg = _w49b_pkg()
+    ans = _w49b_answer([
+        {"quote": KIRO, "kind": "supported_fact", "evidence": "E2", "why": "As the bulletin states."},
+        {"quote": PRINCIPLE, "kind": "recommendation", "why": "The author's proposal."},
+        {"quote": "The design question applies even to a hypothetical attacker without AI.", "kind": "opinion",
+         "why": "Judgement, presented as such."},
+        {"quote": "CISA reports observing threat actors using agentic offensive frameworks", "kind": "overstated_fact",
+         "evidence": "E1", "why": "The advisory says observed, not reported as a general trend."}])
+    assert E._usable(ans, pkg) is None
+    defects = [f for f in ans["findings"] if f["kind"] in E.DEFECTS]
+    g = E.gates(pkg, {"thesis": "t", "counter_disputes_thesis": True, "evidence_issues": defects,
+                      "rubric": ans["rubric"]})
+    assert g == ["1 unsupported or overstated factual statement(s)"]
+
+
+def test_w49b_a_counterargument_close_to_the_drafts_objection_is_judged_on_meaning_not_overlap():
+    from digest import editorial as E
+    pkg = _w49b_pkg()
+    ans = _w49b_answer([], counter=pkg["counterargument"])      # agrees with the draft's own Objection
+    assert E._usable(ans, pkg) is None
+    assert "the counterargument does not dispute the thesis" not in E.gates(
+        pkg, {"thesis": "t", "counter_disputes_thesis": True, "counterargument": ans["counterargument"],
+              "rubric": ans["rubric"]})
+    assert "the counterargument does not dispute the thesis" in E.gates(
+        pkg, {"thesis": "t", "counter_disputes_thesis": False, "rubric": ans["rubric"]})
+
+
+@pytest.mark.parametrize("finding,accuracy,why", [
+    ({"quote": "Kiro Crew is affected on Windows too", "kind": "unsupported_fact", "why": "Not in E2."}, 20,
+     "is not in the draft"),
+    ({"quote": KIRO, "kind": "overstated_fact", "why": "Version scope is wider than E2 says."}, 25,
+     "accuracy is 25/25 while 1 factual defect"),
+])
+def test_w49b_other_self_contradictions_invalidate_the_review(finding, accuracy, why):
+    from digest.editorial import _usable
+    assert why in (_usable(_w49b_answer([finding], accuracy=accuracy), _w49b_pkg()) or "")
+
+
+def test_desk_records_an_invalid_review_as_no_decision_and_keeps_the_full_private_record(desk, monkeypatch):
+    D = desk["D"]
+    bad = json.loads(_ez_review(0.9)) | {"findings": [
+        {"quote": "x" * 3, "kind": "unsupported_fact", "why": "The draft accurately reflects the source. No issues found."}]}
+    _desk_real_review(desk, monkeypatch, lambda n, m: json.dumps(bad))
+    f = desk["tmp"] / "v1.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    assert o["decision"] == "review_invalid" and o["score"] is None and not list(desk["dir"].glob("correction-*"))
+    rec = [json.loads(x) for x in (desk["dir"] / "review-v1.jsonl").read_text().splitlines()]
+    assert rec[-1]["decision"] == "review_invalid" and rec[-1]["answers"][0]["raw"] == json.dumps(bad)
+    assert "HOLD - REVIEW_INVALID" in D.status_text(D.status(desk["st"]["issue"]))
+    with pytest.raises(SystemExit, match="retry-review"):
+        D.import_draft(f, notify=False)
+
+
+def test_desk_keeps_category_scores_and_untruncated_findings(desk, monkeypatch):
+    D = desk["D"]
+    long_why = "The bulletin limits this to macOS and Linux; " * 20
+    ans = json.loads(_ez_review(0.7)) | {"findings": [
+        {"quote": "Brokering credentials per flow narrows the blast radius.", "kind": "overstated_fact",
+         "why": long_why}]}
+    _desk_real_review(desk, monkeypatch, lambda n, m: json.dumps(ans))
+    f = desk["tmp"] / "v1.md"
+    f.write_text(_desk_reply(desk["st"]))
+    o = D.import_draft(f, notify=False)
+    assert o["rubric"]["accuracy"] == ans["rubric"]["accuracy"] and o["findings_by_kind"]["overstated_fact"] == 1
+    assert o["evidence_issues"][0]["why"] == long_why                       # no 300-character cut
+    corr = (desk["dir"] / "correction-v1.md").read_text()
+    assert 'overstated fact: "Brokering credentials per flow narrows the blast radius." - ' in corr
+    assert "{'quote'" not in corr
