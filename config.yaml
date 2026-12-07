@@ -10,6 +10,10 @@ max_items_to_llm: 40        # pre-ranked cap on items sent to the model (token c
 # On the Mac: local -> gemini -> groq -> openrouter.  In GitHub Actions: WF_LLM_CHAIN=gemini,groq,openrouter
 llm:
   chain: [local, groq, cloudflare, gemini, zai, openrouter]   # Mac brief. nvidia: self-test and eval only (trial terms)
+  # Aggregate spending (7 Dec): one monthly cap over every paid provider, job and evaluation together, and a cap per
+  # workflow (a Press issue, an evaluation run). Same totals as before: $5 a month (the OpenAI budget) and 2 x $0.20
+  # per issue. Paid calls go to ~/.watchfloor/spend_ledger.jsonl, which is never trimmed.
+  spend: {monthly_usd: 5.0, per_workflow_usd: 0.40}
   # Each job's own order (29 Nov review), picked by WF_JOB. Gemini is kept for the brief: notes, LinkedIn and the
   # fixer never use it. WF_LLM_CHAIN (self-tests) overrides these.
   families:       # the same weights behind different providers (v5.0): a revision stays on the writer's model
