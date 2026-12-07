@@ -1,23 +1,23 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-06",
- "generated_at": "2026-12-06T15:56:57+00:00",
+ "through": "2026-12-07",
+ "generated_at": "2026-12-07T20:11:44+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 4,
+ "total": 5,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
+  [
+   "Microsoft",
+   2
+  ],
   [
    "Ping Identity",
    2
   ],
   [
    "Acronis",
-   1
-  ],
-  [
-   "Microsoft",
    1
   ]
  ],
@@ -32,6 +32,10 @@
   ],
   [
    "Microsoft Azure API Management (APIM)",
+   1
+  ],
+  [
+   "Microsoft Exchange Server",
    1
   ]
  ],
@@ -50,6 +54,11 @@
    "CWE-281",
    "",
    1
+  ],
+  [
+   "CWE-79",
+   "Cross-site scripting",
+   1
   ]
  ],
  "categories": [
@@ -67,6 +76,11 @@
    "cloud",
    "Cloud & SaaS",
    1
+  ],
+  [
+   "email",
+   "Email & collaboration",
+   1
   ]
  ],
  "ransomware_known": 0,
@@ -77,11 +91,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "3 of this month's entries reach their federal due date within a week (first: CVE-2026-139934, Microsoft Azure API Management (APIM), due 2026-12-07)."
+   "text": "4 of this month's entries reach their federal due date within a week (first: CVE-2026-139934, Microsoft Azure API Management (APIM), due 2026-12-07)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Ping Identity first: 2 of 4 entries this month."
+   "text": "Check exposure to Microsoft first: 2 of 5 entries this month."
   }
  ],
  "entries": [
@@ -136,6 +150,19 @@
     "CWE-281"
    ],
    "category": "identity"
+  },
+  {
+   "cve": "CVE-2026-145693",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+   "added": "2026-12-07",
+   "due": "2026-12-10",
+   "ransomware": false,
+   "cwes": [
+    "CWE-79"
+   ],
+   "category": "email"
   }
  ]
 }

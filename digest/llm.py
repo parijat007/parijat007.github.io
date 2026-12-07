@@ -195,6 +195,96 @@ def mark_exhausted(name: str, model: str, pc: dict) -> None:
         log.warning("could not save the quota note (%s)", type(e).__name__)
 
 
+LEDGER = "spend_ledger.jsonl"   # paid calls only; never trimmed (the usage log drops its older half past 2 MB)
+
+
+def _price(pc: dict, usage: dict | None) -> float:
+    price, u = pc.get("price_per_mtok") or {}, usage or {}
+    tin = u.get("prompt_tokens") or u.get("input_tokens") or 0
+    cached = (u.get("prompt_tokens_details") or {}).get("cached_tokens") or u.get("cache_read_input_tokens") or 0
+    out = u.get("completion_tokens") or u.get("output_tokens") or 0
+    return ((tin - cached) * price.get("in", 0) + cached * price.get("cached", price.get("in", 0))
+            + out * price.get("out", 0)) / 1_000_000
+
+
+def _ledger(name: str, model: str, pc: dict, usage: dict | None) -> None:
+    import json  # noqa: PLC0415
+    from datetime import datetime, timezone  # noqa: PLC0415
+    row = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "provider": name, "model": model,
+           "workflow": os.environ.get("WF_WORKFLOW", "")[:80], "job": os.environ.get("WF_JOB", "")[:40],
+           "usd": round(_price(pc, usage), 6)}
+    try:
+        d = _state_dir()
+        d.mkdir(parents=True, exist_ok=True)
+        with (d / LEDGER).open("a") as fh:
+            fh.write(json.dumps(row) + "\n")
+    except OSError:
+        log.warning("spend ledger not written")
+
+
+def _ledger_rows(month: str | None = None) -> list[dict]:
+    import json  # noqa: PLC0415
+    try:
+        lines = (_state_dir() / LEDGER).read_text().splitlines()
+    except OSError:
+        return []
+    out = []
+    for ln in lines:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if month is None or str(r.get("t", "")).startswith(month):
+            out.append(r)
+    return out
+
+
+def _month() -> str:
+    from datetime import datetime, timezone  # noqa: PLC0415
+    return datetime.now(timezone.utc).strftime("%Y-%m")
+
+
+def spent_total(cfg: dict) -> float:
+    """Paid spending this calendar month (UTC) across every paid provider and every job and workflow."""
+    paid = [n for n, pc in cfg["providers"].items() if pc.get("paid") or pc.get("monthly_budget_usd") is not None]
+    return round(sum(spent_this_month(n, cfg["providers"][n]) for n in paid), 6)
+
+
+def spent_workflow(workflow: str) -> float:
+    return round(sum(r.get("usd", 0) for r in _ledger_rows(_month()) if r.get("workflow") == workflow), 6)
+
+
+def over_aggregate(name: str, cfg: dict) -> str | None:
+    """llm.spend: one monthly cap over all paid providers and jobs together, and a cap per workflow (one Press
+    issue, one evaluation run; WF_WORKFLOW). Checked before every paid call."""
+    pc, sp = cfg["providers"][name], cfg.get("spend") or {}
+    if not (pc.get("paid") or pc.get("monthly_budget_usd") is not None):
+        return None
+    if sp.get("monthly_usd") is not None and (t := spent_total(cfg)) >= sp["monthly_usd"]:
+        return f"all paid models together: ${t:.2f} of ${sp['monthly_usd']:.2f} this month"
+    wf = os.environ.get("WF_WORKFLOW", "")
+    if wf and (cap := workflow_cap(wf, sp)) is not None and (w := spent_workflow(wf)) >= cap:
+        return f"workflow {wf}: ${w:.2f} of ${cap:.2f}"
+    return None
+
+
+def workflow_cap(workflow: str, sp: dict) -> float | None:
+    """llm.spend.per_workflow_usd: one number, or one per category (the part before ':' - "press", "eval")."""
+    cap = sp.get("per_workflow_usd")
+    if isinstance(cap, dict):
+        cap = cap.get(workflow.split(":", 1)[0], cap.get("default"))
+    return None if cap is None else float(cap)
+
+
+def spend_by_category(month: str | None = None) -> dict[str, float]:
+    """Paid spending this month by category: production (press, ...), evaluation (eval), untagged."""
+    out: dict[str, float] = {}
+    for r in _ledger_rows(month or _month()):
+        cat = (r.get("workflow") or "untagged").split(":", 1)[0]
+        out[cat] = round(out.get(cat, 0.0) + r.get("usd", 0.0), 6)
+    return out
+
+
 def record(name: str, model: str, status: str, usage: dict | None, seconds: float) -> None:
     import json  # noqa: PLC0415
     from datetime import datetime, timezone  # noqa: PLC0415
@@ -453,7 +543,8 @@ def spent_this_month(name: str, pc: dict) -> float:
         cached = r.get("cached", 0) or 0
         total += ((r.get("in", 0) - cached) * price.get("in", 0) + cached * price.get("cached", price.get("in", 0))
                   + r.get("out", 0) * price.get("out", 0)) / 1_000_000
-    return total
+    ledger = sum(r.get("usd", 0) for r in _ledger_rows(month) if r.get("provider") == name)
+    return max(total, ledger)      # the ledger is never trimmed; the usage log may be
 
 
 def over_budget(name: str, pc: dict) -> str | None:
@@ -472,6 +563,8 @@ def complete(name: str, cfg: dict, system: str, user: str) -> str:
         raise RuntimeError(f"{name}: internal daily cap reached ({cap}); skipped until it resets")
     if (spent := over_budget(name, pc)):
         raise RuntimeError(f"{name}: monthly budget reached ({spent}); not called until next month")
+    if (agg := over_aggregate(name, cfg)):
+        raise RuntimeError(f"{name}: spending limit reached ({agg}); not called")
     limit = local_limit(pc) if name == "local" else {}
     fn = _anthropic if pc.get("kind") == "anthropic" else _openai_compat
     models = pc.get("models") or [pc.get("model", "local")]
@@ -499,6 +592,8 @@ def complete(name: str, cfg: dict, system: str, user: str) -> str:
                 text, usage = fn(name, {**pc, "model": m, **limit}, system, user)
             log.info("LLM provider=%s model=%s usage=%s", name, m, usage)
             record(name, m, "ok", usage, _t.monotonic() - t0)
+            if pc.get("paid") or pc.get("monthly_budget_usd") is not None:
+                _ledger(name, m, pc, usage)
             pc["_used_model"] = m
             pc["_last_usage"] = usage or {}     # for the caller's private trace (registry.trace): counts only
             return text
@@ -563,6 +658,17 @@ if __name__ == "__main__":
         if "--send" in sys.argv:
             from .ai_notes import telegram  # noqa: PLC0415
             telegram(text)
+        sys.exit(0)
+    if sys.argv[1:2] == ["spend"]:
+        from .config import load_config  # noqa: PLC0415
+        lc = load_config()["llm"]
+        rows = _ledger_rows(_month())
+        sp = lc.get("spend") or {}
+        print(f"Paid spending {_month()}: ${spent_total(lc):.2f} of ${sp.get('monthly_usd', 0):.2f} (all paid models)")
+        for cat, usd in sorted(spend_by_category().items()):
+            print(f"  [{cat}] ${usd:.4f}")
+        for wf in sorted({r.get("workflow") or "(none)" for r in rows}):
+            print(f"  {wf:40} ${sum(r['usd'] for r in rows if (r.get('workflow') or '(none)') == wf):.4f}")
         sys.exit(0)
     if sys.argv[1:2] == ["usage"]:
         print(usage_summary(int(sys.argv[2]) if len(sys.argv) > 2 else 1))
