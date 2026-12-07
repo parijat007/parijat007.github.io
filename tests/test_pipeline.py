@@ -2801,6 +2801,7 @@ def _ez_review(each=0.9, disputes=True, **over):
     r = {"thesis": "Judge programs by exposure reduced.",
          "counterargument": "Emergency changes break production; disciplined change control prevents outages that hurt more.",
          "counter_relation": "disputes" if disputes else "restates", "counter_reason": "It rejects the priority.",
+         "counter_disputes_thesis": disputes, "evidence_issues": [],          # contract v1 keys (default)
          "valid_when": "When containment changes are untested.",
          "findings": [LANGFLOW_FACT], "repeats": "", "generic": [], "org_safety": {"flag": False, "why": ""},
          "rubric": {k: round(top * each) for k, top in RUBRIC.items()}, "revise": []}
@@ -3680,7 +3681,7 @@ def test_registry_loads_every_role_and_the_rubric():
 
 @pytest.mark.parametrize("breakage,why", [
     ("rm charter", "missing skill asset"),
-    ("version", "the manifest pins 2"),
+    ("version", "the manifest pins 1"),
     ("placeholder", "differ from declared fields"),
     ("manifest", "manifest.yaml is missing"),
     ("rubric", "weights must total 100"),
@@ -3692,7 +3693,7 @@ def test_registry_holds_on_missing_or_mismatched_assets(tmp_path, breakage, why)
         (root / "editorial-voice" / "prompts" / "charter.md").unlink()
     elif breakage == "version":
         f = root / "editorial-qa" / "SKILL.md"
-        f.write_text(f.read_text().replace("version: 2", "version: 3", 1))
+        f.write_text(f.read_text().replace("version: 1", "version: 2", 1))
     elif breakage == "placeholder":
         f = root / "editorial-writer" / "prompts" / "writer.md"
         f.write_text(f.read_text().replace('Series: "{series}"', 'Series: "{serie}"'))
@@ -4286,7 +4287,8 @@ DESK_REV_CFG = {"llm": {"providers": {
                    "base_url": "https://cf.test/{CLOUDFLARE_ACCOUNT_ID}",
                    "models": ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]},
     "openai": OA}},
-    "editorial": {"final_reviewers": ["local", "gemini", "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"]}}
+    "editorial": {"final_reviewers": ["local", "gemini", "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"],
+                  "reviewer_contract": "v2"}}
 
 
 def _desk_real_review(desk, monkeypatch, answer, local=True, keys=True):
@@ -4445,7 +4447,7 @@ def test_editorial_instructions_load_only_from_the_repository_skills(tmp_path):
     from digest import registry as R
     m = R.manifest()
     assert set(m["skills"]) == {"editorial-voice", "editorial-writer", "editorial-qa", "editorial-strategist",
-                                "editorial-desk", "editorial-craft"}
+                                "editorial-desk", "editorial-craft", "editorial-review-contract"}
     for refs in m["roles"].values():
         for ref in refs:
             assert ref.split("/")[0] in m["skills"]
@@ -4724,7 +4726,7 @@ def test_w49b_labelled_analysis_and_recommendations_are_not_defects_only_factual
     assert E._usable(ans, pkg) is None
     defects = [f for f in ans["findings"] if f["kind"] in E.DEFECTS]
     g = E.gates(pkg, {"thesis": "t", "counter_disputes_thesis": True, "evidence_issues": defects,
-                      "rubric": ans["rubric"]})
+                      "rubric": ans["rubric"], "contract": "v2"})
     assert g == ["1 unsupported or overstated factual statement(s)"]
 
 
@@ -4733,11 +4735,12 @@ def test_w49b_a_counterargument_close_to_the_drafts_objection_is_judged_on_meani
     pkg = _w49b_pkg()
     ans = _w49b_answer(W49B_FACTS, counter=pkg["counterargument"])   # agrees with the draft's own Objection
     assert E._usable(ans, pkg) is None
-    assert "the counterargument does not dispute the thesis" not in E.gates(
-        pkg, {"thesis": "t", "counter_disputes_thesis": True, "counterargument": ans["counterargument"],
-              "rubric": ans["rubric"]})
-    assert "the counterargument does not dispute the thesis" in E.gates(
-        pkg, {"thesis": "t", "counter_disputes_thesis": False, "rubric": ans["rubric"]})
+    v2 = {"thesis": "t", "counter_disputes_thesis": True, "counterargument": ans["counterargument"],
+          "rubric": ans["rubric"], "contract": "v2"}
+    assert "the counterargument does not dispute the thesis" not in E.gates(pkg, v2)
+    assert "the counterargument does not dispute the thesis" in E.gates(pkg, v2 | {"counter_disputes_thesis": False})
+    # contract v1 (the default, unchanged) still fails the same counterargument on overlap: the W49-b behaviour
+    assert "the counterargument does not dispute the thesis" in E.gates(pkg, v2 | {"contract": "v1"})
 
 
 @pytest.mark.parametrize("finding,accuracy,why", [
@@ -4817,3 +4820,29 @@ def test_w49b_analytical_sentences_naming_a_source_are_not_forced_into_facts():
     pkg, items = _w49b_pkg(), json.loads((W49B / "evidence.json").read_text())
     got = E.source_statements(pkg, items)
     assert not any("two plausible ways to interpret" in s for s in got) and len(got) == 4
+
+
+def test_the_existing_reviewer_prompt_and_editorial_skills_are_untouched_and_v1_is_the_default():
+    """7 Dec: the charter, craft skills and existing prompts stay as they are; contract v2 is a separate skill,
+    off unless editorial.reviewer_contract is v2."""
+    import subprocess
+    from digest import editorial as E, registry as R
+    changed = subprocess.run(["git", "diff", "--name-only", "origin/main", "--", "skills/editorial-voice",
+                              "skills/editorial-craft", "skills/editorial-qa", "skills/editorial-writer",
+                              "skills/editorial-desk", "skills/editorial-strategist"],
+                             capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1])
+    if changed.returncode == 0:                   # skipped where origin/main is not available
+        assert changed.stdout.strip() == ""
+    assert E.contract({}) == "v1" and E.contract({"editorial": {"reviewer_contract": "v2"}}) == "v2"
+    assert [a["id"] for a in R.assemble("reviewer")[1]["assets"]][-1] == "editorial-qa/reviewer"
+    assert [a["id"] for a in R.assemble("reviewer_v2")[1]["assets"]][-1] == "editorial-review-contract/reviewer"
+
+
+def test_contract_v1_still_fails_w49b_v1_as_it_did_in_production(desk, monkeypatch):
+    """The default reviewer contract is unchanged: replaying W49-b v1's stored review shape gives the stored count
+    gate, so the benchmark compares v1 and v2 on equal terms."""
+    from digest import editorial as E
+    stored = [{"quote": KIRO, "why": "The draft accurately reflects the AWS bulletin (E2). No issues found."}] * 5
+    rev = {"thesis": "t", "counter_disputes_thesis": True, "counterargument": "A different view entirely.",
+           "evidence_issues": stored, "rubric": {k: v for k, v in E.RUBRIC.items()}, "contract": "v1"}
+    assert "5 unsupported or overstated statement(s)" in E.gates(_w49b_pkg(), rev)

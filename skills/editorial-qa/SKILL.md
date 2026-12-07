@@ -1,6 +1,6 @@
 ---
 name: editorial-qa
-version: 2
+version: 1
 description: "Independent editorial quality assurance - local reviewer, executive reviewer, house policy and the shared rubric."
 prompts: {reviewer: prompts/reviewer.md, executive: prompts/executive.md, policy: prompts/policy.md}
 rubric: rubric.yaml

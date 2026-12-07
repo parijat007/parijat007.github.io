@@ -430,16 +430,20 @@ def gates(pkg: dict, rev: dict) -> list[str]:
     out = []
     if not str(pkg.get("thesis") or "").strip() or not str(rev.get("thesis") or "").strip():
         out.append("no distinct thesis")
-    if not rev.get("counter_disputes_thesis"):      # the reviewer's judgement (counter_relation), not text overlap
-        out.append("the counterargument does not dispute the thesis")
+    if rev.get("contract") == "v2":                 # the reviewer's semantic judgement (counter_relation)
+        if not rev.get("counter_disputes_thesis"):
+            out.append("the counterargument does not dispute the thesis")
+    elif not rev.get("counter_disputes_thesis") or overlap(rev.get("counterargument", ""), _reader_text(pkg)) >= 0.4:
+        out.append("the counterargument does not dispute the thesis")      # v1: unchanged
     recs = [r for r in pkg.get("recommendations") or [] if isinstance(r, str)]
     generic = " ".join(rev.get("generic") or []).lower()
     if recs and all(r.strip().lower()[:40] in generic for r in recs):
         out.append("generic-only recommendations")
     if str(rev.get("repeats") or "").strip():
         out.append(f"repeats a recent editorial: {rev['repeats']}")
-    if rev.get("evidence_issues"):                  # defects only: inference, opinion and advice are not defects
-        out.append(f"{len(rev['evidence_issues'])} unsupported or overstated factual statement(s)")
+    if rev.get("evidence_issues"):                  # v2: defects only; v1: every listed issue (unchanged)
+        out.append(f"{len(rev['evidence_issues'])} unsupported or overstated "
+                   + ("factual statement(s)" if rev.get("contract") == "v2" else "statement(s)"))
     for k, floor in MINIMUMS.items():
         try:
             got = int(float((rev.get("rubric") or {}).get(k, 0)))
@@ -747,6 +751,23 @@ def source_statements(pkg: dict, items: list[dict] | None = None) -> list[str]:
             if x.strip() and noun.search(x) and SOURCE_VERB.search(x)]
 
 
+def contract(cfg: dict) -> str:
+    """editorial.reviewer_contract: "v1" (default, the existing editorial-qa reviewer and gates, unchanged) or "v2"
+    (editorial-review-contract: verdict kinds, contradiction checks, semantic counterargument). v2 is activated only
+    by the owner after the benchmark and calibration results (7 Dec)."""
+    return "v2" if str((cfg.get("editorial") or {}).get("reviewer_contract", "v1")).lower() == "v2" else "v1"
+
+
+def _usable_v1(ans) -> str | None:
+    """The original check (contract v1): a review must score every rubric part."""
+    if not isinstance(ans, dict):
+        return "answer is not a JSON object"
+    rub = ans.get("rubric")
+    if not isinstance(rub, dict) or any(not isinstance(rub.get(k), (int, float)) for k in RUBRIC):
+        return "answer lacks a numeric score for every rubric part"
+    return None
+
+
 def _usable(ans, pkg: dict | None = None, items: list[dict] | None = None) -> str | None:
     """Why a reviewer's answer cannot be used (None when it can). A review must score every rubric part, classify
     its findings with a known kind and judge its counterargument; a review that contradicts itself is invalid
@@ -836,7 +857,8 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
     draft = {k: v for k, v in pkg.items() if k != "linkedin"}
     user = (user_items(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")
             + "\n</draft>\n\n<recent>\n" + json.dumps(recent(), ensure_ascii=False) + "\n</recent>\n\nReview it.")
-    system, meta = R.assemble("reviewer")
+    ver = contract(cfg)
+    system, meta = R.assemble("reviewer_v2" if ver == "v2" else "reviewer")
     lc = llm.any_json(cfg["llm"])
     wp, wm = RUN.get("writer_model") or (writer, None)
     wfam = family(lc, wp, wm) if wm else None
@@ -874,7 +896,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
             text = _call("reviewer", name, _review_budget(_pin(lc, name, ok), name), system, meta, user,
                          attempt=len(tried) - 1)
             got = parse_json(text)
-            if (why := _usable(got, pkg, items)):
+            if (why := (_usable(got, pkg, items) if ver == "v2" else _usable_v1(got))):
                 raise RuntimeError(why)
             ans = got
             attempts.append({"reviewer": label, "reason": "answered"})
@@ -892,10 +914,24 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
         raise ReviewUnavailable(attempts)
     risk = ans.get("org_safety") or {}
     rubric = {k: (ans.get("rubric") or {}).get(k, 0) for k in RUBRIC}
+    if ver == "v1":                                  # the original contract, unchanged except: nothing truncated
+        return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name), "reviewer_provider": name,
+                "reviewer_route": label, "contract": "v1",
+                "thesis": str(ans.get("thesis") or "").strip(),
+                "counterargument": str(ans.get("counterargument") or "").strip(),
+                "counter_disputes_thesis": ans.get("counter_disputes_thesis") is True,
+                "valid_when": str(ans.get("valid_when") or "").strip(),
+                "findings": [], "evidence_issues": [{"quote": str(i.get("quote", "")), "why": str(i.get("why", ""))}
+                                                    for i in ans.get("evidence_issues") or [] if isinstance(i, dict)],
+                "repeats": str(ans.get("repeats") or "").strip(),
+                "generic": [str(g)[:300] for g in ans.get("generic") or []][:10],
+                "org_safety": {"flag": bool(risk.get("flag")), "why": str(risk.get("why") or "")[:600]},
+                "revise": [str(r)[:600] for r in ans.get("revise") or []][:5],
+                "rubric": rubric, "score": score(rubric)}
     findings = [{"quote": str(f.get("quote", "")), "kind": f["kind"], "evidence": str(f.get("evidence") or ""),
                  "why": str(f.get("why", ""))} for f in ans["findings"]]
     return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name), "reviewer_provider": name,
-            "reviewer_route": label,
+            "reviewer_route": label, "contract": "v2",
             "thesis": str(ans.get("thesis") or "").strip(),
             "counterargument": str(ans.get("counterargument") or "").strip(),
             "counter_relation": ans["counter_relation"], "counter_reason": str(ans.get("counter_reason") or ""),
