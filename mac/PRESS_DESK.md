@@ -65,7 +65,8 @@ A review cut off at its output limit is an outage (retry-review later), never ha
 score, a swing of more than 15 points between versions, or a change of reviewer is shown as a review flag in
 `status` and on Telegram; flags never change the decision. First-person and banned-word findings quote the sentence.
 
-The reviewer classifies every finding: supported, unsupported or overstated fact; justified or unjustified
+With reviewer contract v2 (`editorial.reviewer_contract: v2`, off by default; a separate skill, so the existing
+reviewer prompt is unchanged), the reviewer classifies every finding: supported, unsupported or overstated fact; justified or unjustified
 inference; opinion; recommendation; uncertainty. Only unsupported or overstated facts and unjustified inferences
 count against a draft. A review that contradicts itself (a "defect" whose reason says it is accurate, a quote not in
 the draft, full accuracy marks beside a factual defect, a counterargument that repeats the draft) is
