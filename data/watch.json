@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:18:36+00:00",
+ "updated": "2026-12-07T18:32:19+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,41 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-145693",
+   "kind": "KEV",
+   "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+   "summary": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the ",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+   "published": "2026-12-07",
+   "cves": [
+    "CVE-2026-145693"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 1,
+   "kev_due": "2026-12-10",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-07T18:32:19+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Cross-site scripting",
+    "compensating_controls": [
+     "Enforce a strict Content-Security-Policy on the affected application",
+     "Limit administrative sessions and require re-authentication for sensitive actions"
+    ],
+    "verify": "Review web logs for script payloads in parameters"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration",
+     "product": "Microsoft Exchange Server"
+    }
+   ]
+  },
   {
    "id": "CVE-2023-44487",
    "kind": "ADVISORY",
@@ -2448,45 +2483,6 @@
      "category": "other",
      "label": "Other",
      "product": "Rejetto HTTP File Server (HFS)"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-vx8c-f5hh-c8pf",
-   "kind": "GHSA",
-   "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
-   "summary": "Packages: go:github.com/tinyauthapp/tinyauth. **Summary** Tinyauth's Nginx forward-auth endpoint trusts the client-supplied `X-Original-URL` header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing ano",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
-   "published": "2026-11-30T18:03:20Z",
-   "cves": [
-    "CVE-2026-137182"
-   ],
-   "cvss": 9.1,
-   "epss": {
-    "score": 0.0082,
-    "percentile": 0.585
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-30T18:19:16+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "github.com/tinyauthapp/tinyauth"
     }
    ]
   }

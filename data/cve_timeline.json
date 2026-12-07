@@ -7775,8 +7775,31 @@
    ],
    "detections": [],
    "title": "CVE-2026-136858: JetBrains TeamCity Build Agent Hijack"
+  },
+  "CVE-2026-145693": {
+   "cve": "CVE-2026-145693",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-07"
+    },
+    "kev_added": {
+     "date": "2026-12-07",
+     "due": "2026-12-10",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-07",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145693.json"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability"
   }
  },
  "detections_checked": "2026-12-07",
- "updated": "2026-12-07T18:18:36+00:00"
+ "updated": "2026-12-07T18:32:19+00:00"
 }
