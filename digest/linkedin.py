@@ -485,6 +485,64 @@ class PostUnknown(RuntimeError):
     """LinkedIn may or may not have created the post (no answer, or a server error): never retry automatically."""
 
 
+def verify_post(channel: str, key: str, urn: str, author: str, text: str, token: str, version: str) -> dict:
+    """Read the post back by its URN and compare author and text. LinkedIn's personal read permission
+    (r_member_social) is restricted, so a 401/403 there is recorded as unverifiable, not as success."""
+    from . import receipts  # noqa: PLC0415
+    url = f"https://www.linkedin.com/feed/update/{urn}/" if urn else None
+    try:
+        r = requests.get(f"{API}/rest/posts/{urllib.parse.quote(urn, safe='')}", headers=_headers(token, version),
+                         timeout=30)
+    except requests.RequestException as e:
+        return receipts.record(channel, key, "unverifiable", url=url, post_urn=urn, note=f"read-back failed: "
+                               f"{type(e).__name__}")
+    if r.status_code in (401, 403):
+        return receipts.record(channel, key, "unverifiable", url=url, post_urn=urn, http_status=r.status_code,
+                               note="the post cannot be read back with the permissions held")
+    body = r.json() if r.ok else {}
+    ok = r.ok and body.get("author") == author and receipts.text_sha(body.get("commentary", "")) == \
+        receipts.text_sha(little_text(text))
+    return receipts.record(channel, key, "verified" if ok else "failed", url=url, post_urn=urn,
+                           http_status=r.status_code, note="author and text match" if ok else
+                           "the post read back does not match the approved text")
+
+
+def org_page(cfg: dict) -> dict:
+    """linkedin.organization: an organization page the owner administers. Off unless enabled, with its URN and name
+    set by the owner; never a page whose name matches linkedin.never_name (no employer pages)."""
+    o = (cfg.get("linkedin") or {}).get("organization") or {}
+    if not o.get("enabled"):
+        raise SystemExit("the LinkedIn organization page is not enabled (linkedin.organization.enabled)")
+    if not (str(o.get("urn") or "").startswith("urn:li:organization:") and o.get("name")):
+        raise SystemExit("set linkedin.organization.urn (urn:li:organization:...) and its name first")
+    banned = [n for n in (cfg.get("linkedin") or {}).get("never_name") or [] if n.lower() in str(o["name"]).lower()]
+    if banned:
+        raise SystemExit(f"refused: the organization page name matches never_name ({banned[0]})")
+    return o
+
+
+def publish_org(cfg: dict, did: str, yes: bool = False) -> None:
+    """Post an approved, already published profile post's exact text to the organization page; its own receipt.
+    Needs LinkedIn's Community Management API (w_organization_social) and the owner's page admin role."""
+    from . import receipts  # noqa: PLC0415
+    o = org_page(cfg)
+    d = json.loads((STORE / f"{did}.json").read_text())
+    if d.get("status") != "published":
+        raise SystemExit(f"{did}: post it to the profile first (its text is the approved text)")
+    receipts.guard("linkedin_org", d["source"]["link"])
+    token = secret("linkedin-access-token")
+    if not token:
+        raise SystemExit("not signed in: run `python -m digest.linkedin auth`")
+    if not yes and input(f"Post this to {o['name']}? [y/N] ").strip().lower() != "y":
+        print("Not posted.")
+        return
+    version = cfg.get("linkedin", {}).get("api_version", "202608")
+    urn = post(d["text"], token, o["urn"], version, None, "")
+    receipts.record("linkedin_org", d["source"]["link"], "accepted", post_urn=urn, draft=did,
+                    url=f"https://www.linkedin.com/feed/update/{urn}/", text_sha256=receipts.text_sha(d["text"]))
+    verify_post("linkedin_org", d["source"]["link"], urn, o["urn"], d["text"], token, version)
+
+
 def post(text: str, token: str, author: str, version: str, image: str | None = None, alt: str = "") -> str:
     body = {"author": author, "commentary": little_text(text), "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [],
@@ -577,6 +635,8 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, re
         print("Not published.")
         return
     version = cfg.get("linkedin", {}).get("api_version", "202608")
+    from . import receipts  # noqa: PLC0415
+    receipts.guard("linkedin_personal", d["source"]["link"])        # one post per piece on the profile (7 Dec)
     image = upload_image(d["image"], token, author, version) if d.get("image") else None
     try:
         urn = post(d["text"], token, author, version, image, d.get("alt", ""))
@@ -588,6 +648,9 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, re
     d.update(status="published", published=datetime.now(timezone.utc).isoformat(timespec="seconds"),
              post_urn=urn, image_urn=image, url=f"https://www.linkedin.com/feed/update/{urn}/" if urn else None)
     f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    receipts.record("linkedin_personal", d["source"]["link"], "accepted", url=d["url"], post_urn=urn, draft=did,
+                    text_sha256=receipts.text_sha(d["text"]))
+    verify_post("linkedin_personal", d["source"]["link"], urn, author, d["text"], token, version)
     print(f"Published: {d['url'] or urn}")
 
 
@@ -864,6 +927,25 @@ def watch_live(url: str) -> None:
     LIVE.write_text(json.dumps(pending))
 
 
+def verify_page(url: str, html_text: str) -> dict:
+    """Website receipt: the live page carries the published piece's title (independent of the push)."""
+    import html as _html  # noqa: PLC0415
+    from . import receipts  # noqa: PLC0415
+    from .ai_notes import ROOT as NROOT  # noqa: PLC0415
+    slug = receipts.key_of(url)
+    f = NROOT / "data" / "notes" / f"{slug}.md"
+    title = ""
+    if f.exists():
+        try:
+            title = str((yaml.safe_load(f.read_text().split("---", 2)[1]) or {}).get("title") or "")
+        except (IndexError, yaml.YAMLError):
+            title = ""
+    ok = bool(title) and title in _html.unescape(html_text)
+    return receipts.record("website", slug, "verified" if ok else "failed", url=url, http_status=200,
+                           page_sha256=hashlib.sha256(html_text.encode()).hexdigest(),
+                           note="title found on the live page" if ok else "the live page does not carry the title")
+
+
 def check_live(say, limit_s: float = 900) -> None:
     """Receipts (plan v4.6-2): tell the owner when a published note's page actually answers, or that it did not
     within 15 minutes. A push is not a published page: on 4 Dec the link was opened before the deploy finished."""
@@ -872,10 +954,12 @@ def check_live(say, limit_s: float = 900) -> None:
     still = []
     for p in json.loads(LIVE.read_text()):
         try:
-            ok = requests.get(p["url"], timeout=10).status_code == 200
+            r = requests.get(p["url"], timeout=10)
+            ok = r.status_code == 200
         except requests.RequestException:
-            ok = False
+            r, ok = None, False
         if ok:
+            verify_page(p["url"], getattr(r, "text", "") or "")
             say(f"Live: {p['url']}\nThe LinkedIn draft follows within 10 minutes"
                 + (", for your separate approval." if "/press/" in p["url"] else "."))
         elif time.time() - p["since"] > limit_s:
@@ -1021,6 +1105,9 @@ def main() -> None:
                    help="post again after an attempt with an unknown outcome, once you have checked it is not live")
     p.add_argument("--skip-judge", action="store_true", help="publish even if no second model is available "
                    "(a FAIL still blocks)")
+    po = sub.add_parser("publish-org", help="post a published draft to the configured organization page")
+    po.add_argument("id")
+    po.add_argument("--yes", action="store_true")
     j = sub.add_parser("judge")
     j.add_argument("id")
     sub.add_parser("auth")
@@ -1045,6 +1132,8 @@ def main() -> None:
         print(json.loads((STORE / f"{a.id}.json").read_text())["text"])
     elif a.cmd == "publish":
         publish(cfg, a.id, a.yes, a.skip_judge, a.retry_unknown)
+    elif a.cmd == "publish-org":
+        publish_org(cfg, a.id, a.yes)
     elif a.cmd == "judge":
         f = STORE / f"{a.id}.json"
         d = complete_draft(json.loads(f.read_text()), cfg)

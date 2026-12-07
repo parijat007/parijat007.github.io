@@ -250,6 +250,9 @@ linkedin:
   api_version: "202608"          # LinkedIn-Version header (YYYYMM)
   redirect_port: 8766            # must match the redirect URL in your LinkedIn app
   never_name: [Hearst, Morgan Stanley, Merrill, "Johnson & Johnson", Ford, MTA]   # drafts naming these are blocked
+  # An organization page the owner administers (7 Dec). Off: needs LinkedIn's Community Management API approval
+  # (w_organization_social) and the owner's admin role. Never an employer page (never_name is enforced).
+  organization: {enabled: false, urn: null, name: null}
 
 # Comments (giscus: GitHub Discussions, GitHub sign-in). Off until category_id is filled in: enable
 # Discussions on the repo, add a "Comments" category (Announcement type, so only giscus/you start threads),

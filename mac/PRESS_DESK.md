@@ -20,7 +20,11 @@ asks for your approval on Telegram, publishes the page and distributes the Linke
    correction request attached (paste it into ChatGPT and send the new reply); or a hold with the reason.
 5. Publish puts the exact reviewed text on the site. When the page is live, its LinkedIn version arrives as a
    separate draft with Post / Skip.
-`/press status ISSUE` shows where an issue stands. The internal writer is off for this series; it runs only as a
+`/press status ISSUE` shows where an issue stands. `python -m digest.receipts SLUG` shows the publication receipts:
+website (verified when the live page carries the title), LinkedIn profile and organization page (verified when the post
+reads back with the approved text; "unverifiable" when LinkedIn does not grant the read permission). A piece is never
+posted twice to the same channel. The organization page is off until it is configured and LinkedIn approves the
+Community Management API; then `python -m digest.linkedin publish-org ID`. The internal writer is off for this series; it runs only as a
 benchmark (`python -m digest.editorial draft --series ... --benchmark`, printed, never offered).
 
 ## Each week (about 15 minutes)
