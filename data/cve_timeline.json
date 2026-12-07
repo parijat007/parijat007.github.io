@@ -7792,14 +7792,39 @@
      "date": "2026-12-07",
      "count": 1,
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145693.json"
+    },
+    "published": {
+     "date": "2026-12-07",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
     }
    },
    "epss": [],
    "briefs": [],
    "detections": [],
    "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability"
+  },
+  "CVE-2026-104088": {
+   "cve": "CVE-2026-104088",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-07"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-07",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3"
+    },
+    "published": {
+     "date": "2026-12-07",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104088"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation"
   }
  },
  "detections_checked": "2026-12-07",
- "updated": "2026-12-07T18:32:19+00:00"
+ "updated": "2026-12-07T20:20:34+00:00"
 }

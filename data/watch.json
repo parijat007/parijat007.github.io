@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:32:19+00:00",
+ "updated": "2026-12-07T20:20:34+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,42 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-rh46-vc3j-w2w3",
+   "kind": "GHSA",
+   "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+   "summary": "Packages: go:github.com/openbao/openbao, go:github.com/openbao/openbao/v2. ### Impact OpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types w",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
+   "published": "2026-12-07T20:15:04Z",
+   "cves": [
+    "CVE-2026-104088"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T20:20:34+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/openbao/openbao"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-145693",
    "kind": "KEV",
