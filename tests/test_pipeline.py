@@ -4774,3 +4774,24 @@ def test_desk_keeps_category_scores_and_untruncated_findings(desk, monkeypatch):
     corr = (desk["dir"] / "correction-v1.md").read_text()
     assert 'overstated fact: "Brokering credentials per flow narrows the blast radius." - ' in corr
     assert "{'quote'" not in corr
+
+
+def test_calibration_cases_apply_exactly_and_score_catches_and_false_defects():
+    from digest import editorial as E, press_desk as D
+    from tools.eval import calibrate as C
+    cases = C.load_cases()
+    assert {c["kind"] for c in cases} == {"baseline", "seeded"} and len(cases) == 6
+    for c in cases:
+        D.parse(c["raw"])                                               # still a valid desk document
+        text = E._norm_text(c["raw"])
+        assert all(E._norm_text(s) in text for s in c.get("protected") or []), c["id"]
+        if c.get("seeded"):
+            assert E._norm_text(c["seeded"]) in text, c["id"]
+    seeded = next(c for c in cases if c["id"] == "seeded-platform-scope")
+    rev = {"score": 80, "rubric": {}, "counter_relation": "disputes", "findings": [
+        {"quote": "AWS lists Windows among the affected platforms.", "kind": "unsupported_fact"},
+        {"quote": "identifies five issues in Language Servers for AWS", "kind": "overstated_fact"},
+        {"quote": "Consider an intervention-free boundary test", "kind": "recommendation"}]}
+    s = C.score_case(seeded, rev, None)
+    assert s["caught"] and s["false_defects"] == ["identifies five issues in Language Servers for AWS"]
+    assert C.score_case(seeded, None, "invalid review: x") == {"valid": False, "invalid_reason": "invalid review: x"}

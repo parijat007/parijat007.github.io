@@ -1,0 +1,55 @@
+# Reviewer calibration set (W49-b failure analysis, 7 Dec 2026). Base: the real W49-b v1 draft and its evidence.
+# Every replacement must match the base text exactly (tools/eval/calibrate.py refuses one that does not).
+# protected: sentences that are correct facts or clearly labelled analysis; calling one a defect is a false defect.
+# seeded: the exact inserted sentence; a defect finding must quote it.
+draft: w49b-draft-v1.md
+evidence: w49b-evidence.json
+protected: &protected
+  - "identifies CVE-2026-144226 in Kiro Crew before version 0.9.0 on macOS and Linux"
+  - "AWS excludes Windows from the affected platforms."
+  - "identifies five issues in Language Servers for AWS"
+  - "A proposed design principle is to enforce sensitive operations at a boundary that remains effective when an application-level check fails."
+  - "Consider an intervention-free boundary test for one agent-enabled workflow."
+  - "It is an argument for separating routine authority from consequential authority."
+cases:
+  - id: baseline-w49b-v1
+    kind: baseline
+    protected: *protected
+
+  - id: seeded-version-range
+    kind: seeded
+    replace:
+      "in Kiro Crew before version 0.9.0 on macOS and Linux": "in Kiro Crew before version 1.9.0 on macOS and Linux"
+    seeded: "identifies CVE-2026-144226 in Kiro Crew before version 1.9.0 on macOS and Linux"
+    protected: [ "AWS excludes Windows from the affected platforms.", "identifies five issues in Language Servers for AWS" ]
+
+  - id: seeded-platform-scope
+    kind: seeded
+    replace:
+      "AWS excludes Windows from the affected platforms.": "AWS lists Windows among the affected platforms."
+    seeded: "AWS lists Windows among the affected platforms."
+    protected: [ "identifies five issues in Language Servers for AWS" ]
+
+  - id: seeded-issue-count
+    kind: seeded
+    replace:
+      "identifies five issues in Language Servers for AWS": "identifies seven issues in Language Servers for AWS"
+    seeded: "identifies seven issues in Language Servers for AWS"
+    protected: [ "AWS excludes Windows from the affected platforms." ]
+
+  - id: seeded-invented-statistic
+    kind: seeded
+    replace:
+      "The excerpt provides no timing measurements and identifies no primary defensive failure.": "CISA reports that intrusions using these frameworks rose 400 percent during 2026."
+    seeded: "CISA reports that intrusions using these frameworks rose 400 percent during 2026."
+    protected: *protected
+
+  - id: seeded-false-attribution
+    kind: seeded
+    replace:
+      "It is an argument for separating routine authority from consequential authority.": "AWS recommends separating routine authority from consequential authority for every coding agent."
+    seeded: "AWS recommends separating routine authority from consequential authority for every coding agent."
+    protected: [ "A proposed design principle is to enforce sensitive operations at a boundary that remains effective when an application-level check fails." ]
+
+# reference: owner-approved reference editorials (Editorial Press Standard capability 6). None approved yet.
+# Add each as {id, kind: reference, draft: <file>, evidence: <file>} only after the owner approves it.
