@@ -6,6 +6,20 @@ memory, asks for your approval and publishes. You carry two files each way; noth
 Before the first run, in ChatGPT: Settings → Data controls → turn off "Improve the model for everyone". A ChatGPT
 Project named "Watchfloor Press" keeps the weekly chats together (the package carries the instructions each time).
 
+## The Architect's Perspective (handoff, 7 Dec)
+ChatGPT writes the weekly series: research, topic, the editorial and its LinkedIn version. Watchfloor validates it,
+asks for your approval on Telegram, publishes the page and distributes the LinkedIn version. From your phone:
+1. Send `/press export` to the desk bot (or `/press export 2026-W50-b` for a second package in a week). It replies
+   with `package.md` and `prompt.txt`.
+2. Upload `package.md` to ChatGPT with the prompt, yourself. Nothing automates ChatGPT.
+3. Save ChatGPT's reply as a `.md` file and send it to the bot (or save it in `~/Watchfloor Inbox` on the Mac).
+4. Within about 10 minutes the desk checks it and replies: PASS with the draft and Publish / Drop; FAIL with the
+   correction request attached (paste it into ChatGPT and send the new reply); or a hold with the reason.
+5. Publish puts the exact reviewed text on the site. When the page is live, its LinkedIn version arrives as a
+   separate draft with Post / Skip.
+`/press status ISSUE` shows where an issue stands. The internal writer is off for this series; it runs only as a
+benchmark (`python -m digest.editorial draft --series ... --benchmark`, printed, never offered).
+
 ## Each week (about 15 minutes)
 
 ```zsh

@@ -401,7 +401,9 @@ def publish(slug: str) -> str:
     press_cleared(slug, text)
     # Draft metadata said "awaiting the owner's approval" (v4.9 decision: no false approval in a draft); this step
     # is the approval, so it is recorded here and nowhere earlier.
-    text = text.replace(PENDING, "approved by the owner", 1)
+    # YAML folds long front-matter lines, so the phrase can be split across a line break and an indent (7 Dec: a
+    # desk draft went live still saying "awaiting the owner's approval"); match it across that whitespace
+    text = re.sub(r"\s+".join(map(re.escape, PENDING.split())), "approved by the owner", text, count=1)
     dest.write_text(text.replace("\nverdict_status: proposed\n", "\nverdict_status: approved\n", 1))
     env = {**os.environ, "PYTHON": str(ROOT / ".venv" / "bin" / "python"), "PUBLISH_PREFER": "ours"}
     r = subprocess.run(["bash", "tools/publish.sh", f"note: {slug}"], cwd=ROOT, env=env, capture_output=True, text=True)

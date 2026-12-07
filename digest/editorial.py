@@ -1187,7 +1187,11 @@ def set_verdict(slug: str, position: str, question: str | None = None) -> Path:
     return f
 
 
-def main() -> None:
+def internal_press_enabled() -> bool:
+    return bool(((load_config().get("editorial") or {}).get("internal_press") or {}).get("enabled"))
+
+
+def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S")
     ap = argparse.ArgumentParser()
@@ -1201,19 +1205,28 @@ def main() -> None:
     d.add_argument("--position", help="your one-line thesis; the verdict is then written in your voice")
     d.add_argument("--kind", choices=list(PREFIX), default="press", help="press: opinion; expert: technical guide")
     d.add_argument("--dry-run", action="store_true")
+    d.add_argument("--benchmark", action="store_true", help="Press only: run the internal writer as a comparison "
+                                                             "(printed, never offered or published)")
     r = sub.add_parser("review", help="re-run the executive review on a saved draft")
     r.add_argument("id")
     v = sub.add_parser("verdict")
     v.add_argument("id")
     v.add_argument("position")
     v.add_argument("--question")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     if a.cmd == "verdict":
         print(set_verdict(a.id, a.position, a.question))
         return
     if a.cmd == "review":
         print(exec_lines(rereview(a.id)))
         return
+    if a.kind == "press" and not internal_press_enabled():
+        # The weekly Press series is written by ChatGPT through the desk (press_desk, handoff). The internal writer
+        # stays available as a benchmark: printed, never offered for approval or published.
+        if not a.benchmark:
+            raise SystemExit("internal Press generation is off (editorial.internal_press.enabled: false): ChatGPT "
+                             "writes The Architect's Perspective. Use --benchmark to run it as a comparison.")
+        a.dry_run = True
     try:
         run(a.series, a.query, a.days, a.dry_run, position=a.position, kind=a.kind, any_topic=a.any_topic,
             arm=a.arm)
