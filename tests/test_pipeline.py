@@ -4553,3 +4553,31 @@ def test_textchecker_bench_flags_suggestions_that_change_facts(tmp_path, monkeyp
     assert res["detail"][0]["fact_changed"] and not res["detail"][1]["fact_changed"]
     with pytest.raises(SystemExit, match="at most 3"):
         tc._bench(["a", "b", "c", "d"], "http://x")
+
+
+def test_desk_status_reports_decisions_findings_allowance_and_approval_state(desk, monkeypatch):
+    """6 Dec: re-importing reply-v2 said "already imported" and retry-review "nothing waiting": status must say
+    why, read-only."""
+    D, E, A = desk["D"], desk["E"], desk["A"]
+    _desk_review(monkeypatch, E, score=0.7)
+    f1 = desk["tmp"] / "v1.md"
+    f1.write_text(_desk_reply(desk["st"]))
+    D.import_draft(f1, notify=False)
+    before = (desk["dir"] / "state.json").read_text()
+    r = D.status("2026-W49")
+    assert (desk["dir"] / "state.json").read_text() == before                     # read-only
+    assert r["state"].startswith("FAILED (v1)") and "draft_version 2" in r["next"]
+    assert r["versions"][0]["score"] == 70 and r["versions"][0]["reviewer"] == "Local model"
+    assert any("under the minimum" in g for g in r["versions"][0]["findings"]["review_gates"])
+    assert r["rounds"] == {"reviewed_versions": [1], "max_version": 2, "allowance_exhausted": False}
+    _desk_review(monkeypatch, E, score=0.95)
+    f2 = desk["tmp"] / "v2.md"
+    f2.write_text(_desk_reply(desk["st"], fm={"draft_version": 2}))
+    o = D.import_draft(f2, notify=False)
+    r = D.status("2026-W49")
+    assert r["state"] == "PASSED (v2): awaiting approval on Telegram" and r["rounds"]["allowance_exhausted"]
+    assert r["versions"][1]["slug"] == o["slug"] and "Publish or Drop" in r["next"]
+    txt = D.status_text(r)
+    assert "v2: PASS  score 95  reviewer Local model" in txt and "[review gate]" in txt
+    (A.DRAFTS / f"{o['slug']}.md").rename(A.DRAFTS / f"{o['slug']}.published")
+    assert D.status("2026-W49")["versions"][1]["offered_draft"] == "published"

@@ -47,7 +47,7 @@ use: `gemini-apikey`, `cloudflare-account`, `cloudflare-token`; check one with
 
 Other commands:
 ```zsh
-.venv/bin/python -m digest.press_desk status <issue>
+.venv/bin/python -m digest.press_desk status <issue>          # read-only: decisions, scores, reviewers, findings, rounds, approval state (--json for all fields)
 .venv/bin/python -m digest.press_desk bundle <issue>     # zip for independent assessment
 .venv/bin/python -m digest.memory list [--all]
 .venv/bin/python -m digest.memory add viewpoint "..." --tags ai-agents   # then: memory approve ID

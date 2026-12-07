@@ -648,6 +648,90 @@ def regress(issue: str, version: int) -> Path:
     return out
 
 
+def status(issue: str) -> dict:
+    """Read-only state of one issue: every import with its decision, score, reviewer and findings, how much of the
+    correction allowance is used, where an offered draft stands (awaiting approval, published or dropped), and the
+    next action. Changes nothing."""
+    d = issue_dir(issue)
+    st = _state(issue)
+    if not st:
+        raise SystemExit(f"no exported package for issue {issue}")
+    imports = st.get("imports", [])
+    done = [i for i in _completed(st) if not _infra_only(i)]
+    versions = []
+    for i in imports:
+        slug = i.get("slug")
+        where = None
+        if slug:
+            where = ("published" if (A.DRAFTS / f"{slug}.published").exists() else
+                     "dropped" if (A.DRAFTS / f"{slug}.dropped").exists() else
+                     "awaiting approval on Telegram" if (A.DRAFTS / f"{slug}.md").exists() else "draft file missing")
+        versions.append({
+            "version": i["version"], "decision": i["decision"], "score": i.get("score"), "reviewer": i.get("reviewer"),
+            "at": i.get("at"), "retry_of": i.get("retry_of"), "slug": slug, "offered_draft": where,
+            "draft_file": (d / f"draft-v{i['version']}.md").exists(),
+            "correction_file": next((f.name for f in (d / f"correction-v{i['version']}.md",
+                                                      d / f"correction-v{i['version']}.void.md") if f.exists()), None),
+            "findings": {"code": i.get("problems") or [], "review_gates": i.get("gates") or [],
+                         "unsupported_or_overstated": i.get("evidence_issues") or [],
+                         "supplementary_gpt55": {k: (i.get("supplementary") or {}).get(k)
+                                                 for k in ("status", "score", "hard_failures")},
+                         "advisory": i.get("advisories") or []},
+            "reviewer_attempts": i.get("reviewer_attempts") or []})
+    last = imports[-1] if imports else None
+    held = any(i["decision"] == "held" for i in imports)
+    if not last:
+        state, nxt = "package exported; no reply imported", "upload package.md to ChatGPT, then import its reply"
+    elif held:
+        state, nxt = "HELD: the correction allowance is used and the last version failed", (
+            "nothing more is reviewed for this issue; export a new issue (e.g. --issue " + issue + "-b) if wanted")
+    elif last["decision"] == "review_unavailable":
+        state, nxt = "HOLD - REVIEW_UNAVAILABLE", f"fix the reviewers, then retry-review {issue}"
+    elif last["decision"] == "pass":
+        where = versions[-1]["offered_draft"]
+        state = f"PASSED (v{last['version']}): {where}"
+        nxt = {"awaiting approval on Telegram": "Publish or Drop it in Telegram (exact text)",
+               "published": "done; approve the LinkedIn version separately",
+               "dropped": "dropped by the owner; nothing published"}.get(where, "check the private drafts store")
+    elif _infra_only(last):
+        state, nxt = "outage recorded as a failure (pre-6 Dec record)", f"retry-review {issue}"
+    else:
+        state = f"FAILED (v{last['version']}): correction requested"
+        nxt = f"paste correction-v{last['version']}.md into ChatGPT and import draft_version {last['version'] + 1}"
+    return {"issue": issue, "package_sha256": st.get("package_sha256"),
+            "instructions_sha256": st.get("instructions_sha256"), "state": state, "next": nxt,
+            "rounds": {"reviewed_versions": [i["version"] for i in done], "max_version": MAX_VERSION,
+                       "allowance_exhausted": held or bool(done and max(i["version"] for i in done) >= MAX_VERSION)},
+            "paid_calls": st.get("paid_calls", 0), "versions": versions}
+
+
+def status_text(r: dict) -> str:
+    out = [f"Issue {r['issue']}: {r['state']}", f"Next: {r['next']}",
+           f"Rounds: reviewed versions {r['rounds']['reviewed_versions'] or 'none'} of max v{r['rounds']['max_version']}"
+           f" (allowance {'exhausted' if r['rounds']['allowance_exhausted'] else 'available'}); "
+           f"GPT-5.5 calls used: {r['paid_calls']}"]
+    for v in r["versions"]:
+        out.append(f"\n- v{v['version']}: {str(v['decision']).upper()}  score {v['score']}  reviewer {v['reviewer']}  "
+                   f"({v['at']}{', retry' if v['retry_of'] else ''})")
+        if v["slug"]:
+            out.append(f"  offered as {v['slug']}: {v['offered_draft']}")
+        if v["correction_file"]:
+            out.append(f"  correction file: {v['correction_file']}")
+        f = v["findings"]
+        for label, items in (("code", f["code"]), ("review gate", f["review_gates"]),
+                             ("unsupported/overstated", f["unsupported_or_overstated"])):
+            out += [f"  [{label}] {x}" for x in items]
+        sup = f["supplementary_gpt55"]
+        if sup.get("status") and sup["status"] != "off":
+            out.append(f"  [GPT-5.5 supplementary] {str(sup['status']).upper()} {sup.get('score')}"
+                       + "".join(f"\n    hard failure: {h}" for h in sup.get("hard_failures") or []))
+        out += [f"  (advisory) {x}" for x in f["advisory"]]
+        for a in v["reviewer_attempts"]:
+            if a.get("reason") != "answered":
+                out.append(f"  reviewer {a['reviewer']}: {a['reason']}")
+    return "\n".join(out)
+
+
 class _desk_env:  # noqa: N801  context manager: keys from the Keychain and the local model for the review
     def __enter__(self):
         from . import run  # noqa: PLC0415
@@ -705,7 +789,9 @@ def main(argv: list[str] | None = None) -> int:
     rg = sub.add_parser("regress")
     rg.add_argument("issue")
     rg.add_argument("--version", type=int, required=True)
-    sub.add_parser("status").add_argument("issue")
+    sp = sub.add_parser("status")
+    sp.add_argument("issue")
+    sp.add_argument("--json", action="store_true")
     sub.add_parser("bundle").add_argument("issue")
     a = ap.parse_args(argv)
     if a.cmd == "export":
@@ -725,10 +811,8 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "regress":
         print(regress(a.issue, a.version))
     elif a.cmd == "status":
-        st = _state(a.issue)
-        print(json.dumps({k: st.get(k) for k in ("issue", "paid_calls")}
-                         | {"imports": [{k: i.get(k) for k in ("version", "decision", "score", "reviewer", "slug")}
-                                        for i in st.get("imports", [])]}, indent=1))
+        r = status(a.issue)
+        print(json.dumps(r, indent=1, ensure_ascii=False) if a.json else status_text(r))
     else:
         print(bundle(a.issue))
     return 0
