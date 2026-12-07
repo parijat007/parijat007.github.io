@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T22:20:36+00:00",
+ "updated": "2026-12-07T23:19:45+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,42 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-h9jm-vfr6-ppcp",
+   "kind": "GHSA",
+   "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+   "summary": "Packages: go:github.com/versity/versitygw. ### Summary A pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and ",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+   "published": "2026-12-07T22:48:48Z",
+   "cves": [
+    "CVE-2026-64854"
+   ],
+   "cvss": 9.8,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T23:19:45+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/versity/versitygw"
+    }
+   ]
+  },
   {
    "id": "/node/25887",
    "kind": "ADVISORY",
