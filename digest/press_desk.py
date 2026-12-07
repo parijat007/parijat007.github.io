@@ -498,12 +498,13 @@ def import_draft(path: Path, issue: str | None = None, today: date | None = None
     if (bad := structure_problems(raw, fm, secs, st, records)):
         # structural problems consume no correction round: the reply is not stored as a version
         raise SystemExit("rejected (fix and re-import; no correction round used):\n- " + "\n- ".join(bad))
-    if (hold := evidence_hold(st, fm, today)):
+    if (hold := evidence_hold(st, fm, today, issue)):
         _audit(d, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "payload_sha256": payload,
                    "draft_version": fm.get("draft_version"), "format": fm.get("format"), "outcome": "evidence_hold",
                    "reasons": hold})
         raise SystemExit("HOLD (insufficient primary evidence; no correction round used): " + "; ".join(hold)
                          + ". Return the piece in a format that does not depend on it, or export a new issue.")
+    st = _state(issue)                       # a revalidation may have just been recorded
     v = fm["draft_version"]
     done = [i for i in _completed(st) if not _infra_only(i)]     # outages never count as a round
     if done and v <= max(i["version"] for i in done):
@@ -572,18 +573,50 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     return outcome
 
 
-def evidence_hold(st: dict, fm: dict, today: date) -> list[str]:
-    """Reasons to hold an evidence-led draft (editorial.evidence_sufficiency.formats): the export found too little
-    primary-source text, or the evidence is older than max_age_days. Packages from before this check carry no
-    record and are not held by it."""
+def evidence_hold(st: dict, fm: dict, today: date, issue: str | None = None) -> list[str]:
+    """Reasons to hold an evidence-led draft (editorial.evidence_sufficiency.formats).
+
+    Two different ages, never confused (7 Dec): the source's own age (its publication date) never holds a draft:
+    an older authoritative advisory stays valid evidence while it is relevant. The retrieval's age does: a snapshot
+    older than max_age_days is revalidated (each primary page fetched again and compared with the exported text)
+    before review. Unchanged pages are recorded as revalidated and the draft proceeds; a changed or unreachable
+    page holds it. Packages from before this check carry no record and are not held by it."""
     suff = st.get("evidence_sufficiency")
     if not suff or fm.get("format") not in (suff.get("formats") or []):
         return []
     out = list(suff.get("reasons") or [])
-    got = suff.get("retrieved_at")
-    if got and (today - datetime.fromisoformat(got).date()).days > suff.get("max_age_days", 7):
-        out.append(f"the evidence was retrieved on {got[:10]}, more than {suff.get('max_age_days', 7)} days ago")
-    return [f"format {fm.get('format')} needs sufficient, fresh primary evidence: {r}" for r in out]
+    checked = max(x for x in (suff.get("retrieved_at"), suff.get("revalidated_at")) if x) \
+        if (suff.get("retrieved_at") or suff.get("revalidated_at")) else None
+    if not out and checked and (today - datetime.fromisoformat(checked).date()).days > suff.get("max_age_days", 7):
+        out += revalidate(issue or st["issue"])
+    return [f"format {fm.get('format')} needs sufficient primary evidence that is still current: {r}" for r in out]
+
+
+def revalidate(issue: str) -> list[str]:
+    """Fetch every primary page of an issue again and compare it with the text that was exported. Returns the
+    reasons it is no longer valid ([] when all are unchanged, and the state then records revalidated_at)."""
+    from . import primary  # noqa: PLC0415
+    d = issue_dir(issue)
+    st = _state(issue)
+    records = json.loads((d / "evidence.json").read_text())
+    hosts = (load_config().get("editorial") or {}).get("primary_hosts") or []
+    out, rows = [], []
+    for r in records:
+        if r.get("retrieval") != "primary":
+            continue
+        got = primary.fetch(r.get("final_url") or r["url"], hosts, max(len(str(r.get("text") or "")), 1))
+        now_text = " ".join(str(got.get("text") or "").split())[:len(str(r.get("text") or ""))]
+        if "error" in got:
+            out.append(f"{r['id']} could not be revalidated ({got['error']})")
+        elif now_text != r.get("text"):
+            out.append(f"{r['id']} changed since export; export a new issue to use the current text")
+        rows.append({"id": r["id"], "ok": "error" not in got and now_text == r.get("text")})
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    st.setdefault("revalidations", []).append({"at": now, "items": rows, "valid": not out})
+    if not out:
+        st["evidence_sufficiency"]["revalidated_at"] = now
+    _save_state(issue, st)
+    return out
 
 
 def _audit(d: Path, rec: dict) -> None:
@@ -896,6 +929,7 @@ def main(argv: list[str] | None = None) -> int:
     rg = sub.add_parser("regress")
     rg.add_argument("issue")
     rg.add_argument("--version", type=int, required=True)
+    sub.add_parser("revalidate").add_argument("issue")
     sp = sub.add_parser("status")
     sp.add_argument("issue")
     sp.add_argument("--json", action="store_true")
@@ -917,6 +951,9 @@ def main(argv: list[str] | None = None) -> int:
         _report(o)
     elif a.cmd == "regress":
         print(regress(a.issue, a.version))
+    elif a.cmd == "revalidate":
+        bad = revalidate(a.issue)
+        print("revalidated: every primary page is unchanged" if not bad else "NOT valid:\n- " + "\n- ".join(bad))
     elif a.cmd == "status":
         r = status(a.issue)
         print(json.dumps(r, indent=1, ensure_ascii=False) if a.json else status_text(r))

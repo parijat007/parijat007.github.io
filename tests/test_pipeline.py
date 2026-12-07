@@ -4764,14 +4764,37 @@ def test_an_evidence_led_draft_is_held_when_primary_evidence_is_insufficient_and
     assert D.import_draft(f, notify=False, today=date(2026, 12, 7))["decision"] == "pass"
 
 
-def test_stale_primary_evidence_holds_an_evidence_led_draft(desk, monkeypatch):
+@pytest.mark.parametrize("page,decision", [
+    ("Mitigations: enforce phishing-resistant MFA.", "pass"),                 # unchanged: revalidated, proceeds
+    ("Mitigations were withdrawn.", "hold"),                                  # changed since export
+    (None, "hold"),                                                           # unreachable
+])
+def test_an_old_snapshot_is_revalidated_not_rejected_and_source_age_never_holds(desk, monkeypatch, page, decision):
     from datetime import date
+    from digest import primary
+    D = desk["D"]
     _desk_review(monkeypatch, desk["E"])
+    recs = json.loads((desk["dir"] / "evidence.json").read_text())
+    recs[0].update(retrieval="primary", text="Mitigations: enforce phishing-resistant MFA.",
+                   page_published="2025-01-15")                               # a two-year-old advisory: fine
+    (desk["dir"] / "evidence.json").write_text(json.dumps(recs))
     _set_sufficiency(desk, sufficient=True, reasons=[])
+    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit: {"error": "HTTP 503"} if page is None
+                        else {"text": page})
     f = desk["tmp"] / "v1.md"
     f.write_text(_desk_reply(desk["st"]))
-    with pytest.raises(SystemExit, match="more than 7 days ago"):
-        desk["D"].import_draft(f, notify=False, today=date(2026, 12, 20))
+    if decision == "pass":
+        assert D.import_draft(f, notify=False, today=date(2026, 12, 20))["decision"] == "pass"
+        st = D._state(desk["st"]["issue"])
+        assert st["evidence_sufficiency"]["revalidated_at"] and st["revalidations"][-1]["valid"]
+    else:
+        with pytest.raises(SystemExit, match="changed since export|could not be revalidated"):
+            D.import_draft(f, notify=False, today=date(2026, 12, 20))
+    fresh = desk["D"].evidence_hold(D._state(desk["st"]["issue"]) | {"evidence_sufficiency": {
+        "formats": ["architectural-critique"], "reasons": [], "retrieved_at": "2026-12-19T00:00:00+00:00"}},
+        {"format": "architectural-critique"}, date(2026, 12, 20))
+    assert fresh == []                                                          # fresh retrieval: no revalidation
+
 
 
 def test_primary_text_loses_every_sentence_carrying_instruction_like_text(monkeypatch):

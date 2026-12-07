@@ -60,7 +60,9 @@ characters for the anchor, 5,000 for the others). The package says, item by item
 primary page or only the feed summary, and why. Pages that need scripts (MSRC) keep their summary. Sentences
 carrying instruction-like text are removed and counted. Evidence-led formats (investigative-analysis,
 incident-lessons, architectural-critique) need a primary anchor of at least 1,500 characters, two primary
-sources, and evidence no older than 7 days; otherwise the import is held (no round used, recorded in the issue's
+sources, and a retrieval no older than 7 days. A source's own age never holds a draft: an older authoritative
+advisory is fine while it is relevant. An older retrieval is revalidated at import (each primary page fetched again
+and compared; `press_desk revalidate ISSUE` does it by hand). If a page changed or cannot be reached, the import is held (no round used, recorded in the issue's
 `audit.jsonl`) and the package tells ChatGPT which formats are unavailable.
 
 ## What decides
