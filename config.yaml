@@ -10,6 +10,11 @@ max_items_to_llm: 40        # pre-ranked cap on items sent to the model (token c
 # On the Mac: local -> gemini -> groq -> openrouter.  In GitHub Actions: WF_LLM_CHAIN=gemini,groq,openrouter
 llm:
   chain: [local, groq, cloudflare, gemini, zai, openrouter]   # Mac brief. nvidia: self-test and eval only (trial terms)
+  # Aggregate spending (7 Dec): one monthly cap over every paid provider, job and evaluation together ($5, the
+  # approved OpenAI budget), and a cap per workflow by category: a production Press issue ("press:<issue>") keeps the
+  # approved $0.20; an evaluation run ("eval:<tool>") is capped separately at $0.20 and reported apart. Paid calls go
+  # to ~/.watchfloor/spend_ledger.jsonl (never trimmed); `python -m digest.llm spend` shows them by category.
+  spend: {monthly_usd: 5.0, per_workflow_usd: {press: 0.20, eval: 0.20}}
   # Each job's own order (29 Nov review), picked by WF_JOB. Gemini is kept for the brief: notes, LinkedIn and the
   # fixer never use it. WF_LLM_CHAIN (self-tests) overrides these.
   families:       # the same weights behind different providers (v5.0): a revision stays on the writer's model
@@ -271,3 +276,13 @@ editorial:
   # iCloud Drive > Watchfloor Inbox is reachable from the phone's share sheet; the token-free handoff (7 Dec).
   handoff_folder: ["~/Library/Mobile Documents/com~apple~CloudDocs/Watchfloor Inbox", "~/Watchfloor Inbox"]
   internal_press: {enabled: false}           # the internal writer runs only with --benchmark (printed, never offered)
+  # Press export fetches the full page for authority and vendor evidence on these hosts only (HTTPS, no redirect
+  # to another host). Pages that need scripts (e.g. MSRC) keep their feed summary. Add a host by PR.
+  primary_hosts: [www.cisa.gov, aws.amazon.com, msrc.microsoft.com, nvd.nist.gov, www.ncsc.gov.uk,
+                  learn.microsoft.com, cloud.google.com, security.googleblog.com]   # never a host of user content
+  # Evidence-led formats are held at import unless the export found enough fresh primary-source text.
+  evidence_sufficiency:
+    formats: [investigative-analysis, incident-lessons, architectural-critique]
+    min_anchor_chars: 1500
+    min_primary_items: 2
+    max_age_days: 7

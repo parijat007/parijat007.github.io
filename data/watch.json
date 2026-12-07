@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-07T03:29:14+00:00",
+ "updated": "2026-12-07T22:20:36+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (0)",
+  "CISA Advisories": "ok (1)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
@@ -11,6 +11,261 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "/node/25887",
+   "kind": "ADVISORY",
+   "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+   "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This ty",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "published": "2026-12-07T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-145693"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 1,
+   "kev_due": "2026-12-10",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-07T21:03:44+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Cross-site scripting",
+    "compensating_controls": [
+     "Enforce a strict Content-Security-Policy on the affected application",
+     "Limit administrative sessions and require re-authentication for sensitive actions"
+    ],
+    "verify": "Review web logs for script payloads in parameters"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration",
+     "product": "Microsoft Exchange Server"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-rh46-vc3j-w2w3",
+   "kind": "GHSA",
+   "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+   "summary": "Packages: go:github.com/openbao/openbao, go:github.com/openbao/openbao/v2. ### Impact OpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types w",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
+   "published": "2026-12-07T20:15:04Z",
+   "cves": [
+    "CVE-2026-104088"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T20:20:34+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/openbao/openbao"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145693",
+   "kind": "KEV",
+   "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+   "summary": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the ",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+   "published": "2026-12-07",
+   "cves": [
+    "CVE-2026-145693"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 1,
+   "kev_due": "2026-12-10",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-07T18:32:19+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Cross-site scripting",
+    "compensating_controls": [
+     "Enforce a strict Content-Security-Policy on the affected application",
+     "Limit administrative sessions and require re-authentication for sensitive actions"
+    ],
+    "verify": "Review web logs for script payloads in parameters"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration",
+     "product": "Microsoft Exchange Server"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-44487",
+   "kind": "ADVISORY",
+   "title": "CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487",
+   "published": "2026-12-07T09:15:08+00:00",
+   "cves": [
+    "CVE-2023-44487"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
+   "poc": 38,
+   "kev_due": "2023-10-31",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:23:44+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "IETF HTTP/2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-0464",
+   "kind": "ADVISORY",
+   "title": "CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464",
+   "published": "2026-12-07T09:14:23+00:00",
+   "cves": [
+    "CVE-2023-0464"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0398,
+    "percentile": 0.908
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:23:44+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-38517",
+   "kind": "ADVISORY",
+   "title": "CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517",
+   "published": "2026-12-07T09:19:43+00:00",
+   "cves": [
+    "CVE-2024-38517"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0037,
+    "percentile": 0.335
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:23:44+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2024-39684",
+   "kind": "ADVISORY",
+   "title": "CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684",
+   "published": "2026-12-07T09:19:52+00:00",
+   "cves": [
+    "CVE-2024-39684"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.383
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-07T08:23:44+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD"
+    }
+   ]
+  },
   {
    "id": "CVE-2021-24112",
    "kind": "ADVISORY",
@@ -1915,429 +2170,6 @@
      "platforms": [
       "Windows"
      ]
-    }
-   ]
-  },
-  {
-   "id": "GHSA-7c2r-jhm9-43vf",
-   "kind": "GHSA",
-   "title": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
-   "summary": "Packages: go:github.com/pion/dtls/v3, go:github.com/pion/dtls/v2. ### Summary Pion DTLS did not consistently validate that a handshake signature scheme matched the certificate's public key type and required hash algorithm. An attacker could exploit this mismatch to bypass proof o",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-7c2r-jhm9-43vf",
-   "published": "2026-11-30T21:51:12Z",
-   "cves": [
-    "CVE-2026-135388"
-   ],
-   "cvss": 9.1,
-   "epss": {
-    "score": 0.0035,
-    "percentile": 0.301
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-30T22:11:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "github.com/pion/dtls/v3"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-3r7g-mq96-7hhc",
-   "kind": "GHSA",
-   "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
-   "summary": "Packages: pip:tables. ### Summary PyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a ",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
-   "published": "2026-11-30T21:47:58Z",
-   "cves": [
-    "CVE-2026-134019"
-   ],
-   "cvss": 9.8,
-   "epss": {
-    "score": 0.0124,
-    "percentile": 0.701
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-30T22:11:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Unsafe deserialization",
-    "compensating_controls": [
-     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
-     "Run the service with least privilege and no outbound internet access where possible"
-    ],
-    "verify": "Hunt for unexpected child processes spawned by the application server process"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "tables"
-    }
-   ]
-  },
-  {
-   "id": "/node/25839",
-   "kind": "ADVISORY",
-   "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
-   "summary": "Purpose CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
-   "published": "2026-11-30T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "LLM"
-   ],
-   "first_seen": "2026-11-30T22:11:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
-   "kind": "ADVISORY",
-   "title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
-   "summary": "On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded conte",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
-   "published": "2026-12-02T19:47:23+00:00",
-   "cves": [
-    "CVE-2026-114938"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.7254,
-    "percentile": 0.995
-   },
-   "poc": 86,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-11-30T22:11:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-125160",
-   "kind": "KEV",
-   "title": "TYPO3 CMS Information Disclosure Vulnerability",
-   "summary": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting ",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
-   "published": "2026-11-30",
-   "cves": [
-    "CVE-2026-125160"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0086,
-    "percentile": 0.596
-   },
-   "poc": 0,
-   "kev_due": "2026-12-14",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-30T21:14:49+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Cross-site scripting",
-    "compensating_controls": [
-     "Enforce a strict Content-Security-Policy on the affected application",
-     "Limit administrative sessions and require re-authentication for sensitive actions"
-    ],
-    "verify": "Review web logs for script payloads in parameters"
-   },
-   "affected": [
-    {
-     "category": "web",
-     "label": "Web & app server",
-     "product": "TYPO3 TYPO3 CMS"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-61500",
-   "kind": "KEV",
-   "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
-   "summary": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
-   "published": "2026-11-30",
-   "cves": [
-    "CVE-2026-61500"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0645,
-    "percentile": 0.939
-   },
-   "poc": 2,
-   "kev_due": "2026-12-03",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-30T21:14:49+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Rejetto HTTP File Server (HFS)"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-cp55-wmv6-wxpp",
-   "kind": "GHSA",
-   "title": "NukeViet CMS: Stored XSS via internal DTD entities in SVG uploads",
-   "summary": "Packages: composer:nukeviet/nukeviet, composer:nukeviet/nukeviet. ### Impact This is a **stored cross-site scripting (XSS)** vulnerability. An uploaded SVG can carry a ` ` element hidden inside an internal DTD entity; the server-side sanitizer never sees it, stores the file byte-",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-cp55-wmv6-wxpp",
-   "published": "2026-11-30T21:03:40Z",
-   "cves": [
-    "CVE-2026-94567"
-   ],
-   "cvss": 9.3,
-   "epss": {
-    "score": 0.0088,
-    "percentile": 0.602
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-30T21:14:49+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Cross-site scripting",
-    "compensating_controls": [
-     "Enforce a strict Content-Security-Policy on the affected application",
-     "Limit administrative sessions and require re-authentication for sensitive actions"
-    ],
-    "verify": "Review web logs for script payloads in parameters"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "nukeviet/nukeviet"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-f8rf-rcrx-h6r9",
-   "kind": "GHSA",
-   "title": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
-   "summary": "Packages: pip:jupyter-mcp-server. ## Summary The fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
-   "published": "2026-11-30T20:39:44Z",
-   "cves": [
-    "CVE-2026-137189"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0044,
-    "percentile": 0.401
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-30T21:14:49+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ai",
-     "label": "AI & LLM tooling",
-     "product": "jupyter-mcp-server"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-662q-v5rm-78gm",
-   "kind": "GHSA",
-   "title": "NukeViet CMS: Unauthenticated Stored XSS in the Contact Module",
-   "summary": "Packages: composer:nukeviet/nukeviet. ### Summary A stored-XSS vulnerability in the Contact module allows any unauthenticated user to inject malicious Javascript. ### Details NukeViet's central input filter (`NukeViet\\Core\\Request::filterTags`), applied to virtually all `POST` da",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-662q-v5rm-78gm",
-   "published": "2026-11-30T20:33:42Z",
-   "cves": [
-    "CVE-2026-94565"
-   ],
-   "cvss": 9.3,
-   "epss": {
-    "score": 0.0082,
-    "percentile": 0.584
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-30T21:14:49+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Cross-site scripting",
-    "compensating_controls": [
-     "Enforce a strict Content-Security-Policy on the affected application",
-     "Limit administrative sessions and require re-authentication for sensitive actions"
-    ],
-    "verify": "Review web logs for script payloads in parameters"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "nukeviet/nukeviet"
-    }
-   ]
-  },
-  {
-   "id": "/node/25866",
-   "kind": "ADVISORY",
-   "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-   "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-61500 Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability CVE-2026-125160 ",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-   "published": "2026-11-30T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-125160",
-    "CVE-2026-61500"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0598,
-    "percentile": 0.935
-   },
-   "poc": 2,
-   "kev_due": "2026-12-14",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-11-30T21:14:49+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "web",
-     "label": "Web & app server",
-     "product": "TYPO3 TYPO3 CMS"
-    },
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Rejetto HTTP File Server (HFS)"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-vx8c-f5hh-c8pf",
-   "kind": "GHSA",
-   "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
-   "summary": "Packages: go:github.com/tinyauthapp/tinyauth. **Summary** Tinyauth's Nginx forward-auth endpoint trusts the client-supplied `X-Original-URL` header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing ano",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
-   "published": "2026-11-30T18:03:20Z",
-   "cves": [
-    "CVE-2026-137182"
-   ],
-   "cvss": 9.1,
-   "epss": {
-    "score": 0.0082,
-    "percentile": 0.585
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-11-30T18:19:16+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "github.com/tinyauthapp/tinyauth"
     }
    ]
   }
