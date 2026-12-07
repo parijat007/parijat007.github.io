@@ -536,6 +536,7 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     cfg = load_config()
     E.RUN.update(id=f"desk-{issue}-v{v}", kind="press", writer_model=("chatgpt", str(fm.get("model"))),
                  writer_vendor="openai")
+    os.environ["WF_WORKFLOW"] = f"press:{issue}"         # llm.spend.per_workflow_usd counts this issue's paid calls
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     prior = next((i for i in reversed(_completed(st)) if not _infra_only(i) and i["version"] < v), None)
     try:
