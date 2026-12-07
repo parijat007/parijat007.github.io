@@ -4659,3 +4659,18 @@ def test_first_person_and_banned_word_findings_quote_the_sentence_to_fix():
     p = "\n".join(E.check(pkg, EZ_ITEMS))
     assert "first person ('my') outside the owner's own words: \"In my view the gap is real.\"" in p
     assert "banned word: " + "land" + "scape in \"The threat " + "land" + "scape shifts.\"" in p
+
+
+def test_review_bench_classifies_contradictory_labelled_and_factual_findings():
+    from tools.eval import review_bench as B
+    draft = ("AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux. "
+             "A proposed design principle is to enforce sensitive operations at an independent boundary. "
+             "CISA reports observing faster intrusions.")
+    claims = ["AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux."]
+    c = lambda q, why: B.classify({"quote": q, "why": why}, draft, claims)["category"]   # noqa: E731
+    assert c("AWS identifies CVE-2026-144226 in Kiro Crew", "The draft accurately reflects E2. No issues found.") \
+        == "contradictory"
+    assert c("A proposed design principle is to enforce sensitive operations",
+             "This is a recommendation by the author, not a fact from the items.") == "labeled_analysis"
+    assert c("CISA reports observing faster intrusions", "The advisory does not quantify speed.") == "factual"
+    assert c("Words the draft never used", "Overstated.") == "not_in_draft"
