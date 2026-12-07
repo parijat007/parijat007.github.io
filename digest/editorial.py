@@ -245,7 +245,8 @@ def check(pkg: dict, items: list[dict], owner_position: bool = False, with_count
         if (w := m[0].lower()) not in seen:
             seen.add(w)
             problems.append(f"banned word: {w} in {sentence_at(text, m.start())}")
-    problems += FC.version_problems(text, " ".join(f"{it.get('title', '')}. {it.get('text', '')}" for it in items))
+    problems += FC.version_problems(text, [f"{it.get('title', '')}. {it.get('text', '')}" for it in items])
+    problems += FC.attribution_problems(text, items)
     # first person only in the owner's own words: the verdict and the LinkedIn version, when he gave the position
     rest = _reader_text(pkg, with_linkedin=not owner_position, with_verdict=not owner_position)
     if (hits := list(FIRST_PERSON.finditer(rest))):
@@ -494,7 +495,9 @@ def user_items(items: list[dict], limit: int = 12, chars: int | None = None) -> 
     """The items as the author sees them: the AI notes' format plus the structured facts."""
     rows = [{k: it.get(k) for k in ("id", "role", "title", "url", "source_name", "source_tier", "published", "facts")
              if it.get(k) is not None}
-            | {"text": str(it.get("text", ""))[:chars or (9000 if it.get("source_type") == "reference" else 2500)]}
+            | {"text": str(it.get("text", ""))[:chars or (9000 if it.get("source_type") == "reference"
+                                                       or it.get("primary") or it.get("retrieval") == "primary"
+                                                       else 2500)]}
             for it in items[:limit]]
     return "<items>\n" + json.dumps(rows, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</items>"
 
