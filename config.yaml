@@ -269,6 +269,13 @@ editorial:
   #   python -m digest.press_desk reviewers --probe
   # (6 Dec probe: @cf/qwen/qwen3-30b-a3b-fp8 answers HTTP 410 Gone, so it is no longer listed.)
   final_reviewers: [local, gemini, "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
+  # The Architect's Perspective (7 Dec): ChatGPT writes the weekly series (research, topic, editorial, LinkedIn
+  # version); Watchfloor validates, asks for approval on Telegram, publishes the page and distributes on LinkedIn.
+  series: {name: "The Architect's Perspective", author: ChatGPT}
+  # Where the owner saves ChatGPT's replies (checked every 10 minutes; folders that do not exist are skipped).
+  # iCloud Drive > Watchfloor Inbox is reachable from the phone's share sheet; the token-free handoff (7 Dec).
+  handoff_folder: ["~/Library/Mobile Documents/com~apple~CloudDocs/Watchfloor Inbox", "~/Watchfloor Inbox"]
+  internal_press: {enabled: false}           # the internal writer runs only with --benchmark (printed, never offered)
   # Press export fetches the full page for authority and vendor evidence on these hosts only (HTTPS, no redirect
   # to another host). Pages that need scripts (e.g. MSRC) keep their feed summary. Add a host by PR.
   primary_hosts: [www.cisa.gov, aws.amazon.com, msrc.microsoft.com, nvd.nist.gov, www.ncsc.gov.uk,

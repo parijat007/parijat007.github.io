@@ -653,6 +653,7 @@ def status() -> None:
 CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
 BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
+PRESS_CMD = re.compile(r"^/press\s+(export|status)(?:\s+(\S+))?\s*$")
 NOTE_CMD = re.compile(r"^/note\s+(ok|drop)\s+([0-9]{4}-[0-9]{2}-[0-9]{2}-(?:ai-(?:daily|spotlight|topic)|ez|press)-[a-z0-9-]{1,60})\s*$")
 
 
@@ -707,8 +708,15 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
         if not _from_owner(m.get("chat") or {}, chat):
             log.info("update %d: ignored a message that did not come from the owner's private chat with the bot", uid)
             continue
+        if m.get("document"):     # never downloaded (handoff.py): the reply goes to the handoff folder instead
+            log.info("update %d: a document from the owner; replying with where to save it", uid)
+            out.append(("press-document", ""))
+            continue
         text = (m.get("text") or "").strip()
-        if (c := CMD.match(text)):
+        if (c := PRESS_CMD.match(text)):
+            log.info("update %d: typed press command accepted", uid)
+            out.append(("press-" + c.group(1), c.group(2) or ""))
+        elif (c := CMD.match(text)):
             log.info("update %d: typed command accepted", uid)
             out.append((c.group(1), c.group(2)))
         elif (c := NOTE_CMD.match(text)):
@@ -724,6 +732,8 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
 UNKNOWN_BUTTON = "I don't act on that button. Publish / Drop and Post / Skip under a draft do work."
 HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft. Typed commands also work, "
         "in full on one line: /post ID, /skip ID, /note ok ID or /note drop ID. "
+        "The Architect's Perspective: /press export sends you this week's package for ChatGPT; save ChatGPT's reply "
+        "as a .md file in iCloud Drive > Watchfloor Inbox; /press status ISSUE shows where an issue stands. "
         "Tapping a highlighted /post or /note in a message sends only that word, which I cannot act on.")
 
 
@@ -819,6 +829,13 @@ def autopilot(cfg: dict) -> None:
         listen(cfg, chat, say, seconds)
         if seconds > 0:
             heartbeat()                          # only a full listening run counts as "the desk is alive"
+        # 4. The Architect's Perspective: import the ChatGPT replies the owner sent or saved (handoff.py)
+        from . import handoff  # noqa: PLC0415
+        try:
+            handoff.process(cfg, say, handoff.sender(chat))
+        except Exception as e:  # noqa: BLE001  one bad file must not stop the desk; the owner is told
+            log.warning("press inbox: %s", type(e).__name__)
+            say(f"The Press inbox could not be processed ({type(e).__name__}); the files stay in the inbox.")
 
 
 def heartbeat() -> None:
@@ -907,7 +924,8 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
     cmds = owner_commands(updates, chat)
     log.info("telegram: %d desk command(s) to act on", len(cmds))
     labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help",
-              "unknown": "unknown button"}
+              "unknown": "unknown button", "press-document": "explain the handoff folder",
+              "press-export": "export a Press package", "press-status": "Press status"}
     for cmd, did in cmds:
         log.info("acting on a '%s' command", labels.get(cmd, "unknown"))
         if cmd == "help":
@@ -915,6 +933,15 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             continue
         if cmd == "unknown":
             say(UNKNOWN_BUTTON)
+            continue
+        if cmd.startswith("press-"):
+            from . import handoff  # noqa: PLC0415
+            if cmd == "press-document":
+                say(handoff.FOLDER_HELP)
+            elif cmd == "press-export":
+                handoff.export(did or None, say, handoff.sender(chat))
+            else:
+                handoff.status(did, say)
             continue
         if cmd.startswith("note-"):
             from . import ai_notes  # noqa: PLC0415

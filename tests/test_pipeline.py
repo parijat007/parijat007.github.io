@@ -4666,6 +4666,164 @@ def test_first_person_and_banned_word_findings_quote_the_sentence_to_fix():
     assert "banned word: " + "land" + "scape in \"The threat " + "land" + "scape shifts.\"" in p
 
 
+# ---- The Architect's Perspective: external authoring handoff and end-to-end publication ------------------------
+def test_internal_press_generation_is_off_by_default_and_runs_only_as_a_benchmark(monkeypatch):
+    from digest import editorial as E
+    monkeypatch.setattr(E, "load_config", lambda: {"editorial": {"internal_press": {"enabled": False}}})
+    calls = []
+    monkeypatch.setattr(E, "run", lambda *a, **k: calls.append((a, k)))
+    with pytest.raises(SystemExit, match="internal Press generation is off"):
+        E.main(["draft", "--series", "Challenge the Status Quo"])
+    E.main(["draft", "--series", "Challenge the Status Quo", "--benchmark"])
+    assert calls and calls[0][0][3] is True                         # dry: printed, never offered or published
+    E.main(["draft", "--series", "Challenge the Status Quo", "--kind", "expert"])   # Expert Zone unaffected
+    assert calls[-1][0][3] is False
+
+
+def test_architects_perspective_end_to_end_from_telegram_file_to_site_and_linkedin(desk, monkeypatch, tmp_path):
+    """Owner sends ChatGPT's reply as a file -> inbox -> validation and independent review -> Telegram Publish ->
+    page in data/notes -> site build -> LinkedIn version drafted from the reply -> Post -> published. Network,
+    git push and model calls are mocked; every decision point is the real code."""
+    import contextlib
+    import importlib.util
+    import shutil
+    import subprocess
+    import yaml
+    from digest import handoff, linkedin as L, post_judge
+    D, E, A = desk["D"], desk["E"], desk["A"]
+    chat = "4242"
+    cfg0 = D.load_config()
+    cfg = cfg0 | {"editorial": cfg0["editorial"] | {"series": {"name": "The Architect's Perspective"}},
+                  "site": {"url": "https://theparijat.com"}}
+    monkeypatch.setattr(D, "load_config", lambda: cfg)
+    monkeypatch.setattr(D, "_desk_env", lambda: contextlib.nullcontext(cfg))
+    monkeypatch.setattr(D, "root", lambda: tmp_path / "press")
+    shutil.copytree(desk["dir"], tmp_path / "press" / desk["dir"].name)
+    _desk_review(monkeypatch, E)
+    monkeypatch.setattr(L, "STORE", tmp_path / "linkedin")
+    monkeypatch.setattr(L, "LIVE", tmp_path / "linkedin" / ".pending-live.json")
+    (tmp_path / "linkedin").mkdir()
+    monkeypatch.setattr(L, "ROOT", A.ROOT)
+    said, tg = [], []
+
+    def fake_tg(method, **kw):
+        tg.append(method)
+        return {"ok": True, "result": {"file_path": "documents/file_1.md"}} if method == "getFile" else {"ok": True}
+    monkeypatch.setattr(L, "_tg", fake_tg)
+    reply = _desk_reply(desk["st"]).encode()
+    TOKEN = "123456:SENTINEL-bot-token-never-stored"
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
+
+    # 1. a document sent to the bot is never downloaded (no getFile, no token-bearing URL): the bot says where to
+    #    save it; the owner saves ChatGPT's reply in the handoff folder (iCloud Drive > Watchfloor Inbox)
+    doc = {"file_id": "F1", "file_name": "architects-perspective.md", "file_size": len(reply)}
+    updates = [{"update_id": 1, "message": {"chat": {"id": 999, "type": "private"}, "document": doc}},
+               {"update_id": 2, "message": {"chat": {"id": int(chat), "type": "private"}, "document": doc}}]
+    assert [c for c, _ in L.owner_commands(updates, chat)] == ["press-document"]
+    L.act(cfg, chat, said.append, updates)
+    assert "getFile" not in tg and said[-1] == handoff.FOLDER_HELP
+    folder = tmp_path / "icloud" / "Watchfloor Inbox"
+    folder.mkdir(parents=True)
+    cfg["editorial"]["handoff_folder"] = [str(folder)]
+    (folder / "Architect's Perspective W49.md").write_bytes(reply)
+
+    # 2. the autopilot imports it: real checks, mocked review -> PASS -> Telegram READY with Publish / Drop
+    docs = []
+    assert handoff.process(cfg, said.append, lambda p, c: docs.append(p.name) or True) == 1
+    assert said[-1].startswith("Press 2026-W49 v1: PASS") and list((handoff.inbox() / "done").glob("*.md"))
+    assert not list(folder.glob("*.md"))                             # moved out of the handoff folder
+    ready = next((m, b) for m, b in desk["sent"] if isinstance(m, str) and "READY" in m)
+    publish_btn = ready[1][0][0][1]
+    slug = next(f.stem for f in A.DRAFTS.glob("*-press-*.md"))
+    fm = yaml.safe_load((A.DRAFTS / f"{slug}.md").read_text().split("---", 2)[1])
+    assert fm["series"] == "The Architect's Perspective" and fm["visual"]["kicker"] == "The Architect's Perspective"
+
+    # 3. the owner taps Publish: the exact reviewed text goes to data/notes (git push mocked)
+    monkeypatch.setattr(A.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(A.drafts_store, "remove", lambda *a: True)
+    monkeypatch.setattr(L, "_site", lambda c: "https://theparijat.com")
+    monkeypatch.setattr(A, "load_config", lambda: cfg)
+    tap = [{"update_id": 3, "callback_query": {"id": "q", "from": {"id": int(chat)}, "data": publish_btn,
+                                               "message": {"chat": {"id": int(chat), "type": "private"}}}}]
+    L.act(cfg, chat, said.append, tap)
+    page = A.ROOT / "data" / "notes" / f"{slug}.md"
+    assert page.exists() and said[-1].startswith("Pushed: https://theparijat.com/press/")
+    pub = yaml.safe_load(page.read_text().split("---", 2)[1])
+    assert pub["verdict_status"] == "approved" and "approved by the owner" in pub["drafted_by"]
+
+    # 4. the site builds with the page, as the published series, with no script from the reply
+    data = tmp_path / "data"
+    shutil.copytree(Path(__file__).resolve().parents[1] / "data", data)
+    shutil.copy(page, data / "notes" / page.name)
+    spec = importlib.util.spec_from_file_location("site_build_e2e", Path(__file__).resolve().parents[1] / "site" / "build.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    monkeypatch.setattr(b, "DATA", data)
+    b.build(tmp_path / "_site")
+    html = next((tmp_path / "_site" / "press").rglob(f"{slug}*/index.html")).read_text()
+    assert "The Architect&#39;s Perspective" in html or "The Architect's Perspective" in html
+    assert "<script>alert" not in html
+
+    # 5. its LinkedIn version, written by ChatGPT with the piece, becomes a separate draft for Post / Skip
+    teaser = L.press_teaser(slug)
+    assert teaser and teaser.startswith("Your agent builder")
+    monkeypatch.setattr(L, "attach_image", lambda d, v: None)
+    monkeypatch.setattr(post_judge, "judge", lambda *a, **k: {"verdict": "pass", "reasons": []})
+    li = L.draft_from_text(cfg, L.source_from_note(cfg, slug), teaser, "editorial (LinkedIn version)")
+    assert li["text"].startswith(teaser.split("\n\n")[0]) and f"/press/{slug}" in li["text"]
+    assert li["status"] == "draft"                                   # nothing goes out before the owner's Post
+
+    # 6. Post: published through the same LinkedIn path (API mocked)
+    monkeypatch.setattr(L, "secret", lambda k: {"linkedin-access-token": "t", "linkedin-person-urn": "urn:li:person:x"}.get(k))
+    monkeypatch.setattr(L, "complete_draft", lambda d, c: None)
+    monkeypatch.setattr(L, "run_judge", lambda c, d: {"verdict": "pass", "reasons": []})
+    monkeypatch.setattr(L.post_judge, "report", lambda v: "PASS")
+    monkeypatch.setattr(L, "post", lambda *a, **k: "urn:li:share:1")
+    L.act(cfg, chat, said.append, [{"update_id": 4, "callback_query": {
+        "id": "q2", "from": {"id": int(chat)}, "data": f"p:{li['id']}",
+        "message": {"chat": {"id": int(chat), "type": "private"}}}}])
+    assert json.loads((L.STORE / f"{li['id']}.json").read_text())["status"] == "published"
+    assert said[-1].startswith("Posted to LinkedIn: https://www.linkedin.com/feed/update/urn:li:share:1/")
+
+    # 7. technical verification for the CodeQL finding: the bot token is in no file the flow wrote
+    written = [f for root in (tmp_path, A.ROOT) for f in root.rglob("*") if f.is_file()]
+    assert written and not [f for f in written if TOKEN.encode() in f.read_bytes()]
+
+
+def test_handoff_never_downloads_from_telegram_and_rejects_bad_arguments(desk):
+    """Regression for CodeQL py/clear-text-storage-sensitive-data on #125: no code path fetches Telegram's file API
+    (whose URL carries the bot token) or stores its response."""
+    import inspect
+    from digest import handoff, linkedin as L
+    src = inspect.getsource(handoff) + inspect.getsource(L)
+    assert "api.telegram.org/file/" not in src and "getFile" not in src
+    said = []
+    handoff.status("../../etc", said.append)
+    handoff.export("W50; rm -rf", said.append, lambda p, c: True)
+    assert all(s.startswith("Use /press") for s in said)
+
+
+def test_handoff_imports_only_markdown_from_the_folders_that_exist(desk, tmp_path):
+    from digest import handoff
+    f = tmp_path / "inbox"
+    f.mkdir()
+    (f / "notes.pdf").write_bytes(b"%PDF")
+    cfg = {"editorial": {"handoff_folder": [str(f), str(tmp_path / "missing")]}}
+    assert handoff.folders(cfg)[1:] == [f]
+    assert handoff.process(cfg, lambda m: None, lambda p, c: True) == 0      # a .pdf is not a reply
+
+
+def test_the_architects_perspective_desk_never_uses_the_internal_writer():
+    """Operational independence (7 Dec): the desk and the handoff use the shared checks and the independent
+    reviewer, never the internal writer's planning, drafting, revision or executive-gated publishing path; the
+    internal writer runs only as a printed benchmark."""
+    import inspect
+    from digest import handoff, press_desk
+    src = inspect.getsource(press_desk) + inspect.getsource(handoff)
+    for fn in ("author", "build", "plan", "press_gate", "run", "rereview", "set_verdict", "to_markdown", "scrub"):
+        assert f"E.{fn}(" not in src, fn
+
+
 # ---- primary-source evidence for Press (W49-b: 600-character feed summaries) -----------------------------------
 class _Resp:
     def __init__(self, status=200, body=b"", headers=None):
