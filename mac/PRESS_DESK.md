@@ -54,6 +54,11 @@ Other commands:
 .venv/bin/python -m digest.memory add correction_lesson "..." --check "regex the draft must not match"
 ```
 
+## Evidence
+Export fetches the full page for each authority or vendor item on `editorial.primary_hosts` (up to 9,000
+characters for the anchor, 5,000 for the others). The package says, item by item, whether ChatGPT is reading the
+primary page or only the feed summary, and why. Pages that need scripts (MSRC) keep their summary.
+
 ## What decides
 Code checks first (structure, evidence links, claim map, facts, versions, dates, banned words, roundup and copy
 checks, recorded lessons, duplicates), then an independent non-OpenAI reviewer from `editorial.final_reviewers`

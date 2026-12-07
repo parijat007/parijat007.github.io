@@ -4042,7 +4042,8 @@ def _desk_reply(st, **over):
 @pytest.fixture
 def desk(tmp_path, monkeypatch):
     from datetime import date
-    from digest import ai_notes as A, editorial as E, memory, press_desk as D
+    from digest import ai_notes as A, editorial as E, memory, press_desk as D, primary
+    monkeypatch.setattr(primary.requests, "get", lambda *a, **k: _Resp(503))      # tests never reach the network
     repo = tmp_path / "repo"
     (repo / "data" / "notes").mkdir(parents=True)
     (repo / "docs").mkdir()
@@ -4091,6 +4092,9 @@ def test_desk_export_carries_the_versioned_instructions_evidence_and_memory(desk
     assert [a["id"] for a in desk["D"].desk_instructions()[1]["assets"]][-1] == "editorial-desk/author"
     assert "## E1 (anchor): CISA adds Langflow" in pkg and "None recorded. Do not attribute any view to him." in pkg
     assert st["package_sha256"] in (desk["dir"] / "prompt.txt").read_text()
+    assert "Text: feed summary only" in pkg                       # a failed primary fetch is stated, not hidden
+    recs = json.loads((desk["dir"] / "evidence.json").read_text())
+    assert all("primary" in r and r["primary_note"] for r in recs)
     with pytest.raises(SystemExit, match="already has a package"):
         desk["D"].export("2026-W49")
 
@@ -4659,3 +4663,76 @@ def test_first_person_and_banned_word_findings_quote_the_sentence_to_fix():
     p = "\n".join(E.check(pkg, EZ_ITEMS))
     assert "first person ('my') outside the owner's own words: \"In my view the gap is real.\"" in p
     assert "banned word: " + "land" + "scape in \"The threat " + "land" + "scape shifts.\"" in p
+
+
+# ---- primary-source evidence for Press (W49-b: 600-character feed summaries) -----------------------------------
+class _Resp:
+    def __init__(self, status=200, body=b"", headers=None):
+        self.status_code, self._body = status, body
+        self.headers = {"content-type": "text/html; charset=utf-8"} | (headers or {})
+        self.encoding = "utf-8"
+        self.is_redirect = status in (301, 302, 303, 307, 308)
+
+    def iter_content(self, n):
+        yield self._body
+
+    def close(self):
+        pass
+
+
+ADVISORY = (b"<html><head><script>alert(1)</script><style>p{}</style></head><body><nav>Home | Alerts</nav>"
+            b"<main><h1>Defending Against Malicious Use of Agentic Offensive Frameworks</h1>"
+            b"<p>CISA has observed cyber threat actors using agentic offensive frameworks.</p>"
+            + b"<p>Mitigations: enforce phishing-resistant MFA and segment administrative paths. </p>" * 60
+            + b"</main><footer>Contact</footer></body></html>")
+HOSTS = ["www.cisa.gov", "aws.amazon.com"]
+
+
+def test_primary_source_extracts_the_main_text_without_scripts_navigation_or_footer(monkeypatch):
+    from digest import primary
+    monkeypatch.setattr(primary.requests, "get", lambda *a, **k: _Resp(body=ADVISORY))
+    got = primary.fetch("https://www.cisa.gov/news-events/alerts/x", HOSTS, 9000)
+    assert got["text"].startswith("Defending Against Malicious Use") and "Mitigations" in got["text"]
+    assert "alert(1)" not in got["text"] and "Home | Alerts" not in got["text"] and "Contact" not in got["text"]
+    assert len(got["text"]) > 600 and len(got["source_sha256"]) == 64
+
+
+@pytest.mark.parametrize("url,why", [
+    ("http://www.cisa.gov/x", "not https"), ("https://10.0.0.1/x", "an IP address"),
+    ("https://evil.example/x", "not in editorial.primary_hosts"), ("https://www.cisa.gov:8443/x", "standard port")])
+def test_primary_source_refuses_urls_outside_the_allowlist(monkeypatch, url, why):
+    from digest import primary
+    monkeypatch.setattr(primary.requests, "get", lambda *a, **k: pytest.fail("must not fetch"))
+    assert why in primary.fetch(url, HOSTS, 9000)["error"]
+
+
+def test_primary_source_never_follows_a_redirect_to_another_host(monkeypatch):
+    from digest import primary
+    seen = []
+    monkeypatch.setattr(primary.requests, "get", lambda url, **k: seen.append(url) or _Resp(
+        302, headers={"location": "https://evil.example/steal"}))
+    assert "not in editorial.primary_hosts" in primary.fetch("https://www.cisa.gov/a", HOSTS, 9000)["error"]
+    assert seen == ["https://www.cisa.gov/a"]
+
+
+def test_enrich_uses_the_page_when_longer_and_keeps_the_feed_with_a_reason_otherwise(monkeypatch):
+    from digest import primary
+    pages = {"https://www.cisa.gov/a": _Resp(body=ADVISORY), "https://aws.amazon.com/b": _Resp(404),
+             "https://msrc.example/c": None}
+    monkeypatch.setattr(primary.requests, "get", lambda url, **k: pages[url])
+    items = [{"id": "E1", "role": "anchor", "source_tier": "authority", "url": "https://www.cisa.gov/a",
+              "text": "Purpose CISA has observed ... state, local, tribal, and te"},
+             {"id": "E2", "role": "context", "source_tier": "vendor", "url": "https://aws.amazon.com/b", "text": "x"},
+             {"id": "E3", "role": "context", "source_tier": "press", "url": "https://msrc.example/c", "text": "y"}]
+    out = primary.enrich(items, {"editorial": {"primary_hosts": HOSTS}})
+    assert out[0]["primary"] and "Mitigations" in out[0]["text"] and out[0]["feed_summary"].endswith("te")
+    assert not out[1]["primary"] and out[1]["primary_note"] == "HTTP 404" and out[1]["text"] == "x"
+    assert out[2]["primary_note"] == "not an authority or vendor source"
+
+
+def test_reviewer_and_author_see_primary_text_beyond_the_feed_default():
+    from digest import editorial as E
+    long = "Mitigation detail. " * 400
+    shown = E.user_items([{"id": "E1", "text": long, "primary": True}, {"id": "E2", "text": long}])
+    rows = json.loads(shown.split("\n", 1)[1].rsplit("\n", 1)[0])
+    assert len(rows[0]["text"]) == 7600 and len(rows[1]["text"]) == 2500
