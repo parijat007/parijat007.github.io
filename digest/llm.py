@@ -263,9 +263,26 @@ def over_aggregate(name: str, cfg: dict) -> str | None:
     if sp.get("monthly_usd") is not None and (t := spent_total(cfg)) >= sp["monthly_usd"]:
         return f"all paid models together: ${t:.2f} of ${sp['monthly_usd']:.2f} this month"
     wf = os.environ.get("WF_WORKFLOW", "")
-    if wf and sp.get("per_workflow_usd") is not None and (w := spent_workflow(wf)) >= sp["per_workflow_usd"]:
-        return f"workflow {wf}: ${w:.2f} of ${sp['per_workflow_usd']:.2f}"
+    if wf and (cap := workflow_cap(wf, sp)) is not None and (w := spent_workflow(wf)) >= cap:
+        return f"workflow {wf}: ${w:.2f} of ${cap:.2f}"
     return None
+
+
+def workflow_cap(workflow: str, sp: dict) -> float | None:
+    """llm.spend.per_workflow_usd: one number, or one per category (the part before ':' - "press", "eval")."""
+    cap = sp.get("per_workflow_usd")
+    if isinstance(cap, dict):
+        cap = cap.get(workflow.split(":", 1)[0], cap.get("default"))
+    return None if cap is None else float(cap)
+
+
+def spend_by_category(month: str | None = None) -> dict[str, float]:
+    """Paid spending this month by category: production (press, ...), evaluation (eval), untagged."""
+    out: dict[str, float] = {}
+    for r in _ledger_rows(month or _month()):
+        cat = (r.get("workflow") or "untagged").split(":", 1)[0]
+        out[cat] = round(out.get(cat, 0.0) + r.get("usd", 0.0), 6)
+    return out
 
 
 def record(name: str, model: str, status: str, usage: dict | None, seconds: float) -> None:
@@ -648,6 +665,8 @@ if __name__ == "__main__":
         rows = _ledger_rows(_month())
         sp = lc.get("spend") or {}
         print(f"Paid spending {_month()}: ${spent_total(lc):.2f} of ${sp.get('monthly_usd', 0):.2f} (all paid models)")
+        for cat, usd in sorted(spend_by_category().items()):
+            print(f"  [{cat}] ${usd:.4f}")
         for wf in sorted({r.get("workflow") or "(none)" for r in rows}):
             print(f"  {wf:40} ${sum(r['usd'] for r in rows if (r.get('workflow') or '(none)') == wf):.4f}")
         sys.exit(0)
