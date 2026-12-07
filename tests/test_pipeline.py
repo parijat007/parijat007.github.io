@@ -5185,6 +5185,7 @@ def test_issue_001_is_staged_word_for_word_with_its_canonical_url_and_both_go_to
     front = yaml.safe_load(page.split("---", 2)[1])
     assert front["series"] == "The Architect’s Perspective" and front["issue_no"] == 1
     assert front["canonical_url"] == url and front["title"] == "An AI Agent’s Identity Is Not Its Authority"
+    assert front["show_lede"] is False                                 # the opening paragraph is not shown twice
     li = (A.DRAFTS / f".{slug}.linkedin.txt").read_text()
     assert li == adopt.PLACEHOLDER.sub(url, secs["LinkedIn"]).strip() and li.count(url) == 1
     assert [x for x in li.splitlines() if x not in secs["LinkedIn"].splitlines()] == [f"Full analysis: {url}"]
