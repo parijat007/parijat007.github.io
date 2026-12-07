@@ -343,20 +343,64 @@ def eligibility(cfg: dict) -> list[dict]:
     return rows
 
 
-def desk_review(pkg: dict, items: list[dict], cfg: dict) -> dict:
+def desk_review(pkg: dict, items: list[dict], cfg: dict, prefer: str | None = None) -> dict:
     """Review by the first eligible qualified non-OpenAI reviewer that gives a usable review; otherwise
-    E.ReviewUnavailable carrying every reviewer's reason (ineligible ones included)."""
+    E.ReviewUnavailable carrying every reviewer's reason (ineligible ones included).
+
+    `prefer` is the route that reviewed the issue's earlier version: while it is eligible it is the only route, so a
+    correction is judged by the reviewer that asked for it (W49: v1 by the local model at 80, v2 by Gemini at 100).
+    A review cut off at its output limit is an outage, never a reason to switch reviewers. When the preferred
+    reviewer is not eligible, the others are tried in order and the change is flagged (rev["reviewer_changed"])."""
     rows = eligibility(cfg)
     routes = [(r["provider"], r["models"]) for r in rows if r["eligible"]]
     skipped = [{"reviewer": r["reviewer"], "reason": r["reason"]} for r in rows if not r["eligible"]]
+    changed = None
+    if prefer:
+        same = [r for r in rows if r["reviewer"] == prefer]
+        if same and same[0]["eligible"]:
+            routes = [(same[0]["provider"], same[0]["models"])]
+            skipped = [{"reviewer": r["reviewer"], "reason": f"not used: {prefer} reviewed the earlier version"}
+                       for r in rows if r["eligible"] and r["reviewer"] != prefer] + skipped
+        else:
+            changed = f"{prefer} reviewed the earlier version but is unavailable now (" + (
+                same[0]["reason"] if same else "no longer a configured final reviewer") + ")"
     if not routes:
         raise E.ReviewUnavailable(skipped)
     try:
-        rev = E.review(pkg, items, cfg, "chatgpt", routes=routes)
+        rev = E.review(pkg, items, cfg, "chatgpt", routes=routes, fatal=E.TRUNCATED)
         E.RUN["review_attempts"] = skipped + E.RUN.get("review_attempts", [])
+        rev["reviewer_changed"] = changed
         return rev
     except E.ReviewUnavailable as e:
         raise E.ReviewUnavailable(skipped + e.attempts) from None
+
+
+def _route_of(rec: dict, cfg: dict) -> str | None:
+    """The final-reviewer route (e.g. "local", "cloudflare:@cf/...") that decided an earlier import. Records from
+    before 7 Dec keep only the reviewer's display label, matched here against the configured providers."""
+    if rec.get("reviewer_route"):
+        return rec["reviewer_route"]
+    lc = cfg["llm"]["providers"]
+    for name, only, label in final_reviewers(cfg):
+        if rec.get("reviewer") in {(lc.get(name) or {}).get("label"), name, label} | set(only or []):
+            return label
+    return None
+
+
+SWING = 15          # points between two versions' scores that call for a second opinion
+
+
+def review_flags(score: int | None, prior: dict | None, changed: str | None) -> list[str]:
+    """Signals that a review may be unreliable. They never change the decision (the qualified non-OpenAI reviewer
+    decides, option b); they escalate to GPT-5.5's supplementary review and are shown with the draft."""
+    flags = []
+    if score == 100:
+        flags.append("perfect score: check that the reviewer actually tested the claims")
+    if prior and prior.get("score") is not None and score is not None and abs(score - prior["score"]) > SWING:
+        flags.append(f"score moved {prior['score']} -> {score} between v{prior['version']} and this version")
+    if changed:
+        flags.append("different reviewer from the earlier version: " + changed)
+    return flags
 
 
 def probe(cfg: dict) -> list[dict]:
@@ -456,8 +500,9 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     E.RUN.update(id=f"desk-{issue}-v{v}", kind="press", writer_model=("chatgpt", str(fm.get("model"))),
                  writer_vendor="openai")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    prior = next((i for i in reversed(_completed(st)) if not _infra_only(i) and i["version"] < v), None)
     try:
-        rev = desk_review(pkg, items, cfg)
+        rev = desk_review(pkg, items, cfg, prefer=_route_of(prior, cfg) if prior else None)
     except E.ReviewUnavailable as e:
         # infrastructure, not editorial quality: no score, no correction request, no round used, nothing remembered
         return {"issue": issue, "version": v, "payload_sha256": payload, "decision": "review_unavailable",
@@ -467,13 +512,15 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     rev["gates"] = E.gates(pkg, rev)
     score_ok = int(rev.get("score") or 0) >= E.EXEC_PASS
     decision = "pass" if not problems and not rev["gates"] and score_ok else "fail"
+    flags = review_flags(rev.get("score"), prior, rev.get("reviewer_changed"))
     slug, md = desk_markdown(pkg, fm, today, rev)
     ex = {"status": "off"}
     if decision == "pass" and st.get("paid_calls", 0) < E.EXEC_MAX_CALLS:       # supplementary, inside the caps
         ex = E.executive_review(md, pkg["linkedin"], E.evidence_packet(md, items), rev, cfg)
         st["paid_calls"] = st.get("paid_calls", 0) + int(ex["status"] in ("pass", "fail"))
     outcome = {"issue": issue, "version": v, "payload_sha256": payload, "decision": decision,
-               "score": rev.get("score"), "reviewer": rev.get("reviewer"), "problems": problems,
+               "score": rev.get("score"), "reviewer": rev.get("reviewer"),
+               "reviewer_route": rev.get("reviewer_route"), "review_flags": flags, "problems": problems,
                "gates": rev["gates"], "evidence_issues": rev.get("evidence_issues", []), "supplementary": ex,
                "reviewer_attempts": E.RUN.get("review_attempts", []), "advisories": advisories, "at": now}
     if decision == "fail":
@@ -573,6 +620,7 @@ def _offer(slug, md, pkg, rev, outcome, fm, st, items, notify) -> None:
                f"{str(sup.get('status', 'off')).upper()}"
                + (f", {len(sup.get('hard_failures') or [])} hard failure(s) to read before approving"
                   if sup.get("hard_failures") else "")
+               + "".join(f"\nReview flag (read before approving): {x}" for x in outcome.get("review_flags") or [])
                + (f"\nReadability notes (advisory): {len(outcome.get('advisories') or [])}"
                   if outcome.get("advisories") else "")
                + f"\n\nLinkedIn version (separate approval later):\n{pkg['linkedin'][:1500]}\n\n"
@@ -668,6 +716,7 @@ def status(issue: str) -> dict:
                      "awaiting approval on Telegram" if (A.DRAFTS / f"{slug}.md").exists() else "draft file missing")
         versions.append({
             "version": i["version"], "decision": i["decision"], "score": i.get("score"), "reviewer": i.get("reviewer"),
+            "review_flags": i.get("review_flags") or [],
             "at": i.get("at"), "retry_of": i.get("retry_of"), "slug": slug, "offered_draft": where,
             "draft_file": (d / f"draft-v{i['version']}.md").exists(),
             "correction_file": next((f.name for f in (d / f"correction-v{i['version']}.md",
@@ -717,6 +766,7 @@ def status_text(r: dict) -> str:
             out.append(f"  offered as {v['slug']}: {v['offered_draft']}")
         if v["correction_file"]:
             out.append(f"  correction file: {v['correction_file']}")
+        out += [f"  [review flag] {x}" for x in v["review_flags"]]
         f = v["findings"]
         for label, items in (("code", f["code"]), ("review gate", f["review_gates"]),
                              ("unsupported/overstated", f["unsupported_or_overstated"])):

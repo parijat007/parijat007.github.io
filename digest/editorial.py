@@ -71,6 +71,16 @@ REWRITE_BELOW = int(_RUB.get("rewrite_below", 80))
 WORDS = (700, 1000)                                  # argument length asked for; outside 500-1,300 is noted
 LINKEDIN_MAX = 1300
 FIRST_PERSON = re.compile(r"\b(I|I'm|I've|I'd|me|my|mine)\b")
+
+
+def sentence_at(text: str, pos: int, limit: int = 200) -> str:
+    """The sentence around position `pos`, quoted, so a finding says where to fix it (W49: "first person ('my')"
+    alone left the author searching the whole article)."""
+    start = max(text.rfind(c, 0, pos) for c in (". ", "! ", "? ", "\n")) + 1
+    ends = [i for c in (". ", "! ", "? ", "\n") if (i := text.find(c, pos)) != -1]
+    end = min(ends) + 1 if ends else len(text)
+    sent = " ".join(text[start:end].split())
+    return '"' + (sent if len(sent) <= limit else sent[:limit - 1] + "\u2026") + '"'
 URL = re.compile(r"https?://[^\s)\]>\"']+")
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 HASHTAG = re.compile(r"(?<!\w)#\w+")
@@ -230,14 +240,19 @@ def check(pkg: dict, items: list[dict], owner_position: bool = False, with_count
         problems.append(f"{t} is not in the items: remove it or the sentence carrying it")
     for d in sorted(dates(text) - dates(json.dumps(items, ensure_ascii=False))):
         problems.append(f"the date {d} (month-day) is not in the items; dates come only from the sources")
-    for w in sorted({m[0].lower() for m in A.BANNED.finditer(text)}):
-        problems.append(f"banned word: {w}")
+    seen: set[str] = set()
+    for m in A.BANNED.finditer(text):
+        if (w := m[0].lower()) not in seen:
+            seen.add(w)
+            problems.append(f"banned word: {w} in {sentence_at(text, m.start())}")
     problems += FC.version_problems(text, " ".join(f"{it.get('title', '')}. {it.get('text', '')}" for it in items))
     # first person only in the owner's own words: the verdict and the LinkedIn version, when he gave the position
     rest = _reader_text(pkg, with_linkedin=not owner_position, with_verdict=not owner_position)
-    if (m := FIRST_PERSON.search(rest)):
-        problems.append(f"first person ('{m[0]}') outside "
-                        + ("the verdict and the LinkedIn version" if owner_position else "the owner's own words"))
+    if (hits := list(FIRST_PERSON.finditer(rest))):
+        where = list(dict.fromkeys(sentence_at(rest, h.start()) for h in hits))
+        problems.append(f"first person ('{hits[0][0]}') outside "
+                        + ("the verdict and the LinkedIn version" if owner_position else "the owner's own words")
+                        + ": " + "; ".join(where[:3]) + (f" (and {len(where) - 3} more)" if len(where) > 3 else ""))
     words = _words(pkg)
     if _sections(pkg) and words < WORDS_FLOOR:
         problems.append(f"the argument is {words} words; at least {WORDS_FLOOR} (aim for {WORDS[0]}-{WORDS[1]:,})")
@@ -709,12 +724,25 @@ def _usable(ans) -> str | None:
     return None
 
 
+TRUNCATED = re.compile(r"output truncated at max_tokens")
+
+
+def _review_budget(lc: dict, name: str) -> dict:
+    """providers.<name>.review_max_output_tokens: a review with claim checks is longer than a brief answer (W49 v2:
+    the local model's review was cut off at its 4,000-token default and another reviewer decided instead)."""
+    pc = lc["providers"][name]
+    if not pc.get("review_max_output_tokens"):
+        return lc
+    return {**lc, "providers": {**lc["providers"], name: {**pc, "max_output_tokens": pc["review_max_output_tokens"]}}}
+
+
 def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
-           routes: list[tuple[str, list[str] | None]] | None = None) -> dict:
+           routes: list[tuple[str, list[str] | None]] | None = None, fatal: re.Pattern | None = None) -> dict:
     """The reviewer call, on a model other than the author's: the first in the verify chain that answers (5 Dec: the
     first pick had reached its daily cap and the run crashed instead of trying the next). `routes` replaces the
     verify chain with an explicit, ordered list of (provider, models or None) - the Press desk's qualified final
-    reviewers. Every attempt is recorded in RUN["review_attempts"]; when none answers usably, ReviewUnavailable."""
+    reviewers. Every attempt is recorded in RUN["review_attempts"]; when none answers usably, ReviewUnavailable. An
+    error matching `fatal` stops at once (ReviewUnavailable) instead of handing the draft to the next reviewer."""
     from .verify import pick_verifier  # noqa: PLC0415
     draft = {k: v for k, v in pkg.items() if k != "linkedin"}
     user = (user_items(items) + "\n\n<draft>\n" + json.dumps(draft, ensure_ascii=False).replace("</", "<\\/")
@@ -751,7 +779,8 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
             attempts.append({"reviewer": label, "reason": "only the writer's model family"})
             continue
         try:
-            got = parse_json(_call("reviewer", name, _pin(lc, name, ok), system, meta, user, attempt=len(tried) - 1))
+            got = parse_json(_call("reviewer", name, _review_budget(_pin(lc, name, ok), name), system, meta, user,
+                                   attempt=len(tried) - 1))
             if (why := _usable(got)):
                 raise RuntimeError(why)
             ans = got
@@ -760,6 +789,8 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
             log.warning("reviewer %s failed: %s", name, str(e)[:160])
             attempts.append({"reviewer": label, "reason": str(e)[:160]})
             last = e
+            if fatal is not None and fatal.search(str(e)):
+                raise ReviewUnavailable(attempts) from None
     if ans is None:
         if not attempts and last is None:
             attempts.append({"reviewer": "(none)", "reason": "no eligible reviewer is configured or has a key"})
@@ -767,6 +798,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
     risk = ans.get("org_safety") or {}
     rubric = {k: (ans.get("rubric") or {}).get(k, 0) for k in RUBRIC}
     return {"reviewer": cfg["llm"]["providers"].get(name, {}).get("label", name), "reviewer_provider": name,
+            "reviewer_route": label,
             "thesis": str(ans.get("thesis") or "").strip(),
             "counterargument": str(ans.get("counterargument") or "").strip(),
             "counter_disputes_thesis": ans.get("counter_disputes_thesis") is True,

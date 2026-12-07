@@ -3900,7 +3900,7 @@ def test_every_banned_word_is_reported_not_just_the_first():
     pkg = json.loads(_ez_author())
     pkg["body"][0]["markdown"] += " The threat landscape shifts. Furthermore, it grows. Moreover, it spreads."
     p = E.check(pkg, EZ_ITEMS)
-    assert {"banned word: landscape", "banned word: furthermore", "banned word: moreover"} <= set(p)
+    assert {"banned word: landscape", "banned word: furthermore", "banned word: moreover"} <= {x.split(" in \"")[0] for x in p}
 
 
 def test_rubric_minimums_are_hard_gates():
@@ -4068,7 +4068,7 @@ def _desk_review(monkeypatch, E, score=0.95, provider="local"):
     monkeypatch.setattr(E.llm, "local_up", lambda lc: True)
     seen_routes = []
 
-    def fake(pkg, items, cfg, writer, routes=None):
+    def fake(pkg, items, cfg, writer, routes=None, fatal=None):
         seen_routes.append(routes)
         r = json.loads(_ez_review(score))
         return {
@@ -4581,3 +4581,81 @@ def test_desk_status_reports_decisions_findings_allowance_and_approval_state(des
     assert "v2: PASS  score 95  reviewer Local model" in txt and "[review gate]" in txt
     (A.DRAFTS / f"{o['slug']}.md").rename(A.DRAFTS / f"{o['slug']}.published")
     assert D.status("2026-W49")["versions"][1]["offered_draft"] == "published"
+
+
+# ---- W49 pilot findings: one reviewer per issue, cut-off reviews, review flags, located findings -------------------
+def _w49_cfg():
+    import copy
+    cfg = copy.deepcopy(DESK_REV_CFG)
+    cfg["llm"]["providers"]["local"]["review_max_output_tokens"] = 8192
+    return cfg
+
+
+def test_w49_a_correction_is_judged_by_the_reviewer_that_asked_for_it_and_a_cut_off_review_is_an_outage(
+        desk, monkeypatch):
+    D = desk["D"]
+    script = {"local": [_ez_review(0.7), RuntimeError("local: output truncated at max_tokens (17214 chars); raise "
+                                                      "max_output_tokens"), _ez_review(1.0)]}
+    budgets = []
+
+    def answer(name, model):
+        nxt = script.get(name, [RuntimeError("must not be asked")]).pop(0)
+        if isinstance(nxt, Exception):
+            raise nxt
+        return nxt
+    calls = _desk_real_review(desk, monkeypatch, answer)
+    monkeypatch.setattr(D, "load_config", _w49_cfg)
+    from digest import llm
+    real = llm.complete
+    monkeypatch.setattr(llm, "complete", lambda n, c, s, u: budgets.append(c["providers"][n].get(
+        "max_output_tokens")) or real(n, c, s, u))
+    f1 = desk["tmp"] / "v1.md"
+    f1.write_text(_desk_reply(desk["st"]))
+    o1 = D.import_draft(f1, notify=False)
+    assert o1["decision"] == "fail" and o1["reviewer_route"] == "local" and o1["score"] == 71
+    f2 = desk["tmp"] / "v2.md"
+    f2.write_text(_desk_reply(desk["st"], fm={"draft_version": 2}))
+    o2 = D.import_draft(f2, notify=False)
+    # cut off: an outage (no round used), and the draft is NOT handed to Gemini or Cloudflare
+    assert o2["decision"] == "review_unavailable" and [n for n, _ in calls] == ["local", "local"]
+    assert any("not used: local reviewed the earlier version" in a["reason"] for a in o2["reviewer_attempts"])
+    o3 = D.retry_review(desk["st"]["issue"], notify=False)
+    assert o3["reviewer_route"] == "local" and [n for n, _ in calls] == ["local"] * 3
+    assert budgets == [8192] * 3                                     # the review budget, not the 4,000 default
+    assert any("perfect score" in x for x in o3["review_flags"])
+    assert any("score moved 71 -> 100" in x for x in o3["review_flags"])
+    assert "[review flag] perfect score" in D.status_text(D.status(desk["st"]["issue"]))
+
+
+def test_w49_a_different_reviewer_is_used_only_when_the_first_is_unavailable_and_it_is_flagged(desk, monkeypatch):
+    D = desk["D"]
+    calls = _desk_real_review(desk, monkeypatch, lambda n, m: _ez_review(0.7))
+    f1 = desk["tmp"] / "v1.md"
+    f1.write_text(_desk_reply(desk["st"]))
+    assert D.import_draft(f1, notify=False)["reviewer_route"] == "local"
+    from digest import llm
+    monkeypatch.setattr(llm, "local_up", lambda lc: False)          # the local model is not running for v2
+    f2 = desk["tmp"] / "v2.md"
+    f2.write_text(_desk_reply(desk["st"], fm={"draft_version": 2}))
+    o2 = D.import_draft(f2, notify=False)
+    assert o2["reviewer_route"] == "gemini" and calls[-1][0] == "gemini"
+    assert any(x.startswith("different reviewer from the earlier version: local reviewed") for x in o2["review_flags"])
+
+
+def test_route_of_matches_records_written_before_the_route_was_stored():
+    from digest import press_desk as D
+    cfg = DESK_REV_CFG
+    assert D._route_of({"reviewer": "Local model"}, cfg) == "local"
+    assert D._route_of({"reviewer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}, cfg) == \
+        "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    assert D._route_of({"reviewer": "Somebody else"}, cfg) is None
+    assert D.review_flags(88, {"version": 1, "score": 80}, None) == []
+
+
+def test_first_person_and_banned_word_findings_quote_the_sentence_to_fix():
+    from digest import editorial as E
+    pkg = json.loads(_ez_author())
+    pkg["body"][0]["markdown"] += " In my view the gap is real. The threat land" + "scape shifts."
+    p = "\n".join(E.check(pkg, EZ_ITEMS))
+    assert "first person ('my') outside the owner's own words: \"In my view the gap is real.\"" in p
+    assert "banned word: " + "land" + "scape in \"The threat " + "land" + "scape shifts.\"" in p
