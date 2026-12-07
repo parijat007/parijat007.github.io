@@ -4659,3 +4659,35 @@ def test_first_person_and_banned_word_findings_quote_the_sentence_to_fix():
     p = "\n".join(E.check(pkg, EZ_ITEMS))
     assert "first person ('my') outside the owner's own words: \"In my view the gap is real.\"" in p
     assert "banned word: " + "land" + "scape in \"The threat " + "land" + "scape shifts.\"" in p
+
+
+def test_aggregate_spending_caps_every_paid_call_across_jobs_and_per_workflow(tmp_path, monkeypatch):
+    from digest import llm
+    monkeypatch.setattr(llm, "_state_dir", lambda: tmp_path)
+    pc = {"paid": True, "monthly_budget_usd": 5, "price_per_mtok": {"in": 5.0, "out": 30.0}, "model": "gpt-x"}
+    cfg = {"providers": {"openai": pc, "other": {"paid": True, "price_per_mtok": {"in": 10.0, "out": 10.0}},
+                         "local": {}}, "spend": {"monthly_usd": 0.9, "per_workflow_usd": {"press": 0.2, "eval": 0.2}}}
+    monkeypatch.setattr(llm, "_openai_compat", lambda n, p, s, u: ("{}", {"prompt_tokens": 10000,
+                                                                          "completion_tokens": 5000}))
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W50")
+    llm.complete("openai", cfg, "s", "u")                     # $0.05 + $0.15 = $0.20: the approved Press limit
+    assert llm.spent_workflow("press:2026-W50") == 0.2
+    with pytest.raises(RuntimeError, match="workflow press:2026-W50: \\$0.20 of \\$0.20"):
+        llm.complete("openai", cfg, "s", "u")
+    monkeypatch.setenv("WF_WORKFLOW", "eval:review-bench:2026-W49-b")
+    llm.complete("openai", cfg, "s", "u")                     # evaluation: its own cap, its own category
+    with pytest.raises(RuntimeError, match="workflow eval:review-bench"):
+        llm.complete("openai", cfg, "s", "u")
+    assert llm.spend_by_category() == {"press": 0.2, "eval": 0.2}
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W51")
+    llm.complete("other", cfg, "s", "u")                      # another paid provider: $0.15
+    llm.complete("openai", cfg, "s", "u")
+    assert llm.spent_total(cfg) == 0.75
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W52")
+    llm.complete("openai", cfg, "s", "u")                     # $0.95 in total, over the $0.90 test cap
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W53")
+    with pytest.raises(RuntimeError, match="all paid models together"):
+        llm.complete("other", cfg, "s", "u")
+    assert llm.over_aggregate("local", cfg) is None             # free providers are not in the paid cap
+    (tmp_path / "llm_usage.jsonl").write_text("")               # a trimmed usage log never undercounts
+    assert llm.spent_this_month("openai", pc) == 0.8
