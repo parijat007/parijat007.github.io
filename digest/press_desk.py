@@ -47,8 +47,9 @@ import yaml
 from . import ai_notes as A
 from . import editorial as E
 from . import evidence as EV
-from . import llm, localmodel, memory, readability
+from . import coverage, llm, localmodel, memory, readability
 from . import registry as R
+from .collectors import INJECTION_RE
 from .config import load_config
 
 log = logging.getLogger("digest.press_desk")
@@ -111,7 +112,7 @@ def recent_pieces(limit: int = 20) -> list[dict]:
 # ---- export --------------------------------------------------------------------------------------------------
 EXCERPT_MAX = 9000          # per item; primary.enrich keeps 9,000 for the anchor and 5,000 for the others
 PROVENANCE = ("retrieval", "retrieval_note", "retrieved_at", "final_url", "http_status", "content_type",
-              "last_modified", "source_sha256", "redacted")
+              "last_modified", "page_published", "source_sha256", "redacted")
 
 
 def export(issue: str | None = None, days: int = 7, query: str | None = None, any_topic: bool = False,
@@ -152,7 +153,8 @@ def export(issue: str | None = None, days: int = 7, query: str | None = None, an
                "primary": it.get("retrieval") == "primary"} | {k: it.get(k) for k in PROVENANCE}
         records.append(rec | {"text": excerpt})
         parts += [f"## {it['id']} ({rec['role']}): {rec['title']}", f"URL: {rec['url']}",
-                  f"Source: {rec['source']} ({rec['tier']}), published {rec['published']}",
+                  f"Source: {rec['source']} ({rec['tier']}); feed date {rec['published'] or 'none'}; page date "
+                  f"{rec.get('page_published') or 'not stated'}; retrieved {rec.get('retrieved_at')}",
                   "Text: " + (f"primary source page, retrieved {rec['retrieved_at']}" if rec["primary"]
                               else f"feed summary only ({rec.get('retrieval_note') or 'no primary text'})"),
                   f"Facts: {json.dumps(rec['facts'], ensure_ascii=False)}", "", excerpt, ""]
@@ -271,6 +273,12 @@ def structure_problems(raw: str, fm: dict, secs: dict, st: dict, records: list[d
         out.append("the reply contains something that looks like a key or token: it is not stored or reviewed")
     if UNSAFE.search(raw):
         out.append("raw HTML, script or event handlers are not allowed; use Markdown only")
+    # the reply is external, untrusted text and reaches the reviewer models: instruction-like text is allowed only
+    # quoted (an AI-security piece may quote an injection string as an example), never as the draft's own words
+    unquoted = re.sub(r'"[^"\n]*"|\u201c[^\u201d\n]*\u201d|`[^`\n]*`', " ", raw)
+    if (m := INJECTION_RE.search(unquoted)):
+        out.append(f"instruction-like text outside quotation marks ('{m.group(0)}'): quote it as an example or "
+                   "rephrase; the reply must not address the reviewing models")
     ids = {r["id"] for r in records}
     urls = {r["url"] for r in records}
     rows = claim_rows(secs.get("Claims", ""))
@@ -517,8 +525,13 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
     advisories = readability.findings(secs.get("Article", ""))     # advisory only: never part of the decision
     items = [r | {"source_name": r.get("source"), "source_tier": r.get("tier")} for r in records]
     text = E._reader_text(pkg, with_linkedin=True)
+    rows = claim_rows(secs.get("Claims", ""))
+    cov = coverage.claim_coverage(rows, records)            # each claim against the evidence it cites
+    rel = coverage.relevance(records, secs.get("Article", ""), rows)
+    advisories += coverage.coverage_advisories(cov, rel)
     problems = ([p for p in E.check(pkg, items, with_counter=False) if not p.startswith("missing")]
-                + E.flat_problems(E.flat_signals(pkg, items)) + memory.lesson_problems(text) + duplicate_problems(pkg))
+                + E.flat_problems(E.flat_signals(pkg, items)) + memory.lesson_problems(text) + duplicate_problems(pkg)
+                + coverage.coverage_problems(cov))
     cfg = load_config()
     E.RUN.update(id=f"desk-{issue}-v{v}", kind="press", writer_model=("chatgpt", str(fm.get("model"))),
                  writer_vendor="openai")
@@ -545,6 +558,7 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
                "score": rev.get("score"), "reviewer": rev.get("reviewer"),
                "reviewer_route": rev.get("reviewer_route"), "review_flags": flags, "problems": problems,
                "gates": rev["gates"], "evidence_issues": rev.get("evidence_issues", []), "supplementary": ex,
+               "coverage": {c["status"]: sum(1 for x in cov if x["status"] == c["status"]) for c in cov},
                "reviewer_attempts": E.RUN.get("review_attempts", []), "advisories": advisories, "at": now}
     if decision == "fail":
         if v >= MAX_VERSION:

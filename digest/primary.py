@@ -94,6 +94,28 @@ def extract(html: str) -> str:
     return "\n".join(ln for ln in lines if ln)
 
 
+META_DATE = re.compile(r"""<meta[^>]+(?:property|name|itemprop)=["'](?:article:published_time|datePublished|"""
+                       r"""date|dc\.date|publish[-_]?date|citation_publication_date)["'][^>]*content=["']([^"']+)""",
+                       re.IGNORECASE)
+TIME_TAG = re.compile(r"""<time[^>]+datetime=["']([^"']+)""", re.IGNORECASE)
+TEXT_DATE = re.compile(r"(?:Publication Date|Published|Release Date|Date Published)\s*:?\s*"
+                       r"(\d{1,2}/\d{1,2}/\d{4}|\d{4}-\d{2}-\d{2}|[A-Z][a-z]+ \d{1,2}, \d{4})")
+
+
+def page_date(html: str, text: str) -> str | None:
+    """The page's own publication date (ISO yyyy-mm-dd) from metadata, a <time> tag or a "Publication Date:" line;
+    None when the page states none. Kept apart from the retrieval time and the feed's date."""
+    for rx, src in ((META_DATE, html), (TIME_TAG, html), (TEXT_DATE, text)):
+        if (m := rx.search(src)):
+            raw = m.group(1).strip()
+            for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%B %d, %Y", "%b %d, %Y"):
+                try:
+                    return datetime.strptime(raw[:10] if fmt == "%Y-%m-%d" else raw, fmt).date().isoformat()
+                except ValueError:
+                    continue
+    return None
+
+
 def redact(text: str) -> tuple[str, int]:
     """Remove every sentence that carries instruction-like text (the collectors' injection patterns). Returns the
     text and how many sentences were removed; the removal is marked in place so a reader sees that it happened."""
@@ -133,11 +155,13 @@ def fetch(url: str, hosts: list[str], limit: int) -> dict:
             if len(body) > MAX_BYTES:
                 r.close()
                 return {"error": "page larger than 3 MB"}
-        raw = extract(body.decode(r.encoding or "utf-8", errors="replace"))
+        html = body.decode(r.encoding or "utf-8", errors="replace")
+        raw = extract(html)
         clean, removed = redact(_clean(raw, limit=len(raw) + 1))
         return {"text": clean[:limit], "source_sha256": hashlib.sha256(raw.encode()).hexdigest(), "final_url": url,
                 "full_chars": len(raw), "redacted": removed, "http_status": r.status_code,
-                "content_type": r.headers.get("content-type", ""), "last_modified": r.headers.get("last-modified")}
+                "content_type": r.headers.get("content-type", ""), "last_modified": r.headers.get("last-modified"),
+                "page_published": page_date(html, raw)}
     return {"error": "too many redirects"}
 
 
@@ -150,6 +174,8 @@ def enrich(items: list[dict], cfg: dict, anchor_chars: int = 9000, other_chars: 
     out = []
     for it in items:
         it = dict(it) | {"retrieved_at": now}
+        it["text"], n = redact(str(it.get("text") or ""))       # feed summaries are untrusted too
+        it["redacted"] = n
         if it.get("source_tier") not in ("authority", "vendor") or not it.get("url"):
             out.append(it | {"retrieval": "feed_summary", "retrieval_note": "not an authority or vendor source"})
             continue
@@ -161,7 +187,8 @@ def enrich(items: list[dict], cfg: dict, anchor_chars: int = 9000, other_chars: 
             note = "page text no longer than the feed summary (page may need scripts); feed summary kept"
         else:
             it.update(text=got["text"], feed_summary=feed, **{k: got[k] for k in (
-                "source_sha256", "final_url", "http_status", "content_type", "last_modified", "redacted")})
+                "source_sha256", "final_url", "http_status", "content_type", "last_modified", "redacted",
+                "page_published")})
             out.append(it | {"retrieval": "primary", "retrieval_note": (
                 f"primary source, {got['full_chars']:,} characters on the page, {len(got['text']):,} kept"
                 + (f"; {got['redacted']} instruction-like sentence(s) removed" if got["redacted"] else ""))})
@@ -177,7 +204,9 @@ def sufficiency(records: list[dict], cfg: dict) -> dict:
     rule = (cfg.get("editorial") or {}).get("evidence_sufficiency") or {}
     need_chars, need_items = rule.get("min_anchor_chars", 1500), rule.get("min_primary_items", 2)
     anchor = next((r for r in records if r.get("role") == "anchor"), records[0] if records else {})
-    prim = [r for r in records if r.get("retrieval") == "primary"]
+    # relevance: only the anchor and items selected because they share its CVEs or names (role "supporting")
+    # count; a primary page on an unrelated topic adds length, not evidence
+    prim = [r for r in records if r.get("retrieval") == "primary" and r.get("role") in ("anchor", "supporting")]
     reasons = []
     if anchor.get("retrieval") != "primary":
         reasons.append(f"the anchor ({anchor.get('id')}) is a feed summary: {anchor.get('retrieval_note')}")
@@ -185,7 +214,8 @@ def sufficiency(records: list[dict], cfg: dict) -> dict:
         reasons.append(f"the anchor has {len(str(anchor.get('text') or '')):,} characters of primary text; "
                        f"at least {need_chars:,} needed")
     if len(prim) < need_items:
-        reasons.append(f"{len(prim)} primary source(s); at least {need_items} needed")
+        reasons.append(f"{len(prim)} relevant primary source(s) (the anchor and items on its topic); "
+                       f"at least {need_items} needed")
     return {"sufficient": not reasons, "reasons": reasons, "primary_items": len(prim),
             "anchor_chars": len(str(anchor.get("text") or "")), "formats": rule.get("formats") or [],
             "max_age_days": rule.get("max_age_days", 7)}
