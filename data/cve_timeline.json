@@ -6776,7 +6776,8 @@
     }
    ],
    "briefs": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-07"
    ],
    "detections": [],
    "title": "CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability"
@@ -6823,7 +6824,8 @@
    ],
    "briefs": [
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-07"
    ],
    "detections": [],
    "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability"
@@ -6869,7 +6871,8 @@
     }
    ],
    "briefs": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-07"
    ],
    "detections": [],
    "title": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability"
@@ -7548,7 +7551,8 @@
     }
    ],
    "briefs": [
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-07"
    ],
    "detections": [],
    "title": "LiteLLM Enterprise Proxy Unauthenticated File Read"
@@ -7748,8 +7752,31 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-136858": {
+   "cve": "CVE-2026-136858",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-07"
+    },
+    "published": {
+     "date": "2026-12-02",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-07",
+     "score": 0.0166
+    }
+   ],
+   "briefs": [
+    "2026-12-07"
+   ],
+   "detections": [],
+   "title": "CVE-2026-136858: JetBrains TeamCity Build Agent Hijack"
   }
  },
  "detections_checked": "2026-12-07",
- "updated": "2026-12-07T10:20:26+00:00"
+ "updated": "2026-12-07T11:19:12+00:00"
 }
