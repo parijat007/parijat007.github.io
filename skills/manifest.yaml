@@ -2,11 +2,12 @@
 # prompt from exactly these assets; a missing file, a version other than the one pinned here, or a placeholder that
 # does not match the asset's declared fields HOLDS the job. "{kind}" is press or expert.
 version: 1
-skills: {editorial-voice: 1, editorial-writer: 2, editorial-qa: 1, editorial-strategist: 1, editorial-desk: 1, editorial-craft: 1}
+skills: {editorial-voice: 1, editorial-writer: 2, editorial-qa: 1, editorial-strategist: 1, editorial-desk: 1, editorial-craft: 1, editorial-review-contract: 1}
 roles:
   strategist: [editorial-voice/charter, "editorial-voice/profile-{kind}", editorial-strategist/strategist]
   writer:    [editorial-voice/charter, "editorial-voice/profile-{kind}", editorial-voice/linkedin, editorial-craft/method, editorial-writer/writer]
   reviewer:  [editorial-voice/charter, editorial-craft/checklist, editorial-qa/reviewer]
+  reviewer_v2: [editorial-voice/charter, editorial-craft/checklist, editorial-review-contract/reviewer]   # off by default
   executive: [editorial-voice/charter, editorial-qa/executive]
   policy:    [editorial-qa/policy]
   desk:      [editorial-voice/charter, editorial-voice/profile-press, editorial-voice/linkedin, editorial-craft/method, editorial-desk/author]

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "E1",
+  "role": "anchor",
+  "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+  "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+  "source": "CISA Advisories",
+  "tier": "authority",
+  "published": "2026-11-30T12:00:00+00:00",
+  "facts": {},
+  "excerpt_sha256": "b58715404a2b523af75ffa2077b9d184a78d00c71e3c94026010e9479a619381",
+  "text": "Purpose CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence (SI) agents to automate stages of offensive cyber activities. As of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across Federal Civilian Executive Branch (FCEB) agencies; state, local, tribal, and te"
+ },
+ {
+  "id": "E2",
+  "role": "context",
+  "title": "CVE-2026-144226 - Incorrect default permissions on local data stores in Kiro Crew",
+  "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-209-aws/",
+  "source": "AWS Security Bulletins",
+  "tier": "vendor",
+  "published": "2026-12-03T22:14:57+00:00",
+  "facts": {
+   "cves": [
+    "CVE-2026-144226"
+   ]
+  },
+  "excerpt_sha256": "e6612bc15d661062a8850cb2ceb3492a60ff4fee41c04da22429188f5932a40e",
+  "text": "Bulletin ID: 2026-209-AWS Publication Date: 12/03/2026 12:00 PM PST Description: We identified CVE-2026-144226, an issue in Kiro Crew before 0.9.0 on macOS and Linux where local data stores were created with permissions that allowed all local users to read them. Another local user on the same host might read a user's agent session transcripts, memory and knowledge databases, logs, and configuration, including any credentials or source code they contain. Windows is not affected. Impacted versions: Refer to the article for the most up-to-date and complete information."
+ },
+ {
+  "id": "E3",
+  "role": "context",
+  "title": "CVE-2026-118743 Microsoft Copilot Elevation of Privilege Vulnerability",
+  "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118743",
+  "source": "Microsoft MSRC",
+  "tier": "vendor",
+  "published": "2026-12-03T16:00:00+00:00",
+  "facts": {
+   "cves": [
+    "CVE-2026-118743"
+   ]
+  },
+  "excerpt_sha256": "cb3268ae11bfd8a46b134630c8260f208bf9ccf2c6e1d5642bc62412e51590be",
+  "text": "Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network."
+ },
+ {
+  "id": "E4",
+  "role": "context",
+  "title": "CVE-2026-142134 - Uncontrolled search path element in the workflow linting tools in AWS HealthOmics MCP Server",
+  "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-208-aws/",
+  "source": "AWS Security Bulletins",
+  "tier": "vendor",
+  "published": "2026-12-02T21:36:14+00:00",
+  "facts": {
+   "cves": [
+    "CVE-2026-142134"
+   ]
+  },
+  "excerpt_sha256": "1766500cc1818759ace4e0cd6ed475a1dd32b12caf020dd827eb97eaf04d684f",
+  "text": "Bulletin ID: 2026-208-AWS Publication Date: 12/02/2026 12:00 PM PST Description: We identified CVE-2026-142134, an issue in the workflow linting tools in AWS HealthOmics MCP Server. When linting a workflow, the server could load a Python file from the linted workflow bundle in place of the linter. This might allow an actor who supplies a crafted workflow bundle to run arbitrary code as the user running the MCP server. Impacted versions: = 0.0.9 AND Refer to the article for the most up-to-date and complete information."
+ },
+ {
+  "id": "E5",
+  "role": "context",
+  "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935)",
+  "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/",
+  "source": "AWS Security Bulletins",
+  "tier": "vendor",
+  "published": "2026-12-01T21:12:05+00:00",
+  "facts": {
+   "cves": [
+    "CVE-2026-137931",
+    "CVE-2026-137932",
+    "CVE-2026-137933",
+    "CVE-2026-137934",
+    "CVE-2026-137935"
+   ]
+  },
+  "excerpt_sha256": "c6868b73562d4fc9042f8095c9860bcb14b22a3eed409791f31672956eacf281",
+  "text": "Bulletin ID: 2026-206-AWS Publication Date: 12/01/2026 12:00 PM PST Description: AWS identified five issues in Language Servers for AWS, the runtime behind the AI coding help in its IDE plugins (npm: @aws/lsp-codewhisperer) for Amazon Q Developer. Two affect the MCP server consent check, one affects the code review tool, and two affect workspace boundary checks for symbolic links. All five are fixed in Language Servers for AWS 1.81.0 (npm @aws/lsp-codewhisperer 0.0.130). We recommend you upgrade to the latest version, keep your Amazon Q Developer IDE plugin up to date, and restart your IDE. If"
+ }
+]
