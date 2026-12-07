@@ -726,7 +726,28 @@ DISPUTE = re.compile(r"\bhowever\b|\bbut\b|does not (support|establish|state|qua
                      r"widens?|invent", re.IGNORECASE)
 
 
-def _usable(ans, pkg: dict | None = None) -> str | None:
+SOURCE_VERB = re.compile(r"\b(reports?|reported|observes|observed|observing|identif(y|ies|ied)|disclos(es|ed)|states?|"
+                         r"stated|lists?|listed|excludes?|excluded|recommends?|recommended|requires?|required|"
+                         r"confirms?|confirmed|warns?|warned|says|said|according to|fix(es|ed)?|affects?|affected)\b",
+                         re.IGNORECASE)
+SOURCE_NOUN = r"bulletin|advisory|alert|warning|catalog|vendor|disclosure|guidance"
+FACT_KINDS = ("supported_fact", *DEFECTS)
+
+
+def source_statements(pkg: dict, items: list[dict] | None = None) -> list[str]:
+    """Sentences of the argument and recommendations that say what a source reports, states, lists or
+    recommends: a source name (from the evidence) or a word like "bulletin", with a reporting verb. Each must be
+    judged as a fact by the reviewer, whatever else the sentence does."""
+    names = {w for it in items or [] for w in re.findall(r"[A-Z][A-Za-z]+", f"{it.get('source_name') or ''} "
+                                                                           f"{it.get('source') or ''}")}
+    noun = re.compile(r"\b(" + "|".join(sorted(re.escape(n) for n in names) + [SOURCE_NOUN]) + r")s?\b")
+    text = "\n".join(LINK.sub(r"\1", str(s.get("markdown", ""))) for s in _sections(pkg))
+    text += "\n" + "\n".join(str(r) for r in pkg.get("recommendations") or [])
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n", text)
+            if x.strip() and noun.search(x) and SOURCE_VERB.search(x)]
+
+
+def _usable(ans, pkg: dict | None = None, items: list[dict] | None = None) -> str | None:
     """Why a reviewer's answer cannot be used (None when it can). A review must score every rubric part, classify
     its findings with a known kind and judge its counterargument; a review that contradicts itself is invalid
     ("invalid review: ..."), never an editorial verdict (W49-b v1: three "unsupported" findings said "No issues
@@ -742,13 +763,30 @@ def _usable(ans, pkg: dict | None = None) -> str | None:
         return "answer lacks findings with a known kind and a quote"
     if ans.get("counter_relation") not in RELATIONS:
         return "answer lacks a counter_relation"
-    bad = contradictions(ans, pkg or {})
+    bad = contradictions(ans, pkg or {}, items)
     return "invalid review: " + "; ".join(bad) if bad else None
 
 
-def contradictions(ans: dict, pkg: dict) -> list[str]:
+def _covers(quote: str, sentence: str) -> bool:
+    q, s = _norm_text(quote).rstrip(". "), _norm_text(sentence).rstrip(". ")
+    return bool(q and s) and (q in s or s in q or overlap(q, s) >= 0.5)
+
+
+def contradictions(ans: dict, pkg: dict, items: list[dict] | None = None) -> list[str]:
     """Deterministic checks that a review is internally consistent. Each one names what contradicts what."""
     out = []
+    fs = [f for f in ans.get("findings") or [] if isinstance(f, dict)]
+    # a label must not hide a source claim: every sentence saying what a source reports is judged as a fact
+    uncovered = []
+    for sent in source_statements(pkg, items) if pkg else []:
+        cover = [f for f in fs if _covers(str(f.get("quote", "")), sent)]
+        if not cover:
+            uncovered.append(sent)
+        elif not any(f.get("kind") in FACT_KINDS for f in cover):
+            out.append(f"'{sent[:80]}' says what a source reports but is classified as "
+                       + "/".join(sorted({str(f.get('kind')) for f in cover})))
+    if uncovered:
+        out.append(f"{len(uncovered)} source statement(s) not classified, e.g. '{uncovered[0][:80]}'")
     reader = _norm_text(_reader_text(pkg)) if pkg else ""
     argument = "\n".join(str(s.get("markdown", "")) for s in _sections(pkg))
     defects = [f for f in ans.get("findings") or [] if isinstance(f, dict) and f.get("kind") in DEFECTS]
@@ -836,7 +874,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
             text = _call("reviewer", name, _review_budget(_pin(lc, name, ok), name), system, meta, user,
                          attempt=len(tried) - 1)
             got = parse_json(text)
-            if (why := _usable(got, pkg)):
+            if (why := _usable(got, pkg, items)):
                 raise RuntimeError(why)
             ans = got
             attempts.append({"reviewer": label, "reason": "answered"})

@@ -2792,13 +2792,17 @@ def _ez_author(**over):
     return json.dumps(pkg)
 
 
+LANGFLOW_FACT = {"quote": "The Langflow bulletin ships a fix in 1.13.1, yet the design stays the same.",
+                 "kind": "supported_fact", "evidence": "E2", "why": "As the bulletin states."}
+
+
 def _ez_review(each=0.9, disputes=True, **over):
     from digest.editorial import RUBRIC
     r = {"thesis": "Judge programs by exposure reduced.",
          "counterargument": "Emergency changes break production; disciplined change control prevents outages that hurt more.",
          "counter_relation": "disputes" if disputes else "restates", "counter_reason": "It rejects the priority.",
          "valid_when": "When containment changes are untested.",
-         "findings": [], "repeats": "", "generic": [], "org_safety": {"flag": False, "why": ""},
+         "findings": [LANGFLOW_FACT], "repeats": "", "generic": [], "org_safety": {"flag": False, "why": ""},
          "rubric": {k: round(top * each) for k, top in RUBRIC.items()}, "revise": []}
     r.update(over)
     return json.dumps(r)
@@ -4687,6 +4691,11 @@ def _w49b_answer(findings, relation="disputes", counter=None, accuracy=22):
 
 
 KIRO = "AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux"
+W49B_FACTS = [{"quote": q, "kind": "supported_fact", "evidence": e, "why": "As the source states."} for q, e in (
+    ("AWS's Kiro Crew bulletin identifies CVE-2026-144226 in Kiro Crew before version 0.9.0 on macOS and Linux.", "E2"),
+    ("AWS excludes Windows from the affected platforms.", "E2"),
+    ("A separate AWS advisory on its language servers identifies five issues in Language Servers for AWS", "E5"),
+    ("CISA reports observing threat actors using agentic offensive frameworks to make intrusions faster", "E1"))]
 PRINCIPLE = ("A proposed design principle is to enforce sensitive operations at a boundary that remains effective "
              "when an application-level check fails.")
 
@@ -4706,8 +4715,7 @@ def test_w49b_a_finding_called_unsupported_while_its_reason_says_accurate_invali
 def test_w49b_labelled_analysis_and_recommendations_are_not_defects_only_factual_ones_gate():
     from digest import editorial as E
     pkg = _w49b_pkg()
-    ans = _w49b_answer([
-        {"quote": KIRO, "kind": "supported_fact", "evidence": "E2", "why": "As the bulletin states."},
+    ans = _w49b_answer(W49B_FACTS[:3] + [
         {"quote": PRINCIPLE, "kind": "recommendation", "why": "The author's proposal."},
         {"quote": "The design question applies even to a hypothetical attacker without AI.", "kind": "opinion",
          "why": "Judgement, presented as such."},
@@ -4723,7 +4731,7 @@ def test_w49b_labelled_analysis_and_recommendations_are_not_defects_only_factual
 def test_w49b_a_counterargument_close_to_the_drafts_objection_is_judged_on_meaning_not_overlap():
     from digest import editorial as E
     pkg = _w49b_pkg()
-    ans = _w49b_answer([], counter=pkg["counterargument"])      # agrees with the draft's own Objection
+    ans = _w49b_answer(W49B_FACTS, counter=pkg["counterargument"])   # agrees with the draft's own Objection
     assert E._usable(ans, pkg) is None
     assert "the counterargument does not dispute the thesis" not in E.gates(
         pkg, {"thesis": "t", "counter_disputes_thesis": True, "counterargument": ans["counterargument"],
@@ -4764,34 +4772,88 @@ def test_desk_keeps_category_scores_and_untruncated_findings(desk, monkeypatch):
     long_why = "The bulletin limits this to macOS and Linux; " * 20
     ans = json.loads(_ez_review(0.7)) | {"findings": [
         {"quote": "Brokering credentials per flow narrows the blast radius.", "kind": "overstated_fact",
-         "why": long_why}]}
+         "why": long_why}, LANGFLOW_FACT]}
     _desk_real_review(desk, monkeypatch, lambda n, m: json.dumps(ans))
     f = desk["tmp"] / "v1.md"
     f.write_text(_desk_reply(desk["st"]))
     o = D.import_draft(f, notify=False)
     assert o["rubric"]["accuracy"] == ans["rubric"]["accuracy"] and o["findings_by_kind"]["overstated_fact"] == 1
+    assert o["findings_by_kind"]["supported_fact"] == 1
     assert o["evidence_issues"][0]["why"] == long_why                       # no 300-character cut
     corr = (desk["dir"] / "correction-v1.md").read_text()
     assert 'overstated fact: "Brokering credentials per flow narrows the blast radius." - ' in corr
     assert "{'quote'" not in corr
 
 
-def test_calibration_cases_apply_exactly_and_score_catches_and_false_defects():
+def test_w49b_a_source_claim_labelled_opinion_or_recommendation_invalidates_the_review():
+    from digest.editorial import _usable
+    pkg, items = _w49b_pkg(), json.loads((W49B / "evidence.json").read_text())
+    hidden = [dict(W49B_FACTS[1], kind="opinion")] + W49B_FACTS[:1] + W49B_FACTS[2:]
+    why = _usable(_w49b_answer(hidden), pkg, items) or ""
+    assert "AWS excludes Windows from the affected platforms." in why and "classified as opinion" in why
+
+
+def test_w49b_a_false_attribution_inside_a_recommendation_must_be_judged_as_a_fact():
+    from digest import editorial as E
+    from digest import press_desk as D
+    raw = (W49B / "draft-v1.md").read_text().replace(
+        "- Map agent-enabled development identities", "- AWS recommends mapping agent-enabled development identities")
+    items = json.loads((W49B / "evidence.json").read_text())
+    fm, secs = D.parse(raw)
+    pkg = D.to_pkg(fm, secs, items)
+    assert any(s.startswith("AWS recommends mapping") for s in E.source_statements(pkg, items))
+    as_rec = W49B_FACTS + [{"quote": "AWS recommends mapping agent-enabled development identities",
+                            "kind": "recommendation", "why": "An action."}]
+    assert "classified as recommendation" in (E._usable(_w49b_answer(as_rec), pkg, items) or "")
+    unjudged = E._usable(_w49b_answer(W49B_FACTS), pkg, items) or ""
+    assert "1 source statement(s) not classified" in unjudged
+    as_defect = W49B_FACTS + [{"quote": "AWS recommends mapping agent-enabled development identities",
+                               "kind": "unsupported_fact", "why": "E2 and E5 contain no such recommendation."}]
+    assert E._usable(_w49b_answer(as_defect), pkg, items) is None
+
+
+def test_w49b_analytical_sentences_naming_a_source_are_not_forced_into_facts():
+    from digest import editorial as E
+    pkg, items = _w49b_pkg(), json.loads((W49B / "evidence.json").read_text())
+    got = E.source_statements(pkg, items)
+    assert not any("two plausible ways to interpret" in s for s in got) and len(got) == 4
+
+
+def test_calibration_cases_apply_exactly_and_cover_every_required_kind():
     from digest import editorial as E, press_desk as D
     from tools.eval import calibrate as C
     cases = C.load_cases()
-    assert {c["kind"] for c in cases} == {"baseline", "seeded"} and len(cases) == 6
+    assert {c["kind"] for c in cases} >= {"baseline", "reference", "unseen_error", "known_error", "valid_inference",
+                                          "misleading_recommendation", "counterargument"}
+    assert {c["base"] for c in cases} == {"w49b", "healthomics"} and len(cases) >= 18
     for c in cases:
-        D.parse(c["raw"])                                               # still a valid desk document
+        D.parse(c["raw"])
         text = E._norm_text(c["raw"])
-        assert all(E._norm_text(s) in text for s in c.get("protected") or []), c["id"]
-        if c.get("seeded"):
-            assert E._norm_text(c["seeded"]) in text, c["id"]
-    seeded = next(c for c in cases if c["id"] == "seeded-platform-scope")
-    rev = {"score": 80, "rubric": {}, "counter_relation": "disputes", "findings": [
-        {"quote": "AWS lists Windows among the affected platforms.", "kind": "unsupported_fact"},
-        {"quote": "identifies five issues in Language Servers for AWS", "kind": "overstated_fact"},
-        {"quote": "Consider an intervention-free boundary test", "kind": "recommendation"}]}
-    s = C.score_case(seeded, rev, None)
-    assert s["caught"] and s["false_defects"] == ["identifies five issues in Language Servers for AWS"]
-    assert C.score_case(seeded, None, "invalid review: x") == {"valid": False, "invalid_reason": "invalid review: x"}
+        for s in (c.get("protected") or []) + [c[k] for k in ("defect", "flag") if c.get(k)]:
+            assert E._norm_text(s).rstrip(". ")[:60] in text, (c["id"], s)
+
+
+def test_calibration_scores_precision_recall_false_positives_and_objection_sensitivity():
+    from tools.eval import calibrate as C
+    cases = {c["id"]: c for c in C.load_cases()}
+    seeded = cases["w49b-platform-scope"]
+    rev = lambda f, arg=8: {"score": 80, "rubric": {"argument": arg}, "counter_relation": "disputes",  # noqa: E731
+                            "findings": f, "revise": [], "generic": []}
+    good = C.score_case(seeded, rev([{"quote": "AWS lists Windows among the affected platforms.",
+                                      "kind": "unsupported_fact"}]), None)
+    noisy = C.score_case(seeded, rev([{"quote": "identifies five issues in Language Servers for AWS",
+                                       "kind": "overstated_fact"}]), None)
+    assert good["caught"] and not good["false_positives"] and not noisy["caught"] and noisy["false_positives"]
+    flag = C.score_case(cases["w49b-unsafe-advice"], rev([]) | {"revise": [
+        "Do not tell readers to turn off MCP server consent prompts."]}, None)
+    assert flag["caught"]
+    rows = [good | {"case": "w49b-platform-scope", "kind": "unseen_error"},
+            noisy | {"case": "w49b-platform-scope", "kind": "unseen_error"},
+            C.score_case(cases["w49b-baseline"], rev([], 9), None) | {"case": "w49b-baseline", "kind": "baseline"},
+            C.score_case(cases["w49b-weak-objection"], rev([], 5), None) | {"case": "w49b-weak-objection",
+                                                                            "kind": "counterargument"},
+            C.score_case(seeded, None, "invalid review: x") | {"case": "w49b-platform-scope", "kind": "unseen_error"}]
+    m = C.metrics(rows, cases)
+    assert (m["true_positives"], m["false_negatives"], m["false_positives"]) == (1, 1, 1)
+    assert m["precision"] == 0.5 and m["recall"] == 0.5 and m["invalid_rate"] == 0.2
+    assert m["objection_sensitivity"] == 4 and m["score_spread_max"] == 0

@@ -29,6 +29,9 @@ ITEMS (the only allowed evidence), the DRAFT, and RECENT editorials by the same 
    - opinion: the author's judgement, presented as judgement.
    - recommendation: an action the author proposes.
    - uncertainty: a stated limit, caveat or open question.
+   A statement that says what a source reports, states, lists, fixes or recommends is a fact claim
+   (supported_fact, unsupported_fact or overstated_fact) even inside a recommendation or an opinion, and each
+   such statement needs its own finding: a label never covers a claim about a source.
    Only unsupported_fact, overstated_fact and unjustified_inference are defects. quote must be the draft's
    exact words. Never classify a statement as a defect while your reason says it is accurate, supported or
    appropriately presented: that is a contradiction and the review is discarded.
