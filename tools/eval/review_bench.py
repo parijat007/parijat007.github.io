@@ -106,6 +106,9 @@ def _one(route: tuple[str, list[str] | None], label: str, pkg: dict, items: list
     full = E.parse_json(captured[-1]) if captured else {}
     claims = [e["claim"] for e in pkg.get("evidence") or []]
     issues = [i for i in (full.get("evidence_issues") or []) if isinstance(i, dict)]
+    if rev.get("contract") == "v2":            # contract v2: the defect kinds are what would gate
+        issues = [f for f in full.get("findings") or [] if isinstance(f, dict)
+                  and f.get("kind") in getattr(E, "DEFECTS", ())]
     cls = [i | classify(i, raw_draft, claims) for i in issues]
     reader = E._reader_text(pkg)
     res |= {"score": rev["score"], "rubric": rev["rubric"], "thesis": rev["thesis"],
@@ -127,15 +130,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repeats", type=int, default=1, help="runs per reviewer (self-consistency), 1-3")
     ap.add_argument("--gpt55", action="store_true", help="also one GPT-5.5 supplementary call per version (budgeted)")
     ap.add_argument("--dry-run", action="store_true", help="print the budget preflight and stop")
+    ap.add_argument("--only", action="append", help="reviewer route(s) to run, e.g. local")
+    ap.add_argument("--contract", choices=("v1", "v2"), default="v1",
+                    help="reviewer contract (v1: production default; v2 needs #121's code)")
     a = ap.parse_args(argv)
     st0 = json.loads((D.issue_dir(a.issue) / "state.json").read_text())
     versions = a.version or [i["version"] for i in st0["imports"] if i["decision"] in ("pass", "fail", "held")]
-    out = OUT / a.issue
+    out = OUT / a.issue / a.contract
     out.mkdir(parents=True, exist_ok=True)
     before = (D.issue_dir(a.issue) / "state.json").read_bytes()
     summary = {"issue": a.issue, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "runs": []}
     with D._desk_env() as cfg:
-        rows = D.eligibility(cfg)
+        cfg = cfg | {"editorial": (cfg.get("editorial") or {}) | {"reviewer_contract": a.contract}}
+        rows = [r for r in D.eligibility(cfg) if not a.only or r["reviewer"] in a.only]
         reps = max(1, min(3, a.repeats))
         plan: dict[str, int] = {}
         for r in rows:
