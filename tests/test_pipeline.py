@@ -4659,3 +4659,30 @@ def test_first_person_and_banned_word_findings_quote_the_sentence_to_fix():
     p = "\n".join(E.check(pkg, EZ_ITEMS))
     assert "first person ('my') outside the owner's own words: \"In my view the gap is real.\"" in p
     assert "banned word: " + "land" + "scape in \"The threat " + "land" + "scape shifts.\"" in p
+
+
+def test_review_bench_classifies_contradictory_labelled_and_factual_findings():
+    from tools.eval import review_bench as B
+    draft = ("AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux. "
+             "A proposed design principle is to enforce sensitive operations at an independent boundary. "
+             "CISA reports observing faster intrusions.")
+    claims = ["AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux."]
+    c = lambda q, why: B.classify({"quote": q, "why": why}, draft, claims)["category"]   # noqa: E731
+    assert c("AWS identifies CVE-2026-144226 in Kiro Crew", "The draft accurately reflects E2. No issues found.") \
+        == "contradictory"
+    assert c("A proposed design principle is to enforce sensitive operations",
+             "This is a recommendation by the author, not a fact from the items.") == "labeled_analysis"
+    assert c("CISA reports observing faster intrusions", "The advisory does not quantify speed.") == "factual"
+    assert c("Words the draft never used", "Overstated.") == "not_in_draft"
+
+
+def test_eval_budget_preflight_keeps_production_reserve_and_the_paid_budget(monkeypatch):
+    from tools.eval import meter as M
+    monkeypatch.setattr(M.llm, "used_today", lambda n, pc: (1, 0))
+    monkeypatch.setattr(M.llm, "spent_this_month", lambda n, pc: 4.85)
+    cfg = {"llm": {"providers": {"gemini": {"daily_cap": 4}, "cloudflare": {}, "local": {},
+                                 "openai": {"monthly_budget_usd": 5, "per_run_usd": 0.2}}}}
+    pf = M.preflight({"gemini": 4, "cloudflare": 12, "local": 12, "openai": 2}, cfg)
+    assert pf["gemini"]["allowed"] == 1                      # 4 cap - 1 used - 2 kept for the 05:45 brief
+    assert pf["cloudflare"]["allowed"] == M.EVAL_MAX and pf["local"]["allowed"] == 12
+    assert pf["openai"]["allowed"] == 0                      # $0.15 left is under one $0.20 call
