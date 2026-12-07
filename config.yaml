@@ -268,3 +268,9 @@ editorial:
   # to another host). Pages that need scripts (e.g. MSRC) keep their feed summary. Add a host by PR.
   primary_hosts: [www.cisa.gov, aws.amazon.com, msrc.microsoft.com, nvd.nist.gov, www.ncsc.gov.uk,
                   learn.microsoft.com, cloud.google.com, security.googleblog.com]   # never a host of user content
+  # Evidence-led formats are held at import unless the export found enough fresh primary-source text.
+  evidence_sufficiency:
+    formats: [investigative-analysis, incident-lessons, architectural-critique]
+    min_anchor_chars: 1500
+    min_primary_items: 2
+    max_age_days: 7

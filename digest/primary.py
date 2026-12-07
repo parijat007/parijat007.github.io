@@ -3,7 +3,7 @@ stopped mid-word, so neither the writer nor the reviewer saw its techniques, mit
 
 At export, each authority or vendor item whose URL is on `editorial.primary_hosts` is fetched once over HTTPS, its
 readable text extracted with the standard library, cleaned like any feed text (entities, markup and invisible
-characters removed), flagged if it contains instruction-like text, and capped. Anything that fails keeps the feed
+characters removed), stripped of any sentence carrying instruction-like text, and capped. Anything that fails keeps the feed
 summary and says why. Nothing here runs a page's scripts or follows a redirect to a host not on the list.
 """
 from __future__ import annotations
@@ -11,12 +11,14 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import logging
+import re
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
 import requests
 
-from .collectors import UA, _clean, injection_suspect
+from .collectors import INJECTION_RE, UA, _clean
 
 log = logging.getLogger(__name__)
 
@@ -92,6 +94,20 @@ def extract(html: str) -> str:
     return "\n".join(ln for ln in lines if ln)
 
 
+def redact(text: str) -> tuple[str, int]:
+    """Remove every sentence that carries instruction-like text (the collectors' injection patterns). Returns the
+    text and how many sentences were removed; the removal is marked in place so a reader sees that it happened."""
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    kept, n = [], 0
+    for p in parts:
+        if INJECTION_RE.search(p):
+            kept.append("[sentence removed: instruction-like text]")
+            n += 1
+        else:
+            kept.append(p)
+    return " ".join(kept), n
+
+
 def fetch(url: str, hosts: list[str], limit: int) -> dict:
     """{"text", "source_sha256", "final_url"} or {"error"}. Redirects are followed only to allowed hosts (3 hops)."""
     for _ in range(4):
@@ -118,23 +134,24 @@ def fetch(url: str, hosts: list[str], limit: int) -> dict:
                 r.close()
                 return {"error": "page larger than 3 MB"}
         raw = extract(body.decode(r.encoding or "utf-8", errors="replace"))
-        text = _clean(raw, limit=limit)
-        # kept, as feed text is (AI-security advisories quote such phrases), but recorded; the text reaches models
-        # only inside the evidence block, which every prompt treats as data
-        return {"text": text, "source_sha256": hashlib.sha256(raw.encode()).hexdigest(), "final_url": url,
-                "full_chars": len(raw), "instruction_like": injection_suspect(raw)}
+        clean, removed = redact(_clean(raw, limit=len(raw) + 1))
+        return {"text": clean[:limit], "source_sha256": hashlib.sha256(raw.encode()).hexdigest(), "final_url": url,
+                "full_chars": len(raw), "redacted": removed, "http_status": r.status_code,
+                "content_type": r.headers.get("content-type", ""), "last_modified": r.headers.get("last-modified")}
     return {"error": "too many redirects"}
 
 
 def enrich(items: list[dict], cfg: dict, anchor_chars: int = 9000, other_chars: int = 5000) -> list[dict]:
-    """Each authority or vendor item with its primary-source text when that is longer than the feed summary.
-    Adds `primary` (bool) and `primary_note` (what happened) to every item; never raises."""
+    """Each item with its provenance: `retrieval` ("primary" or "feed_summary"), `retrieval_note` (why), and for a
+    primary page final_url, retrieved_at (UTC), http_status, content_type, last_modified, source_sha256 (the full
+    page) and how many instruction-like sentences were removed. Never raises."""
     hosts = (cfg.get("editorial") or {}).get("primary_hosts") or []
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     out = []
     for it in items:
-        it = dict(it)
+        it = dict(it) | {"retrieved_at": now}
         if it.get("source_tier") not in ("authority", "vendor") or not it.get("url"):
-            out.append(it | {"primary": False, "primary_note": "not an authority or vendor source"})
+            out.append(it | {"retrieval": "feed_summary", "retrieval_note": "not an authority or vendor source"})
             continue
         got = fetch(it["url"], hosts, anchor_chars if it.get("role") == "anchor" else other_chars)
         feed = str(it.get("text") or "")
@@ -143,11 +160,32 @@ def enrich(items: list[dict], cfg: dict, anchor_chars: int = 9000, other_chars: 
         elif len(got["text"]) <= len(feed):
             note = "page text no longer than the feed summary (page may need scripts); feed summary kept"
         else:
-            it.update(text=got["text"], feed_summary=feed, source_sha256=got["source_sha256"])
-            out.append(it | {"primary": True, "primary_note": f"primary source, {got['full_chars']:,} characters "
-                                                               f"on the page, {len(got['text']):,} kept"
-                             + ("; contains instruction-like text (kept as data)" if got["instruction_like"] else "")})
+            it.update(text=got["text"], feed_summary=feed, **{k: got[k] for k in (
+                "source_sha256", "final_url", "http_status", "content_type", "last_modified", "redacted")})
+            out.append(it | {"retrieval": "primary", "retrieval_note": (
+                f"primary source, {got['full_chars']:,} characters on the page, {len(got['text']):,} kept"
+                + (f"; {got['redacted']} instruction-like sentence(s) removed" if got["redacted"] else ""))})
             continue
-        log.info("primary source not used for %s: %s", it["id"], note)
-        out.append(it | {"primary": False, "primary_note": note})
+        log.info("primary source not used for %s: %s", it.get("id"), note)
+        out.append(it | {"retrieval": "feed_summary", "retrieval_note": note})
     return out
+
+
+def sufficiency(records: list[dict], cfg: dict) -> dict:
+    """Whether the evidence can carry an investigative piece (editorial.evidence_sufficiency): the anchor is a
+    primary page of at least min_anchor_chars, and at least min_primary_items items are primary pages."""
+    rule = (cfg.get("editorial") or {}).get("evidence_sufficiency") or {}
+    need_chars, need_items = rule.get("min_anchor_chars", 1500), rule.get("min_primary_items", 2)
+    anchor = next((r for r in records if r.get("role") == "anchor"), records[0] if records else {})
+    prim = [r for r in records if r.get("retrieval") == "primary"]
+    reasons = []
+    if anchor.get("retrieval") != "primary":
+        reasons.append(f"the anchor ({anchor.get('id')}) is a feed summary: {anchor.get('retrieval_note')}")
+    elif len(str(anchor.get("text") or "")) < need_chars:
+        reasons.append(f"the anchor has {len(str(anchor.get('text') or '')):,} characters of primary text; "
+                       f"at least {need_chars:,} needed")
+    if len(prim) < need_items:
+        reasons.append(f"{len(prim)} primary source(s); at least {need_items} needed")
+    return {"sufficient": not reasons, "reasons": reasons, "primary_items": len(prim),
+            "anchor_chars": len(str(anchor.get("text") or "")), "formats": rule.get("formats") or [],
+            "max_age_days": rule.get("max_age_days", 7)}

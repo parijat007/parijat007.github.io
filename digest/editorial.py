@@ -495,7 +495,8 @@ def user_items(items: list[dict], limit: int = 12, chars: int | None = None) -> 
     rows = [{k: it.get(k) for k in ("id", "role", "title", "url", "source_name", "source_tier", "published", "facts")
              if it.get(k) is not None}
             | {"text": str(it.get("text", ""))[:chars or (9000 if it.get("source_type") == "reference"
-                                                       or it.get("primary") else 2500)]}
+                                                       or it.get("primary") or it.get("retrieval") == "primary"
+                                                       else 2500)]}
             for it in items[:limit]]
     return "<items>\n" + json.dumps(rows, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</items>"
 

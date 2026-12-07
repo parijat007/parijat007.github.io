@@ -110,6 +110,8 @@ def recent_pieces(limit: int = 20) -> list[dict]:
 
 # ---- export --------------------------------------------------------------------------------------------------
 EXCERPT_MAX = 9000          # per item; primary.enrich keeps 9,000 for the anchor and 5,000 for the others
+PROVENANCE = ("retrieval", "retrieval_note", "retrieved_at", "final_url", "http_status", "content_type",
+              "last_modified", "source_sha256", "redacted")
 
 
 def export(issue: str | None = None, days: int = 7, query: str | None = None, any_topic: bool = False,
@@ -146,14 +148,19 @@ def export(issue: str | None = None, days: int = 7, query: str | None = None, an
         excerpt = " ".join(str(it.get("text", "")).split())[:EXCERPT_MAX]
         rec = {"id": it["id"], "role": it.get("role"), "title": it.get("title"), "url": it["url"],
                "source": it.get("source_name"), "tier": it.get("source_tier"), "published": it.get("published"),
-               "facts": it.get("facts") or {}, "excerpt_sha256": sha(excerpt), "primary": bool(it.get("primary")),
-               "primary_note": it.get("primary_note"), "source_sha256": it.get("source_sha256")}
+               "facts": it.get("facts") or {}, "excerpt_sha256": sha(excerpt),
+               "primary": it.get("retrieval") == "primary"} | {k: it.get(k) for k in PROVENANCE}
         records.append(rec | {"text": excerpt})
         parts += [f"## {it['id']} ({rec['role']}): {rec['title']}", f"URL: {rec['url']}",
                   f"Source: {rec['source']} ({rec['tier']}), published {rec['published']}",
-                  "Text: " + ("primary source page (retrieved at export)" if rec["primary"]
-                              else f"feed summary only ({it.get('primary_note') or 'no primary text'})"),
+                  "Text: " + (f"primary source page, retrieved {rec['retrieved_at']}" if rec["primary"]
+                              else f"feed summary only ({rec.get('retrieval_note') or 'no primary text'})"),
                   f"Facts: {json.dumps(rec['facts'], ensure_ascii=False)}", "", excerpt, ""]
+    suff = primary.sufficiency(records, load_config())
+    if not suff["sufficient"] and suff["formats"]:
+        parts += ["# Evidence limits (binding)\n",
+                  "The primary-source evidence is not sufficient for an evidence-led piece: " + "; ".join(suff["reasons"])
+                  + f". Do not use the formats {', '.join(suff['formats'])}: the desk holds them for this issue.", ""]
     body = "\n".join(parts)
     header = {"schema": PKG_SCHEMA, "issue": issue, "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "package_sha256": sha(body), "instructions_sha256": meta["system_sha"],
@@ -168,7 +175,9 @@ def export(issue: str | None = None, days: int = 7, query: str | None = None, an
         "Follow the instructions in it exactly. Use only its evidence. Return only the Markdown document in the "
         "format it specifies, starting with the --- line.\n")
     _save_state(issue, {"issue": issue, "package_sha256": header["package_sha256"],
-                        "instructions_sha256": header["instructions_sha256"], "imports": [], "paid_calls": 0})
+                        "instructions_sha256": header["instructions_sha256"], "imports": [], "paid_calls": 0,
+                        "evidence_sufficiency": suff | {"retrieved_at": records[0].get("retrieved_at") if records
+                                                        else None}})
     return d
 
 
@@ -481,6 +490,12 @@ def import_draft(path: Path, issue: str | None = None, today: date | None = None
     if (bad := structure_problems(raw, fm, secs, st, records)):
         # structural problems consume no correction round: the reply is not stored as a version
         raise SystemExit("rejected (fix and re-import; no correction round used):\n- " + "\n- ".join(bad))
+    if (hold := evidence_hold(st, fm, today)):
+        _audit(d, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "payload_sha256": payload,
+                   "draft_version": fm.get("draft_version"), "format": fm.get("format"), "outcome": "evidence_hold",
+                   "reasons": hold})
+        raise SystemExit("HOLD (insufficient primary evidence; no correction round used): " + "; ".join(hold)
+                         + ". Return the piece in a format that does not depend on it, or export a new issue.")
     v = fm["draft_version"]
     done = [i for i in _completed(st) if not _infra_only(i)]     # outages never count as a round
     if done and v <= max(i["version"] for i in done):
@@ -541,6 +556,26 @@ def _evaluate(issue: str, d: Path, st: dict, raw: str, fm: dict, secs: dict, rec
         _offer(slug, md, pkg, rev, outcome, fm, st, items, notify)
         outcome["slug"] = slug
     return outcome
+
+
+def evidence_hold(st: dict, fm: dict, today: date) -> list[str]:
+    """Reasons to hold an evidence-led draft (editorial.evidence_sufficiency.formats): the export found too little
+    primary-source text, or the evidence is older than max_age_days. Packages from before this check carry no
+    record and are not held by it."""
+    suff = st.get("evidence_sufficiency")
+    if not suff or fm.get("format") not in (suff.get("formats") or []):
+        return []
+    out = list(suff.get("reasons") or [])
+    got = suff.get("retrieved_at")
+    if got and (today - datetime.fromisoformat(got).date()).days > suff.get("max_age_days", 7):
+        out.append(f"the evidence was retrieved on {got[:10]}, more than {suff.get('max_age_days', 7)} days ago")
+    return [f"format {fm.get('format')} needs sufficient, fresh primary evidence: {r}" for r in out]
+
+
+def _audit(d: Path, rec: dict) -> None:
+    """Append-only record of imports refused before review (kept with the issue)."""
+    with (d / "audit.jsonl").open("a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
 def _completed(st: dict) -> list[dict]:

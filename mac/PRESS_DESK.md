@@ -57,7 +57,11 @@ Other commands:
 ## Evidence
 Export fetches the full page for each authority or vendor item on `editorial.primary_hosts` (up to 9,000
 characters for the anchor, 5,000 for the others). The package says, item by item, whether ChatGPT is reading the
-primary page or only the feed summary, and why. Pages that need scripts (MSRC) keep their summary.
+primary page or only the feed summary, and why. Pages that need scripts (MSRC) keep their summary. Sentences
+carrying instruction-like text are removed and counted. Evidence-led formats (investigative-analysis,
+incident-lessons, architectural-critique) need a primary anchor of at least 1,500 characters, two primary
+sources, and evidence no older than 7 days; otherwise the import is held (no round used, recorded in the issue's
+`audit.jsonl`) and the package tells ChatGPT which formats are unavailable.
 
 ## What decides
 Code checks first (structure, evidence links, claim map, facts, versions, dates, banned words, roundup and copy
