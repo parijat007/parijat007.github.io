@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
                 plan[r["provider"]] = plan.get(r["provider"], 0) + len(versions) * reps
         if a.gpt55:
             plan["openai"] = len(versions)
-        pf = M.preflight(plan, cfg)
+        pf = M.preflight(plan, cfg, workflow=f"eval:review-bench:{a.issue}")
         M.print_preflight(pf)
         summary["preflight"] = pf
         if a.dry_run:

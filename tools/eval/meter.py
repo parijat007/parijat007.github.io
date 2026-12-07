@@ -22,10 +22,13 @@ RESERVE = {"gemini": 2}
 EVAL_MAX = 6          # a cloud provider with no cap in config (Cloudflare) gets at most this many calls a run
 
 
-def allowance(name: str, pc: dict, reserve: dict[str, int]) -> tuple[int | None, str]:
+def allowance(name: str, pc: dict, reserve: dict[str, int], cfg_llm: dict | None = None) -> tuple[int | None, str]:
     """Calls this run may send to a provider (None = no limit) and why."""
     if pc.get("monthly_budget_usd") is not None:
         left = pc["monthly_budget_usd"] - llm.spent_this_month(name, pc)
+        sp = (cfg_llm or {}).get("spend") or {}
+        if sp.get("monthly_usd") is not None and hasattr(llm, "spent_total"):      # aggregate cap (#124)
+            left = min(left, sp["monthly_usd"] - llm.spent_total(cfg_llm))
         per = pc.get("per_run_usd") or left
         n = max(0, int(left // per)) if per else 0
         return n, f"${llm.spent_this_month(name, pc):.2f} of ${pc['monthly_budget_usd']:.2f} spent; at most " \
@@ -39,13 +42,17 @@ def allowance(name: str, pc: dict, reserve: dict[str, int]) -> tuple[int | None,
     return EVAL_MAX, f"no cap in config; evaluation limit {EVAL_MAX} a run"
 
 
-def preflight(plan: dict[str, int], cfg: dict, reserve: dict[str, int] | None = None) -> dict[str, dict]:
-    """{provider: {planned, allowed, note}}; allowed <= planned."""
+def preflight(plan: dict[str, int], cfg: dict, reserve: dict[str, int] | None = None,
+              workflow: str = "eval") -> dict[str, dict]:
+    """{provider: {planned, allowed, note}}; allowed <= planned. Sets WF_WORKFLOW so the aggregate spending
+    limits (llm.spend, #124) count this run as one workflow."""
+    import os  # noqa: PLC0415
+    os.environ["WF_WORKFLOW"] = workflow
     reserve = RESERVE if reserve is None else reserve
     out = {}
     for name, n in plan.items():
         pc = cfg["llm"]["providers"].get(name) or {}
-        cap, note = allowance(name, pc, reserve)
+        cap, note = allowance(name, pc, reserve, cfg["llm"])
         out[name] = {"planned": n, "allowed": n if cap is None else min(n, cap), "note": note}
     return out
 
