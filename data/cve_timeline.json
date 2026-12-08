@@ -8379,8 +8379,182 @@
    "briefs": [],
    "detections": [],
    "title": "Siemens Mendix Runtime"
+  },
+  "CVE-2026-145696": {
+   "cve": "CVE-2026-145696",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145696"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-145696 Windows Host Guardian Service Tampering Vulnerability"
+  },
+  "CVE-2026-145697": {
+   "cve": "CVE-2026-145697",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145697"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-145697 Windows Storage Information Disclosure Vulnerability"
+  },
+  "CVE-2026-145698": {
+   "cve": "CVE-2026-145698",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145698"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-145698 Windows Update Stack Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-125144": {
+   "cve": "CVE-2026-125144",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125144"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-125144 Windows Isolation Session Service Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-109458": {
+   "cve": "CVE-2026-109458",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109458"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109458"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-109458 Windows Parental Controls Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-139913": {
+   "cve": "CVE-2026-139913",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139913"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-139913 Windows Workstation Service Information Disclosure Vulnerability"
+  },
+  "CVE-2026-128173": {
+   "cve": "CVE-2026-128173",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-128173 Microsoft Exchange Online Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-70061": {
+   "cve": "CVE-2026-70061",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70061"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-70061 Windows iSCSI Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-58648": {
+   "cve": "CVE-2026-58648",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58648"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-58648 Microsoft SQL Server Denial of Service Vulnerability"
+  },
+  "CVE-2026-85937": {
+   "cve": "CVE-2026-85937",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85937"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-85937 Windows Maps Elevation of Privilege Vulnerability"
   }
  },
  "detections_checked": "2026-12-08",
- "updated": "2026-12-08T17:20:23+00:00"
+ "updated": "2026-12-08T18:20:28+00:00"
 }
