@@ -1,86 +1,88 @@
 {
- "updated": "2026-12-06T22:58:00+00:00",
+ "updated": "2026-12-08T05:28:33+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
    "scores": {
-    "performance": 1,
+    "performance": 0.94,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 1005,
+   "lcp_ms": 957,
    "cls": 0,
-   "tbt_ms": 7,
-   "bytes": 165101
+   "tbt_ms": 286,
+   "bytes": 165497
   },
   "today": {
    "url": "https://theparijat.com/today/",
    "scores": {
-    "performance": 1,
+    "performance": 0.99,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 808,
+   "lcp_ms": 754,
    "cls": 0,
-   "tbt_ms": 46,
-   "bytes": 109618
+   "tbt_ms": 101,
+   "bytes": 109585
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
    "scores": {
-    "performance": 1,
+    "performance": 0.96,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 917,
-   "cls": 0,
-   "tbt_ms": 10,
-   "bytes": 157145
+   "lcp_ms": 903,
+   "cls": 0.002,
+   "tbt_ms": 219,
+   "bytes": 156546
   }
  },
  "pipeline": {
   "brief": {
-   "runs": 37,
-   "success_rate": 0.973,
-   "p50_s": 22,
+   "runs": 35,
+   "success_rate": 0.971,
+   "p50_s": 24,
    "max_s": 405,
    "scheduled_runs": 21,
-   "schedule_delay_p50_min": 443,
+   "schedule_delay_p50_min": 479,
    "schedule_delay_max_min": 1299
   },
   "watch": {
-   "runs": 100,
-   "success_rate": 0.98,
-   "p50_s": 197,
-   "max_s": 442,
-   "scheduled_runs": 8,
-   "schedule_delay_p50_min": 13,
-   "schedule_delay_max_min": 40
+   "runs": 99,
+   "success_rate": 0.97,
+   "p50_s": 209,
+   "max_s": 982,
+   "scheduled_runs": 7,
+   "schedule_delay_p50_min": 14,
+   "schedule_delay_max_min": 45
   },
   "health": {
    "runs": 100,
-   "success_rate": 0.99,
-   "p50_s": 25,
+   "success_rate": 1.0,
+   "p50_s": 24,
    "max_s": 40,
    "scheduled_runs": 10,
-   "schedule_delay_p50_min": 34,
-   "schedule_delay_max_min": 51
+   "schedule_delay_p50_min": 32,
+   "schedule_delay_max_min": 42
   }
  },
  "models": {
-  "briefs": 16,
+  "briefs": 17,
   "written_by": {
    "gemini": 6,
-   "local": 8,
+   "local": 9,
    "groq": 2
   },
   "analyst_rate": 1.0,
   "llm_s_p50": 83,
-  "total_s_p50": 107,
-  "top_failures": {}
+  "total_s_p50": 108,
+  "top_failures": {
+   "local: under-reported": 1
+  }
  },
  "alerts": []
 }
