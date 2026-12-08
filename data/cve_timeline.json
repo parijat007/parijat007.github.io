@@ -8390,6 +8390,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145696"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145696"
     }
    },
    "epss": [],
@@ -8407,6 +8411,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145697"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145697"
     }
    },
    "epss": [],
@@ -8424,6 +8432,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145698"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145698"
     }
    },
    "epss": [],
@@ -8479,6 +8491,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139913"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139913"
     }
    },
    "epss": [],
@@ -8496,6 +8512,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128173"
     }
    },
    "epss": [],
@@ -8513,6 +8533,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70061"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-70061"
     }
    },
    "epss": [],
@@ -8530,6 +8554,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58648"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58648"
     }
    },
    "epss": [],
@@ -8547,6 +8575,10 @@
      "date": "2026-12-08",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85937"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85937"
     }
    },
    "epss": [],
@@ -8556,5 +8588,5 @@
   }
  },
  "detections_checked": "2026-12-08",
- "updated": "2026-12-08T18:20:28+00:00"
+ "updated": "2026-12-08T19:12:06+00:00"
 }
