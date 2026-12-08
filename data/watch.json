@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T19:20:24+00:00",
+ "updated": "2026-12-08T20:12:05+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,10 +7,91 @@
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (0)",
+  "Cisco PSIRT": "ok (1)",
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-2grc-qr7q-6m36",
+   "kind": "GHSA",
+   "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary",
+   "summary": "Packages: go:gogs.io/gogs. ## Summary The `DiffBinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary ` without `--end-of-options`. An attacker who pushes a branch named `--output=/path/to/target` can trigger arbitrary file wr",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-2grc-qr7q-6m36",
+   "published": "2026-12-08T19:30:28Z",
+   "cves": [
+    "CVE-2026-82401"
+   ],
+   "cvss": 9.6,
+   "epss": {
+    "score": 0.008,
+    "percentile": 0.58
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T20:12:05+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "gogs.io/gogs"
+    }
+   ]
+  },
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
+   "kind": "ADVISORY",
+   "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+   "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable)",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
+   "published": "2026-12-08T19:25:19+00:00",
+   "cves": [
+    "CVE-2026-113425",
+    "CVE-2026-121810",
+    "CVE-2026-123007",
+    "CVE-2026-123633"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.4598,
+    "percentile": 0.988
+   },
+   "poc": 41,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-08T20:12:05+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "web",
+     "label": "Web & app server"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-145696",
    "kind": "ADVISORY",
@@ -2483,123 +2564,6 @@
     {
      "category": "database",
      "label": "Database"
-    }
-   ]
-  },
-  {
-   "id": "301f9fb3aad7770755b621802a7ed8afd52f016f",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-137930 - Improper removal of sensitive information on redirect in Strands Agents Tools",
-   "summary": "Bulletin ID: 2026-204-AWS Publication Date: 11/30/2026 12:00 PM PST Description: We identified CVE-2026-137930, an issue in the http_request tool in Strands Agents Tools before 0.8.8. When an API key bound to an allowlisted host through HTTP_REQUEST_TOKEN_CONFIG is sent with the ",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/",
-   "published": "2026-11-30T20:10:27+00:00",
-   "cves": [
-    "CVE-2026-137930"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0085,
-    "percentile": 0.592
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-01T20:07:17+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "cloud",
-     "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-pf93-24xc-xgxc",
-   "kind": "GHSA",
-   "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-   "summary": "Packages: rubygems:websocket-driver. ### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-pf93-24xc-xgxc",
-   "published": "2026-12-01T18:21:15Z",
-   "cves": [
-    "CVE-2026-140016"
-   ],
-   "cvss": 9.1,
-   "epss": {
-    "score": 0.0081,
-    "percentile": 0.581
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-01T19:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "websocket-driver"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-v36f-rjg3-3v46",
-   "kind": "GHSA",
-   "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-   "summary": "Packages: npm:websocket-driver. ### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to d",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
-   "published": "2026-12-01T18:20:33Z",
-   "cves": [
-    "CVE-2026-140004"
-   ],
-   "cvss": 9.1,
-   "epss": {
-    "score": 0.0064,
-    "percentile": 0.52
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "npm"
-   ],
-   "first_seen": "2026-12-01T19:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "websocket-driver"
     }
    ]
   }

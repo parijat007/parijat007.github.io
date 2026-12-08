@@ -8585,8 +8585,34 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-85937 Windows Maps Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-82401": {
+   "cve": "CVE-2026-82401",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-2grc-qr7q-6m36"
+    },
+    "published": {
+     "date": "2026-12-07",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82401"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-08",
+     "score": 0.008
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary"
   }
  },
  "detections_checked": "2026-12-08",
- "updated": "2026-12-08T19:20:24+00:00"
+ "updated": "2026-12-08T20:12:05+00:00"
 }
