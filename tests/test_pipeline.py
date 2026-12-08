@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
+import yaml
 
 from digest import llm
 from digest.main import _sentences, fallback_digest
@@ -5375,3 +5376,72 @@ def test_issue_001_preflight_stops_on_quota_or_changed_text_before_any_fetch(des
     with pytest.raises(SystemExit, match="the text changed since the last staging attempt"):
         adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
     assert fetched == []
+
+
+# ---- Featured in: independent media coverage, apart from Press (7 Dec) ------------------------------------------
+def _featured_entry(**kw):
+    import datetime as dt
+    e = {"id": "x", "status": "held", "kind": "feature", "headline": "A headline", "publisher": "Outlet",
+         "author": "A Reporter", "date": dt.date(2026, 8, 13), "url": "https://example.org/a",
+         "summary": "A feature on recovery as the measure of a security program."}
+    e.update(kw)
+    return e
+
+
+def test_featured_entries_never_name_an_employer_a_title_figures_quotes_or_claim_authorship():
+    from digest import featured as F
+    never = ["Hearst", "Morgan Stanley"]
+    assert F.problems([_featured_entry()], never, "Parijat Sharma") == []
+    cases = {
+        "names an employer": _featured_entry(summary="A feature on recovery at Hearst."),
+        "professional title": _featured_entry(summary="Interview with the head of cybersecurity on recovery."),
+        "carries figures": _featured_entry(summary="Removing root access across about 100 accounts."),
+        "quotes the article": _featured_entry(summary='He said "identity is the control plane".'),
+        "never Parijat Sharma": _featured_entry(author="Parijat Sharma"),
+        "url must be https": _featured_entry(url="http://example.org/a"),
+        "missing author": _featured_entry(author=""),
+        "over 40 words": _featured_entry(summary=" ".join(["word"] * 41)),
+        "banned word": _featured_entry(summary="A feature on the recovery landscape."),
+    }
+    for why, e in cases.items():
+        assert any(why in p for p in F.problems([e], never, "Parijat Sharma")), why
+
+
+def test_held_coverage_never_reaches_the_public_site_and_the_section_stays_apart_from_press(tmp_path, monkeypatch):
+    import importlib.util  # noqa: PLC0415
+    spec = importlib.util.spec_from_file_location("site_build_featured", HERE.parent / "site" / "build.py")
+    sb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sb)
+    data = tmp_path / "data"
+    data.mkdir()
+    entry = _featured_entry(id="held-one", url="https://example.org/held-story")
+    (data / "featured.yaml").write_text(yaml.safe_dump({"entries": [entry]}))
+    monkeypatch.setattr(sb, "DATA", data)
+    monkeypatch.delenv("WF_PREVIEW", raising=False)
+    out = tmp_path / "_site"
+    sb.build(out)
+    assert not (out / "featured").exists()
+    assert not any("held-story" in f.read_text(errors="ignore") for f in out.rglob("*.html"))
+    assert "Featured in" not in (out / "index.html").read_text()
+    entry.update(status="published")
+    (data / "featured.yaml").write_text(yaml.safe_dump({"entries": [entry]}))
+    sb.build(out)
+    page = (out / "featured" / "index.html").read_text()
+    assert "held-story" in page and "by A Reporter" in page and "Held" not in page
+    assert 'href="../press/"' in page and "held-story" not in (out / "press" / "index.html").read_text()
+    assert "featured/" in (out / "sitemap.xml").read_text() and "Featured in" in (out / "index.html").read_text()
+    entry.update(summary="Profile of a Hearst engineer.")
+    (data / "featured.yaml").write_text(yaml.safe_dump({"entries": [entry]}))
+    with pytest.raises(SystemExit, match="names an employer"):
+        sb.build(out)
+
+
+def test_the_repository_featured_file_holds_the_oneindia_feature_unpublished():
+    from digest import featured as F
+    from digest.config import load_config
+    cfg = load_config()
+    entries = yaml.safe_load((HERE.parent / "data" / "featured.yaml").read_text())["entries"]
+    one = next(e for e in entries if e["publisher"] == "OneIndia")
+    assert one["status"] == "held" and one["author"] == "Sathish Raman" and str(one["date"]) == "2026-08-13"
+    assert F.problems(entries, cfg["linkedin"]["never_name"], "Parijat Sharma") == []
+    assert F.load(HERE.parent / "data" / "featured.yaml", cfg, "Parijat Sharma") == []      # nothing public yet

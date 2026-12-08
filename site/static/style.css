@@ -510,3 +510,7 @@ table.watch tbody tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--info)
 .opinion-label { text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; font-weight: 700; }
 .byline { margin: .2rem 0 .3rem; font-weight: 600; }
 .opinion-note { font-size: .88rem; }
+
+/* Featured in: media coverage (kept apart from Press) */
+.featured .featured-by { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
+.featured .featured-sum { display: block; margin-top: .3rem; overflow-wrap: anywhere; }
