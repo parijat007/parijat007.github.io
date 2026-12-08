@@ -221,22 +221,42 @@ def compare(p: dict, golden: dict | None = None) -> list[str]:
 
 
 def stage(path: Path, external: Path | None = None, day: str | None = None, notify: bool = True) -> dict:
-    # the owner's review file is read first: a wrong path must stop the run before any fetch or model call
-    # (7 Dec: a missing file was found only after Watchfloor's Gemini review had been spent and its result lost)
+    """Preflight first (digest.preflight): nothing is fetched and no model is called until the files, their format
+    and fingerprints, the configuration, the reviewer's remaining attempts and the spending caps all check out."""
+    from .preflight import Preflight  # noqa: PLC0415
+    cfg = load_config()
+    pf = Preflight("adopt stage")
+    raw = pf.file(path, "editorial", starts="---")
     ext = None
     if external:
-        if not Path(external).is_file():
-            raise SystemExit(f"no external review file at {external}: nothing fetched, no model called")
-        ext = read_external(Path(external))
-        if not (ext.get("verdict") and ext.get("score") is not None):
-            raise SystemExit("the external review must start with 'Reviewer:', 'Verdict:' and 'Score:' lines")
-    raw = Path(path).read_text()
-    fm, secs = parse(raw)
-    rows = ledger(secs.get("Source ledger", ""))
-    if (bad := structure_problems(fm, secs, rows)):
-        raise SystemExit("rejected (nothing staged):\n- " + "\n- ".join(bad))
-    cfg = load_config()
-    day = day or datetime.now(timezone.utc).date().isoformat()
+        text = pf.file(external, "external review")
+        pf.fields(text, "external review", ["Reviewer", "Verdict", "Score"])
+        if text is not None and not pf.problems:
+            ext = read_external(Path(external))
+    fm, secs, rows = {}, {}, []
+    if raw is not None:
+        try:
+            fm, secs = parse(raw)
+            rows = ledger(secs.get("Source ledger", ""))
+            pf.problems += structure_problems(fm, secs, rows)
+        except (SystemExit, ValueError, yaml.YAMLError) as e:
+            pf.problems.append(f"editorial: {e}")
+    pf.config(cfg, ["site.url", "editorial.primary_hosts", "editorial.series.reviewer"])
+    reviewer = str(((cfg.get("editorial") or {}).get("series") or {}).get("reviewer") or "gemini")
+    d = D.root() / f"ap-{int(fm.get('issue_no') or 0):03d}"
+    prior = json.loads((d / "stage.json").read_text()) if (d / "stage.json").exists() else None
+    if raw is not None and prior and prior.get("editorial_sha256") != sha(raw):
+        pf.problems.append("editorial: the text changed since the last staging attempt of this issue; stage it as a "
+                           "new attempt only after checking why (the approved text must not change)")
+    if prior and prior.get("staged") and raw is not None and prior.get("editorial_sha256") == sha(raw):
+        raise SystemExit(f"already staged as {prior['slug']} and sent to Telegram; waiting for your Publish or Drop "
+                         "(nothing fetched or called)")
+    # one attempt is always reserved: whether a stored answer can be reused is known only after the evidence is
+    # fetched (the request must be byte-identical), so the preflight never assumes it
+    pf.provider(cfg, reviewer, attempts=1,
+                workflow=f"press:ap-{int(fm.get('issue_no') or 0):03d}")
+    pf.check()
+    day = day or (prior or {}).get("day") or datetime.now(timezone.utc).date().isoformat()
     slug = slug_for(fm, day)
     url = note_url(((cfg.get("site") or {}).get("url") or ""), slug)
     receipts.guard("website", slug)
@@ -245,11 +265,10 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
     problems = checks(pkg, items)
     advisories = readability.findings(secs["Article"]) + [f"golden benchmark: {x}" for x in
                                                           compare(profile(fm, secs))]
-    d = D.root() / f"ap-{int(fm['issue_no']):03d}"
     d.mkdir(parents=True, exist_ok=True)
     (d / "editorial.md").write_text(raw)
     (d / "evidence.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))
-    rec = {"slug": slug, "canonical_url": url, "editorial_sha256": sha(raw),
+    rec = {"slug": slug, "day": day, "canonical_url": url, "editorial_sha256": sha(raw),
            "source_document_sha256": fm.get("source_document_sha256"), "problems": problems,
            "advisories": advisories, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if problems:
@@ -267,6 +286,10 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
     rev = E.review(pkg | {"thesis": str(fm["headline"])}, items, cfg, "chatgpt", routes=routes, fatal=E.TRUNCATED)
     rev["gates"] = [g for g in E.gates(pkg | {"thesis": str(fm["headline"])}, rev)]
     rev["decision"] = "pass" if int(rev.get("score") or 0) >= E.EXEC_PASS and not rev["gates"] else "fail"
+    rec["review"] = {k: rev.get(k) for k in ("reviewer", "reviewer_route", "score", "rubric", "gates",
+                                             "evidence_issues", "counterargument", "decision")}
+    rec["review_reused_from"] = E.RUN.get("review_reused")
+    (d / "stage.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))   # kept before anything can fail
     rec |= {"review": {k: rev.get(k) for k in ("reviewer", "reviewer_route", "score", "rubric", "gates",
                                                 "evidence_issues", "counterargument", "decision")},
             "external_review": {k: v for k, v in (ext or {}).items() if k != "text"} or None,

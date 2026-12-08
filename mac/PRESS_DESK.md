@@ -27,6 +27,12 @@ posted twice to the same channel. The organization page is off until it is confi
 Community Management API; then `python -m digest.linkedin publish-org ID`. The internal writer is off for this series; it runs only as a
 benchmark (`python -m digest.editorial draft --series ... --benchmark`, printed, never offered).
 
+Before any review, the desk runs a preflight: files, format, required lines, configuration, the reviewer's key,
+the attempts left today and the budget. A failure prints `PREFLIGHT FAILED` with every problem and spends nothing.
+`python -m digest.preflight` shows attempts used per provider. A review that finished is kept for 7 days, so if a
+later step fails (Telegram, disk), running the same command again reuses it instead of calling the reviewer twice.
+A changed text is a new review; an issue already staged is never staged again.
+
 ## Each week (about 15 minutes)
 
 ```zsh

@@ -311,7 +311,9 @@ def record(name: str, model: str, status: str, usage: dict | None, seconds: floa
 
 
 def used_today(name: str, pc: dict) -> tuple[int, int]:
-    """Successful calls and tokens for a provider since its quota last reset, from this machine's usage log."""
+    """Attempts and tokens for a provider since its quota last reset, from this machine's usage log. Every attempt
+    counts against daily_cap, failed and fallback ones included (7 Dec: a timed-out Gemini model and the next model
+    tried were two requests to the provider, but only successes were counted); tokens come from successful calls."""
     import json  # noqa: PLC0415
     from datetime import datetime, timedelta  # noqa: PLC0415
     since = _next_reset(pc) - timedelta(days=1)
@@ -323,12 +325,13 @@ def used_today(name: str, pc: dict) -> tuple[int, int]:
     for ln in lines:
         try:
             r = json.loads(ln)
-            if r.get("provider") != name or r.get("status") != "ok" or datetime.fromisoformat(r["t"]) < since:
+            if r.get("provider") != name or datetime.fromisoformat(r["t"]) < since:
                 continue
         except (ValueError, KeyError, TypeError):
             continue
         calls += 1
-        tokens += r.get("in", 0) + r.get("out", 0)
+        if r.get("status") == "ok":
+            tokens += r.get("in", 0) + r.get("out", 0)
     return calls, tokens
 
 
@@ -339,7 +342,7 @@ def over_cap(name: str, pc: dict) -> str | None:
         return None
     calls, tokens = used_today(name, pc)
     if pc.get("daily_cap") and calls >= pc["daily_cap"]:
-        return f"{calls} of {pc['daily_cap']} calls"
+        return f"{calls} of {pc['daily_cap']} attempts"
     if pc.get("daily_token_cap") and tokens >= pc["daily_token_cap"]:
         return f"{tokens:,} of {pc['daily_token_cap']:,} tokens"
     return None
@@ -577,6 +580,8 @@ def complete(name: str, cfg: dict, system: str, user: str) -> str:
         if is_exhausted(name, m):
             skipped += 1
             continue
+        if m != models[0] and (cap := over_cap(name, pc)):      # a fallback model is another attempt: re-check
+            raise RuntimeError(f"{name}: internal daily cap reached ({cap}) before trying {m}; skipped until it resets")
         t0 = _t.monotonic()
         # Move to the next model when this one is retired (404/400), overloaded (429/5xx),
         # slow (timeout) or cut off: one busy model must not take out the whole provider.
