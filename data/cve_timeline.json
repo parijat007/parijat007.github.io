@@ -8248,7 +8248,12 @@
      "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-08",
+     "score": 0.0306
+    }
+   ],
    "briefs": [
     "2026-12-08"
    ],
@@ -8271,7 +8276,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104088"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-08",
+     "score": 0.0108
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation"
@@ -8292,7 +8302,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-08",
+     "score": 0.0108
+    }
+   ],
    "briefs": [
     "2026-12-08"
    ],
@@ -8310,7 +8325,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120166"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-08",
+     "score": 0.0076
+    }
+   ],
    "briefs": [
     "2026-12-08"
    ],
@@ -8319,5 +8339,5 @@
   }
  },
  "detections_checked": "2026-12-08",
- "updated": "2026-12-08T14:20:26+00:00"
+ "updated": "2026-12-08T15:20:27+00:00"
 }

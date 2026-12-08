@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:20:26+00:00",
+ "updated": "2026-12-08T15:20:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -23,7 +23,10 @@
     "CVE-2026-64854"
    ],
    "cvss": 9.8,
-   "epss": null,
+   "epss": {
+    "score": 0.0108,
+    "percentile": 0.664
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -59,7 +62,10 @@
     "CVE-2026-145693"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0306,
+    "percentile": 0.881
+   },
    "poc": 2,
    "kev_due": "2026-12-10",
    "ransomware": "Unknown",
@@ -94,7 +100,10 @@
     "CVE-2026-104088"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0108,
+    "percentile": 0.663
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -130,7 +139,10 @@
     "CVE-2026-145693"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0306,
+    "percentile": 0.881
+   },
    "poc": 2,
    "kev_due": "2026-12-10",
    "ransomware": "Unknown",
