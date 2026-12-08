@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:09:06+00:00",
+ "updated": "2026-12-08T09:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -539,7 +539,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0041,
-    "percentile": 0.37
+    "percentile": 0.371
    },
    "poc": 0,
    "kev_due": null,
