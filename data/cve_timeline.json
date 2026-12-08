@@ -8336,8 +8336,51 @@
    ],
    "detections": [],
    "title": "SAP Cloud SDK Code Injection (CVE-2026-120166)"
+  },
+  "CVE-2026-3414": {
+   "cve": "CVE-2026-3414",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CEFALY Connected"
+  },
+  "CVE-2026-135278": {
+   "cve": "CVE-2026-135278",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09"
+    },
+    "published": {
+     "date": "2026-11-27",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135278"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-08",
+     "score": 0.0036
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens Mendix Runtime"
   }
  },
  "detections_checked": "2026-12-08",
- "updated": "2026-12-08T16:20:24+00:00"
+ "updated": "2026-12-08T16:41:56+00:00"
 }

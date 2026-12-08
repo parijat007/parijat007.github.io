@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-08T16:20:24+00:00",
+ "updated": "2026-12-08T16:41:56+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (1)",
+  "CISA Advisories": "ok (10)",
   "Microsoft MSRC": "ok (4)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
@@ -11,6 +11,322 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "/node/25897",
+   "kind": "ADVISORY",
+   "title": "Siemens Mendix OIDC Provider",
+   "summary": "View CSAF Summary Mendix OIDC Provider contains a token verification vulnerability that could allow an remote attack to hijack an Account. Siemens has released new versions for the affected products and recommends to update to the latest versions. The following versions of Siemen",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "ics",
+     "label": "Industrial (ICS/OT)"
+    }
+   ]
+  },
+  {
+   "id": "/node/25891",
+   "kind": "ADVISORY",
+   "title": "CISA Malcolm",
+   "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts. The following versions of CISA Malcolm are affected: Malcolm CVSS Ve",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "/node/25892",
+   "kind": "ADVISORY",
+   "title": "Hitachi Energy RTU500 series CMU",
+   "summary": "View CSAF Summary Hitachi Energy is aware of vulnerabilities that affect RTU500 product versions listed in this document. These vulnerabilities if exploited can have impact on confidentiality, integrity and availability of the product. Please refer to the Recommended Immediate Ac",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-03",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "ics",
+     "label": "Industrial (ICS/OT)"
+    }
+   ]
+  },
+  {
+   "id": "/node/25894",
+   "kind": "ADVISORY",
+   "title": "Siemens Desigo CC, Siveillance Control",
+   "summary": "View CSAF Summary On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked as CVE-2026-114938). The vulnerability is",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.7254,
+    "percentile": 0.995
+   },
+   "poc": 86,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service"
+   },
+   "affected": [
+    {
+     "category": "ics",
+     "label": "Industrial (ICS/OT)"
+    }
+   ]
+  },
+  {
+   "id": "/node/25890",
+   "kind": "ADVISORY",
+   "title": "CEFALY Connected",
+   "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to either take control of the active connection or impersonate a legitimate device. The following versions of CEFALY Connected are affected: Connected vers:all/* (CVE-2026-3414) CVSS Vendor Eq",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-3414"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Hard-coded credentials",
+    "compensating_controls": [
+     "Restrict network access to the affected service to known management hosts",
+     "Change any credentials the vendor allows you to change and monitor for logins by built-in accounts"
+    ],
+    "verify": "Search authentication logs for logins by built-in or service accounts from unexpected sources"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "/node/25896",
+   "kind": "ADVISORY",
+   "title": "Siemens Industrial Edge Management Pro/Virtual",
+   "summary": "View CSAF Summary Siemens is currently assessing the impact of Java4Shell (CVE-2026-114938) on Industrial Edge. Please check your Industrial Edge Management (IEM) setup and the underlying hardware. For your system to be exposed to this vulnerability, all of the following conditio",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.7254,
+    "percentile": 0.995
+   },
+   "poc": 86,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "ics",
+     "label": "Industrial (ICS/OT)"
+    }
+   ]
+  },
+  {
+   "id": "/node/25893",
+   "kind": "ADVISORY",
+   "title": "Schneider Electric Oracle Java SE and OpenJDK",
+   "summary": "View CSAF Summary Schneider Electric is aware of a vulnerability (Java4Shell) affecting certain versions of the Java Runtime Environment, including Oracle Java SE and OpenJDK-based distributions. Java is a widely used software platform that enables applications to run across diff",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-04",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "ics",
+     "label": "Industrial (ICS/OT)"
+    }
+   ]
+  },
+  {
+   "id": "/node/25898",
+   "kind": "ADVISORY",
+   "title": "Siemens Mendix Runtime",
+   "summary": "View CSAF Summary The products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions. Siemens has released new versions for several af",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-135278"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0036,
+    "percentile": 0.317
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "ics",
+     "label": "Industrial (ICS/OT)"
+    }
+   ]
+  },
+  {
+   "id": "/node/25895",
+   "kind": "ADVISORY",
+   "title": "Siemens Industrial Edge",
+   "summary": "View CSAF Summary Siemens is currently assessing the impact of NGINX2Root (CVE-2026-123007, CVE-2026-123633, CVE-2026-123634, CVE-2026-121810, CVE-2026-113425) on Industrial Edge. Siemens is preparing fixes and recommends specific mitigations for products where fixes are not or n",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-06",
+   "published": "2026-12-08T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-113425",
+    "CVE-2026-121810",
+    "CVE-2026-123007",
+    "CVE-2026-123633"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.4598,
+    "percentile": 0.988
+   },
+   "poc": 41,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T16:41:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "ics",
+     "label": "Industrial (ICS/OT)"
+    }
+   ]
+  },
   {
    "id": "GHSA-h9jm-vfr6-ppcp",
    "kind": "GHSA",
@@ -2022,47 +2338,6 @@
      "platforms": [
       "Linux"
      ]
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe",
-   "kind": "ADVISORY",
-   "title": "Vulnerability in PHP Affecting Cisco Products: November 2026",
-   "summary": "On November 19, 2026, the PHP Foundation announced the availability of security fixes that address a critical vulnerability that could lead to remote code execution. This vulnerability is identified by CVE-2026-126714. For information about this vulnerability, see the advisory GH",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe",
-   "published": "2026-12-01T16:11:16+00:00",
-   "cves": [
-    "CVE-2026-126714"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.316,
-    "percentile": 0.983
-   },
-   "poc": 6,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco",
-    "Splunk"
-   ],
-   "first_seen": "2026-12-01T16:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD"
     }
    ]
   }
