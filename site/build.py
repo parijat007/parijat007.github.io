@@ -339,6 +339,8 @@ def build(out: Path) -> None:
     E = env()
     tl = json.loads((DATA / "cve_timeline.json").read_text()) if (DATA / "cve_timeline.json").exists() else {"cves": {}}
     E.globals["cfg_comments"] = cfg.get("comments")
+    from digest import featured as _feat  # noqa: PLC0415
+    E.globals["has_featured"] = bool(_feat.load(DATA / "featured.yaml", cfg, p.get("name", ""), preview))
     E.globals["cve_pages"] = set(tl["cves"])          # identifiers that link to a timeline page
 
     def cvelinks(text: str, root: str) -> Markup:
@@ -457,6 +459,10 @@ def build(out: Path) -> None:
     notes = [n for n in allnotes if n["kind"] == "expert"]
     press = [n for n in allnotes if n["kind"] == "press"]
     page("press.html", f"{PRESS_DIR}/", f"{PRESS_DIR}/", pieces=press)
+    from digest import featured as FEAT  # noqa: PLC0415
+    featured = FEAT.load(DATA / "featured.yaml", cfg, p.get("name", ""), preview)
+    if featured:                                  # the section appears only once an entry is published
+        page("featured.html", "featured/", "featured/", entries=featured)
     for n in press:
         card(out / "og" / f"note-{n['slug']}.png", "Press · Opinion", n["title"], n.get("summary", ""), accent=TOOLING)
         page("note.html", f"{PRESS_DIR}/{n['slug']}/", f"{PRESS_DIR}/", lastmod=str(n["date"]), og_type="article",
