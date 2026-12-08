@@ -1,0 +1,3 @@
+
+qwen4: 6/6 fixed; median 7.5 s per answer
+saved /Users/aarav/.watchfloor/bench/qwen4-20261207T2224.json

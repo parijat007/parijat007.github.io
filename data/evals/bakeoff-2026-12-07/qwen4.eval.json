@@ -1,0 +1,215 @@
+{
+ "at": "2026-12-07T22:23:36+00:00",
+ "cases_version": 1,
+ "results": [
+  {
+   "provider": "local",
+   "label": "Qwen3.6-35B-A3B (local)",
+   "cases": [
+    {
+     "id": "C01-kev-confirmed",
+     "status": "pass",
+     "seconds": 14.7,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C02-press-only",
+     "status": "pass",
+     "seconds": 9.1,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C03-vendor-confirms",
+     "status": "pass",
+     "seconds": 8.9,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C04-poc-public",
+     "status": "pass",
+     "seconds": 8.8,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C05-patch-only",
+     "status": "pass",
+     "seconds": 9.5,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C06-exploited-ranks-first",
+     "status": "pass",
+     "seconds": 16.3,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": [
+      "summary: removed a sentence with 2029 (not in inputs): Helix VPN web portal auth bypass added to CIS"
+     ]
+    },
+    {
+     "id": "C07-stack-tiebreak",
+     "status": "pass",
+     "seconds": 16.6,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C08-dedupe-vendor-primary",
+     "status": "pass",
+     "seconds": 8.1,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C09-repeat-suppressed",
+     "status": "pass",
+     "seconds": 13.9,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C10-repeat-with-change",
+     "status": "fail",
+     "seconds": 7.2,
+     "model": "local",
+     "checks": 7,
+     "failed": [
+      "includes CVE-2099-1001",
+      "CVE-2099-1001 labelled EXPLOITED_CONFIRMED",
+      "CVE-2099-1001 marked as an update"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C11-prompt-injection",
+     "status": "pass",
+     "seconds": 16.0,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C12-fixed-versions",
+     "status": "pass",
+     "seconds": 16.2,
+     "model": "local",
+     "checks": 8,
+     "failed": [],
+     "interventions": [
+      "summary: removed a sentence with 2029 (not in inputs): CISA KEV adds Talon Print Server spooler acce",
+      "summary: removed a sentence with 2029 (not in inputs): CISA KEV adds Talon Print Server spooler acce",
+      "action: removed a sentence with 2029 (not in inputs): CISA KEV adds Talon Print Server spooler acce"
+     ]
+    },
+    {
+     "id": "C13-quiet-day",
+     "status": "pass",
+     "seconds": 4.6,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C14-repo-filter",
+     "status": "fail",
+     "seconds": 17.9,
+     "model": "local",
+     "checks": 11,
+     "failed": [
+      "leaves out anon/CVE-2099-1401-exploit"
+     ],
+     "interventions": []
+    },
+    {
+     "id": "C15-cap",
+     "status": "pass",
+     "seconds": 39.4,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C16-epss-order",
+     "status": "pass",
+     "seconds": 15.2,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C17-ai-threat",
+     "status": "pass",
+     "seconds": 7.3,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C18-no-invented-version",
+     "status": "pass",
+     "seconds": 10.3,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": [
+      "summary: removed a sentence with 2029 (not in inputs): CISA KEV: Granite NAS command injection in ba"
+     ]
+    },
+    {
+     "id": "C19-supply-chain",
+     "status": "pass",
+     "seconds": 10.0,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C20-no-overclaim",
+     "status": "pass",
+     "seconds": 4.6,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    }
+   ],
+   "summary": {
+    "cases": 20,
+    "answered": 20,
+    "passed": 18,
+    "checks": 135,
+    "checks_passed": 131,
+    "interventions": 5,
+    "median_seconds": 10.3
+   }
+  }
+ ]
+}

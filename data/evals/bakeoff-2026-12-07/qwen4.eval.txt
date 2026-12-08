@@ -1,0 +1,11 @@
+== local: 20 cases
+## Model evaluation
+
+| Model | Cases passed | Checks passed | Guardrail fixes | Median time |
+| --- | --- | --- | --- | --- |
+| Qwen3.6-35B-A3B (local) | 18/20 | 131/135 | 5 | 10.3 s |
+
+### Qwen3.6-35B-A3B (local): what went wrong
+- **C10-repeat-with-change**: includes CVE-2099-1001; CVE-2099-1001 labelled EXPLOITED_CONFIRMED; CVE-2099-1001 marked as an update
+- **C14-repo-filter**: leaves out anon/CVE-2099-1401-exploit
+saved data/evals/2026-12-07-local.json
