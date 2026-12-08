@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T21:20:24+00:00",
+ "updated": "2026-12-08T22:12:22+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -2555,49 +2555,6 @@
     {
      "category": "network",
      "label": "Network device"
-    }
-   ]
-  },
-  {
-   "id": "30e7f0996303be5c9708cf4dea67bd74b30915c3",
-   "kind": "ADVISORY",
-   "title": "Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935)",
-   "summary": "Bulletin ID: 2026-206-AWS Publication Date: 12/01/2026 12:00 PM PST Description: AWS identified five issues in Language Servers for AWS, the runtime behind the AI coding help in its IDE plugins (npm: @aws/lsp-codewhisperer) for Amazon Q Developer. Two affect the MCP server consen",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/",
-   "published": "2026-12-01T21:12:05+00:00",
-   "cves": [
-    "CVE-2026-137931",
-    "CVE-2026-137932",
-    "CVE-2026-137933",
-    "CVE-2026-137934"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0058,
-    "percentile": 0.492
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS",
-    "npm"
-   ],
-   "first_seen": "2026-12-01T22:02:43+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "cloud",
-     "label": "Cloud & SaaS"
     }
    ]
   }
