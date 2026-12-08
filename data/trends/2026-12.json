@@ -1,8 +1,8 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-07",
- "generated_at": "2026-12-07T20:11:44+00:00",
+ "through": "2026-12-08",
+ "generated_at": "2026-12-08T19:02:07+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 5,
  "previous_month": 44,
@@ -91,7 +91,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "4 of this month's entries reach their federal due date within a week (first: CVE-2026-139934, Microsoft Azure API Management (APIM), due 2026-12-07)."
+   "text": "1 of this month's entries reach their federal due date within a week (first: CVE-2026-145693, Microsoft Exchange Server, due 2026-12-10)."
   },
   {
    "verb": "Inventory",
