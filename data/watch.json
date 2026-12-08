@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T20:20:22+00:00",
+ "updated": "2026-12-08T21:12:16+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,82 @@
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (1)",
-  "AWS Security Bulletins": "ok (0)"
+  "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-85944",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-85944 Windows Maps Elevation of Privilege Vulnerability",
+   "summary": "Use after free in Windows Maps allows an authorized attacker to elevate privileges locally.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85944",
+   "published": "2026-12-08T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-85944"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-08T21:12:16+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "471b8a55f905a6997b7ba012273a1553373dd6c9",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-146623 - Unverified ownership of the CDK bootstrap asset S3 bucket in the Aspire.Hosting.AWS .NET package",
+   "summary": "Bulletin ID: 2026-210-AWS Publication Date: 12/08/2026 11:30 AM PST Description: We identified CVE-2026-146623, an issue in the AWS CDK stack provisioning of Aspire.Hosting.AWS. Unverified ownership of the AWS CDK bootstrap asset Amazon S3 bucket in the provisioning component in ",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-210-aws/",
+   "published": "2026-12-08T20:27:26+00:00",
+   "cves": [
+    "CVE-2026-146623"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-08T21:12:16+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "GHSA-2grc-qr7q-6m36",
    "kind": "GHSA",

@@ -8615,8 +8615,50 @@
    "briefs": [],
    "detections": [],
    "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary"
+  },
+  "CVE-2026-85944": {
+   "cve": "CVE-2026-85944",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85944"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85944"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-85944 Windows Maps Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-146623": {
+   "cve": "CVE-2026-146623",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-08",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-210-aws/"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146623"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-146623 - Unverified ownership of the CDK bootstrap asset S3 bucket in the Aspire.Hosting.AWS .NET package"
   }
  },
  "detections_checked": "2026-12-08",
- "updated": "2026-12-08T20:20:22+00:00"
+ "updated": "2026-12-08T21:12:16+00:00"
 }
