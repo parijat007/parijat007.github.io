@@ -392,11 +392,11 @@ def publish(slug: str) -> str:
     """Move an approved draft into data/notes/ and push it (tools/publish.sh records it in the ledger)."""
     if not SLUG_RE.fullmatch(slug):
         raise SystemExit(f"not a note draft id: {slug}")
+    from . import receipts  # noqa: PLC0415
+    receipts.guard("website", slug)                  # never published twice (7 Dec), even if re-staged
     src = DRAFTS / f"{slug}.md"
     if not src.exists():
         raise SystemExit(f"no draft {slug}")
-    from . import receipts  # noqa: PLC0415
-    receipts.guard("website", slug)                  # never published twice (7 Dec)
     dest = ROOT / "data" / "notes" / f"{slug}.md"
     # An editorial's proposed verdict is approved by this very step: the owner saw it in full before tapping.
     text = src.read_text()

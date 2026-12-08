@@ -386,6 +386,8 @@ def press_teaser(stem: str) -> str | None:
 
 def with_link(text: str, link: str) -> str:
     """Put the article link just before the closing hashtag line (or at the end)."""
+    if link and link in text:          # the companion already carries its canonical URL (Issue 001): never twice
+        return text.strip()
     paras = text.strip().split("\n\n")
     line = f"Read the full editorial: {link}"
     if paras and re.fullmatch(r"(?:#\w+\s*)+", paras[-1].strip()):

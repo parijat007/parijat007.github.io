@@ -1,0 +1,15 @@
+# Issue 001 of The Architect's Perspective: the golden editorial benchmark (registered 7 Dec 2026).
+# profile: measured from ap-001.md by digest.adopt.profile; future issues are compared with it (advisory only).
+# The text itself is the reference: ap-001.md, converted word for word from the author's document.
+issue: The Architect's Perspective, Issue 001
+title: An AI Agent’s Identity Is Not Its Authority
+source_document_sha256: b4e548ffc62c0492bc05bc1830a3f20818ab648b81335f3cfc6f2495d300459c
+profile:
+  article_words: 825
+  headed_sections: 4
+  sources: 3
+  article_links: 3
+  linkedin_chars: 956
+  linkedin_hashtags: 4
+  linkedin_has_url_placeholder: true
+method: skills/architects-perspective (version 1)

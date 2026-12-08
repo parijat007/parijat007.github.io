@@ -14,7 +14,7 @@
     {% endif %}
     {% if n.drafted_by %}<p class="muted">Drafted by a language model from the cited sources only, checked by Watchfloor's fact rules, and reviewed and approved by {{ p.name }} before publishing.</p>{% endif %}
     <h1>{{ n.title }}</h1>
-    <p class="lede">{{ n.summary }}</p>
+    {% if n.show_lede is not defined or n.show_lede %}<p class="lede">{{ n.summary }}</p>{% endif %}
     {% if n.kind == "press" %}<p class="byline">By {{ p.name }} · <time datetime="{{ n.date }}">{{ n.date | longdate }}</time>{% if n.updated %} · updated {{ n.updated | longdate }}{% endif %}</p>
     <p class="muted opinion-note">Opinion: the author's own view, argued from the sources listed below. Not news reporting, and not the view of any employer.</p>{% endif %}
     {% if n.tags %}<ul class="tags">{% for t in n.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}

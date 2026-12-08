@@ -91,7 +91,9 @@ def _save_state(issue: str, st: dict) -> None:
 
 
 def desk_instructions() -> tuple[str, dict]:
-    return R.assemble("desk", words=f"{E.WORDS[0]} to {E.WORDS[1]:,}", floor=E.WORDS_FLOOR,
+    """The package instructions: the series' own role (editorial.series.desk_role) when set, else "desk"."""
+    role = str(((load_config().get("editorial") or {}).get("series") or {}).get("desk_role") or "desk")
+    return R.assemble(role, words=f"{E.WORDS[0]} to {E.WORDS[1]:,}", floor=E.WORDS_FLOOR,
                       linkedin=f"{E.LINKEDIN_MAX:,}")
 
 
