@@ -44,7 +44,7 @@ from pathlib import Path
 import yaml
 
 from . import ai_notes as A
-from . import llm
+from . import llm, responses
 from . import evidence as EV
 from . import factcheck as FC
 from . import registry as R
@@ -759,6 +759,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
     tried, ans, last = [writer], None, None
     attempts: list[dict] = []
     RUN["review_attempts"] = attempts
+    RUN["review_reused"] = None
     queue = list(routes) if routes is not None else None
 
     def nxt():
@@ -782,12 +783,20 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
             attempts.append({"reviewer": label, "reason": "only the writer's model family"})
             continue
         try:
-            got = parse_json(_call("reviewer", name, _review_budget(_pin(lc, name, ok), name), system, meta, user,
-                                   attempt=len(tried) - 1))
+            k = responses.key("reviewer", name, ok, system, user)
+            kept = responses.get(k, float(cfg["llm"].get("reuse_days", 7)))
+            text = kept["text"] if kept else _call("reviewer", name, _review_budget(_pin(lc, name, ok), name),
+                                                   system, meta, user, attempt=len(tried) - 1)
+            got = parse_json(text)
             if (why := _usable(got)):
                 raise RuntimeError(why)
             ans = got
-            attempts.append({"reviewer": label, "reason": "answered"})
+            if kept:          # the same reviewer, models, instructions and request: the stored answer, no new call
+                attempts.append({"reviewer": label, "reason": f"answered (reused the stored review of {kept['at']})"})
+                RUN["review_reused"] = kept["at"]
+            else:
+                responses.put(k, text, role="reviewer", provider=name, models=ok)
+                attempts.append({"reviewer": label, "reason": "answered"})
         except Exception as e:  # noqa: BLE001  quota, timeout, malformed answer: try the next reviewer
             log.warning("reviewer %s failed: %s", name, str(e)[:160])
             attempts.append({"reviewer": label, "reason": str(e)[:160]})
@@ -883,7 +892,12 @@ def executive_review(md: str, linkedin: str, evidence: list[dict], local: dict, 
             + json.dumps(evidence, ensure_ascii=False).replace("</", "<\\/") + "\n</evidence>\n\n<local_review>\n"
             + json.dumps(findings, ensure_ascii=False) + "\n</local_review>\n\nReview it.")
     try:
-        ans = parse_json(_call("executive", "openai", llm.any_json(cfg["llm"]), system, meta, user))
+        k = responses.key("executive", "openai", [str(pc.get("model"))], system, user)
+        kept = responses.get(k, float(cfg["llm"].get("reuse_days", 7)))
+        text = kept["text"] if kept else _call("executive", "openai", llm.any_json(cfg["llm"]), system, meta, user)
+        ans = parse_json(text)
+        if not kept:                                     # a paid answer is never paid for twice
+            responses.put(k, text, role="executive", provider="openai", models=[str(pc.get("model"))])
     except R.Hold:
         raise
     except Exception as e:  # noqa: BLE001  quota, network, malformed answer: hold, never pass

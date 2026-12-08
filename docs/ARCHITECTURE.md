@@ -139,3 +139,11 @@ flowchart LR
   no correction request, no round used; `press_desk retry-review` re-reviews the stored draft once a qualified
   reviewer answers. The desk commands load the Keychain keys and lease the local model themselves
   (`run.prepare`), and route only to `editorial.final_reviewers` that are eligible now (`press_desk reviewers`).
+- Preflight standard (7 Dec 2026): any job that spends a model call validates first (`digest/preflight.py`): its
+  input files, their format and required fields, fingerprints against the last attempt, the configuration it needs,
+  and for each provider the credentials, the attempts left today and the budget. Every problem is listed at once and
+  nothing is fetched or called. Each provider attempt counts against its daily cap, fallback models and failures
+  included. A completed review is stored under a hash of its exact inputs (`digest/responses.py`, private state
+  directory, 7 days) so a later failure (Telegram, disk, reconciliation) never repeats a valid, unchanged call; a
+  changed draft is a new key and a new review. No new service, queue or framework.
+

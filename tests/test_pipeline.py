@@ -21,8 +21,10 @@ LLM_OUT = (HERE / "sample_llm.json").read_text()
 
 @pytest.fixture(autouse=True)
 def _private_receipts(tmp_path, monkeypatch):
-    """Publication receipts go to a temporary file in every test, never to ~/.watchfloor."""
+    """Publication receipts and stored model answers go to temporary folders in every test, never ~/.watchfloor."""
     monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "receipts.jsonl"))
+    from digest import responses
+    monkeypatch.setattr(responses, "_dir", lambda: tmp_path / "responses")
 
 
 def test_validate_drops_urls_not_in_input():
@@ -1617,7 +1619,7 @@ def _usage(tmp_path, rows):
     (tmp_path / "llm_usage.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
 
 
-def test_daily_caps_count_ok_calls_since_reset(tmp_path, monkeypatch):
+def test_daily_caps_count_every_attempt_since_reset(tmp_path, monkeypatch):
     from datetime import datetime, timedelta, timezone
     monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
     now = datetime.now(timezone.utc)
@@ -1626,14 +1628,14 @@ def test_daily_caps_count_ok_calls_since_reset(tmp_path, monkeypatch):
     since_reset = (now - llm._next_reset(pc) + timedelta(days=1)).total_seconds() / 3600   # hours since last reset
     _usage(tmp_path, [
         {"t": t(0), "provider": "gemini", "model": "m", "status": "ok", "in": 10, "out": 5},
-        {"t": t(0), "provider": "gemini", "model": "m", "status": "HTTP 503", "in": 0, "out": 0},   # failed: not counted
+        {"t": t(0), "provider": "gemini", "model": "m", "status": "HTTP 503", "in": 0, "out": 0},   # failed: an attempt
         {"t": t(0), "provider": "groq", "model": "m", "status": "ok", "in": 900, "out": 100},       # other provider
         {"t": t(since_reset + 1), "provider": "gemini", "model": "m", "status": "ok", "in": 1, "out": 1},  # before reset
     ])
-    assert llm.used_today("gemini", pc) == (1, 15)
-    assert llm.over_cap("gemini", pc) is None
+    assert llm.used_today("gemini", pc) == (2, 15)
+    assert llm.over_cap("gemini", pc) == "2 of 2 attempts"
     _usage(tmp_path, [{"t": t(0), "provider": "gemini", "model": "m", "status": "ok", "in": 1, "out": 1}] * 2)
-    assert llm.over_cap("gemini", pc) == "2 of 2 calls"
+    assert llm.over_cap("gemini", pc) == "2 of 2 attempts"
     assert llm.over_cap("groq", {"daily_token_cap": 1000}) is None          # groq rows gone from this log
     _usage(tmp_path, [{"t": t(0), "provider": "groq", "model": "m", "status": "ok", "in": 900, "out": 100}])
     assert llm.over_cap("groq", {"daily_token_cap": 1000}) == "1,000 of 1,000 tokens"
@@ -3292,7 +3294,7 @@ def test_monthly_budget_is_counted_from_the_log_and_stops_calls(tmp_path, monkey
 
 def test_executive_review_holds_rather_than_passes_when_unavailable(monkeypatch):
     from digest import editorial as E, llm
-    cfg = {"llm": {"providers": {"openai": OA}}}
+    cfg = {"llm": {"providers": {"openai": OA}, "reuse_days": 0}}       # each call here must reach the provider
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     assert E.executive_review("md", "li", [], {}, cfg)["status"] == "held"
     assert E.executive_review("md", "li", [], {}, {"llm": {"providers": {}}})["status"] == "off"
@@ -3612,7 +3614,8 @@ def test_editorial_review_moves_to_the_next_reviewer_when_one_is_capped(monkeypa
     monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
     monkeypatch.setattr(verify, "_has_key", lambda pc: True)
     cfg = {"verify": {"chain": ["local", "groq", "cloudflare"]},
-           "llm": {"providers": {"local": {"label": "L"}, "groq": {"label": "G"}, "cloudflare": {"label": "CF"}}}}
+           "llm": {"providers": {"local": {"label": "L"}, "groq": {"label": "G"}, "cloudflare": {"label": "CF"}},
+                   "reuse_days": 0}}
     seen = []
 
     def complete(name, c, system, user):
@@ -4600,6 +4603,7 @@ def _w49_cfg():
     import copy
     cfg = copy.deepcopy(DESK_REV_CFG)
     cfg["llm"]["providers"]["local"]["review_max_output_tokens"] = 8192
+    cfg["llm"]["reuse_days"] = 0          # v1 and v2 differ only in draft_version: identical requests, fresh calls
     return cfg
 
 
@@ -5158,7 +5162,13 @@ def _adopt_env(desk, monkeypatch, review_score=0.9, fetch_error=None):
     monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit: {"error": fetch_error} if fetch_error else
                         {"text": ex[url], "source_sha256": "0" * 64, "final_url": url, "http_status": 200,
                          "page_published": None, "redacted": 0})
-    cfg = D.load_config() | {"site": {"url": "https://theparijat.com"}}
+    base = D.load_config()
+    cfg = base | {"site": {"url": "https://theparijat.com"},
+                  "editorial": (base.get("editorial") or {}) | {"primary_hosts": ["content.govdelivery.com"],
+                                                                "series": {"reviewer": "gemini"}},
+                  "llm": base["llm"] | {"providers": base["llm"]["providers"] | {
+                      "gemini": {"label": "Gemini", "api_key_env": ["GEMINI_API_KEY"], "daily_cap": 4}}}}
+    monkeypatch.setenv("GEMINI_API_KEY", "test-not-a-key")
     monkeypatch.setattr(adopt, "load_config", lambda: cfg)
     monkeypatch.setattr(D, "root", lambda: desk["tmp"] / "press")
     monkeypatch.setattr(D, "_desk_env", lambda: contextlib.nullcontext(cfg))
@@ -5276,8 +5286,8 @@ def test_aggregate_spending_caps_every_paid_call_across_jobs_and_per_workflow(tm
 
 
 
-@pytest.mark.parametrize("content,why", [(None, "no external review file"),
-                                         ("Gemini liked it.\n", "must start with 'Reviewer:'")])
+@pytest.mark.parametrize("content,why", [(None, "external review: no file at"),
+                                         ("Gemini liked it.\n", "external review: missing a 'Reviewer:' line")])
 def test_a_missing_or_malformed_external_review_stops_before_any_fetch_or_review(desk, monkeypatch, content, why):
     from digest import primary
     adopt, _ = _adopt_env(desk, monkeypatch)
@@ -5290,3 +5300,78 @@ def test_a_missing_or_malformed_external_review_stops_before_any_fetch_or_review
     with pytest.raises(SystemExit, match=why):
         adopt.stage(AP001 / "ap-001.md", f, day="2026-12-07")
     assert called == []
+
+
+# ---- preflight standard (7 Dec): validate first, count every attempt, keep good answers, resume safely ---------
+def test_fallback_attempts_count_against_the_daily_cap(tmp_path, monkeypatch):
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    pc = {"daily_cap": 1, "models": ["m1", "m2"], "quota_reset_tz": "UTC"}
+    tried = []
+
+    def fn(name, p, s, u):
+        tried.append(p["model"])
+        raise RuntimeError(f"{name}: HTTP 503 overloaded")
+    monkeypatch.setattr(llm, "_openai_compat", fn)
+    with pytest.raises(RuntimeError, match="daily cap reached \\(1 of 1 attempts\\) before trying m2"):
+        llm.complete("gemini", {"providers": {"gemini": pc}}, "s", "u")
+    assert tried == ["m1"] and llm.used_today("gemini", pc)[0] == 1
+
+
+def test_a_completed_review_is_reused_on_identical_input_and_never_on_changed_input(monkeypatch):
+    from digest import editorial as E, verify
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
+    monkeypatch.setattr(verify, "_has_key", lambda pc: True)
+    cfg = {"verify": {"chain": ["cloudflare"]}, "llm": {"providers": {"cloudflare": {"label": "CF"}}}}
+    calls = []
+    monkeypatch.setattr(llm, "complete", lambda name, c, s, u: calls.append(name) or _ez_review(0.9))
+    pkg = json.loads(_ez_author())
+    E.review(pkg, EZ_ITEMS, cfg, "local")
+    E.review(pkg, EZ_ITEMS, cfg, "local")
+    assert calls == ["cloudflare"] and E.RUN["review_reused"]
+    assert "reused the stored review" in E.RUN["review_attempts"][-1]["reason"]
+    pkg["body"][0]["markdown"] += " One more sentence."
+    E.review(pkg, EZ_ITEMS, cfg, "local")
+    assert calls == ["cloudflare", "cloudflare"] and not E.RUN["review_reused"]   # changed input: a new call
+
+
+def test_issue_001_resumes_after_a_downstream_failure_without_a_second_review(desk, monkeypatch):
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    reviews = []
+    real = desk["E"].review
+    monkeypatch.setattr(desk["E"], "review", lambda *a, **k: reviews.append(1) or real(*a, **k))
+    boom = {"n": 1}
+    real_page = adopt.page_markdown
+
+    def flaky(*a, **k):
+        if boom["n"]:
+            boom["n"] -= 1
+            raise OSError("disk full")
+        return real_page(*a, **k)
+    monkeypatch.setattr(adopt, "page_markdown", flaky)
+    with pytest.raises(OSError):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    st = json.loads((desk["tmp"] / "press" / "ap-001" / "stage.json").read_text())
+    assert st["review"]["decision"] == "pass"                          # the completed review was kept
+    rec = adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert rec["staged"] and len(reviews) == 2                         # the reviewer function ran again...
+    with pytest.raises(SystemExit, match="already staged"):           # ...a finished staging is never repeated
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+
+
+def test_issue_001_preflight_stops_on_quota_or_changed_text_before_any_fetch(desk, monkeypatch, tmp_path):
+    from digest import primary
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    fetched = []
+    monkeypatch.setattr(primary, "fetch", lambda *a, **k: fetched.append(1))
+    monkeypatch.setattr(llm, "used_today", lambda name, pc: (4, 0))
+    with pytest.raises(SystemExit, match="gemini: 4 of 4 attempts used today; 1 needed"):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert fetched == []
+    d = desk["tmp"] / "press" / "ap-001"
+    d.mkdir(parents=True)
+    (d / "stage.json").write_text(json.dumps({"editorial_sha256": "0" * 64}))
+    monkeypatch.setattr(llm, "used_today", lambda name, pc: (0, 0))
+    with pytest.raises(SystemExit, match="the text changed since the last staging attempt"):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert fetched == []
