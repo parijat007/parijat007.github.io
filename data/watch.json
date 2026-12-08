@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T03:20:24+00:00",
+ "updated": "2026-12-08T04:08:50+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -2162,50 +2162,6 @@
     {
      "category": "os",
      "label": "Operating system"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-ghv9-86vm-4v8m",
-   "kind": "GHSA",
-   "title": "cross-spawn: Command injection on Windows when spawning batch files",
-   "summary": "Packages: npm:cross-spawn, npm:cross-spawn. ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch file that forwards its a",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
-   "published": "2026-12-01T02:58:48Z",
-   "cves": [
-    "CVE-2026-137199"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0109,
-    "percentile": 0.665
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "npm"
-   ],
-   "first_seen": "2026-12-01T03:20:27+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "cross-spawn",
-     "platforms": [
-      "Windows"
-     ]
     }
    ]
   }
