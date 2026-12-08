@@ -7083,7 +7083,8 @@
    ],
    "briefs": [
     "2026-12-05",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
    ],
    "detections": [],
    "title": "CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability"
@@ -8248,7 +8249,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-08"
+   ],
    "detections": [],
    "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability"
   },
@@ -8290,11 +8293,31 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-08"
+   ],
    "detections": [],
    "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys"
+  },
+  "CVE-2026-120166": {
+   "cve": "CVE-2026-120166",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-08"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120166"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-08"
+   ],
+   "detections": [],
+   "title": "SAP Cloud SDK Code Injection (CVE-2026-120166)"
   }
  },
  "detections_checked": "2026-12-08",
- "updated": "2026-12-08T10:20:37+00:00"
+ "updated": "2026-12-08T11:09:27+00:00"
 }
