@@ -5273,3 +5273,20 @@ def test_aggregate_spending_caps_every_paid_call_across_jobs_and_per_workflow(tm
     assert llm.over_aggregate("local", cfg) is None             # free providers are not in the paid cap
     (tmp_path / "llm_usage.jsonl").write_text("")               # a trimmed usage log never undercounts
     assert llm.spent_this_month("openai", pc) == 0.8
+
+
+
+@pytest.mark.parametrize("content,why", [(None, "no external review file"),
+                                         ("Gemini liked it.\n", "must start with 'Reviewer:'")])
+def test_a_missing_or_malformed_external_review_stops_before_any_fetch_or_review(desk, monkeypatch, content, why):
+    from digest import primary
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    called = []
+    monkeypatch.setattr(primary, "fetch", lambda *a, **k: called.append("fetch"))
+    monkeypatch.setattr(desk["E"], "review", lambda *a, **k: called.append("review"))
+    f = desk["tmp"] / "gemini.md"
+    if content is not None:
+        f.write_text(content)
+    with pytest.raises(SystemExit, match=why):
+        adopt.stage(AP001 / "ap-001.md", f, day="2026-12-07")
+    assert called == []

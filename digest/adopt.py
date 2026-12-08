@@ -221,6 +221,15 @@ def compare(p: dict, golden: dict | None = None) -> list[str]:
 
 
 def stage(path: Path, external: Path | None = None, day: str | None = None, notify: bool = True) -> dict:
+    # the owner's review file is read first: a wrong path must stop the run before any fetch or model call
+    # (7 Dec: a missing file was found only after Watchfloor's Gemini review had been spent and its result lost)
+    ext = None
+    if external:
+        if not Path(external).is_file():
+            raise SystemExit(f"no external review file at {external}: nothing fetched, no model called")
+        ext = read_external(Path(external))
+        if not (ext.get("verdict") and ext.get("score") is not None):
+            raise SystemExit("the external review must start with 'Reviewer:', 'Verdict:' and 'Score:' lines")
     raw = Path(path).read_text()
     fm, secs = parse(raw)
     rows = ledger(secs.get("Source ledger", ""))
@@ -258,7 +267,6 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
     rev = E.review(pkg | {"thesis": str(fm["headline"])}, items, cfg, "chatgpt", routes=routes, fatal=E.TRUNCATED)
     rev["gates"] = [g for g in E.gates(pkg | {"thesis": str(fm["headline"])}, rev)]
     rev["decision"] = "pass" if int(rev.get("score") or 0) >= E.EXEC_PASS and not rev["gates"] else "fail"
-    ext = read_external(Path(external)) if external else None
     rec |= {"review": {k: rev.get(k) for k in ("reviewer", "reviewer_route", "score", "rubric", "gates",
                                                 "evidence_issues", "counterargument", "decision")},
             "external_review": {k: v for k, v in (ext or {}).items() if k != "text"} or None,
