@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:41:56+00:00",
+ "updated": "2026-12-08T17:20:23+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -2234,110 +2234,6 @@
      "category": "dev",
      "label": "Code & CI/CD",
      "product": "websocket-driver"
-    }
-   ]
-  },
-  {
-   "id": "/node/25869",
-   "kind": "ADVISORY",
-   "title": "Nextgen Healthcare Mirth Connect",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack. The following versions of Nextgen Healthcare Mirth Connect are ",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
-   "published": "2026-12-01T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-01T17:16:20+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25870",
-   "kind": "ADVISORY",
-   "title": "OFFIS DCMTK (DICOM Toolkit)",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to make unauthorized changes, which would impact the integrity and availability of the product. The following versions of OFFIS DCMTK (DICOM Toolkit) are affected: Toolkit =3.5.4| CVSS Vend",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02",
-   "published": "2026-12-01T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-125130"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0034,
-    "percentile": 0.291
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-01T17:16:20+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25868",
-   "kind": "ADVISORY",
-   "title": "WAGO OS Linux",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters, including device addressing and SSA settings. The following versions of WA",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
-   "published": "2026-12-01T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-01T17:16:20+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)",
-     "platforms": [
-      "Linux"
-     ]
     }
    ]
   }
