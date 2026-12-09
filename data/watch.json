@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:20:23+00:00",
+ "updated": "2026-12-09T18:20:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,154 @@
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-142748",
+   "kind": "KEV",
+   "title": "Microsoft .NET Framework Code Injection Vulnerability",
+   "summary": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+   "published": "2026-12-09",
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0918,
+    "percentile": 0.955
+   },
+   "poc": 0,
+   "kev_due": "2026-12-12",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-09T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "product": "Microsoft .NET Framework"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145717",
+   "kind": "KEV",
+   "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+   "summary": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted reques",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+   "published": "2026-12-09",
+   "cves": [
+    "CVE-2026-145717"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": "2026-12-12",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-09T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "F5 BIG-IP APM"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-144435",
+   "kind": "KEV",
+   "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "summary": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system t",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+   "published": "2026-12-09",
+   "cves": [
+    "CVE-2026-144435"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": "2026-12-23",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-09T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Server-side request forgery",
+    "compensating_controls": [
+     "Restrict the server's outbound traffic to required destinations only",
+     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
+    ],
+    "verify": "Review egress and metadata-service access logs from the affected host"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "F5 AI Guardrails and Red Team"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-131530",
+   "kind": "KEV",
+   "title": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+   "summary": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitra",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+   "published": "2026-12-09",
+   "cves": [
+    "CVE-2026-131530"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": "2026-12-12",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-09T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Cisco Secure Email Gateway"
+    }
+   ]
+  },
   {
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
    "kind": "ADVISORY",

@@ -9192,6 +9192,12 @@
     "published": {
      "date": "2026-12-08",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+    },
+    "kev_added": {
+     "date": "2026-12-09",
+     "due": "2026-12-12",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -9205,8 +9211,62 @@
    ],
    "detections": [],
    "title": "Zero-click IIS flaw (CVE-2026-142748) exposes Exchange and Citrix"
+  },
+  "CVE-2026-145717": {
+   "cve": "CVE-2026-145717",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "kev_added": {
+     "date": "2026-12-09",
+     "due": "2026-12-12",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability"
+  },
+  "CVE-2026-144435": {
+   "cve": "CVE-2026-144435",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "kev_added": {
+     "date": "2026-12-09",
+     "due": "2026-12-23",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability"
+  },
+  "CVE-2026-131530": {
+   "cve": "CVE-2026-131530",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "kev_added": {
+     "date": "2026-12-09",
+     "due": "2026-12-12",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability"
   }
  },
  "detections_checked": "2026-12-09",
- "updated": "2026-12-09T17:20:23+00:00"
+ "updated": "2026-12-09T18:20:28+00:00"
 }
