@@ -8825,7 +8825,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145696"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0035
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-145696 Windows Host Guardian Service Tampering Vulnerability"
@@ -8846,7 +8851,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145697"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0039
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-145697 Windows Storage Information Disclosure Vulnerability"
@@ -8867,7 +8877,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145698"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0025
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-145698 Windows Update Stack Elevation of Privilege Vulnerability"
@@ -8888,7 +8903,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125144"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0037
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-125144 Windows Isolation Session Service Elevation of Privilege Vulnerability"
@@ -8909,7 +8929,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109458"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0031
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-109458 Windows Parental Controls Elevation of Privilege Vulnerability"
@@ -8930,7 +8955,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139913"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0045
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-139913 Windows Workstation Service Information Disclosure Vulnerability"
@@ -8951,7 +8981,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128173"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0474
+    }
+   ],
    "briefs": [
     "2026-12-09"
    ],
@@ -8974,7 +9009,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-70061"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0059
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-70061 Windows iSCSI Remote Code Execution Vulnerability"
@@ -8995,7 +9035,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58648"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0081
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-58648 Microsoft SQL Server Denial of Service Vulnerability"
@@ -9016,7 +9061,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85937"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0029
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-85937 Windows Maps Elevation of Privilege Vulnerability"
@@ -9069,7 +9119,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85944"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0027
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-85944 Windows Maps Elevation of Privilege Vulnerability"
@@ -9090,7 +9145,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146623"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0042
+    }
+   ],
    "briefs": [
     "2026-12-09"
    ],
@@ -9134,7 +9194,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0918
+    }
+   ],
    "briefs": [
     "2026-12-09"
    ],
@@ -9143,5 +9208,5 @@
   }
  },
  "detections_checked": "2026-12-09",
- "updated": "2026-12-09T14:20:29+00:00"
+ "updated": "2026-12-09T15:07:56+00:00"
 }
