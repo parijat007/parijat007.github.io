@@ -1,0 +1,348 @@
+{
+ "run_date": "2026-12-09",
+ "quiet_day": false,
+ "executive_pulse": "CISA added CVE-2026-145693 to KEV for active Exchange exploitation. Microsoft patched Exchange Online RCE (CVE-2026-128173) and disclosed zero-click IIS flaw (CVE-2026-142748).",
+ "notes": "CVE-2026-145693 status changed to KEV-listed. CVE-2026-114938 and nginx CVEs are updates to existing ICS advisories.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA adds CVE-2026-145693 to KEV for active Exchange exploitation",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": true,
+   "stack_match": [
+    "Microsoft 365"
+   ],
+   "target": "Microsoft Exchange Server",
+   "identifiers": [
+    "CVE-2026-145693"
+   ],
+   "kev_due_date": "2026-12-10",
+   "summary": "CISA added CVE-2026-145693 (CVSS 9.3) to KEV. Active exploitation of Exchange Server spoofing vulnerability targeting email accounts.",
+   "action": "Apply Exchange Server patches immediately. Monitor for spoofed sender headers in mail flow logs.",
+   "hunt": "Exchange transport logs: spoofed sender domains or unexpected mail flow routing changes.",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0306,
+     "percentile": 0.881
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "Microsoft patches Exchange Online RCE (CVE-2026-128173)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Microsoft 365"
+   ],
+   "target": "Microsoft Exchange Online",
+   "identifiers": [
+    "CVE-2026-128173"
+   ],
+   "kev_due_date": null,
+   "summary": "Heap-based buffer overflow in Exchange Online allows unauthorized remote code execution. CVSS 9.8.",
+   "action": "Verify Exchange Online tenant patch status. No local mitigations available.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-128173"
+   ],
+   "source_tiers": [
+    "authority",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 2
+  },
+  {
+   "rank": 3,
+   "headline": "Zero-click IIS flaw (CVE-2026-142748) exposes Exchange and Citrix",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Citrix"
+   ],
+   "target": "Microsoft IIS, ASP.NET",
+   "identifiers": [
+    "CVE-2026-142748"
+   ],
+   "kev_due_date": null,
+   "summary": "NemesIIS flaw allows zero-click RCE via single unauthenticated HTTP request. Affects Exchange, RD Web Access, and Citrix portals.",
+   "action": "Apply IIS security updates. Block untrusted HTTP traffic to IIS endpoints.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "headline": "Gogs arbitrary file write via git diff argument injection",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "GitHub Actions"
+   ],
+   "target": "Gogs (gogs.io/gogs)",
+   "identifiers": [
+    "CVE-2026-82401",
+    "GHSA-2grc-qr7q-6m36"
+   ],
+   "kev_due_date": null,
+   "summary": "DiffBinary() passes user-controlled branch names to git diff without --end-of-options. Allows arbitrary file writes via PR creation.",
+   "action": "Upgrade Gogs to patched version. Restrict branch naming policies.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-2grc-qr7q-6m36",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.008,
+     "percentile": 0.58
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "Root0ne/gguf-radar: LLM model malware scanner",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "GGUF model files",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Python tool checks LLM model files for hidden malware and poisoned chat templates without execution. Builds clean GGUF copies.",
+   "action": "Evaluate for integration into model supply chain verification pipeline.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "superj0107/dsh-pojia: DeepSeek jailbreak harness",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "DeepSeek LLMs",
+   "identifiers": [
+    "superj0107/dsh-pojia"
+   ],
+   "kev_due_date": null,
+   "summary": "JavaScript-based DeepSeek jailbreak harness combining host cleaning and kernel exploitation. NOASSERTION license.",
+   "action": "Monitor for usage of this harness in LLM API logs. Do not execute outside isolated lab.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/superj0107/dsh-pojia",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null,
+   "verify_flags": 3
+  },
+  {
+   "rank": 7,
+   "headline": "AWS CDK bootstrap S3 bucket ownership issue (CVE-2026-146623)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "AWS"
+   ],
+   "target": "Aspire.Hosting.AWS .NET package",
+   "identifiers": [
+    "CVE-2026-146623"
+   ],
+   "kev_due_date": null,
+   "summary": "Allows remote unauthenticated read of CDK assets.",
+   "action": "Upgrade Aspire.Hosting.AWS to 13.7.4 or later.",
+   "hunt": null,
+   "fixed_versions": "13.7.4",
+   "confidence": "HIGH",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-210-aws/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": "13.7.4"
+   },
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-09T10:45:28+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-08 04:45 UTC",
+  "window_end": "2026-12-09 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "hunt: removed a sentence with 500 (not in inputs): Zero-click IIS flaw (CVE-2026-142748) exposes",
+   "PoC label removed (no PoC evidence in sources): Zero-click IIS flaw (CVE-2026-142748) exposes Exch",
+   "dropped (URL not in input): Cisco warns of critical nginx RCEs affecting Cisco products",
+   "cleared hunt line on repo item: superj0107/dsh-pojia: DeepSeek jailbreak harness",
+   "summary: removed a sentence with 13.7.3 (not in inputs): AWS CDK bootstrap S3 bucket ownership issue ("
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (19)",
+   "GitHub Advisory": "ok (16)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (9)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (1)",
+   "AWS Security Bulletins": "ok (1)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (14)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (1)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 2,
+     "headline": "Microsoft patches Exchange Online RCE (CVE-2026-128173)",
+     "unsupported": [
+      "Microsoft patches Exchange Online RCE (CVE-2026-128173)",
+      "CVSS 9.8"
+     ]
+    },
+    {
+     "rank": 6,
+     "headline": "superj0107/dsh-pojia: DeepSeek jailbreak harness",
+     "unsupported": [
+      "JavaScript-based DeepSeek jailbreak harness",
+      "combining host cleaning and kernel exploitation",
+      "NOASSERTION license"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 19.8,
+   "llm_s": 79.6,
+   "total_s": 99.4,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 77.6,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
