@@ -1,23 +1,39 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-08",
- "generated_at": "2026-12-08T19:02:07+00:00",
+ "through": "2026-12-09",
+ "generated_at": "2026-12-09T21:41:46+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 5,
+ "total": 11,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
   [
    "Microsoft",
-   2
+   3
   ],
   [
    "Ping Identity",
    2
   ],
   [
+   "F5",
+   2
+  ],
+  [
    "Acronis",
+   1
+  ],
+  [
+   "Cisco",
+   1
+  ],
+  [
+   "Meta Platforms",
+   1
+  ],
+  [
+   "Linux",
    1
   ]
  ],
@@ -37,12 +53,21 @@
   [
    "Microsoft Exchange Server",
    1
+  ],
+  [
+   "Cisco Secure Email Gateway",
+   1
   ]
  ],
  "cwes": [
   [
    "CWE-863",
    "Incorrect authorization",
+   2
+  ],
+  [
+   "CWE-95",
+   "",
    2
   ],
   [
@@ -59,12 +84,27 @@
    "CWE-79",
    "Cross-site scripting",
    1
+  ],
+  [
+   "CWE-94",
+   "Code injection",
+   1
   ]
  ],
  "categories": [
   [
    "identity",
    "Identity & access",
+   2
+  ],
+  [
+   "os",
+   "Operating system",
+   2
+  ],
+  [
+   "network",
+   "Network device",
    2
   ],
   [
@@ -81,6 +121,16 @@
    "email",
    "Email & collaboration",
    1
+  ],
+  [
+   "security",
+   "Security software",
+   1
+  ],
+  [
+   "desktop",
+   "Desktop & office app",
+   1
   ]
  ],
  "ransomware_known": 0,
@@ -91,11 +141,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "1 of this month's entries reach their federal due date within a week (first: CVE-2026-145693, Microsoft Exchange Server, due 2026-12-10)."
+   "text": "5 of this month's entries reach their federal due date within a week (first: CVE-2026-145693, Microsoft Exchange Server, due 2026-12-10)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Microsoft first: 2 of 5 entries this month."
+   "text": "Check exposure to Microsoft first: 3 of 11 entries this month."
   }
  ],
  "entries": [
@@ -163,6 +213,84 @@
     "CWE-79"
    ],
    "category": "email"
+  },
+  {
+   "cve": "CVE-2026-131530",
+   "vendor": "Cisco",
+   "product": "Secure Email Gateway",
+   "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "cwes": [
+    "CWE-95"
+   ],
+   "category": "security"
+  },
+  {
+   "cve": "CVE-2026-142748",
+   "vendor": "Microsoft",
+   "product": ".NET Framework",
+   "name": "Microsoft .NET Framework Code Injection Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "cwes": [
+    "CWE-94"
+   ],
+   "category": "os"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "vendor": "F5",
+   "product": "AI Guardrails and Red Team",
+   "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-23",
+   "ransomware": false,
+   "cwes": [
+    "CWE-918"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-145717",
+   "vendor": "F5",
+   "product": "BIG-IP APM",
+   "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "cwes": [
+    "CWE-95"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-23871",
+   "vendor": "Meta Platforms",
+   "product": "WhatsApp",
+   "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-23",
+   "ransomware": false,
+   "cwes": [
+    "CWE-20"
+   ],
+   "category": "desktop"
+  },
+  {
+   "cve": "CVE-2026-52910",
+   "vendor": "Linux",
+   "product": "Kernel",
+   "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "cwes": [
+    "CWE-362"
+   ],
+   "category": "os"
   }
  ]
 }
