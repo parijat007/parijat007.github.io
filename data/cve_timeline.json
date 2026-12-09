@@ -9198,6 +9198,11 @@
      "due": "2026-12-12",
      "ransomware": "Unknown",
      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
     }
    },
    "epss": [
@@ -9223,6 +9228,10 @@
      "due": "2026-12-12",
      "ransomware": "Unknown",
      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
     }
    },
    "epss": [],
@@ -9241,6 +9250,10 @@
      "due": "2026-12-23",
      "ransomware": "Unknown",
      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435"
     }
    },
    "epss": [],
@@ -9268,5 +9281,5 @@
   }
  },
  "detections_checked": "2026-12-09",
- "updated": "2026-12-09T18:20:28+00:00"
+ "updated": "2026-12-09T19:20:27+00:00"
 }

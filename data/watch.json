@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T18:20:28+00:00",
+ "updated": "2026-12-09T19:20:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,49 +7,10 @@
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (2)",
+  "Cisco PSIRT": "ok (3)",
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
-  {
-   "id": "CVE-2026-142748",
-   "kind": "KEV",
-   "title": "Microsoft .NET Framework Code Injection Vulnerability",
-   "summary": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
-   "published": "2026-12-09",
-   "cves": [
-    "CVE-2026-142748"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0918,
-    "percentile": 0.955
-   },
-   "poc": 0,
-   "kev_due": "2026-12-12",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-09T18:20:28+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "Microsoft .NET Framework"
-    }
-   ]
-  },
   {
    "id": "CVE-2026-145717",
    "kind": "KEV",
@@ -156,6 +117,45 @@
      "category": "security",
      "label": "Security software",
      "product": "Cisco Secure Email Gateway"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-142748",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+   "summary": "Removed incorrectly added rows from the Security Updates table. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+   "published": "2026-12-09T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0918,
+    "percentile": 0.955
+   },
+   "poc": 0,
+   "kev_due": "2026-12-12",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-09T18:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "product": "Microsoft .NET Framework"
     }
    ]
   },
@@ -2398,13 +2398,13 @@
    "summary": "On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate valid",
    "source": "Cisco PSIRT",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
-   "published": "2026-12-03T20:23:42+00:00",
+   "published": "2026-12-09T18:24:24+00:00",
    "cves": [
     "CVE-2026-111497"
    ],
    "cvss": null,
    "epss": {
-    "score": 0.9999,
+    "score": 1.0,
     "percentile": 1.0
    },
    "poc": 98,
