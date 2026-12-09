@@ -9237,6 +9237,16 @@
     "published": {
      "date": "2026-12-09",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-08",
+     "count": 36,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145717.json"
     }
    },
    "epss": [],
@@ -9259,6 +9269,16 @@
     "published": {
      "date": "2026-12-09",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-08",
+     "count": 36,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-144435.json"
     }
    },
    "epss": [],
@@ -9281,6 +9301,16 @@
     "published": {
      "date": "2026-12-09",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-08",
+     "count": 36,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json"
     }
    },
    "epss": [],
@@ -9480,6 +9510,16 @@
     "published": {
      "date": "2026-11-20",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-08",
+     "count": 36,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-23871.json"
     }
    },
    "epss": [
@@ -9512,6 +9552,11 @@
     "published": {
      "date": "2026-06-19",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -9575,8 +9620,280 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-122215 Windows Cryptographic Services Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-129245": {
+   "cve": "CVE-2026-129245",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-hgm3-wq4h-8vvq"
+    },
+    "poc_first_seen": {
+     "date": "2026-11-28",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-129245.json"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129245"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.2163
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "GeoServer: Unauthenticated remote command execution via WFS stored query chain"
+  },
+  "CVE-2026-129311": {
+   "cve": "CVE-2026-129311",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-7h2h-f5h3-mjg5"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129311"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0036
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core"
+  },
+  "CVE-2026-95856": {
+   "cve": "CVE-2026-95856",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-m9x7-h9px-p447"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95856"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner"
+  },
+  "CVE-2026-95855": {
+   "cve": "CVE-2026-95855",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95855"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT"
+  },
+  "CVE-2026-0334": {
+   "cve": "CVE-2026-0334",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0334"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0334"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0334 Idira PAM Self-Hosted - Digital Vault: Improper Authorization Vulnerability in PKI Implementation (Severity: MEDIUM)"
+  },
+  "CVE-2026-0335": {
+   "cve": "CVE-2026-0335",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0335"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0335"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0335 Idira PAM Self-Hosted- Digital Vault: Improper Authorization Vulnerability (Severity: MEDIUM)"
+  },
+  "CVE-2026-0342": {
+   "cve": "CVE-2026-0342",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)"
+  },
+  "CVE-2026-0336": {
+   "cve": "CVE-2026-0336",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0336"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0336"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0336 Idira PAM Self-Hosted - Digital Vault: Sensitive Information Disclosure in Deployment Logs (Severity: MEDIUM)"
+  },
+  "CVE-2026-0337": {
+   "cve": "CVE-2026-0337",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0337"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0337"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0337 Idira PAM Self-Hosted - PSM: Sensitive Information Disclosure in Deployment Logs (Severity: MEDIUM)"
+  },
+  "CVE-2026-0333": {
+   "cve": "CVE-2026-0333",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0333"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0333 Idira Secrets Manager: Man-in-the-Middle Code Execution on Windows (Severity: MEDIUM)"
+  },
+  "CVE-2026-0339": {
+   "cve": "CVE-2026-0339",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0339"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0339 Idira PAM Self-Hosted - Digital Vault: Improper Authorization (Severity: MEDIUM)"
+  },
+  "CVE-2026-0341": {
+   "cve": "CVE-2026-0341",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0341"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0341 Idira Secrets Manager: Improper Check for Unusual or Exceptional Conditions Vulnerability (Severity: MEDIUM)"
+  },
+  "CVE-2026-0343": {
+   "cve": "CVE-2026-0343",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0343"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)"
   }
  },
  "detections_checked": "2026-12-09",
- "updated": "2026-12-09T22:20:27+00:00"
+ "updated": "2026-12-09T23:20:24+00:00"
 }

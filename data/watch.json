@@ -1,16 +1,574 @@
 {
- "updated": "2026-12-09T22:20:27+00:00",
+ "updated": "2026-12-09T23:20:24+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (9)",
+  "CISA Advisories": "ok (10)",
   "Microsoft MSRC": "ok (10)",
-  "Palo Alto PSIRT": "ok (0)",
+  "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (10)",
   "Cisco PSIRT": "ok (3)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "GHSA-hgm3-wq4h-8vvq",
+   "kind": "GHSA",
+   "title": "GeoServer: Unauthenticated remote command execution via WFS stored query chain",
+   "summary": "Packages: maven:org.geoserver:gs-main, maven:org.geoserver:gs-main, maven:org.geoserver:gs-main. The remember-me cookie is signed with a key, together with the user name, expiry and stored password digest. This key was read from `security/config.xml` in the data directory, and th",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-hgm3-wq4h-8vvq",
+   "published": "2026-12-09T23:01:05Z",
+   "cves": [
+    "CVE-2026-129245"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.2163,
+    "percentile": 0.977
+   },
+   "poc": 1,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "org.geoserver:gs-main"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7h2h-f5h3-mjg5",
+   "kind": "GHSA",
+   "title": "Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core",
+   "summary": "Packages: npm:@enclave-vm/core. ### Summary In the default configuration (double VM, validation and transformation on, no custom globals) a script could obtain a function object of the host realm. The host realm is the only one in which code can be generated from strings, so from",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-7h2h-f5h3-mjg5",
+   "published": "2026-12-09T22:54:18Z",
+   "cves": [
+    "CVE-2026-129311"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0036,
+    "percentile": 0.321
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "@enclave-vm/core"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-m9x7-h9px-p447",
+   "kind": "GHSA",
+   "title": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner",
+   "summary": "Packages: npm:@circleci/mcp-server-circleci. ### Summary The run_evaluation_tests tool builds a CircleCI pipeline configuration from caller-supplied input and submits it to the CircleCI API for execution. The promptFiles[].fileName parameter is declared as an unconstrained string",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-m9x7-h9px-p447",
+   "published": "2026-12-09T22:41:41Z",
+   "cves": [
+    "CVE-2026-95856"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "ai",
+     "label": "AI & LLM tooling",
+     "product": "@circleci/mcp-server-circleci"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jwj7-74jh-p5c4",
+   "kind": "GHSA",
+   "title": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT",
+   "summary": "Packages: npm:@circleci/mcp-server-circleci. ### Summary The local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoi",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4",
+   "published": "2026-12-09T22:41:15Z",
+   "cves": [
+    "CVE-2026-95855"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Server-side request forgery",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Restrict the server's outbound traffic to required destinations only",
+     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
+    ],
+    "verify": "Review egress and metadata-service access logs from the affected host"
+   },
+   "affected": [
+    {
+     "category": "ai",
+     "label": "AI & LLM tooling",
+     "product": "@circleci/mcp-server-circleci"
+    }
+   ]
+  },
+  {
+   "id": "/node/25906",
+   "kind": "ADVISORY",
+   "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added six new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-23871 Meta Platforms WhatsApp Improper Input Validation Vulnerability CVE-2026-52910 Linux Kernel BPF Reuseport Race Condition Vulnerab",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-09T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-131530",
+    "CVE-2026-142748",
+    "CVE-2026-144435",
+    "CVE-2026-145717"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0918,
+    "percentile": 0.955
+   },
+   "poc": 36,
+   "kev_due": "2026-12-12",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Cisco Secure Email Gateway"
+    },
+    {
+     "category": "os",
+     "label": "Operating system",
+     "product": "Microsoft .NET Framework"
+    },
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "F5 AI Guardrails and Red Team"
+    },
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "F5 BIG-IP APM"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0334",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0334 Idira PAM Self-Hosted - Digital Vault: Improper Authorization Vulnerability in PKI Implementation (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0334",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0334"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0335",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0335 Idira PAM Self-Hosted- Digital Vault: Improper Authorization Vulnerability (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0335",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0335"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0342",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0342"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0336",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0336 Idira PAM Self-Hosted - Digital Vault: Sensitive Information Disclosure in Deployment Logs (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0336",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0336"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/PAN-SA-2026-0016",
+   "kind": "ADVISORY",
+   "title": "PAN-SA-2026-0016 Chromium: Monthly Vulnerability Update (December 2026) (Severity: HIGH)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0016",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0337",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0337 Idira PAM Self-Hosted - PSM: Sensitive Information Disclosure in Deployment Logs (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0337",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0337"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0333",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0333 Idira Secrets Manager: Man-in-the-Middle Code Execution on Windows (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0333",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0333"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0339",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0339 Idira PAM Self-Hosted - Digital Vault: Improper Authorization (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0339",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0339"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0341",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0341 Idira Secrets Manager: Improper Check for Unusual or Exceptional Conditions Vulnerability (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0341",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0341"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0343",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0343",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0343"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T23:20:24+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-122215",
    "kind": "ADVISORY",
