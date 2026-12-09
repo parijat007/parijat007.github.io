@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:20:27+00:00",
+ "updated": "2026-12-09T20:20:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,284 @@
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (3)",
-  "AWS Security Bulletins": "ok (1)"
+  "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "GHSA-45f2-5q3r-xgg6",
+   "kind": "GHSA",
+   "title": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
+   "summary": "Packages: go:github.com/zitadel/zitadel. ### Summary ZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. ",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
+   "published": "2026-12-09T19:50:49Z",
+   "cves": [
+    "CVE-2026-110796"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0094,
+    "percentile": 0.623
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T20:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/zitadel/zitadel"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-738m-7888-jfv8",
+   "kind": "GHSA",
+   "title": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
+   "summary": "Packages: go:github.com/zitadel/zitadel. ### Summary ZITADEL’s hosted **Login V1** UI allowed an unauthenticated attacker to create a user account bound to an arbitrary external identity provider (IdP) identity without completing authentication at that IdP. By submitting forged i",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-738m-7888-jfv8",
+   "published": "2026-12-09T19:50:36Z",
+   "cves": [
+    "CVE-2026-110801"
+   ],
+   "cvss": 9.1,
+   "epss": {
+    "score": 0.0111,
+    "percentile": 0.672
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T20:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/zitadel/zitadel"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r2vf-x7cg-3g52",
+   "kind": "GHSA",
+   "title": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
+   "summary": "Packages: npm:@enclave-vm/core. ### Summary Two weaknesses in the code: 1. Object property access is not sanitized properly (see `c` and `F` variable declarations) 2. Proxy access is limited by depth of 10, which can be bypassed by accessing Function.prototype.bind many times. ##",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-r2vf-x7cg-3g52",
+   "published": "2026-12-09T19:38:10Z",
+   "cves": [
+    "CVE-2026-103934"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0053,
+    "percentile": 0.461
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-09T20:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "@enclave-vm/core"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6mpw-63xj-mghh",
+   "kind": "GHSA",
+   "title": "Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()",
+   "summary": "Packages: npm:enclave-vm. ### Summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165 `sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value - the attack",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-6mpw-63xj-mghh",
+   "published": "2026-12-09T19:28:04Z",
+   "cves": [
+    "CVE-2026-85283"
+   ],
+   "cvss": 10.0,
+   "epss": {
+    "score": 0.0083,
+    "percentile": 0.59
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-09T20:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "enclave-vm"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-grmc-r8vw-226r",
+   "kind": "GHSA",
+   "title": "Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise",
+   "summary": "Packages: npm:enclave-vm. ### Summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L1139-L1144 https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/d",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-grmc-r8vw-226r",
+   "published": "2026-12-09T19:27:28Z",
+   "cves": [
+    "CVE-2026-85282"
+   ],
+   "cvss": 10.0,
+   "epss": {
+    "score": 0.006,
+    "percentile": 0.502
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-09T20:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "enclave-vm"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hw87-7mx2-47cw",
+   "kind": "GHSA",
+   "title": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
+   "summary": "Packages: maven:org.geoserver:gs-restconfig, maven:org.geoserver:gs-restconfig. An administrator could use the REST API to create an ImageMosaic coverage store whose location is any directory the GeoServer process can write to, and then upload a file with an arbitrary name and co",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-hw87-7mx2-47cw",
+   "published": "2026-12-09T19:22:31Z",
+   "cves": [
+    "CVE-2024-35233"
+   ],
+   "cvss": 9.1,
+   "epss": {
+    "score": 0.0168,
+    "percentile": 0.78
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T20:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "org.geoserver:gs-restconfig"
+    }
+   ]
+  },
+  {
+   "id": "62bedc357987cfe52bfd7c4beb3a8bd56539119e",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-146624 - Local Privilege Escalation in RES ssh_keygen PAM Module",
+   "summary": "Bulletin ID: 2026-211-AWS Publication Date: 12/09/2026 11:30 AM PST Description: We identified CVE-2026-146624, an issue in the ssh_keygen PAM module in Research and Engineering Studio (RES) before 2026.09. The module followed symbolic links when changing ownership of a user's SS",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-211-aws/",
+   "published": "2026-12-09T19:50:02+00:00",
+   "cves": [
+    "CVE-2026-146624"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-09T20:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-145717",
    "kind": "KEV",
@@ -2644,48 +2919,6 @@
     "AWS"
    ],
    "first_seen": "2026-12-02T21:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "platforms": [
-      "macOS"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "747ba5b206817f8e55c9e3c7ceb816e1ac62a487",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-141517 - Improper resolution of path equivalence in the containment of Strands Box on macOS",
-   "summary": "Bulletin ID: 2026-207-AWS Publication Date: 12/02/2026 11:30 AM PST Description: We identified CVE-2026-141517, an issue in the private state protection of Strands Box on macOS. Box's check that refuses filesystem grants overlapping its own private state compared paths as text, s",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-207-aws/",
-   "published": "2026-12-02T20:15:37+00:00",
-   "cves": [
-    "CVE-2026-141517"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0025,
-    "percentile": 0.174
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-02T20:08:37+00:00",
    "required_action": null,
    "fix": {
     "weakness": "Vulnerability",
