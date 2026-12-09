@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T23:20:32+00:00",
+ "updated": "2026-12-09T00:11:41+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,46 @@
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "GHSA-qmhq-mh7j-xr7c",
+   "kind": "GHSA",
+   "title": "MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain",
+   "summary": "Packages: npm:mongodb. ### Impact Users of `mongodb+srv://` are susceptible to a crafted SRV record (specifically its `target`) that would redirect their traffic through an attacker-controlled host. TLS does not mitigate this: the driver verifies the certificate against the host ",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+   "published": "2026-12-08T23:20:41Z",
+   "cves": [
+    "CVE-2026-126837"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0024,
+    "percentile": 0.16
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-09T00:11:41+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "mongodb"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-85944",
    "kind": "ADVISORY",
