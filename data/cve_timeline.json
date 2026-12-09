@@ -9203,6 +9203,11 @@
      "date": "2026-12-09",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-08",
+     "count": 36,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142748.json"
     }
    },
    "epss": [
@@ -9272,6 +9277,10 @@
      "due": "2026-12-12",
      "ransomware": "Unknown",
      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
     }
    },
    "epss": [],
@@ -9445,14 +9454,103 @@
      "date": "2026-12-09",
      "source": "AWS Security Bulletins",
      "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-211-aws/"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146624"
     }
    },
    "epss": [],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-146624 - Local Privilege Escalation in RES ssh_keygen PAM Module"
+  },
+  "CVE-2026-23871": {
+   "cve": "CVE-2026-23871",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "kev_added": {
+     "date": "2026-12-09",
+     "due": "2026-12-23",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-11-20",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0048
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Meta Platforms WhatsApp Improper Input Validation Vulnerability"
+  },
+  "CVE-2026-52910": {
+   "cve": "CVE-2026-52910",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "kev_added": {
+     "date": "2026-12-09",
+     "due": "2026-12-12",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-07-21",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-52910.json"
+    },
+    "published": {
+     "date": "2026-06-19",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0016
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Linux Kernel BPF Reuseport Race Condition Vulnerability"
+  },
+  "CVE-2026-136558": {
+   "cve": "CVE-2026-136558",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136558"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136558"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0131
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-136558 Microsoft Azure Kubernetes Service Elevation of Privilege Vulnerability"
   }
  },
  "detections_checked": "2026-12-09",
- "updated": "2026-12-09T20:20:27+00:00"
+ "updated": "2026-12-09T21:20:26+00:00"
 }

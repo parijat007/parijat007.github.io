@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T20:20:27+00:00",
+ "updated": "2026-12-09T21:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,125 @@
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-23871",
+   "kind": "KEV",
+   "title": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+   "summary": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displaye",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+   "published": "2026-12-09",
+   "cves": [
+    "CVE-2026-23871"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0048,
+    "percentile": 0.431
+   },
+   "poc": 0,
+   "kev_due": "2026-12-23",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-09T21:20:26+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app",
+     "product": "Meta Platforms WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-52910",
+   "kind": "KEV",
+   "title": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+   "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may e",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+   "published": "2026-12-09",
+   "cves": [
+    "CVE-2026-52910"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0016,
+    "percentile": 0.05
+   },
+   "poc": 2,
+   "kev_due": "2026-12-12",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-09T21:20:26+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "product": "Linux Kernel",
+     "platforms": [
+      "Linux"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-136558",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-136558 Microsoft Azure Kubernetes Service Elevation of Privilege Vulnerability",
+   "summary": "Added FAQ information. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136558",
+   "published": "2026-12-09T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-136558"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0131,
+    "percentile": 0.719
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Azure",
+    "Kubernetes"
+   ],
+   "first_seen": "2026-12-09T21:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "virtual",
+     "label": "Virtualisation & containers"
+    }
+   ]
+  },
   {
    "id": "GHSA-45f2-5q3r-xgg6",
    "kind": "GHSA",
@@ -411,7 +530,7 @@
     "score": 0.0918,
     "percentile": 0.955
    },
-   "poc": 0,
+   "poc": 36,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -645,7 +764,7 @@
     "score": 0.4884,
     "percentile": 0.989
    },
-   "poc": 41,
+   "poc": 42,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
@@ -1175,7 +1294,7 @@
     "score": 0.7254,
     "percentile": 0.995
    },
-   "poc": 86,
+   "poc": 88,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
@@ -1246,7 +1365,7 @@
     "score": 0.7254,
     "percentile": 0.995
    },
-   "poc": 86,
+   "poc": 88,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
@@ -1356,7 +1475,7 @@
     "score": 0.4884,
     "percentile": 0.989
    },
-   "poc": 41,
+   "poc": 42,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
@@ -1510,7 +1629,7 @@
     "score": 0.0306,
     "percentile": 0.881
    },
-   "poc": 2,
+   "poc": 4,
    "kev_due": "2026-12-10",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -2893,48 +3012,6 @@
     {
      "category": "ai",
      "label": "AI & LLM tooling"
-    }
-   ]
-  },
-  {
-   "id": "7bedd81a1a73f1fd322a17bc65eeed2521941b93",
-   "kind": "ADVISORY",
-   "title": "CORRECTION: CVE-2026-141517 - Improper resolution of path equivalence in the containment of Strands Box on macOS",
-   "summary": "Bulletin ID: 2026-207-AWS Publication Date: 12/02/2026 11:30 AM PST Description: We identified CVE-2026-141517, an issue in the private state protection of Strands Box on macOS. Box's check that refuses filesystem grants overlapping its own private state compared paths as text, s",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-207-1-aws/",
-   "published": "2026-12-03T19:20:07+00:00",
-   "cves": [
-    "CVE-2026-141517"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0025,
-    "percentile": 0.174
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-02T21:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "platforms": [
-      "macOS"
-     ]
     }
    ]
   }
