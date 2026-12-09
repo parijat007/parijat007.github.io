@@ -9549,8 +9549,34 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-136558 Microsoft Azure Kubernetes Service Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-122215": {
+   "cve": "CVE-2026-122215",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-09"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122215"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122215"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-09",
+     "score": 0.0071
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-122215 Windows Cryptographic Services Remote Code Execution Vulnerability"
   }
  },
  "detections_checked": "2026-12-09",
- "updated": "2026-12-09T21:20:26+00:00"
+ "updated": "2026-12-09T22:20:27+00:00"
 }

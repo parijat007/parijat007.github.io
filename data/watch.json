@@ -1,16 +1,385 @@
 {
- "updated": "2026-12-09T21:20:26+00:00",
+ "updated": "2026-12-09T22:20:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (9)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
-  "Fortinet PSIRT": "ok (0)",
+  "Fortinet PSIRT": "ok (10)",
   "Cisco PSIRT": "ok (3)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-122215",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-122215 Windows Cryptographic Services Remote Code Execution Vulnerability",
+   "summary": "Added Window software to the Security Updates table. Customers that are running supported version of Windows are encouraged to update to the indicated version to be protected from this vulnerability.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122215",
+   "published": "2026-12-09T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-122215"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0071,
+    "percentile": 0.551
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+   "kind": "ADVISORY",
+   "title": "Authentication bypass in administrative interface",
+   "summary": "CVSSv3 Score: 9.6 An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.This vulnerability was found being exploited in the wild on For",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
+   "kind": "ADVISORY",
+   "title": "Concurrent execution using shared resource with improper synchronization in httpd",
+   "summary": "CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corrupt Apache worker me",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "web",
+     "label": "Web & app server"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-288",
+   "kind": "ADVISORY",
+   "title": "Denial of service in the SSLVPN",
+   "summary": "CVSSv3 Score: 5.9 An excessive iteration vulnerability [CWE-834] in the FortiOS SSL VPN FTP proxy response parsing may allow a remote unauthenticated attacker to cause a Denial of Service via a malicious FTP response. This requires the victim to visit a malicious attacker owned F",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-288",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "remote",
+     "label": "VPN & remote access"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-294",
+   "kind": "ADVISORY",
+   "title": "Improper authentication in OFTP",
+   "summary": "CVSSv3 Score: 8.3 An improper authentication vulnerability [CWE-287] in FortiManager, FortiAnalyzer may allow an unauthenticated attacker to authenticate to the oftp port via crafted oftp requests. Revised on 2026-12-09 00:00:00",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-294",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-286",
+   "kind": "ADVISORY",
+   "title": "Improper input validation in Windows Agent Templates",
+   "summary": "CVSSv3 Score: 2.2 An improper input validation vulnerability [CWE-20] in FortiSIEM Windows Agent templates may allow an authenticated attacker to submit invalid parameters via proxied requests. Revised on 2026-12-09 00:00:00",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-286",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295",
+   "kind": "ADVISORY",
+   "title": "Improper limitation of a pathname to a restricted directory in clusterd",
+   "summary": "CVSSv3 Score: 9.8 An Improper Limitation of a Pathname to a Restricted Directory [CWE-22] in FortiManager, FortiAnalyzer, FortiManager Cloud and FortiAnalyzer Cloud may allow an unauthenticated attacker to execute arbitrary code or commands via specially crafted packets. Revised ",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
+   "kind": "ADVISORY",
+   "title": "Incorrect comparison in clusterd",
+   "summary": "CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager,FortiAnalyzer,FortiManager Cloud,FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests. Revised on 2026-12-09 00:00:00",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
+   "kind": "ADVISORY",
+   "title": "Missing release of memory after effective lifetime in iked",
+   "summary": "CVSSv3 Score: 7.5 A Missing Release of Memory after Effective Lifetime[CWE-401] vulnerability in FortiOS may allow an unauthenticated attacker to cause a denial-of-service (DoS) via tcp requests. Revised on 2026-12-09 00:00:00",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-283",
+   "kind": "ADVISORY",
+   "title": "Multiple Improper Access Control vulnerabilities inside API endpoints",
+   "summary": "CVSSv3 Score: 7.5 Improper Access Control vulnerabilities [CWE-284] in FortiSIEM may allow an attacker to disclose confidential information via crafted requests. Revised on 2026-12-09 00:00:00",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-283",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app"
+    }
+   ]
+  },
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-284",
+   "kind": "ADVISORY",
+   "title": "OS command injection in SNMP Trap",
+   "summary": "CVSSv3 Score: 8.2 An Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability [CWE-78] in FortiSIEM may allow an authenticated attacker to execute unauthorized code on the underlying system via crafted HTTP requests. Revised on 2026",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-284",
+   "published": "2026-12-09T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-09T22:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-23871",
    "kind": "KEV",
@@ -2973,45 +3342,6 @@
      "category": "dev",
      "label": "Code & CI/CD",
      "product": "github.com/pion/dtls/v2"
-    }
-   ]
-  },
-  {
-   "id": "cfeba5977006e50e5ee07f6e8c4c73579bb43580",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-142134 - Uncontrolled search path element in the workflow linting tools in AWS HealthOmics MCP Server",
-   "summary": "Bulletin ID: 2026-208-AWS Publication Date: 12/02/2026 12:00 PM PST Description: We identified CVE-2026-142134, an issue in the workflow linting tools in AWS HealthOmics MCP Server. When linting a workflow, the server could load a Python file from the linted workflow bundle in pl",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-208-aws/",
-   "published": "2026-12-02T21:36:14+00:00",
-   "cves": [
-    "CVE-2026-142134"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0033,
-    "percentile": 0.278
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-02T22:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ai",
-     "label": "AI & LLM tooling"
     }
    ]
   }
