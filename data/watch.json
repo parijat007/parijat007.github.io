@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T19:20:32+00:00",
+ "updated": "2026-12-10T20:20:24+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,7 +7,7 @@
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (10)",
-  "Cisco PSIRT": "ok (4)",
+  "Cisco PSIRT": "ok (3)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
@@ -628,9 +628,9 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 100,
+   "poc": 122,
    "kev_due": "2026-12-12",
-   "ransomware": "Unknown",
+   "ransomware": "Known",
    "stack_match": [],
    "first_seen": "2026-12-10T17:20:28+00:00",
    "required_action": null,
@@ -705,7 +705,7 @@
     "score": 0.0099,
     "percentile": 0.64
    },
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [
@@ -746,7 +746,7 @@
     "score": 0.0043,
     "percentile": 0.388
    },
-   "poc": 0,
+   "poc": 1,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [
@@ -853,7 +853,10 @@
     "CVE-2026-0332"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0077,
+    "percentile": 0.573
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1055,7 +1058,7 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 100,
+   "poc": 122,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [
@@ -1185,7 +1188,7 @@
     "score": 0.0043,
     "percentile": 0.388
    },
-   "poc": 0,
+   "poc": 1,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -1707,7 +1710,7 @@
    "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
    "kind": "ADVISORY",
    "title": "Incorrect comparison in clusterd",
-   "summary": "CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager,FortiAnalyzer,FortiManager Cloud,FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests. Revised on 2026-12-09 00:00:00",
+   "summary": "CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager,FortiAnalyzer,FortiManager Cloud,FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests.Note that FortiManager and FortiManager Clou",
    "source": "Fortinet PSIRT",
    "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
    "published": "2026-12-09T07:00:00+00:00",
@@ -1849,7 +1852,7 @@
     "score": 0.0147,
     "percentile": 0.75
    },
-   "poc": 0,
+   "poc": 1,
    "kev_due": "2026-12-23",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -2364,9 +2367,9 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 100,
+   "poc": 122,
    "kev_due": "2026-12-12",
-   "ransomware": "Unknown",
+   "ransomware": "Known",
    "stack_match": [],
    "first_seen": "2026-12-09T18:20:28+00:00",
    "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
