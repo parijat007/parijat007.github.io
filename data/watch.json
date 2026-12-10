@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:20:28+00:00",
+ "updated": "2026-12-10T18:20:25+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -152,7 +152,7 @@
    "title": "Mindray TE5, TE7, TE7 Max Ultrasound Machines",
    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to utilize an insecure update mechanism, obtain sensitive information, and use hard-coded credentials. The following versions of Mindray TE5, TE7, TE7 Max Ultrasound Machines are affected: ",
    "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsma-26-344-01",
+   "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-344-01",
    "published": "2026-12-10T12:00:00+00:00",
    "cves": [],
    "cvss": null,
@@ -258,7 +258,10 @@
     "CVE-2026-142748"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.9906,
+    "percentile": 0.999
+   },
    "poc": 100,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -294,7 +297,10 @@
     "CVE-2026-136858"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0166,
+    "percentile": 0.778
+   },
    "poc": 1,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
@@ -329,7 +335,10 @@
     "CVE-2026-147577"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0099,
+    "percentile": 0.64
+   },
    "poc": 1,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
@@ -367,7 +376,10 @@
     "CVE-2026-0342"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0043,
+    "percentile": 0.388
+   },
    "poc": 0,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
@@ -509,8 +521,11 @@
     "CVE-2026-129245"
    ],
    "cvss": null,
-   "epss": null,
-   "poc": 0,
+   "epss": {
+    "score": 0.2163,
+    "percentile": 0.977
+   },
+   "poc": 1,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
@@ -545,7 +560,10 @@
     "CVE-2026-129311"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0036,
+    "percentile": 0.32
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -582,7 +600,10 @@
     "CVE-2026-95856"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0117,
+    "percentile": 0.688
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -620,7 +641,10 @@
     "CVE-2026-95855"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0039,
+    "percentile": 0.351
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -661,7 +685,10 @@
     "CVE-2026-145717"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.9906,
+    "percentile": 0.999
+   },
    "poc": 100,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -714,7 +741,10 @@
     "CVE-2026-0334"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0032,
+    "percentile": 0.273
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -748,7 +778,10 @@
     "CVE-2026-0335"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0048,
+    "percentile": 0.431
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -777,12 +810,15 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
-   "published": "2026-12-09T22:20:00+00:00",
+   "published": "2026-12-10T17:30:00+00:00",
    "cves": [
     "CVE-2026-0342"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0043,
+    "percentile": 0.388
+   },
    "poc": 0,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
@@ -818,7 +854,10 @@
     "CVE-2026-0336"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0021,
+    "percentile": 0.117
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -884,7 +923,10 @@
     "CVE-2026-0337"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0021,
+    "percentile": 0.117
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -918,7 +960,10 @@
     "CVE-2026-0333"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.003,
+    "percentile": 0.239
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -956,7 +1001,10 @@
     "CVE-2026-0339"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.178
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1019,12 +1067,15 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/CVE-2026-0343",
-   "published": "2026-12-09T22:20:00+00:00",
+   "published": "2026-12-10T17:30:00+00:00",
    "cves": [
     "CVE-2026-0343"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.006,
+    "percentile": 0.502
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1059,7 +1110,10 @@
     "CVE-2026-122215"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0071,
+    "percentile": 0.551
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1425,7 +1479,10 @@
     "CVE-2026-23871"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0147,
+    "percentile": 0.75
+   },
    "poc": 0,
    "kev_due": "2026-12-23",
    "ransomware": "Unknown",
@@ -1460,7 +1517,10 @@
     "CVE-2026-52910"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0041,
+    "percentile": 0.37
+   },
    "poc": 2,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -1498,7 +1558,10 @@
     "CVE-2026-136558"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0131,
+    "percentile": 0.719
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1535,7 +1598,10 @@
     "CVE-2026-110796"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0121,
+    "percentile": 0.697
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1571,7 +1637,10 @@
     "CVE-2026-110801"
    ],
    "cvss": 9.1,
-   "epss": null,
+   "epss": {
+    "score": 0.0137,
+    "percentile": 0.732
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1607,7 +1676,10 @@
     "CVE-2026-103934"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0053,
+    "percentile": 0.461
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1645,7 +1717,10 @@
     "CVE-2026-85283"
    ],
    "cvss": 10.0,
-   "epss": null,
+   "epss": {
+    "score": 0.0133,
+    "percentile": 0.724
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1683,7 +1758,10 @@
     "CVE-2026-85282"
    ],
    "cvss": 10.0,
-   "epss": null,
+   "epss": {
+    "score": 0.0086,
+    "percentile": 0.601
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1721,7 +1799,10 @@
     "CVE-2024-35233"
    ],
    "cvss": 9.1,
-   "epss": null,
+   "epss": {
+    "score": 0.0168,
+    "percentile": 0.78
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1756,7 +1837,10 @@
     "CVE-2026-146624"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0032,
+    "percentile": 0.264
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1792,7 +1876,10 @@
     "CVE-2026-145717"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0436,
+    "percentile": 0.916
+   },
    "poc": 1,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -1828,7 +1915,10 @@
     "CVE-2026-144435"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0249,
+    "percentile": 0.853
+   },
    "poc": 0,
    "kev_due": "2026-12-23",
    "ransomware": "Unknown",
@@ -1863,7 +1953,10 @@
     "CVE-2026-131530"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0238,
+    "percentile": 0.846
+   },
    "poc": 1,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -1901,7 +1994,10 @@
     "CVE-2026-142748"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.9906,
+    "percentile": 0.999
+   },
    "poc": 100,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -1972,7 +2068,10 @@
     "CVE-2026-126837"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0024,
+    "percentile": 0.163
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -2049,7 +2148,10 @@
     "CVE-2026-146623"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.387
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -2085,7 +2187,10 @@
     "CVE-2026-82401"
    ],
    "cvss": 9.6,
-   "epss": null,
+   "epss": {
+    "score": 0.008,
+    "percentile": 0.581
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -2123,8 +2228,11 @@
     "CVE-2026-123633"
    ],
    "cvss": null,
-   "epss": null,
-   "poc": 0,
+   "epss": {
+    "score": 0.4884,
+    "percentile": 0.989
+   },
+   "poc": 42,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
@@ -4157,7 +4265,10 @@
     "CVE-2026-111497"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
    "poc": 98,
    "kev_due": "2026-11-10",
    "ransomware": "Unknown",
@@ -4180,83 +4291,6 @@
      "category": "browser",
      "label": "Browser",
      "product": "Google Brotli"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-87887",
-   "kind": "KEV",
-   "title": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
-   "summary": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-   "published": "2026-12-03",
-   "cves": [
-    "CVE-2026-87887"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0184,
-    "percentile": 0.797
-   },
-   "poc": 0,
-   "kev_due": "2026-12-17",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-03T18:13:20+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "itops",
-     "label": "IT management & backup",
-     "product": "Acronis Acronis Backup"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-vxjw-gv4f-vq58",
-   "kind": "GHSA",
-   "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
-   "summary": "Packages: go:github.com/getfider/fider. ## Summary In multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized a",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58",
-   "published": "2026-12-03T17:24:13Z",
-   "cves": [
-    "CVE-2026-65840"
-   ],
-   "cvss": 9.6,
-   "epss": {
-    "score": 0.0039,
-    "percentile": 0.355
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-03T18:13:20+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "github.com/getfider/fider"
     }
    ]
   }
