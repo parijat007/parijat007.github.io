@@ -9677,7 +9677,8 @@
     }
    ],
    "briefs": [
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
    ],
    "detections": [
     {
@@ -9780,7 +9781,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-10"
+   ],
    "detections": [],
    "title": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability"
   },
@@ -10467,5 +10470,5 @@
   }
  },
  "detections_checked": "2026-12-10",
- "updated": "2026-12-10T11:20:22+00:00"
+ "updated": "2026-12-10T12:20:26+00:00"
 }
