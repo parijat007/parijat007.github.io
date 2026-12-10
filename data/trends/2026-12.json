@@ -1,16 +1,16 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-09",
- "generated_at": "2026-12-09T21:41:46+00:00",
+ "through": "2026-12-10",
+ "generated_at": "2026-12-10T23:31:21+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 11,
+ "total": 15,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
   [
    "Microsoft",
-   3
+   4
   ],
   [
    "Ping Identity",
@@ -34,6 +34,10 @@
   ],
   [
    "Linux",
+   1
+  ],
+  [
+   "Palo Alto Networks",
    1
   ]
  ],
@@ -93,18 +97,18 @@
  ],
  "categories": [
   [
-   "identity",
-   "Identity & access",
-   2
+   "network",
+   "Network device",
+   4
   ],
   [
    "os",
    "Operating system",
-   2
+   3
   ],
   [
-   "network",
-   "Network device",
+   "identity",
+   "Identity & access",
    2
   ],
   [
@@ -133,7 +137,7 @@
    1
   ]
  ],
- "ransomware_known": 0,
+ "ransomware_known": 1,
  "old_cves": 0,
  "old_cutoff_year": 2024,
  "median_window": 3,
@@ -141,11 +145,15 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "5 of this month's entries reach their federal due date within a week (first: CVE-2026-145693, Microsoft Exchange Server, due 2026-12-10)."
+   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2026-145693, Microsoft Exchange Server, due 2026-12-10)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Microsoft first: 3 of 11 entries this month."
+   "text": "Check exposure to Microsoft first: 4 of 15 entries this month."
+  },
+  {
+   "verb": "Hunt",
+   "text": "Known ransomware use: CVE-2026-142748 (Microsoft .NET Framework)."
   }
  ],
  "entries": [
@@ -234,7 +242,7 @@
    "name": "Microsoft .NET Framework Code Injection Vulnerability",
    "added": "2026-12-09",
    "due": "2026-12-12",
-   "ransomware": false,
+   "ransomware": true,
    "cwes": [
     "CWE-94"
    ],
@@ -291,6 +299,58 @@
     "CWE-362"
    ],
    "category": "os"
+  },
+  {
+   "cve": "CVE-2026-0342",
+   "vendor": "Palo Alto Networks",
+   "product": "PAN-OS",
+   "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-24",
+   "ransomware": false,
+   "cwes": [
+    "CWE-347"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-41"
+   ],
+   "category": "os"
+  },
+  {
+   "cve": "CVE-2026-136858",
+   "vendor": "JetBrains",
+   "product": "TeamCity",
+   "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-639"
+   ],
+   "category": "dev"
+  },
+  {
+   "cve": "CVE-2026-147577",
+   "vendor": "Fortinet",
+   "product": "FortiAnalyzer and FortiManager",
+   "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-287"
+   ],
+   "category": "network"
   }
  ]
 }
