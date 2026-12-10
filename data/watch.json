@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:20:26+00:00",
+ "updated": "2026-12-10T23:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,10 +7,47 @@
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (10)",
-  "Cisco PSIRT": "ok (3)",
+  "Cisco PSIRT": "ok (4)",
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy",
+   "kind": "ADVISORY",
+   "title": "Cisco IOS and IOS XE Software SNMPv3 Configuration Restriction Vulnerability",
+   "summary": "A vulnerability in the implementation of the Simple Network Management Protocol Version 3 (SNMPv3) feature of Cisco IOS Software and Cisco IOS XE Software could allow an authenticated, remote attacker to poll an affected device using SNMP, even if the device is configured to deny",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy",
+   "published": "2026-12-10T22:30:25+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-10T23:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "platforms": [
+      "iOS"
+     ]
+    }
+   ]
+  },
   {
    "id": "CVE-2026-145712",
    "kind": "ADVISORY",
