@@ -30,3 +30,16 @@ For a GitHub artifact, download the zip, unzip it, check `sha256sum -c watchfloo
 2. Settings → Pages → Source: **GitHub Actions**; custom domain `theparijat.com`, Enforce HTTPS.
 3. Run **Cloud brief** and **Hourly watch** once by hand (Actions → workflow → Run workflow) and check the site.
 4. If the repository moved, update the three cron-job.org jobs' URLs and make a new fine-grained token for them.
+
+## Two Macs: which one is on duty
+
+Either Mac can be used for interactive work. Only the duty Mac runs the scheduled jobs (5:45 brief, hourly watch
+backstop, Telegram desk, 5:40 wake), so nothing runs twice. The record is `ops/duty.json` in the private store.
+
+- See it: `zsh mac/duty.sh status`
+- Hand over: `zsh mac/duty.sh off` on the old Mac, then `zsh mac/duty.sh on` on the new one.
+- Old Mac lost or wiped: `zsh mac/duty.sh on --force` on the new one.
+
+`mac/setup.sh` only installs scheduled jobs through `duty.sh on`, so running it on a second Mac sets up the code and
+keys without starting a second desk. Paid and quota-limited model jobs (Press reviews) also belong on the duty Mac:
+each Mac keeps its own spend ledger and daily attempt counts until those move to the private store.
