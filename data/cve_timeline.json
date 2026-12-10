@@ -10422,8 +10422,50 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)"
+  },
+  "CVE-2026-0340": {
+   "cve": "CVE-2026-0340",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0340"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0340"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)"
+  },
+  "CVE-2026-0332": {
+   "cve": "CVE-2026-0332",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-09",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0332"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0332"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-0332 Idira PAM Self-Hosted: Session Fixation Vulnerability in SAML Login (Severity: MEDIUM)"
   }
  },
  "detections_checked": "2026-12-10",
- "updated": "2026-12-10T01:20:33+00:00"
+ "updated": "2026-12-10T02:04:33+00:00"
 }

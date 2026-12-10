@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:20:33+00:00",
+ "updated": "2026-12-10T02:04:33+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,75 @@
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0340",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0340",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0340"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T02:04:33+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0332",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0332 Idira PAM Self-Hosted: Session Fixation Vulnerability in SAML Login (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0332",
+   "published": "2026-12-09T22:20:00+00:00",
+   "cves": [
+    "CVE-2026-0332"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T02:04:33+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "identity",
+     "label": "Identity & access"
+    }
+   ]
+  },
   {
    "id": "GHSA-hgm3-wq4h-8vvq",
    "kind": "GHSA",
@@ -185,7 +254,7 @@
     "score": 0.0918,
     "percentile": 0.955
    },
-   "poc": 36,
+   "poc": 55,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [
@@ -1457,7 +1526,7 @@
     "score": 0.0918,
     "percentile": 0.955
    },
-   "poc": 36,
+   "poc": 55,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [],
