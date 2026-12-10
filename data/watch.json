@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-10T15:20:31+00:00",
+ "updated": "2026-12-10T16:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (1)",
-  "Microsoft MSRC": "ok (10)",
+  "Microsoft MSRC": "ok (3)",
   "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (10)",
   "Cisco PSIRT": "ok (3)",
@@ -175,7 +175,10 @@
     "CVE-2026-0340"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.007,
+    "percentile": 0.548
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
