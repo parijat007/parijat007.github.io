@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:20:25+00:00",
+ "updated": "2026-12-10T15:20:31+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,126 @@
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-136858",
+   "kind": "KEV",
+   "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+   "summary": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attack",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+   "published": "2026-12-10",
+   "cves": [
+    "CVE-2026-136858"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0166,
+    "percentile": 0.778
+   },
+   "poc": 1,
+   "kev_due": "2026-12-13",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-10T15:20:31+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "JetBrains TeamCity"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147577",
+   "kind": "KEV",
+   "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+   "summary": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+   "published": "2026-12-10",
+   "cves": [
+    "CVE-2026-147577"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0099,
+    "percentile": 0.64
+   },
+   "poc": 1,
+   "kev_due": "2026-12-13",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Fortinet"
+   ],
+   "first_seen": "2026-12-10T15:20:31+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "Fortinet FortiAnalyzer and FortiManager"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-0342",
+   "kind": "KEV",
+   "title": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+   "summary": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+   "published": "2026-12-10",
+   "cves": [
+    "CVE-2026-0342"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0043,
+    "percentile": 0.388
+   },
+   "poc": 0,
+   "kev_due": "2026-12-24",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "first_seen": "2026-12-10T15:20:31+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "Palo Alto Networks PAN-OS"
+    }
+   ]
+  },
   {
    "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
    "kind": "ADVISORY",
@@ -165,7 +285,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0036,
-    "percentile": 0.321
+    "percentile": 0.32
    },
    "poc": 0,
    "kev_due": null,
@@ -203,7 +323,10 @@
     "CVE-2026-95856"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0117,
+    "percentile": 0.688
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -241,7 +364,10 @@
     "CVE-2026-95855"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0039,
+    "percentile": 0.351
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -283,8 +409,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0918,
-    "percentile": 0.955
+    "score": 0.9906,
+    "percentile": 0.999
    },
    "poc": 100,
    "kev_due": "2026-12-12",
@@ -338,7 +464,10 @@
     "CVE-2026-0334"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0032,
+    "percentile": 0.273
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -372,7 +501,10 @@
     "CVE-2026-0335"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0048,
+    "percentile": 0.431
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -406,10 +538,13 @@
     "CVE-2026-0342"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0043,
+    "percentile": 0.388
+   },
    "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
+   "kev_due": "2026-12-24",
+   "ransomware": "Unknown",
    "stack_match": [],
    "first_seen": "2026-12-09T23:20:24+00:00",
    "required_action": null,
@@ -425,7 +560,8 @@
    "affected": [
     {
      "category": "network",
-     "label": "Network device"
+     "label": "Network device",
+     "product": "Palo Alto Networks PAN-OS"
     }
    ]
   },
@@ -441,7 +577,10 @@
     "CVE-2026-0336"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0021,
+    "percentile": 0.117
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -507,7 +646,10 @@
     "CVE-2026-0337"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0021,
+    "percentile": 0.117
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -541,7 +683,10 @@
     "CVE-2026-0333"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.003,
+    "percentile": 0.239
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -579,7 +724,10 @@
     "CVE-2026-0339"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.178
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -613,7 +761,10 @@
     "CVE-2026-0341"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0052,
+    "percentile": 0.459
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -647,7 +798,10 @@
     "CVE-2026-0343"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.006,
+    "percentile": 0.502
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1052,8 +1206,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0048,
-    "percentile": 0.431
+    "score": 0.0147,
+    "percentile": 0.75
    },
    "poc": 0,
    "kev_due": "2026-12-23",
@@ -1090,8 +1244,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0016,
-    "percentile": 0.05
+    "score": 0.0041,
+    "percentile": 0.37
    },
    "poc": 2,
    "kev_due": "2026-12-12",
@@ -1171,8 +1325,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0094,
-    "percentile": 0.623
+    "score": 0.0121,
+    "percentile": 0.697
    },
    "poc": 0,
    "kev_due": null,
@@ -1210,8 +1364,8 @@
    ],
    "cvss": 9.1,
    "epss": {
-    "score": 0.0111,
-    "percentile": 0.672
+    "score": 0.0137,
+    "percentile": 0.732
    },
    "poc": 0,
    "kev_due": null,
@@ -1290,8 +1444,8 @@
    ],
    "cvss": 10.0,
    "epss": {
-    "score": 0.0083,
-    "percentile": 0.59
+    "score": 0.0133,
+    "percentile": 0.724
    },
    "poc": 0,
    "kev_due": null,
@@ -1331,8 +1485,8 @@
    ],
    "cvss": 10.0,
    "epss": {
-    "score": 0.006,
-    "percentile": 0.502
+    "score": 0.0086,
+    "percentile": 0.601
    },
    "poc": 0,
    "kev_due": null,
@@ -1409,7 +1563,10 @@
     "CVE-2026-146624"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0032,
+    "percentile": 0.264
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1445,7 +1602,10 @@
     "CVE-2026-145717"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0436,
+    "percentile": 0.916
+   },
    "poc": 1,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -1481,7 +1641,10 @@
     "CVE-2026-144435"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0249,
+    "percentile": 0.853
+   },
    "poc": 0,
    "kev_due": "2026-12-23",
    "ransomware": "Unknown",
@@ -1516,7 +1679,10 @@
     "CVE-2026-131530"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0238,
+    "percentile": 0.846
+   },
    "poc": 1,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
@@ -1555,8 +1721,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0918,
-    "percentile": 0.955
+    "score": 0.9906,
+    "percentile": 0.999
    },
    "poc": 100,
    "kev_due": "2026-12-12",
@@ -1630,7 +1796,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0024,
-    "percentile": 0.159
+    "percentile": 0.163
    },
    "poc": 0,
    "kev_due": null,
@@ -1830,7 +1996,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0035,
-    "percentile": 0.301
+    "percentile": 0.3
    },
    "poc": 0,
    "kev_due": null,
@@ -1870,7 +2036,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0039,
-    "percentile": 0.349
+    "percentile": 0.348
    },
    "poc": 0,
    "kev_due": null,
@@ -1910,7 +2076,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0025,
-    "percentile": 0.177
+    "percentile": 0.176
    },
    "poc": 0,
    "kev_due": null,
@@ -1987,7 +2153,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0031,
-    "percentile": 0.25
+    "percentile": 0.249
    },
    "poc": 0,
    "kev_due": null,
@@ -2105,7 +2271,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0059,
-    "percentile": 0.496
+    "percentile": 0.495
    },
    "poc": 0,
    "kev_due": null,

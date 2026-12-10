@@ -8979,6 +8979,17 @@
     "published": {
      "date": "2026-12-02",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+    },
+    "kev_added": {
+     "date": "2026-12-10",
+     "due": "2026-12-13",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-06",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json"
     }
    },
    "epss": [
@@ -9716,7 +9727,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145717.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0436
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability"
@@ -9748,7 +9764,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-144435.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0249
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability"
@@ -9780,7 +9801,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0238
+    }
+   ],
    "briefs": [
     "2026-12-10"
    ],
@@ -9983,7 +10009,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146624"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0032
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-146624 - Local Privilege Escalation in RES ssh_keygen PAM Module"
@@ -10211,7 +10242,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95856"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0117
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner"
@@ -10232,7 +10268,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95855"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0039
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT"
@@ -10253,7 +10294,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0334"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0032
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0334 Idira PAM Self-Hosted - Digital Vault: Improper Authorization Vulnerability in PKI Implementation (Severity: MEDIUM)"
@@ -10274,7 +10320,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0335"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0048
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0335 Idira PAM Self-Hosted- Digital Vault: Improper Authorization Vulnerability (Severity: MEDIUM)"
@@ -10293,9 +10344,20 @@
     "published": {
      "date": "2026-12-09",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
+    },
+    "kev_added": {
+     "date": "2026-12-10",
+     "due": "2026-12-24",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0043
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)"
@@ -10316,7 +10378,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0336"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0021
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0336 Idira PAM Self-Hosted - Digital Vault: Sensitive Information Disclosure in Deployment Logs (Severity: MEDIUM)"
@@ -10337,7 +10404,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0337"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0021
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0337 Idira PAM Self-Hosted - PSM: Sensitive Information Disclosure in Deployment Logs (Severity: MEDIUM)"
@@ -10358,7 +10430,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0333"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.003
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0333 Idira Secrets Manager: Man-in-the-Middle Code Execution on Windows (Severity: MEDIUM)"
@@ -10379,7 +10456,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0339"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0025
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0339 Idira PAM Self-Hosted - Digital Vault: Improper Authorization (Severity: MEDIUM)"
@@ -10400,7 +10482,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0341"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0052
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0341 Idira Secrets Manager: Improper Check for Unusual or Exceptional Conditions Vulnerability (Severity: MEDIUM)"
@@ -10421,7 +10508,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0343"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.006
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)"
@@ -10442,7 +10534,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0340"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.007
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)"
@@ -10463,12 +10560,49 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0332"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0077
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-0332 Idira PAM Self-Hosted: Session Fixation Vulnerability in SAML Login (Severity: MEDIUM)"
+  },
+  "CVE-2026-147577": {
+   "cve": "CVE-2026-147577",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "kev_added": {
+     "date": "2026-12-10",
+     "due": "2026-12-13",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-10",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-147577.json"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0099
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability"
   }
  },
  "detections_checked": "2026-12-10",
- "updated": "2026-12-10T14:20:25+00:00"
+ "updated": "2026-12-10T15:20:31+00:00"
 }
