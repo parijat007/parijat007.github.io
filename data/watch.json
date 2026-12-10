@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:20:35+00:00",
+ "updated": "2026-12-10T22:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,155 @@
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-145712",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-145712 Windows Distributed File System (DFS) Elevation of Privilege Vulnerability",
+   "summary": "Out-of-bounds read in Windows Distributed File System (DFS) allows an authorized attacker to elevate privileges locally.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-145712"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T22:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145711",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-145711 Windows Admin Center Elevation of Privilege Vulnerability",
+   "summary": "Relative path traversal in Windows Admin Center allows an authorized attacker to elevate privileges over a network.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145711",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-145711"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T22:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-139933",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-139933 Microsoft Teams SDK Spoofing Vulnerability",
+   "summary": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-139933"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T22:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
+   "kind": "ADVISORY",
+   "title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
+   "summary": "On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate valid",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
+   "published": "2026-12-09T18:24:24+00:00",
+   "cves": [
+    "CVE-2026-111497"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
+   "poc": 98,
+   "kev_due": "2026-11-10",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-10T22:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser",
+     "product": "Google Brotli"
+    }
+   ]
+  },
   {
    "id": "/node/25920",
    "kind": "ADVISORY",
@@ -4640,46 +4789,6 @@
      "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
     ],
     "verify": "Review egress and metadata-service access logs from the affected host"
-   },
-   "affected": [
-    {
-     "category": "cloud",
-     "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "e81362c00ed482c70f5cb588e981b967d9fc9da2",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-144226 - Incorrect default permissions on local data stores in Kiro Crew",
-   "summary": "Bulletin ID: 2026-209-AWS Publication Date: 12/03/2026 12:00 PM PST Description: We identified CVE-2026-144226, an issue in Kiro Crew before 0.9.0 on macOS and Linux where local data stores were created with permissions that allowed all local users to read them. Another local use",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-209-aws/",
-   "published": "2026-12-03T22:14:57+00:00",
-   "cves": [
-    "CVE-2026-144226"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0031,
-    "percentile": 0.262
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-03T22:18:55+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
    },
    "affected": [
     {

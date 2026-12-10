@@ -10898,8 +10898,63 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-132573 Microsoft Exchange Server Spoofing Vulnerability"
+  },
+  "CVE-2026-145712": {
+   "cve": "CVE-2026-145712",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-145712 Windows Distributed File System (DFS) Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-145711": {
+   "cve": "CVE-2026-145711",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145711"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-145711 Windows Admin Center Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-139933": {
+   "cve": "CVE-2026-139933",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933"
+    },
+    "published": {
+     "date": "2026-12-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139933"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-139933 Microsoft Teams SDK Spoofing Vulnerability"
   }
  },
  "detections_checked": "2026-12-10",
- "updated": "2026-12-10T21:20:35+00:00"
+ "updated": "2026-12-10T22:20:26+00:00"
 }
