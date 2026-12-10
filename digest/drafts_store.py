@@ -92,7 +92,7 @@ def remove(slug: str, why: str) -> None:
         log.warning("drafts store: could not remove a draft (HTTP %s)", getattr(r, "status_code", "none"))
 
 
-FILE = re.compile(r"memory/[a-z0-9-]+\.jsonl")        # private non-draft files the store may hold
+FILE = re.compile(r"memory/[a-z0-9-]+\.jsonl|ops/duty\.json")   # private non-draft files the store may hold
 
 
 def get_file(path: str) -> tuple[str, str] | None:
