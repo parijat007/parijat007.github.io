@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:20:28+00:00",
+ "updated": "2026-12-10T14:20:25+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,38 @@
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
+   "kind": "ADVISORY",
+   "title": "Out-of-bound write",
+   "summary": "CVSSv3 Score: 7.7 An Out-of-bounds Write vulnerability [CWE-787] in FortiMail, FortiVoice, FortiRecorder and FortiNDR may allow an unauthenticated attacker to execute arbitrary code or command via crafted HTTP requests. Revised on 2026-12-10 00:00:00",
+   "source": "Fortinet PSIRT",
+   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
+   "published": "2026-12-10T07:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T14:20:25+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "https://security.paloaltonetworks.com/CVE-2026-0340",
    "kind": "ADVISORY",
@@ -254,7 +286,7 @@
     "score": 0.0918,
     "percentile": 0.955
    },
-   "poc": 80,
+   "poc": 100,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [
@@ -913,7 +945,7 @@
    "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
    "kind": "ADVISORY",
    "title": "Missing release of memory after effective lifetime in iked",
-   "summary": "CVSSv3 Score: 7.5 A Missing Release of Memory after Effective Lifetime[CWE-401] vulnerability in FortiOS may allow an unauthenticated attacker to cause a denial-of-service (DoS) via tcp requests. Revised on 2026-12-09 00:00:00",
+   "summary": "CVSSv3 Score: 7.5 A Missing Release of Memory after Effective Lifetime[CWE-401] vulnerability in FortiOS may allow an unauthenticated attacker to cause a denial-of-service (DoS) via tcp requests, if IKE-over-TLS is enabled (disabled by default) Revised on 2026-12-10 00:00:00",
    "source": "Fortinet PSIRT",
    "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
    "published": "2026-12-09T07:00:00+00:00",
@@ -1485,7 +1517,7 @@
    ],
    "cvss": null,
    "epss": null,
-   "poc": 0,
+   "poc": 1,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [
@@ -1526,7 +1558,7 @@
     "score": 0.0918,
     "percentile": 0.955
    },
-   "poc": 80,
+   "poc": 100,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -3896,40 +3928,6 @@
      "category": "dev",
      "label": "Code & CI/CD",
      "product": "github.com/getfider/fider"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
-   "kind": "ADVISORY",
-   "title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
-   "summary": "A vulnerability in the web-based management interface of Cisco Finesse could allow an unauthenticated, remote attacker to conduct server-side request forgery (SSRF) attacks through an affected device. This vulnerability is due to improper input validation for specific HTTP reques",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
-   "published": "2026-12-03T13:30:20+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-03T14:20:25+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Server-side request forgery",
-    "compensating_controls": [
-     "Restrict the server's outbound traffic to required destinations only",
-     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
-    ],
-    "verify": "Review egress and metadata-service access logs from the affected host"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device"
     }
    ]
   }
