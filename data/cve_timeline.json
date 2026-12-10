@@ -10652,8 +10652,224 @@
    "briefs": [],
    "detections": [],
    "title": "CyberPower Systems PowerPanel Business Edition (PPBE)"
+  },
+  "CVE-2026-105519": {
+   "cve": "CVE-2026-105519",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-145713": {
+   "cve": "CVE-2026-145713",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-145713 Microsoft AutoUpdate (MAU) Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-118155": {
+   "cve": "CVE-2026-118155",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118155"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118155"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0087
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-118155 Microsoft Exchange Server Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-118158": {
+   "cve": "CVE-2026-118158",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0554
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-118158 Microsoft Exchange Server Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-132569": {
+   "cve": "CVE-2026-132569",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132569"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132569"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0274
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-132569 Microsoft Exchange Server Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-132570": {
+   "cve": "CVE-2026-132570",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132570"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132570"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0155
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-132570 Microsoft Exchange Server Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-132571": {
+   "cve": "CVE-2026-132571",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132571"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132571"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0085
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-132571 Microsoft Exchange Server Information Disclosure Vulnerability"
+  },
+  "CVE-2026-132572": {
+   "cve": "CVE-2026-132572",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132572"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132572"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0164
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-132572 Microsoft Exchange Server Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-132573": {
+   "cve": "CVE-2026-132573",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132573"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132573"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-10",
+     "score": 0.0102
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-132573 Microsoft Exchange Server Spoofing Vulnerability"
   }
  },
  "detections_checked": "2026-12-10",
- "updated": "2026-12-10T18:20:25+00:00"
+ "updated": "2026-12-10T19:20:32+00:00"
 }

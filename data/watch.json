@@ -1,16 +1,382 @@
 {
- "updated": "2026-12-10T18:20:25+00:00",
+ "updated": "2026-12-10T19:20:32+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (9)",
-  "Microsoft MSRC": "ok (3)",
+  "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (10)",
-  "Cisco PSIRT": "ok (3)",
+  "Cisco PSIRT": "ok (4)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-105519",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
+   "summary": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-105519"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145713",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-145713 Microsoft AutoUpdate (MAU) Elevation of Privilege Vulnerability",
+   "summary": "Relative path traversal in Microsoft AutoUpdate (MAU) allows an authorized attacker to elevate privileges locally.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-145713"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-118155",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-118155 Microsoft Exchange Server Elevation of Privilege Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118155",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-118155"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0087,
+    "percentile": 0.603
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-118158",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-118158 Microsoft Exchange Server Remote Code Execution Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-118158"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0554,
+    "percentile": 0.931
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-132569",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-132569 Microsoft Exchange Server Remote Code Execution Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132569",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-132569"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0274,
+    "percentile": 0.868
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-132570",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-132570 Microsoft Exchange Server Elevation of Privilege Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132570",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-132570"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0155,
+    "percentile": 0.763
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-132571",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-132571 Microsoft Exchange Server Information Disclosure Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132571",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-132571"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0085,
+    "percentile": 0.597
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-132572",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-132572 Microsoft Exchange Server Remote Code Execution Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132572",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-132572"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0164,
+    "percentile": 0.775
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-132573",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-132573 Microsoft Exchange Server Spoofing Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132573",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-132573"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0102,
+    "percentile": 0.649
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
+   "kind": "ADVISORY",
+   "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories",
+   "summary": "On December 16, 2026, the Cisco Product Security Incident Response Team (PSIRT) will publish advisories to disclose security vulnerability information along with fixed software releases for the following Cisco products: Secure Firewall Adaptive Security Appliance (ASA) Software S",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
+   "published": "2026-12-10T19:15:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-10T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "/node/25913",
    "kind": "ADVISORY",
@@ -1984,12 +2350,12 @@
   },
   {
    "id": "CVE-2026-142748",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
-   "summary": "Removed incorrectly added rows from the Security Updates table. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
-   "published": "2026-12-09T16:00:00+00:00",
+   "kind": "KEV",
+   "title": "Microsoft .NET Framework Code Injection Vulnerability",
+   "summary": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+   "published": "2026-12-09",
    "cves": [
     "CVE-2026-142748"
    ],
@@ -2003,7 +2369,7 @@
    "ransomware": "Unknown",
    "stack_match": [],
    "first_seen": "2026-12-09T18:20:28+00:00",
-   "required_action": null,
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
    "fix": {
     "weakness": "Command or code injection",
     "compensating_controls": [
@@ -3083,33 +3449,33 @@
   },
   {
    "id": "CVE-2026-145693",
-   "kind": "KEV",
-   "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
-   "summary": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the ",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
-   "published": "2026-12-07",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-145693 Microsoft Exchange Server Spoofing Vulnerability",
+   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+   "published": "2026-12-10T16:00:00+00:00",
    "cves": [
     "CVE-2026-145693"
    ],
    "cvss": null,
    "epss": {
     "score": 0.0306,
-    "percentile": 0.881
+    "percentile": 0.882
    },
    "poc": 4,
    "kev_due": "2026-12-10",
    "ransomware": "Unknown",
    "stack_match": [],
    "first_seen": "2026-12-07T18:32:19+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "required_action": null,
    "fix": {
-    "weakness": "Cross-site scripting",
+    "weakness": "Vulnerability",
     "compensating_controls": [
-     "Enforce a strict Content-Security-Policy on the affected application",
-     "Limit administrative sessions and require re-authentication for sensitive actions"
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
     ],
-    "verify": "Review web logs for script payloads in parameters"
+    "verify": "Confirm the installed version on every instance after patching"
    },
    "affected": [
     {
