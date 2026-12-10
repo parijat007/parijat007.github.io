@@ -1,16 +1,113 @@
 {
- "updated": "2026-12-10T20:20:24+00:00",
+ "updated": "2026-12-10T21:20:35+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (9)",
+  "CISA Advisories": "ok (10)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (10)",
   "Cisco PSIRT": "ok (3)",
-  "AWS Security Bulletins": "ok (2)"
+  "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "/node/25920",
+   "kind": "ADVISORY",
+   "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolu",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-10T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-0342",
+    "CVE-2026-105519",
+    "CVE-2026-136858",
+    "CVE-2026-147577"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0166,
+    "percentile": 0.778
+   },
+   "poc": 2,
+   "kev_due": "2026-12-24",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Palo Alto",
+    "Fortinet"
+   ],
+   "first_seen": "2026-12-10T21:20:35+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "Palo Alto Networks PAN-OS"
+    },
+    {
+     "category": "os",
+     "label": "Operating system",
+     "product": "Microsoft Windows",
+     "platforms": [
+      "Windows"
+     ]
+    },
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "JetBrains TeamCity"
+    },
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "Fortinet FortiAnalyzer and FortiManager"
+    }
+   ]
+  },
+  {
+   "id": "ADV260002",
+   "kind": "ADVISORY",
+   "title": "ADV260002 Microsoft guidance on email spoofing through Exchange Online inbound connector configurations",
+   "summary": "Microsoft is aware of a technique, reported through coordinated vulnerability disclosure, that could allow an attacker to send email from an attacker-controlled Microsoft 365 tenant that appears to come from a domain the attacker does not own. Under certain inbound connector conf",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260002",
+   "published": "2026-12-10T16:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Microsoft 365"
+   ],
+   "first_seen": "2026-12-10T21:20:35+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-105519",
    "kind": "ADVISORY",
@@ -25,8 +122,8 @@
    "cvss": null,
    "epss": null,
    "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
+   "kev_due": "2026-12-13",
+   "ransomware": "Unknown",
    "stack_match": [],
    "first_seen": "2026-12-10T19:20:32+00:00",
    "required_action": null,
@@ -42,7 +139,11 @@
    "affected": [
     {
      "category": "os",
-     "label": "Operating system"
+     "label": "Operating system",
+     "product": "Microsoft Windows",
+     "platforms": [
+      "Windows"
+     ]
     }
    ]
   },
@@ -1179,7 +1280,7 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
-   "published": "2026-12-10T17:30:00+00:00",
+   "published": "2026-12-10T20:20:00+00:00",
    "cves": [
     "CVE-2026-0342"
    ],
@@ -1407,7 +1508,10 @@
     "CVE-2026-0341"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0052,
+    "percentile": 0.459
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -4581,85 +4685,6 @@
     {
      "category": "cloud",
      "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "/node/25878",
-   "kind": "ADVISORY",
-   "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
-   "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-87887 Acronis Backup Incorrect Authorization Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber act",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
-   "published": "2026-12-03T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-87887"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0184,
-    "percentile": 0.797
-   },
-   "poc": 0,
-   "kev_due": "2026-12-17",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-03T21:00:27+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "itops",
-     "label": "IT management & backup",
-     "product": "Acronis Acronis Backup"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
-   "kind": "ADVISORY",
-   "title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
-   "summary": "On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate valid",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
-   "published": "2026-12-09T18:24:24+00:00",
-   "cves": [
-    "CVE-2026-111497"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 1.0,
-    "percentile": 1.0
-   },
-   "poc": 98,
-   "kev_due": "2026-11-10",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-03T21:00:27+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser",
-     "product": "Google Brotli"
     }
    ]
   }
