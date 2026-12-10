@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:04:33+00:00",
+ "updated": "2026-12-10T02:20:29+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -3930,45 +3930,6 @@
     {
      "category": "network",
      "label": "Network device"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-hhpj-h56m-9f2p",
-   "kind": "GHSA",
-   "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
-   "summary": "Packages: go:github.com/pion/dtls/v2, go:github.com/pion/dtls/v3, go:github.com/pion/dtls/v4. ### Summary Pion DTLS saves resumable sessions before the original handshake has completed client authentication. An unauthenticated attacker can create an unfinished session and then re",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-hhpj-h56m-9f2p",
-   "published": "2026-12-03T01:50:44Z",
-   "cves": [
-    "CVE-2026-135389"
-   ],
-   "cvss": 9.1,
-   "epss": {
-    "score": 0.0088,
-    "percentile": 0.602
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-03T02:15:34+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "github.com/pion/dtls/v2"
     }
    ]
   }
