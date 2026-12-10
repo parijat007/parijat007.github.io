@@ -10601,8 +10601,59 @@
    "briefs": [],
    "detections": [],
    "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability"
+  },
+  "CVE-2026-142466": {
+   "cve": "CVE-2026-142466",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Systerel S2OPC"
+  },
+  "CVE-2026-120992": {
+   "cve": "CVE-2026-120992",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-02"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CyberPower Systems PowerPanel Business Edition (PPBE)"
+  },
+  "CVE-2026-123004": {
+   "cve": "CVE-2026-123004",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-10",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-02"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CyberPower Systems PowerPanel Business Edition (PPBE)"
   }
  },
  "detections_checked": "2026-12-10",
- "updated": "2026-12-10T16:20:26+00:00"
+ "updated": "2026-12-10T17:20:28+00:00"
 }
