@@ -5505,3 +5505,14 @@ def test_setup_installs_scheduled_jobs_only_through_the_duty_switch():
     on = switch.split("\non)")[1].split("\n  ;;")[0]
     assert on.index("digest.duty claim") < on.index("launchctl bootstrap")      # claim first; refusal stops it
     assert "set -euo pipefail" in switch and "pmset repeat cancel" in switch
+
+
+def test_the_daily_wake_comes_just_after_the_brief_time_so_a_dark_wake_cannot_sleep_through_it():
+    """A scheduled wake before 5:45 let the Mac fall back asleep first (10 Dec: cloud brief). launchd runs a missed
+    calendar job as soon as the Mac wakes, so the wake must come after the job's time, by a minute or two."""
+    plist = (HERE.parent / "mac" / "com.watchfloor.daily.plist").read_text()
+    h = int(re.search(r"<key>Hour</key><integer>(\d+)</integer>", plist).group(1))
+    m = int(re.search(r"<key>Minute</key><integer>(\d+)</integer>", plist).group(1))
+    wake = re.search(r"pmset repeat wakeorpoweron MTWRFSU (\d\d):(\d\d)", (HERE.parent / "mac" / "duty.sh").read_text())
+    gap = (int(wake.group(1)) * 60 + int(wake.group(2))) - (h * 60 + m)
+    assert 1 <= gap <= 5
