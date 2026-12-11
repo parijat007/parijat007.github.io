@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:20:32+00:00",
+ "updated": "2026-12-11T14:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -330,7 +330,7 @@
     "score": 0.0166,
     "percentile": 0.778
    },
-   "poc": 2,
+   "poc": 11,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [
@@ -421,7 +421,7 @@
    ],
    "cvss": null,
    "epss": null,
-   "poc": 2,
+   "poc": 11,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -1029,7 +1029,7 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 143,
+   "poc": 154,
    "kev_due": "2026-12-12",
    "ransomware": "Known",
    "stack_match": [],
@@ -1106,7 +1106,7 @@
     "score": 0.0099,
     "percentile": 0.64
    },
-   "poc": 2,
+   "poc": 4,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [
@@ -1147,7 +1147,7 @@
     "score": 0.0043,
     "percentile": 0.388
    },
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [
@@ -1589,7 +1589,7 @@
     "score": 0.0043,
     "percentile": 0.388
    },
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -2294,7 +2294,7 @@
     "score": 0.0041,
     "percentile": 0.37
    },
-   "poc": 2,
+   "poc": 3,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -2771,7 +2771,7 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 143,
+   "poc": 154,
    "kev_due": "2026-12-12",
    "ransomware": "Known",
    "stack_match": [],
@@ -3870,7 +3870,7 @@
     "score": 0.0306,
     "percentile": 0.882
    },
-   "poc": 4,
+   "poc": 5,
    "kev_due": "2026-12-10",
    "ransomware": "Unknown",
    "stack_match": [],
