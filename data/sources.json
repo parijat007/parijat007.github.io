@@ -1,76 +1,76 @@
 {
  "status": {
   "CISA KEV": {
-   "status": "ok (6 new)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (4 new)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "NVD": {
-   "status": "ok (14)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (12)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "GitHub Advisory": {
-   "status": "ok (40)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (27)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "GitHub": {
    "status": "ok (11)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   },
   "CISA Advisories": {
-   "status": "ok (1)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (9)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Microsoft MSRC": {
-   "status": "ok (3)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (15)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Microsoft Security": {
-   "status": "ok (0)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (1)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Palo Alto PSIRT": {
-   "status": "ok (13)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (2)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Fortinet PSIRT": {
-   "status": "ok (15)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (1)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Cisco PSIRT": {
    "status": "ok (2)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   },
   "AWS Security Bulletins": {
-   "status": "ok (1)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (0)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Unit 42": {
-   "status": "ok (2)",
-   "checked": "2026-12-10 11:25 UTC"
+   "status": "ok (1)",
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Google Threat Intel": {
    "status": "ok (0)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   },
   "BleepingComputer": {
    "status": "ok (15)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   },
   "The Hacker News": {
    "status": "ok (15)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   },
   "SecurityWeek": {
    "status": "ok (10)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   },
   "The Record": {
    "status": "ok (5)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   },
   "Krebs on Security": {
    "status": "ok (0)",
-   "checked": "2026-12-10 11:25 UTC"
+   "checked": "2026-12-11 10:46 UTC"
   }
  }
 }

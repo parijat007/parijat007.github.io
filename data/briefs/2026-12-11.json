@@ -1,0 +1,430 @@
+{
+ "run_date": "2026-12-11",
+ "quiet_day": false,
+ "executive_pulse": "CISA added four new KEV entries including NemesIIS (CVE-2026-142748), FortiManager (CVE-2026-147577), PAN-OS (CVE-2026-0342), and TeamCity (CVE-2026-136858). NemesIIS is actively exploited with 143 public PoCs and a KEV due date of Dec 12.",
+ "notes": "CVE-2026-142748 is the highest priority due to mass exploitation and imminent KEV due date. CVE-2026-147577 and CVE-2026-0342 are newly KEV-listed. CVE-2026-105519 is a new KEV entry for IIS RCE. GHSA-xwg7-7579-vg67 and GHSA-h8xp-g5cq-35xw,",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "NemesIIS (CVE-2026-142748) Critical IIS RCE Mass Exploitation",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Microsoft 365"
+   ],
+   "target": "Microsoft IIS / ASP.NET Framework",
+   "identifiers": [
+    "CVE-2026-142748"
+   ],
+   "kev_due_date": "2026-12-12",
+   "summary": "Critical unauthenticated RCE in ASP.NET Framework hosted on IIS. 143 public PoCs. KEV listed with ransomware flag. Due date Dec 12.",
+   "action": "Patch immediately. Hunt for crafted HTTP requests targeting ASP.NET endpoints.",
+   "hunt": "IIS logs: POST requests to .aspx endpoints with unusual content-length or encoding.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
+   "corroborating_sources": [
+    "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+   ],
+   "source_tiers": [
+    "authority",
+    "research"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9906,
+     "percentile": 0.999
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 4
+  },
+  {
+   "rank": 2,
+   "headline": "FortiManager/Analyzer Auth Bypass (CVE-2026-147577) KEV",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Fortinet"
+   ],
+   "target": "Fortinet FortiManager / FortiAnalyzer",
+   "identifiers": [
+    "CVE-2026-147577"
+   ],
+   "kev_due_date": "2026-12-13",
+   "summary": "Improper authentication vulnerability allowing unauthenticated admin command execution. KEV listed Dec 10. Active exploitation reported.",
+   "action": "Apply vendor patch. Restrict admin interface access to trusted IPs.",
+   "hunt": "FortiManager logs: HTTP/HTTPS requests to admin endpoints from untrusted sources.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
+    "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0166,
+     "percentile": 0.778
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "PAN-OS SAML Signature Validation Flaw (CVE-2026-0342) KEV",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "target": "Palo Alto Networks PAN-OS",
+   "identifiers": [
+    "CVE-2026-0342"
+   ],
+   "kev_due_date": "2026-12-24",
+   "summary": "Improper signature validation in SAML auth allows DoS or unauthorized internal requests. KEV listed Dec 10.",
+   "action": "Apply vendor patch. Monitor SAML authentication logs for anomalies.",
+   "hunt": "PAN-OS logs: SAML authentication failures or unexpected internal service requests.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://security.paloaltonetworks.com/CVE-2026-0342",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0166,
+     "percentile": 0.778
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "IIS Path Equivalence RCE (CVE-2026-105519) KEV",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Microsoft 365"
+   ],
+   "target": "Microsoft Windows IIS",
+   "identifiers": [
+    "CVE-2026-105519"
+   ],
+   "kev_due_date": "2026-12-13",
+   "summary": "Improper resolution of path equivalence in IIS allows RCE. Requires ASP.NET Forms auth. KEV listed Dec 10.",
+   "action": "Apply vendor patch. Review IIS configuration for Forms auth usage.",
+   "hunt": "IIS logs: Requests to ASP.NET endpoints with path traversal patterns.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0166,
+     "percentile": 0.778
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 5,
+   "headline": "TeamCity Agent Registration Bypass (CVE-2026-136858) KEV",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "GitHub Actions"
+   ],
+   "target": "JetBrains TeamCity On-Premises",
+   "identifiers": [
+    "CVE-2026-136858"
+   ],
+   "kev_due_date": "2026-12-13",
+   "summary": "Authorization bypass in build-agent registration allows unauthenticated agent takeover. KEV listed Dec 10.",
+   "action": "Apply vendor patch. Restrict build-agent registration to authorized networks.",
+   "hunt": "TeamCity logs: New agent registrations from unexpected IPs or user-controlled keys.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0166,
+     "percentile": 0.778
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 6,
+   "headline": "offseq/nemesiis-check Detection Toolkit",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "offseq/nemesiis-check",
+   "identifiers": [
+    "offseq/nemesiis-check"
+   ],
+   "kev_due_date": null,
+   "summary": "NemesIIS exposure and detection toolkit: host patch check, external ASP.NET Framework scanner, IIS/HTTPERR log hunter, Sentinel and Splunk queries.",
+   "action": "Evaluate for deployment. Use Splunk queries for log hunting.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9906,
+     "percentile": 0.999
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 7,
+   "headline": "Root0ne/gguf-radar LLM Model Scanner",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Root0ne/gguf-radar",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them, and builds clean copies of GGUF files.",
+   "action": "Evaluate for supply chain security. Integrate into model ingestion pipeline.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-11T10:46:08+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-10 04:46 UTC",
+  "window_end": "2026-12-11 10:46 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "primary source switched to official record: FortiManager/Analyzer Auth Bypass (CVE-2026-147577",
+   "dropped (cap): Braintrust LiteLLM Credential Leak (GHSA-xwg7-7579-vg67)"
+  ],
+  "sources": {
+   "CISA KEV": "ok (4 new)",
+   "NVD": "ok (12)",
+   "GitHub Advisory": "ok (27)",
+   "GitHub": "ok (11)",
+   "CISA Advisories": "ok (9)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (2)",
+   "Fortinet PSIRT": "ok (1)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "NemesIIS (CVE-2026-142748) Critical IIS RCE Mass Exploitation",
+     "unsupported": [
+      "Mass Exploitation",
+      "143 public PoCs",
+      "Due date Dec 12",
+      "KEV listed with ransomware flag"
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "FortiManager/Analyzer Auth Bypass (CVE-2026-147577) KEV",
+     "unsupported": [
+      "KEV listed Dec 10"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "PAN-OS SAML Signature Validation Flaw (CVE-2026-0342) KEV",
+     "unsupported": [
+      "KEV listed Dec 10"
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "IIS Path Equivalence RCE (CVE-2026-105519) KEV",
+     "unsupported": [
+      "KEV listed Dec 10"
+     ]
+    },
+    {
+     "rank": 5,
+     "headline": "TeamCity Agent Registration Bypass (CVE-2026-136858) KEV",
+     "unsupported": [
+      "KEV listed Dec 10"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 21.9,
+   "llm_s": 94.6,
+   "total_s": 116.4,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 92.6,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
