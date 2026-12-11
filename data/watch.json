@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T19:20:23+00:00",
+ "updated": "2026-12-11T20:20:31+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,7 +8,7 @@
   "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (1)",
   "Cisco PSIRT": "ok (2)",
-  "AWS Security Bulletins": "ok (2)"
+  "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
   {
@@ -29,7 +29,7 @@
     "score": 0.9999,
     "percentile": 1.0
    },
-   "poc": 154,
+   "poc": 170,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [
@@ -387,7 +387,7 @@
     "score": 0.1079,
     "percentile": 0.961
    },
-   "poc": 11,
+   "poc": 13,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [
@@ -481,7 +481,7 @@
     "score": 0.0948,
     "percentile": 0.957
    },
-   "poc": 11,
+   "poc": 13,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -1096,7 +1096,7 @@
     "score": 0.9999,
     "percentile": 1.0
    },
-   "poc": 154,
+   "poc": 170,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -1181,7 +1181,7 @@
     "score": 0.04,
     "percentile": 0.91
    },
-   "poc": 4,
+   "poc": 3,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [
@@ -2369,7 +2369,7 @@
     "score": 0.0036,
     "percentile": 0.318
    },
-   "poc": 3,
+   "poc": 4,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -2846,7 +2846,7 @@
     "score": 0.9999,
     "percentile": 1.0
    },
-   "poc": 154,
+   "poc": 170,
    "kev_due": "2026-12-12",
    "ransomware": "Known",
    "stack_match": [],
@@ -3945,7 +3945,7 @@
     "score": 0.2379,
     "percentile": 0.979
    },
-   "poc": 5,
+   "poc": 6,
    "kev_due": "2026-12-10",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -4749,82 +4749,6 @@
      "label": "Cloud & SaaS",
      "product": "Microsoft Azure API Management (APIM)"
     },
-    {
-     "category": "identity",
-     "label": "Identity & access",
-     "product": "Ping Identity PingIDM"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-80325",
-   "kind": "KEV",
-   "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
-   "summary": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the ap",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
-   "published": "2026-12-04",
-   "cves": [
-    "CVE-2026-80325"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0306,
-    "percentile": 0.881
-   },
-   "poc": 0,
-   "kev_due": "2026-12-07",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-04T19:20:25+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "identity",
-     "label": "Identity & access",
-     "product": "Ping Identity PingIDM"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-80326",
-   "kind": "KEV",
-   "title": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-   "summary": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over t",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
-   "published": "2026-12-04",
-   "cves": [
-    "CVE-2026-80326"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0253,
-    "percentile": 0.854
-   },
-   "poc": 0,
-   "kev_due": "2026-12-07",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-04T19:20:25+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
     {
      "category": "identity",
      "label": "Identity & access",
