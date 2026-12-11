@@ -9384,7 +9384,8 @@
     }
    ],
    "briefs": [
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-11"
    ],
    "detections": [],
    "title": "CVE-2026-136858: JetBrains TeamCity Build Agent Hijack"
@@ -10142,7 +10143,8 @@
    ],
    "briefs": [
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "detections": [
     {
@@ -10900,7 +10902,9 @@
      "score": 0.0043
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-11"
+   ],
    "detections": [],
    "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)"
   },
@@ -11181,7 +11185,9 @@
      "score": 0.0099
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-11"
+   ],
    "detections": [],
    "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability"
   },
@@ -11276,7 +11282,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-11"
+   ],
    "detections": [],
    "title": "CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability"
   },
@@ -11637,5 +11645,5 @@
   }
  },
  "detections_checked": "2026-12-11",
- "updated": "2026-12-11T10:20:23+00:00"
+ "updated": "2026-12-11T11:20:38+00:00"
 }
