@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11T20:20:31+00:00",
+ "updated": "2026-12-11T21:20:32+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (9)",
+  "CISA Advisories": "ok (10)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (10)",
   "Fortinet PSIRT": "ok (1)",
@@ -11,6 +11,200 @@
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-140097",
+   "kind": "KEV",
+   "title": "Vite Improper Encoding or Escaping of Output Vulnerability",
+   "summary": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+   "published": "2026-12-11",
+   "cves": [
+    "CVE-2026-140097"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0233,
+    "percentile": 0.844
+   },
+   "poc": 2,
+   "kev_due": "2026-12-14",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-11T21:20:32+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Vite Vite"
+    }
+   ]
+  },
+  {
+   "id": "/node/25922",
+   "kind": "ADVISORY",
+   "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+   "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cy",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "published": "2026-12-11T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-140097"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0233,
+    "percentile": 0.844
+   },
+   "poc": 2,
+   "kev_due": "2026-12-14",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-11T21:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Vite Vite"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-122187",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-122187 Microsoft QUIC Spoofing Vulnerability",
+   "summary": "Affected software updated with new package information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122187",
+   "published": "2026-12-11T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-122187"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0067,
+    "percentile": 0.535
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-11T21:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-125590",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-125590 Azure CLI Remote Code Execution Vulnerability",
+   "summary": "Corrected security updates table. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125590",
+   "published": "2026-12-11T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-125590"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0097,
+    "percentile": 0.634
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Azure"
+   ],
+   "first_seen": "2026-12-11T21:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-126522",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-126522 Azure CLI Remote Code Execution Vulnerability",
+   "summary": "Corrected security updates table. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126522",
+   "published": "2026-12-11T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-126522"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0094,
+    "percentile": 0.627
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Azure"
+   ],
+   "first_seen": "2026-12-11T21:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "3d78b0e36d08266270b4a2c36a0931843f9bfe04",
    "kind": "ADVISORY",
@@ -469,10 +663,10 @@
    "id": "CVE-2026-105519",
    "kind": "ADVISORY",
    "title": "CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
-   "summary": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.",
+   "summary": "In the Security Updates table, added Microsoft Visual Studio 2017 version 15.9, Microsoft Visual Studio 2019 version 16.11, Microsoft Visual Studio 2022 version 17.14, and Microsoft Visual Studio 2026 versions 18.11 and 18.13 because these products are also affected by this vulne",
    "source": "Microsoft MSRC",
    "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
-   "published": "2026-12-10T16:00:00+00:00",
+   "published": "2026-12-11T16:00:00+00:00",
    "cves": [
     "CVE-2026-105519"
    ],
@@ -4667,92 +4861,6 @@
     {
      "category": "network",
      "label": "Network device"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-vm84-8c4p-64hx",
-   "kind": "GHSA",
-   "title": "Algernon: Authorization bypass on case-insensitive filesystems",
-   "summary": "Packages: go:github.com/xyproto/algernon. ## Summary Algernon's URL-prefix authorization gate matches its protected prefixes (`/admin`, `/repo`, `/data`) with **case-sensitive** `strings.HasPrefix`, while the exact same raw `req.URL.Path` is later resolved against the filesystem.",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-vm84-8c4p-64hx",
-   "published": "2026-12-04T21:14:58Z",
-   "cves": [
-    "CVE-2026-68548"
-   ],
-   "cvss": 9.4,
-   "epss": {
-    "score": 0.0075,
-    "percentile": 0.565
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-04T21:20:25+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "github.com/xyproto/algernon"
-    }
-   ]
-  },
-  {
-   "id": "/node/25885",
-   "kind": "ADVISORY",
-   "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-   "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-80325 Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability CVE-2026-80326 Ping Identity PingIDM ",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-   "published": "2026-12-04T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-139934",
-    "CVE-2026-80325",
-    "CVE-2026-80326"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.015,
-    "percentile": 0.752
-   },
-   "poc": 0,
-   "kev_due": "2026-12-07",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "Azure"
-   ],
-   "first_seen": "2026-12-04T21:20:25+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "cloud",
-     "label": "Cloud & SaaS",
-     "product": "Microsoft Azure API Management (APIM)"
-    },
-    {
-     "category": "identity",
-     "label": "Identity & access",
-     "product": "Ping Identity PingIDM"
     }
    ]
   }
