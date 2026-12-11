@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Put this Mac on or off duty. The duty Mac runs the scheduled jobs: the 5:45 brief, the hourly watch backstop,
-# the Telegram desk (LinkedIn autopilot) and the 5:40 wake. Only one Mac may hold duty (record: private store,
+# the Telegram desk (LinkedIn autopilot) and the 5:46 wake. Only one Mac may hold duty (record: private store,
 # ops/duty.json), so nothing runs twice. Any Mac can be used for interactive work.
 #   zsh mac/duty.sh status
 #   zsh mac/duty.sh on [--force]     # --force only if the other Mac is lost or wiped
@@ -45,8 +45,8 @@ cfg.write_text(json.dumps(data, indent=2))
 PY
     echo "   LinkedIn MCP server registered: quit and reopen the Claude desktop app to load it"
   fi
-  echo "   Wake at 5:40 daily (needs your Mac password; the Mac must be on power)"
-  sudo pmset repeat wakeorpoweron MTWRFSU 05:40:00
+  echo "   Wake at 5:46 daily, just after the 5:45 brief time, so launchd runs the missed brief the moment the Mac wakes (needs your Mac password; the Mac must be on power)"
+  sudo pmset repeat wakeorpoweron MTWRFSU 05:46:00
   echo "On duty. Test with: zsh mac/run_brief.sh && tail -50 ~/Library/Logs/watchfloor.log"
   ;;
 off)

@@ -34,7 +34,7 @@ For a GitHub artifact, download the zip, unzip it, check `sha256sum -c watchfloo
 ## Two Macs: which one is on duty
 
 Either Mac can be used for interactive work. Only the duty Mac runs the scheduled jobs (5:45 brief, hourly watch
-backstop, Telegram desk, 5:40 wake), so nothing runs twice. The record is `ops/duty.json` in the private store.
+backstop, Telegram desk, 5:46 wake), so nothing runs twice. The record is `ops/duty.json` in the private store.
 
 - See it: `zsh mac/duty.sh status`
 - Hand over: `zsh mac/duty.sh off` on the old Mac, then `zsh mac/duty.sh on` on the new one.
