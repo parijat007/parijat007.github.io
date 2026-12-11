@@ -11860,8 +11860,60 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-150127 - Resource exhaustion via crafted QUIC frames in s2n-quic"
+  },
+  "CVE-2026-135352": {
+   "cve": "CVE-2026-135352",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-11"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-11",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135352"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-11",
+     "score": 0.0246
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "MsQuic use-after-free in NEWCONNECTIONID processing allows remote code execution"
+  },
+  "CVE-2026-95858": {
+   "cve": "CVE-2026-95858",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-11"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-11",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95858"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-11",
+     "score": 0.0034
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)"
   }
  },
  "detections_checked": "2026-12-11",
- "updated": "2026-12-11T22:20:34+00:00"
+ "updated": "2026-12-11T23:02:58+00:00"
 }
