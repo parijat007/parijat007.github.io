@@ -8,6 +8,15 @@
 #   internal operational figures or a professional title;
 # - the reason an entry is held is kept in the private evidence tracker, not here.
 entries:
+  - id: 2026-09-22-adventuresfrugalmom-recovery
+    status: published
+    kind: feature
+    headline: "The Missing Layer in Modern Cybersecurity: Recovery-Centric Security Architecture"
+    publisher: AdventuresFrugalMom.com
+    author: AdventuresFrugalMom
+    date: 2026-09-22
+    url: https://adventuresfrugalmom.com/the-missing-layer-in-modern-cybersecurity-recovery-centric-security-architecture/
+    summary: "A feature on recovery-centric security architecture: identity as a containment surface, logging designed around recovery, and AI agent actions that stay attributable and reversible."
   - id: 2026-08-13-oneindia-recovery
     status: held
     kind: feature

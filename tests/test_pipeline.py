@@ -5445,7 +5445,7 @@ def test_the_repository_featured_file_holds_the_oneindia_feature_unpublished():
     one = next(e for e in entries if e["publisher"] == "OneIndia")
     assert one["status"] == "held" and one["author"] == "Sathish Raman" and str(one["date"]) == "2026-08-13"
     assert F.problems(entries, cfg["linkedin"]["never_name"], "Parijat Sharma") == []
-    assert F.load(HERE.parent / "data" / "featured.yaml", cfg, "Parijat Sharma") == []      # nothing public yet
+    assert all(e["publisher"] != "OneIndia" for e in F.load(HERE.parent / "data" / "featured.yaml", cfg, "Parijat Sharma"))  # held stays off
 
 
 # ---- duty Mac: only one Mac runs the scheduled jobs (9 Dec) ---------------------------------------------------
