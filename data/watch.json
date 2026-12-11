@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:20:33+00:00",
+ "updated": "2026-12-11T01:20:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,120 @@
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "GHSA-r7g8-78wq-m666",
+   "kind": "GHSA",
+   "title": "Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy",
+   "summary": "Packages: go:github.com/kubeflow/hub. ## Summary The Kubeflow Model Registry core REST server performs no authentication or authorization of its own. It never reads the caller identity; the only Authorization reference anywhere in the server is a CORS allowlist. Tenancy is meant ",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-r7g8-78wq-m666",
+   "published": "2026-12-11T00:34:16Z",
+   "cves": [
+    "CVE-2026-63631"
+   ],
+   "cvss": 9.9,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-11T01:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/kubeflow/hub"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-c84m-p8px-4wpx",
+   "kind": "GHSA",
+   "title": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
+   "summary": "Packages: composer:spiral/framework, composer:spiral/framework, composer:spiral/session, composer:spiral/session. ## Impact The HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it c",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-c84m-p8px-4wpx",
+   "published": "2026-12-11T00:27:41Z",
+   "cves": [
+    "CVE-2026-77402"
+   ],
+   "cvss": 9.8,
+   "epss": {
+    "score": 0.0115,
+    "percentile": 0.684
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-11T01:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "spiral/framework"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xx8h-gw9m-m95p",
+   "kind": "GHSA",
+   "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints",
+   "summary": "Packages: go:github.com/akuity/kargo, go:github.com/akuity/kargo, go:github.com/akuity/kargo. ## Summary GHSA-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in Kargo's project-scoped RBAC API by adding a per-request check that verifies a requester already holds every permission",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p",
+   "published": "2026-12-11T00:25:37Z",
+   "cves": [
+    "CVE-2026-77624"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0089,
+    "percentile": 0.608
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "first_seen": "2026-12-11T01:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "github.com/akuity/kargo"
+    }
+   ]
+  },
   {
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy",
    "kind": "ADVISORY",
@@ -2000,7 +2114,7 @@
    "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
    "kind": "ADVISORY",
    "title": "Incorrect comparison in clusterd",
-   "summary": "CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager,FortiAnalyzer,FortiManager Cloud,FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests.Note that FortiManager and FortiManager Clou",
+   "summary": "CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager, FortiAnalyzer, FortiManager Cloud, FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests.Note that FortiManager and FortiManager C",
    "source": "Fortinet PSIRT",
    "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
    "published": "2026-12-09T07:00:00+00:00",

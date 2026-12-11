@@ -11549,8 +11549,81 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-139933 Microsoft Teams SDK Spoofing Vulnerability"
+  },
+  "CVE-2026-63631": {
+   "cve": "CVE-2026-63631",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-11"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-11",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-r7g8-78wq-m666"
+    },
+    "published": {
+     "date": "2026-12-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63631"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy"
+  },
+  "CVE-2026-77402": {
+   "cve": "CVE-2026-77402",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-11"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-11",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-c84m-p8px-4wpx"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77402"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-11",
+     "score": 0.0115
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write"
+  },
+  "CVE-2026-77624": {
+   "cve": "CVE-2026-77624",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-11"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-11",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77624"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-11",
+     "score": 0.0089
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints"
   }
  },
  "detections_checked": "2026-12-11",
- "updated": "2026-12-11T00:20:33+00:00"
+ "updated": "2026-12-11T01:20:28+00:00"
 }
