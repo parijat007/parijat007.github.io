@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-10",
- "generated_at": "2026-12-10T23:31:21+00:00",
+ "through": "2026-12-11",
+ "generated_at": "2026-12-11T23:54:38+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 15,
+ "total": 16,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2026-145693, Microsoft Exchange Server, due 2026-12-10)."
+   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2026-131530, Cisco Secure Email Gateway, due 2026-12-12)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Microsoft first: 4 of 15 entries this month."
+   "text": "Check exposure to Microsoft first: 4 of 16 entries this month."
   },
   {
    "verb": "Hunt",
@@ -351,6 +351,19 @@
     "CWE-287"
    ],
    "category": "network"
+  },
+  {
+   "cve": "CVE-2026-140097",
+   "vendor": "Vite",
+   "product": "Vite",
+   "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+   "added": "2026-12-11",
+   "due": "2026-12-14",
+   "ransomware": false,
+   "cwes": [
+    "CWE-116"
+   ],
+   "category": "other"
   }
  ]
 }
