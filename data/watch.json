@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:20:43+00:00",
+ "updated": "2026-12-11T08:20:23+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -286,7 +286,7 @@
     "score": 1.0,
     "percentile": 1.0
    },
-   "poc": 98,
+   "poc": 96,
    "kev_due": "2026-11-10",
    "ransomware": "Unknown",
    "stack_match": [
@@ -421,7 +421,7 @@
    ],
    "cvss": null,
    "epss": null,
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -1029,7 +1029,7 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 134,
+   "poc": 143,
    "kev_due": "2026-12-12",
    "ransomware": "Known",
    "stack_match": [],
@@ -1459,7 +1459,7 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 134,
+   "poc": 143,
    "kev_due": "2026-12-12",
    "ransomware": "Unknown",
    "stack_match": [
@@ -2771,7 +2771,7 @@
     "score": 0.9906,
     "percentile": 0.999
    },
-   "poc": 134,
+   "poc": 143,
    "kev_due": "2026-12-12",
    "ransomware": "Known",
    "stack_match": [],
@@ -4086,7 +4086,7 @@
    "summary": "Information published.",
    "source": "Microsoft MSRC",
    "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387",
-   "published": "2026-12-06T09:07:57+00:00",
+   "published": "2026-12-11T09:06:13+00:00",
    "cves": [
     "CVE-2023-50387"
    ],
