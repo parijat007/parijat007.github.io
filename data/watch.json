@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:43:14+00:00",
+ "updated": "2026-12-12T08:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -443,7 +443,7 @@
     "score": 0.9999,
     "percentile": 1.0
    },
-   "poc": 173,
+   "poc": 179,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [
@@ -801,7 +801,7 @@
     "score": 0.1079,
     "percentile": 0.961
    },
-   "poc": 14,
+   "poc": 16,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [
@@ -895,7 +895,7 @@
     "score": 0.0948,
     "percentile": 0.957
    },
-   "poc": 14,
+   "poc": 16,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -1510,7 +1510,7 @@
     "score": 0.9999,
     "percentile": 1.0
    },
-   "poc": 173,
+   "poc": 179,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -4893,155 +4893,6 @@
      "Apply vendor-provided mitigations or IPS/WAF signatures where published"
     ],
     "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2024-7532",
-   "kind": "ADVISORY",
-   "title": "Chromium: CVE-2024-7533 Use after free in Sharing",
-   "summary": "Information published.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-7532",
-   "published": "2026-12-05T09:17:09+00:00",
-   "cves": [
-    "CVE-2024-7533"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0071,
-    "percentile": 0.551
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-05T08:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2025-6558",
-   "kind": "ADVISORY",
-   "title": "Chromium: CVE-2025-6558 Incorrect validation of untrusted input in ANGLE and GPU",
-   "summary": "Information published.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-6558",
-   "published": "2026-12-06T09:14:34+00:00",
-   "cves": [
-    "CVE-2025-6558"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.1787,
-    "percentile": 0.973
-   },
-   "poc": 2,
-   "kev_due": "2025-08-12",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-05T08:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser",
-     "product": "Google Chromium"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2023-1531",
-   "kind": "ADVISORY",
-   "title": "Chromium: CVE-2023-1531 Use after free in ANGLE",
-   "summary": "Information published.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-1531",
-   "published": "2026-12-06T09:24:38+00:00",
-   "cves": [
-    "CVE-2023-1531"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0321,
-    "percentile": 0.886
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-05T08:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2025-10502",
-   "kind": "ADVISORY",
-   "title": "Chromium: CVE-2025-10502 Heap buffer overflow in ANGLE",
-   "summary": "Information published.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-10502",
-   "published": "2026-12-05T09:17:18+00:00",
-   "cves": [
-    "CVE-2025-10502"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0029,
-    "percentile": 0.226
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-05T08:04:38+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Memory corruption",
-    "compensating_controls": [
-     "Remove internet exposure of the affected service until patched",
-     "Enable platform exploit mitigations and restart the service after patching"
-    ],
-    "verify": "Monitor for crashes or unexpected restarts of the affected service"
    },
    "affected": [
     {
