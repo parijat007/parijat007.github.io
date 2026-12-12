@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T00:03:00+00:00",
+ "updated": "2026-12-12T00:20:23+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,42 @@
   "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
+  {
+   "id": "GHSA-hmvv-g278-4x95",
+   "kind": "GHSA",
+   "title": "Convex-dev/auth: Account takeover via verification-code brute force",
+   "summary": "Packages: npm:@convex-dev/auth. ### Summary **We strongly recommend updating to `@convex-dev/auth@0.0.98` or later.** `@convex-dev/auth` from 0.0.25 up to 0.0.96 contains an authentication weakness in email and phone verification codes. In affected configurations, an unauthentica",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-hmvv-g278-4x95",
+   "published": "2026-12-12T00:16:36Z",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-12T00:20:23+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "@convex-dev/auth"
+    }
+   ]
+  },
   {
    "id": "GHSA-xgmw-vgg5-rr4v",
    "kind": "GHSA",
