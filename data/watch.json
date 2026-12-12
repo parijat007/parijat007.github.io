@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T01:20:30+00:00",
+ "updated": "2026-12-12T02:03:17+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -443,7 +443,7 @@
     "score": 0.9999,
     "percentile": 1.0
    },
-   "poc": 170,
+   "poc": 173,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [
@@ -801,7 +801,7 @@
     "score": 0.1079,
     "percentile": 0.961
    },
-   "poc": 13,
+   "poc": 14,
    "kev_due": "2026-12-24",
    "ransomware": "Unknown",
    "stack_match": [
@@ -895,7 +895,7 @@
     "score": 0.0948,
     "percentile": 0.957
    },
-   "poc": 13,
+   "poc": 14,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -1510,7 +1510,7 @@
     "score": 0.9999,
     "percentile": 1.0
    },
-   "poc": 170,
+   "poc": 173,
    "kev_due": "2026-12-13",
    "ransomware": "Unknown",
    "stack_match": [],
