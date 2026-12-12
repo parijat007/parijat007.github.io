@@ -5517,3 +5517,15 @@ def test_the_daily_wake_comes_just_after_the_brief_time_so_a_dark_wake_cannot_sl
     wake = re.search(r"pmset repeat wakeorpoweron MTWRFSU (\d\d):(\d\d)", (HERE.parent / "mac" / "duty.sh").read_text())
     gap = (int(wake.group(1)) * 60 + int(wake.group(2))) - (h * 60 + m)
     assert 1 <= gap <= 5
+
+
+def test_event_notifier_uses_plain_pull_request_and_never_checks_out_pr_code():
+    """GitHub blocks pull_request_target in public repos by default from 2 Dec 2026; keep that default."""
+    text = (HERE.parent / ".github" / "workflows" / "events.yml").read_text()
+    on = yaml.safe_load(text)[True]                       # YAML reads the key `on` as True
+    assert "pull_request_target" not in on and on["pull_request"]["types"] == ["opened", "ready_for_review", "closed"]
+    assert "ref: ${{ github.event.repository.default_branch }}" in text and "persist-credentials: false" in text
+    from tools import tg_event as T
+    pr = {"number": 1, "title": "t", "html_url": "https://github.com/x/y/pull/1", "user": {"login": "parijat007"},
+          "draft": False, "merged": False}
+    assert T.message("pull_request", {"action": "opened", "pull_request": pr, "_files": ["digest/x.py"]})
