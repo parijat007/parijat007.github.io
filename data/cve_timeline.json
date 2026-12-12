@@ -10580,7 +10580,8 @@
    "briefs": [
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
    ],
    "detections": [
     {
@@ -11423,7 +11424,8 @@
     }
    ],
    "briefs": [
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
    ],
    "detections": [],
    "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)"
@@ -12320,7 +12322,9 @@
      "score": 0.1293
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-12"
+   ],
    "detections": [],
    "title": "Microsoft Issues: CVE-2026-142748, CVE-2026-145705, and CVE-2026-105519"
   },
@@ -12361,7 +12365,9 @@
      "score": 0.0233
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-12"
+   ],
    "detections": [],
    "title": "Vite Improper Encoding or Escaping of Output Vulnerability"
   },
@@ -12523,7 +12529,9 @@
      "score": 0.0246
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-12"
+   ],
    "detections": [],
    "title": "MsQuic use-after-free in NEWCONNECTIONID processing allows remote code execution"
   },
@@ -12556,8 +12564,98 @@
    "briefs": [],
    "detections": [],
    "title": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)"
+  },
+  "CVE-2026-150336": {
+   "cve": "CVE-2026-150336",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-12"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150336"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-12"
+   ],
+   "detections": [],
+   "title": "Incus <7.7.0 Multiple Critical Container Escapes"
+  },
+  "CVE-2026-150340": {
+   "cve": "CVE-2026-150340",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-12"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150340"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-12"
+   ],
+   "detections": [],
+   "title": "Incus <7.7.0 Multiple Critical Container Escapes"
+  },
+  "CVE-2026-150320": {
+   "cve": "CVE-2026-150320",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-12"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150320"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-12"
+   ],
+   "detections": [],
+   "title": "Incus <7.7.0 Multiple Critical Container Escapes"
+  },
+  "CVE-2026-150338": {
+   "cve": "CVE-2026-150338",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-12"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150338"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-12"
+   ],
+   "detections": [],
+   "title": "Incus <7.7.0 Multiple Critical Container Escapes"
+  },
+  "CVE-2026-150314": {
+   "cve": "CVE-2026-150314",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-12"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150314"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-12"
+   ],
+   "detections": [],
+   "title": "Incus <7.7.0 Multiple Critical Container Escapes"
   }
  },
  "detections_checked": "2026-12-12",
- "updated": "2026-12-12T10:20:24+00:00"
+ "updated": "2026-12-12T11:04:16+00:00"
 }
