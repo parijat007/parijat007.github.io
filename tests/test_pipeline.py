@@ -5529,3 +5529,10 @@ def test_event_notifier_uses_plain_pull_request_and_never_checks_out_pr_code():
     pr = {"number": 1, "title": "t", "html_url": "https://github.com/x/y/pull/1", "user": {"login": "parijat007"},
           "draft": False, "merged": False}
     assert T.message("pull_request", {"action": "opened", "pull_request": pr, "_files": ["digest/x.py"]})
+
+
+def test_mac_setup_never_builds_the_environment_with_apples_python_39():
+    s = (HERE.parent / "mac" / "setup.sh").read_text()
+    assert "python3 -m venv" not in s and '"$PYBIN" -m venv .venv' in s
+    assert "python3.12" in s and "sys.version_info < (3, 12)" in s
+    assert "store drafts-token" in s
