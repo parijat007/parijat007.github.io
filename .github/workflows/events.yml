@@ -4,11 +4,14 @@ name: GitHub events to Telegram
 # failed run of a workflow the unblock agent does not already retry; a new discussion or comment; a new issue;
 # a star or fork. tools/tg_event.py composes the text from the event file (standard library only).
 #
-# pull_request_target is used so Dependabot and fork PRs can notify too (plain pull_request gets no secrets
-# for those). It is safe here because nothing from the PR is checked out or run: the job checks out the
+# Plain pull_request, not pull_request_target: since 2 Dec 2026 GitHub blocks pull_request_target in public
+# repositories by default (every run failed at startup from 4 Dec), and keeping that default is the safer
+# setting. Same-repository PRs (the owner's and Claude's) get the Telegram secret and notify. Fork PRs get no
+# secrets and stay silent; Dependabot PRs notify only if the two Telegram secrets are also added under
+# Settings > Secrets > Dependabot. Nothing from the PR is checked out or run either way: the job checks out the
 # default branch only, and event text never reaches a shell command.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, ready_for_review, closed]
   workflow_run:
     workflows: ["CI", "CodeQL", "Security checks", "OpenSSF Scorecard", "Health check", "Self-test (all models, no publishing)",
