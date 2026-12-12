@@ -323,6 +323,7 @@ def test_linkedin_little_text_and_checks(monkeypatch):
 def test_linkedin_publish_needs_approval_and_posts_once(monkeypatch, tmp_path):
     from digest import linkedin as L
     monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(L.subprocess, "run", lambda *a, **k: None)   # on a Mac, never open the fake image in Preview
     cfg = {"site": {"url": "https://theparijat.com"}, "linkedin": {"never_name": []}}
     text = "Finding.\n\n" + "Detail line. " * 30 + "\nhttps://theparijat.com/notes/n/"
     (tmp_path / "img.png").write_bytes(b"png")
@@ -342,6 +343,10 @@ def test_linkedin_publish_needs_approval_and_posts_once(monkeypatch, tmp_path):
         def json(self): return {"value": {"uploadUrl": "https://up.test/1", "image": "urn:li:image:9"}}
     monkeypatch.setattr(L.requests, "post", lambda url, **kw: sent.append((url, kw)) or (Init() if "images" in url else R()))
     monkeypatch.setattr(L.requests, "put", lambda url, **kw: put.append(url) or R())
+
+    class Gone:                                           # read-back: never reach the real LinkedIn API
+        status_code, ok = 401, False
+    monkeypatch.setattr(L.requests, "get", lambda url, **kw: Gone())
     monkeypatch.setattr("builtins.input", lambda *_: "n")
     L.publish(cfg, "d1")
     assert sent == [] and put == []                     # declined: nothing uploaded or posted
