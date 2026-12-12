@@ -1,0 +1,370 @@
+{
+ "run_date": "2026-12-12",
+ "quiet_day": false,
+ "executive_pulse": "Active exploitation of Microsoft IIS/ASP.NET RCEs (NemesIIS) continues with 179 public PoCs. Incus <7.7.0 contains multiple critical container escape and host privilege escalation flaws. Vite RCE is KEV-listed with Havoc C2 delivery observed.",
+ "notes": "CVE-2026-142748 and CVE-2026-105519 are KEV-listed and actively exploited. CVE-2026-140097 is KEV-listed. Incus vulnerabilities are critical but not yet KEV-listed. Palo Alto CVE-2026-0342 is KEV-listed but lower priority than IIS/Incus.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Active IIS/ASP.NET RCE (NemesIIS) with 179 PoCs",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "AWS"
+   ],
+   "target": "Microsoft IIS / ASP.NET / .NET Framework",
+   "identifiers": [
+    "CVE-2026-142748",
+    "CVE-2026-142748",
+    "CVE-2026-145705"
+   ],
+   "kev_due_date": "2026-12-13",
+   "summary": "CVE-2026-142748 (NemesIIS) and CVE-2026-142748 are critical RCEs in IIS/ASP.NET actively exploited in the wild. CVE-2026-145705 (IIS2Bleed) is being probed. 179 public PoCs exist. KEV lists CVE-2026-142748 due 2026-12-13.",
+   "action": "Apply Microsoft emergency patches for IIS and .NET Framework immediately. Monitor for NemesIIS exploitation indicators.",
+   "hunt": "unexpected child processes spawned by w3wp.exe",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-212-aws/",
+   "corroborating_sources": [
+    "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+    "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+   ],
+   "source_tiers": [
+    "research",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 3
+  },
+  {
+   "rank": 2,
+   "headline": "Incus <7.7.0 Multiple Critical Container Escapes",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Docker"
+   ],
+   "target": "Incus <7.7.0",
+   "identifiers": [
+    "CVE-2026-150314",
+    "CVE-2026-150320",
+    "CVE-2026-150336",
+    "CVE-2026-150338",
+    "CVE-2026-150340"
+   ],
+   "kev_due_date": null,
+   "summary": "Incus versions prior to 7.7.0 contain multiple critical flaws allowing container escape, host privilege escalation, and arbitrary host file read/write via environment injection, device node access, and path traversal.",
+   "action": "Upgrade Incus to 7.7.0 or later. Restrict project-scoped clients and disable file transfer helpers if upgrade is delayed.",
+   "hunt": "Incus API logs: file push/pull operations from restricted projects; environment variable injection in container start requests",
+   "fixed_versions": "7.7.0",
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-150314",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-150340"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths",
+    "fixed_versions": "7.7.0"
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "Vite RCE KEV-listed with Havoc C2 delivery",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Vite (frontend build tool)",
+   "identifiers": [
+    "CVE-2026-140097"
+   ],
+   "kev_due_date": "2026-12-14",
+   "summary": "CVE-2026-140097 is a critical improper escaping vulnerability in Vite allowing unauthenticated remote code execution. KEV-listed. Threat actors are exploiting it to deploy Havoc C2 via shellcode hidden in data files.",
+   "action": "Update Vite to the patched version. Apply BOD 26-04 guidance for cloud services. Monitor for shellcode execution patterns.",
+   "hunt": "Build system logs: unexpected process execution during module resolution; anomalous file writes in build output directories",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0233,
+     "percentile": 0.844
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "headline": "Palo Alto PAN-OS SAML Validation Bypass KEV-listed",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "target": "Palo Alto Networks PAN-OS",
+   "identifiers": [
+    "CVE-2026-0342"
+   ],
+   "kev_due_date": "2026-12-24",
+   "summary": "CVE-2026-0342 is a HIGH severity improper signature validation vulnerability in PAN-OS SAML authentication. KEV-listed. Could lead to denial-of-service or authentication bypass.",
+   "action": "Apply Palo Alto Networks security update for PAN-OS. Verify SAML configuration integrity.",
+   "hunt": "PAN-OS logs: SAML authentication failures; unexpected session drops or DoS indicators",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://security.paloaltonetworks.com/CVE-2026-0342",
+   "corroborating_sources": [
+    "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/"
+   ],
+   "source_tiers": [
+    "press",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0161,
+     "percentile": 0.772
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 5,
+   "headline": "MsQuic Use-After-Free RCE (Critical)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Microsoft .NET / MsQuic",
+   "identifiers": [
+    "CVE-2026-135352"
+   ],
+   "kev_due_date": null,
+   "summary": "CVE-2026-135352 is a critical use-after-free vulnerability in Microsoft QUIC (MsQuic) allowing remote code execution. CVSS 9.8. No exploitation confirmed yet.",
+   "action": "Apply Microsoft security update for .NET and MsQuic components.",
+   "hunt": "Windows Event Logs: .NET runtime crashes; unexpected process creation from w3wp.exe or svchost.exe",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0246,
+     "percentile": 0.852
+    }
+   }
+  },
+  {
+   "rank": 6,
+   "headline": "offseq/nemesiis-check: IIS/ASP.NET Detection Toolkit",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "offseq/nemesiis-check",
+   "identifiers": [
+    "offseq/nemesiis-check",
+    "CVE-2026-142748"
+   ],
+   "kev_due_date": null,
+   "summary": "NemesIIS (CVE-2026-142748) exposure and detection toolkit. Includes host patch check, external ASP.NET Framework scanner, IIS/HTTPERR log hunter, and Sentinel/Splunk queries. MIT licensed.",
+   "action": "Evaluate the Splunk and Sentinel queries for deployment. Use the host patch check to inventory vulnerable systems.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-212-aws/",
+   "corroborating_sources": [
+    "https://github.com/offseq/nemesiis-check"
+   ],
+   "source_tiers": [
+    "data",
+    "vendor"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-12T10:45:18+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-11 04:45 UTC",
+  "window_end": "2026-12-12 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "hunt: removed a sentence with 404, 500 (not in inputs): Active IIS/ASP.NET RCE (NemesIIS) with 179 Po",
+   "CVE-2026-105519 belongs to another product per CISA KEV; replaced with CVE-2026-142748",
+   "primary source switched to official record: Active IIS/ASP.NET RCE (NemesIIS) with 179 PoCs",
+   "primary source switched to official record: offseq/nemesiis-check: IIS/ASP.NET Detection Toolk"
+  ],
+  "sources": {
+   "CISA KEV": "ok (1 new)",
+   "NVD": "ok (13)",
+   "GitHub Advisory": "ok (37)",
+   "GitHub": "ok (11)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (5)",
+   "Microsoft Security": "ok (3)",
+   "Palo Alto PSIRT": "ok (2)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (3)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (11)",
+   "The Hacker News": "ok (12)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (1)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 6,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "Active IIS/ASP.NET RCE (NemesIIS) with 179 PoCs",
+     "unsupported": [
+      "179 public PoCs exist.",
+      "KEV lists CVE-2026-142748 due 2026-12-13.",
+      "CVE-2026-145705 (IIS2Bleed) is being probed."
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "Incus <7.7.0 Multiple Critical Container Escapes",
+     "unsupported": [
+      "device node access"
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "Palo Alto PAN-OS SAML Validation Bypass KEV-listed",
+     "unsupported": [
+      "Could lead to authentication bypass"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 18.5,
+   "llm_s": 88.1,
+   "total_s": 106.6,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 86.4,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
