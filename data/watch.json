@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T23:20:40+00:00",
+ "updated": "2026-12-12T00:03:00+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -2033,7 +2033,7 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
-   "published": "2026-12-11T17:30:00+00:00",
+   "published": "2026-12-11T23:45:00+00:00",
    "cves": [
     "CVE-2026-0342"
    ],
@@ -2293,7 +2293,7 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/CVE-2026-0343",
-   "published": "2026-12-11T17:30:00+00:00",
+   "published": "2026-12-11T23:45:00+00:00",
    "cves": [
     "CVE-2026-0343"
    ],
