@@ -40,16 +40,31 @@ niches:
 frameworks:
   - name: Detection Lifecycle Codex
     short: DLC
+    slug: detection-lifecycle-codex
+    validation: design proposal     # "validated" only with validation_source (an independent evaluation)
+    related_paper: detection-confidence-authorization-gate
+    problem: ""                     # from the owner's paper; the page is built only when this and limitations are filled
+    limitations: []                 # from the owner's paper, never written by Claude
     summary: A stage-gated lifecycle that governs each detection as a versioned, tested asset. Its key output is an authorization class (advisory, human-gated or bounded autonomous response) rather than a severity label.
     stages: [Use case, Telemetry contract, Logic design, Adversarial validation, Confidence calibration, Authorization class, Runtime assurance, Retirement]
     paper: "https://doi.org/10.63282/3050-9262.IJAIDSML-V7I3P111"
   - name: Agentic Security Governance Framework
     short: ASGF
+    slug: agentic-security-governance-framework
+    validation: design proposal     # "validated" only with validation_source (an independent evaluation)
+    related_paper: detection-confidence-authorization-gate
+    problem: ""                     # from the owner's paper; the page is built only when this and limitations are filled
+    limitations: []                 # from the owner's paper, never written by Claude
     summary: A governance model for autonomous AI actions in the SOC, from classifying an agent's authority to recovering from a bad action.
     stages: [Classify, Scope, Guardrail, Audit, Recover]
     paper: "https://doi.org/10.63282/3050-9262.IJAIDSML-V7I3P111"
   - name: Telemetry Detection Readiness
     short: TDR
+    slug: telemetry-detection-readiness
+    validation: design proposal     # "validated" only with validation_source (an independent evaluation)
+    related_paper: telemetry-engineering-detection-ready-pipelines
+    problem: ""                     # from the owner's paper; the page is built only when this and limitations are filled
+    limitations: []                 # from the owner's paper, never written by Claude
     summary: A measurement model that treats detection readiness as a design property of a telemetry pipeline, backed by a twelve-stage pipeline design method and a seven-layer cross-cloud signal taxonomy.
     dims: [Coverage supportability, Signal fidelity, Semantic consistency, Temporal integrity, Schema stability]
     paper: "https://doi.org/10.70917/ijcisim-2026-4984"
@@ -75,11 +90,17 @@ impact:
 # status: published | preprint | submitted | in review. `url` is optional.
 publications:
   - title: "Detection Confidence as the Authorization Gate: Integrating the Detection Lifecycle Codex and Agentic Security Governance Framework into a Closed-Loop Autonomous SOC Architecture"
+    slug: detection-confidence-authorization-gate
+    authors: [Parijat Sharma]
+    abstract: ""                    # copied from the published paper; the page is built only when it is filled
     venue: "International Journal of Artificial Intelligence, Data Science, and Machine Learning 7(3), pp. 83–94"
     status: published
     year: 2026
     url: "https://doi.org/10.63282/3050-9262.IJAIDSML-V7I3P111"
   - title: "Telemetry Engineering as a Security Architecture Discipline: A Design Framework for Detection-Ready Multi-Cloud Pipelines"
+    slug: telemetry-engineering-detection-ready-pipelines
+    authors: [Parijat Sharma]
+    abstract: ""                    # copied from the published paper; the page is built only when it is filled
     venue: "International Journal of Computer Information Systems and Industrial Management Applications 18(18s), pp. 204–217"
     status: published
     year: 2026

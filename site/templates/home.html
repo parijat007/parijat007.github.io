@@ -53,10 +53,20 @@
         <p class="fw-sum">{{ f.summary }}</p>
         {% if f.stages %}<ol class="stages" aria-label="{{ f.short }} stages, in order">{% for st in f.stages %}<li>{{ st }}</li>{% endfor %}</ol>{% endif %}
         {% if f.dims %}<ul class="stages dims" aria-label="{{ f.short }} dimensions">{% for st in f.dims %}<li>{{ st }}</li>{% endfor %}</ul>{% endif %}
-        {% if f.paper %}<p class="fw-paper"><a href="{{ f.paper | safe_url }}" rel="noopener">Read the published paper</a></p>{% endif %}
+        {% if f.paper %}<p class="fw-paper">{% if work and f.slug in work.frameworks | map(attribute='slug') | list %}<a href="{{ root }}work/{{ f.slug }}/">How {{ f.short }} works</a> · {% endif %}<a href="{{ f.paper | safe_url }}" rel="noopener">Read the published paper</a></p>{% endif %}
       </div>
     </li>{% endfor %}
   </ol>
+</section>
+{% endif %}
+
+{% if work and (work.frameworks or work.papers) %}
+<section class="block two" aria-labelledby="sel-h">
+  <h2 id="sel-h">Selected work</h2>
+  <ul class="work-list selected">
+    {% for f in work.frameworks %}<li><a href="{{ root }}work/{{ f.slug }}/">{{ f.name }} ({{ f.short }})</a> <span class="muted">framework · {{ f.validation }}</span></li>{% endfor %}
+    {% for w in work.papers %}<li><a href="{{ root }}work/{{ w.slug }}/">{{ w.title }}</a> <span class="muted">paper · {{ w.year }}</span></li>{% endfor %}
+  </ul>
 </section>
 {% endif %}
 
