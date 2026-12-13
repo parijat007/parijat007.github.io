@@ -1,8 +1,8 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-12",
- "generated_at": "2026-12-12T22:43:25+00:00",
+ "through": "2026-12-13",
+ "generated_at": "2026-12-13T22:14:14+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 16,
  "previous_month": 44,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2026-131530, Cisco Secure Email Gateway, due 2026-12-12)."
+   "text": "5 of this month's entries reach their federal due date within a week (first: CVE-2026-105519, Microsoft Windows, due 2026-12-13)."
   },
   {
    "verb": "Inventory",
