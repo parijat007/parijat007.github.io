@@ -5572,3 +5572,185 @@ def test_press_redirect_cannot_turn_ap_into_primary_evidence(monkeypatch):
     assert "secondary" in primary.fetch("https://nj.gov/news", ["nj.gov", "apnews.com"], 9000)["error"]
     item = primary.enrich([{"url": url, "source_tier": "authority"}], {})[0]
     assert item["source_tier"] == "press" and item["retrieval"] == "feed_summary"
+
+
+@pytest.fixture
+def priority_inbox(desk, monkeypatch, freeze):
+    """No second computer. The private store implements create-only and compare-and-swap."""
+    import zipfile
+    import yaml
+    from digest import press_queue as Q, primary
+    adopt, cfg = _adopt_env(desk, monkeypatch)
+    excerpts = primary.fetch
+
+    def full_page(*args):
+        page = excerpts(*args)
+        page["text"] += " Fixture background." * 50
+        page["source_sha256"] = adopt.sha(page["text"])
+        return page
+
+    monkeypatch.setattr(primary, "fetch", full_page)
+    freeze(Q, "2026-12-07T14:00")
+    monkeypatch.setattr(Q.duty, "this_host", lambda: "m3")
+    monkeypatch.setenv("WF_RECEIPTS", str(desk["tmp"] / "receipts.jsonl"))
+    store = {}
+
+    def put(key, text, sha):
+        assert Q.drafts_store.FILE.fullmatch(key)
+        if store.get(key, (None, None))[1] != sha:
+            return False
+        store[key] = (text, adopt.sha(text))
+        return True
+
+    monkeypatch.setattr(Q.drafts_store, "get_file", store.get)
+    monkeypatch.setattr(Q.drafts_store, "put_file", put)
+    text = (AP001 / "ap-001.md").read_text()
+    fm, _ = adopt.parse(text)
+    body = text.split("\n---\n", 1)[1].strip()
+    src = "# " + fm["headline"] + "\n\n" + body + "\n"
+    fm.update(source_document="manuscript.md", source_document_sha256=adopt.sha(src))
+    raw = "---\n" + yaml.safe_dump(fm, allow_unicode=True) + "---\n\n" + body + "\n"
+    folder = desk["tmp"] / "inbox"
+    folder.mkdir()
+    cfg["editorial"]["handoff_folder"] = [str(folder)]
+    path = folder / "Watchfloor-AP001.zip"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("priority-press/adoption.md", raw)
+        z.writestr("priority-press/manuscript.md", src)
+    return Q, cfg, path, store
+
+
+def test_priority_m3_alone_full_lifecycle(priority_inbox, desk, monkeypatch, freeze):
+    import subprocess
+    from digest import handoff, linkedin as L, post_judge, receipts
+    Q, cfg, path, store = priority_inbox
+    A = desk["A"]
+    freeze(L, "2026-12-07T14:00")
+    assert handoff.process(cfg, pytest.fail, None) == 1
+    assert json.loads(store["ops/press-1.json"][0])["state"] == "staged"
+    assert Q.process(path) == "staged"
+    assert len([m for m, _ in desk["sent"] if "READY" in m]) == 1
+    page = next(A.DRAFTS.glob("*.md"))
+    slug = page.stem
+    monkeypatch.setattr(A, "load_config", lambda: cfg)
+    monkeypatch.setattr(A.drafts_store, "remove", lambda *a: True)
+    monkeypatch.setattr(L, "ROOT", A.ROOT)
+    monkeypatch.setattr(L, "LIVE", desk["tmp"] / "live.json")
+    monkeypatch.setattr(L, "STORE", desk["tmp"] / "li")
+    monkeypatch.setattr(L, "attach_image", lambda d, v: None)
+    monkeypatch.setattr(post_judge, "judge", lambda *a, **k: {"verdict": "pass", "reasons": []})
+    monkeypatch.setattr(post_judge, "report", lambda v: "pass")
+    monkeypatch.setattr(L, "secret", lambda n: "fixture")
+    monkeypatch.setattr(A.subprocess, "run", lambda args, **kw: subprocess.CompletedProcess(
+        args, 0, "main" if "branch" in args else "", ""))
+    assert not receipts.all_for(slug)
+    (Q.desk.root() / "resume-approved").touch()
+    Q.resume(cfg, pytest.fail)
+    assert not receipts.all_for(slug)
+    Q.remember("website", slug, slug, page.read_text())
+    marker = Q.marker("website", slug, slug, page.read_text())
+    assert marker.read_bytes() == b"" and slug not in marker.name
+    assert not Q.marker("website", slug, slug, page.read_text() + "!").exists()
+    Q.resume(cfg, lambda msg: None)
+    url = receipts.latest("website", slug)["url"]
+    li = L.press_teaser(slug)
+    with pytest.raises(SystemExit, match="verified page"):
+        Q.reserve(slug, "linkedin_personal", li)
+    with pytest.raises(SystemExit, match="differs"):
+        Q.reserve(slug, "linkedin_personal", li + "!")
+    assert L.verify_page(url, L.source_from_note(cfg, slug)["title"])["status"] == "verified"
+    d = L.draft_from_text(cfg, L.source_from_note(cfg, slug), li, "companion")
+    sent = []
+    monkeypatch.setattr(L, "post", lambda *a: sent.append(a[0]) or "urn:li:share:101")
+    monkeypatch.setattr(L.requests, "get", lambda *a, **kw: type("R", (), {
+        "status_code": 200, "ok": True, "json": lambda self: {"author": "fixture", "commentary": L.little_text(li)}})())
+    Q.resume(cfg, pytest.fail)
+    assert not sent
+    Q.remember("linkedin_personal", slug, d["id"], li)
+    Q.resume(cfg, lambda msg: None)
+    Q.resume(cfg, pytest.fail)
+    assert sent == [li]
+    assert receipts.latest("linkedin_personal", slug)["status"] == "verified"
+    with pytest.raises(SystemExit, match="reservation"):
+        Q.reserve(slug, "linkedin_personal", li)
+
+
+def test_priority_claim_retry_and_fencing(priority_inbox, monkeypatch):
+    Q, cfg, path, store = priority_inbox
+    now = [100]
+    monkeypatch.setattr(Q.time, "time", lambda: now[0])
+    def unavailable(*args, **kw):
+        assert Q.process(path) == "busy"
+        raise Q.adopt.E.ReviewUnavailable([])
+    monkeypatch.setattr(Q.adopt, "stage", unavailable)
+    assert Q.process(path) == "waiting"
+    assert Q.process(path) == "busy"
+    now[0] += 601
+
+    def lost(*args, claim, **kw):
+        store["ops/press-1.json"] = ("{}", "new-owner")
+        claim("staging")
+    monkeypatch.setattr(Q.adopt, "stage", lost)
+    with pytest.raises(RuntimeError, match="superseded"):
+        Q.process(path)
+
+
+def test_priority_rejects_archive_traversal_and_tampering(priority_inbox):
+    import zipfile
+    Q, cfg, path, store = priority_inbox
+    with zipfile.ZipFile(path) as z:
+        raw = z.read("priority-press/adoption.md")
+        source = z.read("priority-press/manuscript.md")
+    md = path.with_suffix(".adoption.md")
+    md.write_bytes(raw)
+    md.with_suffix(".source").write_bytes(source)
+    assert Q.unpack(md) == Q.unpack(path)
+    md.with_suffix(".source").write_bytes(source + b"x")
+    with pytest.raises(ValueError, match="fingerprint"):
+        Q.process(md)
+    with zipfile.ZipFile(path, "a") as z:
+        z.writestr("../unsafe", "bad")
+    with pytest.raises(ValueError, match="members"):
+        Q.process(path)
+    assert not store
+
+
+def test_priority_failed_review_is_terminal(priority_inbox, monkeypatch):
+    Q, cfg, path, store = priority_inbox
+    def fail(*a, **kw):
+        raise SystemExit("HOLD: Watchfloor's independent review is FAIL")
+    monkeypatch.setattr(Q.adopt, "stage", fail)
+    assert Q.process(path).startswith("held:")
+    monkeypatch.setattr(Q.adopt, "stage", lambda *a, **kw: pytest.fail("must not reroll a verdict"))
+    assert Q.process(path) == "held"
+
+
+def test_priority_fallback_requires_policy_and_eligibility(priority_inbox, desk, monkeypatch):
+    Q, cfg, path, store = priority_inbox
+    monkeypatch.delenv("GEMINI_API_KEY")
+    monkeypatch.setattr(Q.desk, "eligibility", lambda c: [
+        dict(provider="gemini", models=None, eligible=False, reason="missing"),
+        dict(provider="openai", models=None, eligible=False, reason="not independent"),
+        dict(provider="local", models=None, eligible=True, reason="eligible")])
+    seen = _desk_review(monkeypatch, desk["E"])
+    assert Q.process(path).startswith("waiting")
+    assert not seen
+    cfg["editorial"]["series"]["qualified_fallbacks"] = True
+    store.clear()
+    assert Q.process(path) == "staged"
+    assert seen == [[("local", None)]]
+
+
+def test_priority_store_failure_stops_before_model(priority_inbox, monkeypatch):
+    Q, cfg, path, store = priority_inbox
+    monkeypatch.setattr(Q.drafts_store, "put_file", lambda *a: None)
+    monkeypatch.setattr(Q.adopt, "stage", lambda *a, **k: pytest.fail("no claim"))
+    with pytest.raises(RuntimeError, match="claim"):
+        Q.process(path)
+
+
+def test_priority_disabled_policy_cannot_save_approvals(priority_inbox):
+    Q, cfg, path, store = priority_inbox
+    Q.remember("website", "slug", "slug", "text")
+    Q.resume(cfg, pytest.fail)
+    assert not (Q.desk.root() / "approved").exists()

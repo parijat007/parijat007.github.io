@@ -106,3 +106,48 @@ score, a swing of more than 15 points between versions, or a change of reviewer 
 ## Pilot rule
 Until three pilot issues are reviewed and accepted, ChatGPT uses only the package's evidence, and no schedule runs.
 After acceptance, new sources ChatGPT finds will be allowed only once Watchfloor has fetched and verified them.
+
+## Priority adoption on either Mac
+
+Use a checkout containing the approved source policy and the priority inbox changes. Keep all manuscripts private.
+Run `zsh mac/press.sh doctor` for Keychain presence, duty, registry, and reviewer eligibility. For a live model
+probe use `.venv/bin/python -m digest.press_desk reviewers --probe`. The doctor does not claim a successful
+provider call. On a new Mac, use `zsh mac/press.sh provision` once in a local terminal. macOS prompts for missing
+items under account watchfloor, with no secret in command arguments. Existing items are preserved. Use the
+private-store-only token described in RESTORE.md and the existing LinkedIn OAuth application. OAuth can require a
+browser sign-in. Never put credentials in an inbox, environment file, or repository. Check the GitHub login and
+write access separately before publishing. Only a clean main checkout may publish priority pages.
+
+The regular desk scans its configured inboxes. To scan only the priority files immediately use
+`zsh mac/press.sh run`. Use either of the following formats.
+
+* A Watchfloor-AP*.zip archive containing priority-press/adoption.md and priority-press/manuscript.md. Optional
+  release-notes.md, source-verification.json, and SHA256SUMS belong in the same directory. The worker checks any
+  supplied checksum list and fetches fresh evidence. No archive member is extracted to its supplied path.
+* A NAME.adoption.md file paired with NAME.adoption.source in the same folder. The source is the Markdown
+  manuscript with a top-level headline and the exact adoption sections. The front matter binds its SHA-256.
+
+The archive is untrusted. It cannot choose a provider or authorize publication. The private store uses
+ops/press-N.json per issue. The claim includes an immutable text fingerprint, stable date, and a one-hour lease.
+A pending infrastructure failure retries after ten minutes. An expired review lease can move to another host.
+The current claim must still match before staging. Once staging starts, the original Mac owns recovery because
+its local review and delivery records are needed. Conflicting text and negative verdicts require editorial
+resolution. Retain the private files for audit. A different filename does not reset an issue.
+
+Gemini stays pinned by default. The proposed owner option `editorial.series.qualified_fallbacks: true` tries
+the pinned reviewer first and then eligible local, Gemini, or Cloudflare entries in final_reviewers. Each path
+runs preflight and the existing independent review and gates. A failed verdict ends review. A truncated response
+stops that attempt. No inbox file controls this option.
+
+### Owner policy for unattended retries
+
+Off by default. The owner may opt in locally with `zsh mac/press.sh enable-resume`. Only subsequent authenticated
+Publish and Post commands for priority pieces can create a local retry record. These remain separate decisions.
+The record identifies one draft, channel, and exact text hash. The desk retries pre-send failures on later runs
+while the draft is pending. `zsh mac/press.sh disable-resume` suspends retries. Drop or Skip cancels the draft.
+Owner approval of this policy alone never authorizes a post.
+
+A create-only private record per issue and destination precedes the outbound write. A lost response or interrupted
+write leaves the reservation in place. Check the destination and receipts before any recovery. Never clear a
+reservation to force an automatic retry. LinkedIn requires a verified website receipt, the reviewed companion,
+and its own passing judge. Lack of LinkedIn read access can leave a post unverifiable.
