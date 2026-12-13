@@ -401,6 +401,13 @@ def publish(slug: str) -> str:
     # An editorial's proposed verdict is approved by this very step: the owner saw it in full before tapping.
     text = src.read_text()
     press_cleared(slug, text)
+    from . import press_queue
+    if press_queue.metadata(slug, "website"):
+        for args in (["branch", "--show-current"], ["status", "--porcelain", "--untracked-files=no"]):
+            result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True)
+            if result.stdout.strip() != ("main" if args[0] == "branch" else ""):
+                raise SystemExit("priority publishing requires a clean main checkout")
+        press_queue.reserve(slug, "website", text)
     # Draft metadata said "awaiting the owner's approval" (v4.9 decision: no false approval in a draft); this step
     # is the approval, so it is recorded here and nowhere earlier.
     # YAML folds long front-matter lines, so the phrase can be split across a line break and an indent (7 Dec: a

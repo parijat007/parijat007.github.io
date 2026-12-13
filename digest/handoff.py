@@ -57,9 +57,12 @@ def _move(p: Path, where: str) -> None:
 def process(cfg: dict, say, send_document) -> int:
     """Import every waiting reply, oldest first, and tell the owner each outcome. Returns how many were handled."""
     from . import press_desk  # noqa: PLC0415
-    files = sorted(f for d in folders(cfg) for f in d.glob("*") if f.is_file() and f.suffix.lower() in EXT)
+    from . import press_queue
+    files = sorted(f for d in folders(cfg) for f in d.glob("*") if f.is_file()
+                   and f.suffix.lower() in EXT and not f.name.endswith(".adoption.md"))
+    count = press_queue.scan(cfg, say)
     if not files:
-        return 0
+        return count
     with press_desk._desk_env():
         for f in files:
             try:
@@ -84,7 +87,7 @@ def process(cfg: dict, say, send_document) -> int:
                 say(f"Press {o['issue']} v{o['version']}: {o['decision'].upper()} (no score, no round used). "
                     f"I will retry the review; /press status {o['issue']} shows why.")
             _move(f, "done")
-    return len(files)
+    return count + len(files)
 
 
 def export(issue: str | None, say, send_document) -> None:

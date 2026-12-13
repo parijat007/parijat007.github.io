@@ -169,6 +169,8 @@ def page_markdown(fm: dict, secs: dict, slug: str, url: str, rows: list[dict], r
              "drafted_by": f"{fm.get('author', 'ChatGPT')} for the owner; verified by Watchfloor, reviewed by "
                            f"{rev.get('reviewer')}, {A.PENDING}",
              "verdict_status": "proposed"}
+    if rev.get("priority"):
+        front["priority_adoption"] = True
     body = re.sub(r"(?m)^### ", "## ", secs["Article"])
     return "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=110) + "---\n\n" + body + "\n"
 
@@ -228,7 +230,8 @@ def compare(p: dict, golden: dict | None = None) -> list[str]:
     return out
 
 
-def stage(path: Path, external: Path | None = None, day: str | None = None, notify: bool = True) -> dict:
+def stage(path: Path, external: Path | None = None, day: str | None = None, notify: bool = True,
+          claim=None) -> dict:
     """Preflight first (digest.preflight): nothing is fetched and no model is called until the files, their format
     and fingerprints, the configuration, the reviewer's remaining attempts and the spending caps all check out."""
     from .preflight import Preflight  # noqa: PLC0415
@@ -256,19 +259,39 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
     if raw is not None and prior and prior.get("editorial_sha256") != sha(raw):
         pf.problems.append("editorial: the text changed since the last staging attempt of this issue; stage it as a "
                            "new attempt only after checking why (the approved text must not change)")
+    if claim and prior and prior.get("decision") in ("held", "fail"):
+        raise SystemExit("HOLD: prior decision requires editorial attention")
     if prior and prior.get("staged") and raw is not None and prior.get("editorial_sha256") == sha(raw):
         raise SystemExit(f"already staged as {prior['slug']} and sent to Telegram; waiting for your Publish or Drop "
                          "(nothing fetched or called)")
     # one attempt is always reserved: whether a stored answer can be reused is known only after the evidence is
     # fetched (the request must be byte-identical), so the preflight never assumes it
-    pf.provider(cfg, reviewer, attempts=1,
-                workflow=f"press:ap-{int(fm.get('issue_no') or 0):03d}")
+    # The series pin remains binding unless the owner explicitly enables qualified fallbacks.
+    eligible = D.eligibility(cfg)
+    candidates = [r for r in eligible if r["provider"] == reviewer]
+    if cfg.get("editorial", {}).get("series", {}).get("qualified_fallbacks") is True:
+        candidates += [r for r in eligible if r["provider"] != reviewer and
+                       r["provider"] in ("gemini", "local", "cloudflare")]
+    routes, reasons = [], []
+    for row in candidates:
+        check = Preflight("reviewer")
+        check.provider(cfg, row["provider"], attempts=1, workflow=f"press:ap-{int(fm.get('issue_no') or 0):03d}")
+        if row["eligible"] and not check.problems:
+            routes.append((row["provider"], row["models"]))
+        else:
+            reasons.extend(check.problems or [row["reason"]])
+    if not routes:
+        pf.problems.extend(reasons or ["no qualified series reviewer"])
     pf.check()
     day = day or (prior or {}).get("day") or datetime.now(timezone.utc).date().isoformat()
     slug = slug_for(fm, day)
     url = note_url(((cfg.get("site") or {}).get("url") or ""), slug)
     receipts.guard("website", slug)
     items = evidence(rows, cfg)
+    if claim:
+        suff = primary.sufficiency(items, cfg)
+        if not suff["sufficient"]:
+            raise SystemExit("HOLD: insufficient evidence: " + "; ".join(suff["reasons"]))
     pkg = package(fm, secs, items)
     problems = checks(pkg, items)
     advisories = readability.findings(secs["Article"]) + [f"golden benchmark: {x}" for x in
@@ -284,11 +307,6 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
         (d / "stage.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
         raise SystemExit("HOLD: the deterministic checks failed (the text is not changed by Watchfloor; return it to "
                          "the author):\n- " + "\n- ".join(problems))
-    reviewer = str(((cfg.get("editorial") or {}).get("series") or {}).get("reviewer") or "gemini")
-    routes = [(r["provider"], r["models"]) for r in D.eligibility(cfg) if r["eligible"] and r["provider"] == reviewer]
-    if not routes:
-        raise SystemExit(f"HOLD - REVIEW_UNAVAILABLE: the series reviewer ({reviewer}) is not eligible now; "
-                         "run `python -m digest.press_desk reviewers` and stage again")
     E.RUN.update(id=f"adopt-{slug}", kind="press", writer_model=("chatgpt", str(fm.get("author"))),
                  writer_vendor="openai")
     rev = E.review(pkg | {"thesis": str(fm["headline"])}, items, cfg, "chatgpt", routes=routes, fatal=E.TRUNCATED)
@@ -308,6 +326,9 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
     if rev["decision"] != "pass":
         raise SystemExit(f"HOLD: Watchfloor's independent review is {rev['decision'].upper()} "
                          f"({rev.get('reviewer')}, {rev.get('score')}/100): " + "; ".join(rev["gates"][:5]))
+    if claim:
+        claim("staging")
+        rev["priority"] = True
     md = page_markdown(fm, secs, slug, url, rows, rev, day)
     companion = PLACEHOLDER.sub(url, secs["LinkedIn"]).strip()
     A.DRAFTS.mkdir(parents=True, exist_ok=True)
@@ -315,13 +336,14 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
     E._private(slug, "linkedin.txt").write_text(companion)
     E._private(slug, "evidence.json").write_text(json.dumps(E.evidence_packet(md, items), ensure_ascii=False))
     E._private(slug, "review.json").write_text(json.dumps({
-        "decision": "pass", "decided_by": rev.get("reviewer"), "score": rev.get("score"), "rubric": rev.get("rubric"),
+        "priority": bool(claim), "decision": "pass", "decided_by": rev.get("reviewer"), "score": rev.get("score"), "rubric": rev.get("rubric"),
         "gates": [], "external_review": rec["external_review"], "review_flags": rec["review_flags"],
         "author": fm.get("author"), "series": fm.get("series"), "issue_no": fm.get("issue_no"),
         "editorial_sha256": rec["editorial_sha256"], "source_document_sha256": rec["source_document_sha256"],
         "draft_sha256": sha(md), "linkedin_sha256": sha(companion), "canonical_url": url,
         "linkedin_change": "the URL placeholder replaced by the canonical URL; nothing else"}, ensure_ascii=False))
-    A.drafts_store.push(slug, md)
+    if not A.drafts_store.push(slug, md) and claim:
+        raise SystemExit("HOLD: private draft storage unavailable")
     if notify:
         msg = (f"{fm['series']} | Issue {int(fm['issue_no']):03d} READY for your approval\n{fm['headline']}\n"
                f"Page: {url}\n\nChecks: all deterministic checks passed against {len(items)} fetched sources.\n"
@@ -330,8 +352,10 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
                + (f"\nExternal review ({ext['reviewer']}): {ext.get('verdict')} {ext.get('score') or ''}" if ext else "")
                + f"\n\nLinkedIn companion (posted only after the page is live, with its own Post / Skip):\n\n"
                f"{companion[:2500]}\n\nThe full article is attached. Publish puts this exact text at the URL above.")
-        A.telegram(msg, E._buttons(slug, md))
-        D.send_document(A.DRAFTS / f"{slug}.md", f"{slug} (exact text under review)")
+        if not D.send_document(A.DRAFTS / f"{slug}.md", f"{slug} (exact text under review)"):
+            raise SystemExit("HOLD: document delivery unavailable")
+        if not A.telegram(msg, E._buttons(slug, md)):
+            raise SystemExit("HOLD: approval delivery unavailable")
     rec["staged"] = True
     (d / "stage.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
     return rec

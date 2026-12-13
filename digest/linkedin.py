@@ -539,6 +539,8 @@ def publish_org(cfg: dict, did: str, yes: bool = False) -> None:
         print("Not posted.")
         return
     version = cfg.get("linkedin", {}).get("api_version", "202608")
+    from . import press_queue
+    press_queue.reserve(receipts.key_of(d["source"]["link"]), "linkedin_org", d["text"])
     urn = post(d["text"], token, o["urn"], version, None, "")
     receipts.record("linkedin_org", d["source"]["link"], "accepted", post_urn=urn, draft=did,
                     url=f"https://www.linkedin.com/feed/update/{urn}/", text_sha256=receipts.text_sha(d["text"]))
@@ -639,7 +641,12 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, re
     version = cfg.get("linkedin", {}).get("api_version", "202608")
     from . import receipts  # noqa: PLC0415
     receipts.guard("linkedin_personal", d["source"]["link"])        # one post per piece on the profile (7 Dec)
+    from . import press_queue
+    slug = receipts.key_of(d["source"]["link"])
+    if press_queue.metadata(slug, "linkedin_personal") and v["verdict"] != "pass":
+        raise SystemExit("priority companion requires a passing judge")
     image = upload_image(d["image"], token, author, version) if d.get("image") else None
+    press_queue.reserve(slug, "linkedin_personal", d["text"])
     try:
         urn = post(d["text"], token, author, version, image, d.get("alt", ""))
     except PostUnknown as e:
@@ -840,6 +847,9 @@ def autopilot(cfg: dict) -> None:
             else:
                 log.warning("reply to the owner: NOT sent")
 
+    from . import press_queue
+    press_queue.resume(cfg, say)
+
     # 1. every note from the last three days with no draft yet (a news note and a topic note can share a day);
     #    at most two per run so one busy day cannot flood Telegram
     drafted = {json.loads(f.read_text()).get("source", {}).get("link") for f in STORE.glob("*.json")}
@@ -851,6 +861,10 @@ def autopilot(cfg: dict) -> None:
                 break
         except ValueError:
             continue
+        if is_press(f.stem) and "\npriority_adoption: true\n" in f.read_text():
+            from . import receipts
+            if not press_teaser(f.stem) or (receipts.latest("website", f.stem) or {}).get("status") != "verified":
+                continue
         if not note_drafted(_site(cfg), f.stem, drafted) and not (STORE / f".skip-{f.stem}").exists():
             todo.append(f.stem)
     # Draft on the Mac's own model when there is work: it is started for the job and stopped after, so cloud
@@ -961,7 +975,10 @@ def check_live(say, limit_s: float = 900) -> None:
         except requests.RequestException:
             r, ok = None, False
         if ok:
-            verify_page(p["url"], getattr(r, "text", "") or "")
+            result = verify_page(p["url"], getattr(r, "text", "") or "")
+            if result["status"] != "verified" and "-press-" in p["url"]:
+                say(f"Page title could not be verified: {p['url']}")
+                continue
             say(f"Live: {p['url']}\nThe LinkedIn draft follows within 10 minutes"
                 + (", for your separate approval." if "/press/" in p["url"] else "."))
         elif time.time() - p["since"] > limit_s:
@@ -1043,6 +1060,9 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                 ai_notes.fetch_cloud_drafts()
             try:
                 if cmd == "note-ok":
+                    from . import press_queue
+                    if is_press(did) and press_queue.enabled():
+                        press_queue.remember("website", did, did, (ai_notes.DRAFTS / f"{did}.md").read_text())
                     ai_notes.publish(did)
                     url = note_url(_site(cfg), did)              # built from config and the id, not from the push
                     say(f"Pushed: {url}\nI will confirm here when the page is live (usually 2-4 minutes).")
@@ -1067,6 +1087,10 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             say(f"Dropped draft {did}. Nothing was posted.")
             continue
         try:
+            from . import press_queue, receipts
+            if press_queue.enabled():
+                approved = json.loads(f.read_text())
+                press_queue.remember("linkedin_personal", receipts.key_of(approved["source"]["link"]), did, approved["text"])
             publish(cfg, did, yes=True)
             d = json.loads(f.read_text())
             say(f"Posted to LinkedIn: {d.get('url') or d.get('post_urn')}")
