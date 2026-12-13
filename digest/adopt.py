@@ -30,6 +30,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import yaml
 
@@ -44,9 +45,12 @@ SCHEMA = "watchfloor-external-editorial/1"
 PLACEHOLDER = re.compile(r"\\?\[CANONICAL_PRESS_URL\\?\]")
 LEDGER_ROW = re.compile(r"^(E\d+)\s*[\u2014-]+\s*(.+?)\[Source\]\((https://[^)\s]+)\)", re.M | re.S)
 NAMES = {"content.govdelivery.com": "CISA", "www.cisa.gov": "CISA", "www.nist.gov": "NIST", "nvd.nist.gov": "NIST",
-         "genai.owasp.org": "OWASP"}     # the publisher's name, so the attribution check can test "CISA reports ..."
+         "genai.owasp.org": "OWASP", "nj.gov": "New Jersey", "www.dol.gov": "U.S. Department of Labor",
+         "www.ssa.gov": "Social Security Administration", "www.whitehouse.gov": "White House",
+         "apnews.com": "Associated Press"}     # the publisher's name, so the attribution check can test "CISA reports ..."
 TIERS = {"content.govdelivery.com": "authority", "www.cisa.gov": "authority", "www.nist.gov": "authority",
-         "nvd.nist.gov": "authority", "genai.owasp.org": "standard"}
+         "nvd.nist.gov": "authority", "genai.owasp.org": "standard", "nj.gov": "authority", "www.dol.gov": "authority",
+         "www.ssa.gov": "authority", "www.whitehouse.gov": "authority"}
 
 
 def sha(text: str | bytes) -> str:
@@ -105,11 +109,15 @@ def evidence(rows: list[dict], cfg: dict) -> list[dict]:
         if "error" in got:
             bad.append(f"{r['id']} {r['url']}: {got['error']}")
             continue
-        host = re.sub(r"^https://([^/]+)/.*$", r"\1", r["url"])
+        host = urlparse(r["url"]).hostname
+        tier = "press" if host in primary.SECONDARY_HOSTS else TIERS.get(host, "research")
+        if tier == "press" and r["id"] == "E1":
+            bad.append(f"{r['id']} {host}: secondary reporting cannot anchor an editorial")
+            continue
         out.append({"id": r["id"], "role": "anchor" if r["id"] == "E1" else "supporting", "url": r["url"],
                     "title": r["note"][:120], "source": NAMES.get(host, host), "source_name": NAMES.get(host, host),
-                    "tier": TIERS.get(host, "research"), "source_tier": TIERS.get(host, "research"),
-                    "text": got["text"], "retrieval": "primary",
+                    "tier": tier, "source_tier": tier,
+                    "text": got["text"], "retrieval": "secondary" if tier == "press" else "primary",
                     "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
                    | {k: got.get(k) for k in ("final_url", "http_status", "content_type", "last_modified",
                                               "page_published", "source_sha256", "redacted")})
