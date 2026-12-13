@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ w.title }} — {{ p.name }}{% endblock %}
+{% block desc %}{{ (w.abstract or w.title) | truncate(250) }}{% endblock %}
+{% block main %}
+<article class="work">
+  <p class="muted"><a href="{{ root }}#pub-h">Research and publications</a></p>
+  <h1 class="work-title">{{ w.title }}</h1>
+  <p class="work-meta">{{ w.authors | join(', ') }} · <span class="pub-status s-{{ w.status | replace(' ', '-') }}">{{ w.status | capitalize }}</span> · {{ w.venue }}, {{ w.year }}</p>
+  {% if w.gaps %}<p class="draft-flag">Preview only. Not published until filled in from the paper: {{ w.gaps | join(', ') }}.</p>{% endif %}
+  {% if w.abstract %}<h2>Abstract</h2><p class="prose">{{ w.abstract }}</p>{% endif %}
+  <p><a href="{{ w.url | safe_url }}" rel="noopener">Read the paper on the publisher's site</a></p>
+  {% if w.frameworks %}<h2>Frameworks in this paper</h2><ul class="work-list">{% for f in w.frameworks %}<li><a href="{{ root }}work/{{ f.slug }}/">{{ f.name }} ({{ f.short }})</a></li>{% endfor %}</ul>{% endif %}
+  <h2>Cite</h2>
+  <p class="cite">{{ w.citation }}</p>
+</article>
+{% endblock %}

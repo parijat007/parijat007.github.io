@@ -5541,3 +5541,66 @@ def test_mac_setup_never_builds_the_environment_with_apples_python_39():
     assert "python3 -m venv" not in s and '"$PYBIN" -m venv .venv' in s
     assert "python3.12" in s and "sys.version_info < (3, 12)" in s
     assert "store drafts-token" in s
+
+
+# ---- Selected work: framework and paper pages (P0, 12 Dec) ------------------------------------------------------
+def _work_site(tmp_path, monkeypatch, fill: bool):
+    import importlib.util, shutil  # noqa: PLC0415
+    site = tmp_path / "site"
+    shutil.copytree(HERE.parent / "site", site)
+    prof = yaml.safe_load((site / "profile.yaml").read_text())
+    if fill:
+        for f in prof["frameworks"]:
+            if f.get("slug"):
+                f["problem"], f["limitations"] = "A problem stated in the paper.", ["A limitation stated in the paper."]
+        for w in prof["publications"]:
+            if isinstance(w, dict) and w.get("slug"):
+                w["abstract"] = "An abstract copied from the paper."
+    (site / "profile.yaml").write_text(yaml.safe_dump(prof, sort_keys=False, allow_unicode=True))
+    spec = importlib.util.spec_from_file_location("site_build_work", site / "build.py")
+    sb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sb)
+    monkeypatch.setattr(sb, "SITE", site)
+    monkeypatch.delenv("WF_PREVIEW", raising=False)
+    out = tmp_path / "_site"
+    sb.build(out)
+    return out, prof
+
+
+def test_selected_work_pages_publish_only_once_their_content_comes_from_the_papers(tmp_path, monkeypatch):
+    out, _ = _work_site(tmp_path, monkeypatch, fill=False)
+    assert not (out / "work").exists() and "Selected work" not in (out / "index.html").read_text()
+
+
+def test_selected_work_pages_when_filled_and_the_unresolved_paper_never_gets_one(tmp_path, monkeypatch):
+    out, prof = _work_site(tmp_path, monkeypatch, fill=True)
+    built = sorted(d.name for d in (out / "work").iterdir())
+    assert built == ["agentic-security-governance-framework", "detection-confidence-authorization-gate",
+                     "detection-lifecycle-codex", "telemetry-detection-readiness",
+                     "telemetry-engineering-detection-ready-pipelines"]
+    dlc = (out / "work" / "detection-lifecycle-codex" / "index.html").read_text()
+    assert "Design proposal: not yet independently validated" in dlc and "Limitations" in dlc
+    assert 'href="../../work/detection-confidence-authorization-gate/"' in dlc
+    paper = (out / "work" / "detection-confidence-authorization-gate" / "index.html").read_text()
+    assert "Sharma, P. (2026)." in paper and "Abstract" in paper and "Preview only" not in paper
+    home = (out / "index.html").read_text()
+    assert "Selected work" in home and home.index('id="sel-h"') < home.index('id="wf-h"')
+    assert "Non-Human Identity" in home and not any("non-human" in d for d in built)
+    assert "IACSP" not in home and not (out / "work" / "iacsp").exists()
+    sitemap = (out / "sitemap.xml").read_text()
+    assert "work/detection-lifecycle-codex/" in sitemap
+
+
+def test_selected_work_rules_refuse_placeholders_unsupported_validation_and_employers():
+    from digest import work as W
+    p = {"frameworks": [{"slug": "x", "short": "X", "validation": "validated", "related_paper": "nope",
+                         "problem": "[fill in]", "limitations": ["Built at Hearst"]}],
+         "publications": [{"slug": "y", "status": "submitted", "url": "http://x", "authors": [], "abstract": ""}]}
+    bad = " | ".join(W.problems(p, ["Hearst"]))
+    for why in ("validation_source", "no paper page", "placeholder", "names an employer (Hearst)",
+                "only published papers", "https source link", "authors missing"):
+        assert why in bad, why
+    real = yaml.safe_load((HERE.parent / "site" / "profile.yaml").read_text())
+    assert W.problems(real, ["Hearst", "Morgan Stanley"]) == []
+    nhi = next(w for w in real["publications"] if isinstance(w, dict) and w["title"].startswith("Non-Human Identity"))
+    assert "slug" not in nhi and nhi["status"] == "published"        # owner decision: existing entry unchanged

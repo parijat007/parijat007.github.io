@@ -433,9 +433,19 @@ def build(out: Path) -> None:
         ld["image"] = base + "/static/portrait-og.jpg"
     if base:
         ld["url"] = base + "/"
+    from digest import work as WORK  # noqa: PLC0415
+    if bad := WORK.problems(p, (cfg.get("linkedin") or {}).get("never_name") or []):
+        raise SystemExit("site/profile.yaml: " + "; ".join(bad))
+    work = WORK.select(p, preview)
+    for f in work["frameworks"]:
+        page("framework.html", f"work/{f['slug']}/", "work/", f=f)
+    for w in work["papers"]:
+        page("paper.html", f"work/{w['slug']}/", "work/", w=w)
+    if work["gaps"]:
+        print("selected work, waiting for content from the papers: " + "; ".join(work["gaps"]))
     page("home.html", "", "", og_type="profile", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
          brief_count=len(briefs), latest_note=next((n for n in load_notes() if n["kind"] == "expert"), None),
-         latest_press=next((n for n in load_notes() if n["kind"] == "press"), None), person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
+         latest_press=next((n for n in load_notes() if n["kind"] == "press"), None), work=work, person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
     page("today.html", "today/", "today/", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
          og_image=f"og/brief-{today['run_date']}.png" if today else None)
     sys.path.insert(0, str(SITE / "og"))

@@ -514,3 +514,13 @@ table.watch tbody tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--info)
 /* Featured in: media coverage (kept apart from Press) */
 .featured .featured-by { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
 .featured .featured-sum { display: block; margin-top: .3rem; overflow-wrap: anywhere; }
+
+/* Selected work: framework and paper pages */
+.work { max-width: var(--measure); }
+.work h1, .work-title { overflow-wrap: anywhere; }
+.work-status, .work-meta { color: var(--muted); }
+.work-list { padding-left: 1.1rem; }
+.work-list li { margin: .35rem 0; overflow-wrap: anywhere; }
+.work-list.selected { list-style: none; padding: 0; }
+.cite { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; overflow-wrap: anywhere; }
+.draft-flag { border-left: 3px solid #E0A93B; padding: .4rem .7rem; }

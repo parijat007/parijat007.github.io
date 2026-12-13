@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ f.name }} ({{ f.short }}) — {{ p.name }}{% endblock %}
+{% block desc %}{{ f.summary }}{% endblock %}
+{% block main %}
+<article class="work">
+  <p class="muted"><a href="{{ root }}#fw-h">Original frameworks</a></p>
+  <h1>{{ f.name }} <span class="muted">({{ f.short }})</span></h1>
+  <p class="work-status">{{ f.validation_label }}{% if f.validation == "validated" and f.validation_source %} · <a href="{{ f.validation_source | safe_url }}" rel="noopener">evaluation</a>{% endif %}</p>
+  {% if f.gaps %}<p class="draft-flag">Preview only. Not published until filled in from the paper: {{ f.gaps | join(', ') }}.</p>{% endif %}
+  <p class="lede">{{ f.summary }}</p>
+  {% if f.problem %}<h2>The problem</h2><p class="prose">{{ f.problem }}</p>{% endif %}
+  <h2>How it works</h2>
+  {% if f.stages %}<ol class="stages" aria-label="{{ f.short }} stages, in order">{% for st in f.stages %}<li>{{ st }}</li>{% endfor %}</ol>{% endif %}
+  {% if f.dims %}<ul class="stages dims" aria-label="{{ f.short }} dimensions">{% for st in f.dims %}<li>{{ st }}</li>{% endfor %}</ul>{% endif %}
+  {% if f.limitations %}<h2>Limitations</h2><ul class="work-list">{% for l in f.limitations %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}
+  <h2>Related work</h2>
+  <ul class="work-list">
+    {% if f.paper_page %}<li><a href="{{ root }}work/{{ f.paper_page }}/">The paper that defines {{ f.short }}</a></li>{% endif %}
+    {% if f.paper %}<li><a href="{{ f.paper | safe_url }}" rel="noopener">Published paper (publisher's page)</a></li>{% endif %}
+  </ul>
+</article>
+{% endblock %}
