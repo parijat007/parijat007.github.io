@@ -11006,7 +11006,8 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
    ],
    "detections": [
     {
@@ -13360,8 +13361,50 @@
    ],
    "detections": [],
    "title": "Incus <7.7.0 Multiple Critical Container Escapes"
+  },
+  "CVE-2026-150683": {
+   "cve": "CVE-2026-150683",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-13"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-13"
+   ],
+   "detections": [],
+   "title": "Incus Authentication Bypass and Privilege Escalation"
+  },
+  "CVE-2026-150684": {
+   "cve": "CVE-2026-150684",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-13"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-13"
+   ],
+   "detections": [],
+   "title": "Incus Authentication Bypass and Privilege Escalation"
+  },
+  "CVE-2026-150649": {
+   "cve": "CVE-2026-150649",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-13"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-13"
+   ],
+   "detections": [],
+   "title": "Letta Insecure Default Config Exposes PostgreSQL Superuser"
   }
  },
  "detections_checked": "2026-12-13",
- "updated": "2026-12-13T10:20:23+00:00"
+ "updated": "2026-12-13T11:05:59+00:00"
 }
