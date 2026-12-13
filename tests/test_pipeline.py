@@ -5648,6 +5648,9 @@ def test_priority_m3_alone_full_lifecycle(priority_inbox, desk, monkeypatch, fre
     Q.resume(cfg, pytest.fail)
     assert not receipts.all_for(slug)
     Q.remember("website", slug, slug, page.read_text())
+    marker = Q.marker("website", slug, slug, page.read_text())
+    assert marker.read_bytes() == b"" and slug not in marker.name
+    assert not Q.marker("website", slug, slug, page.read_text() + "!").exists()
     Q.resume(cfg, lambda msg: None)
     url = receipts.latest("website", slug)["url"]
     li = L.press_teaser(slug)

@@ -166,7 +166,8 @@ def scan(cfg: dict, say) -> int:
             try:
                 result = process(path)
             except (SystemExit, Exception) as exc:
-                result = "held: " + type(exc).__name__
+                result = "held: private claim unavailable or superseded" if type(exc) is RuntimeError else (
+                    "held: " + type(exc).__name__)
             if result not in ("busy", "held", "staged"):
                 say("Priority Press " + result)
             count += 1
@@ -177,46 +178,52 @@ def enabled() -> bool:
     return (desk.root() / "resume-approved").is_file()
 
 
+def marker(channel: str, slug: str, did: str, text: str) -> Path:
+    # Telegram supplies the identifier. Persist only a digest bound to the local draft.
+    digest = adopt.sha(json.dumps([channel, slug, did, text]))
+    return desk.root() / "approved" / digest
+
+
 def remember(channel: str, slug: str, did: str, text: str) -> None:
     """Only called by the authenticated owner-command path, never from an inbox."""
     if not enabled() or not metadata(slug, channel):
         return
-    directory = desk.root() / "approved"
-    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    record = dict(channel=channel, slug=slug, did=did, sha256=adopt.sha(text))
-    (directory / f"{channel}-{did}.json").write_text(json.dumps(record))
+    approval = marker(channel, slug, did, text)
+    approval.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    approval.touch(mode=0o600)
 
 
 def resume(cfg: dict, say) -> None:
-    """Repeat approved work only while the exact draft is pending and no send was reserved."""
+    """Reconstruct approval hashes from local pending drafts. Never replay an uncertain write."""
     from . import ai_notes as notes, linkedin, receipts
     if not enabled():
         return
-    for f in (desk.root() / "approved").glob("*.json"):
-        try:
-            row = json.loads(f.read_text())
-            channel, slug, did = row["channel"], row["slug"], row["did"]
-            if any(r["channel"] == channel and r["status"] in receipts.DONE for r in receipts.all_for(slug)):
-                f.unlink()
-                continue
-            rec = metadata(slug, channel)
-            if not rec or drafts_store.get_file(f"ops/press-{rec['issue_no']}-{channel}.json"):
-                continue
-            if channel == "website" and did == slug:
-                draft = notes.DRAFTS / f"{slug}.md"
-                if adopt.sha(draft.read_bytes()) == row["sha256"]:
+    for channel, folder, pattern in (("website", notes.DRAFTS, "*-press-*.md"),
+                                     ("linkedin_personal", linkedin.STORE, "*.json")):
+        for f in folder.glob(pattern):
+            try:
+                if channel == "website":
+                    slug, text = f.stem, f.read_text()
+                else:
+                    post = json.loads(f.read_text())
+                    if post.get("status") != "draft" or post.get("source", {}).get("kind") != "press":
+                        continue
+                    slug, text = receipts.key_of(post["source"]["link"]), post["text"]
+                approval = marker(channel, slug, f.stem, text)
+                if not approval.is_file():
+                    continue
+                rec = metadata(slug, channel)
+                if not rec or drafts_store.get_file(f"ops/press-{rec['issue_no']}-{channel}.json"):
+                    continue
+                if channel == "website":
                     url = notes.publish(slug)
                     linkedin.watch_live(url)
                     say(f"Pushed approved page: {url}")
-            elif channel == "linkedin_personal":
-                draft = linkedin.STORE / f"{did}.json"
-                post = json.loads(draft.read_text())
-                if (post["status"] == "draft" and post["source"]["link"] == rec["canonical_url"]
-                        and adopt.sha(post["text"]) == row["sha256"]):
-                    linkedin.publish(cfg, did, yes=True)
-                    say(f"Posted approved companion: {did}")
-        except (Exception, SystemExit) as exc:
-            say(f"Approved Press retry held ({type(exc).__name__}).")
+                elif post["source"]["link"] == rec["canonical_url"]:
+                    linkedin.publish(cfg, f.stem, yes=True)
+                    say(f"Posted approved companion: {f.stem}")
+            except (Exception, SystemExit) as exc:
+                say(f"Approved Press retry held ({type(exc).__name__}).")
 
 
 if __name__ == "__main__":
