@@ -20,7 +20,7 @@ fi
 echo "2/3 Secrets -> macOS Keychain (input hidden; press Enter to skip optional ones)"
 store() {
   # Re-runs keep existing keys: press Enter to keep (or skip), or paste a new value to replace
-  local have=""; security find-generic-password -a watchfloor -s "$1" >/dev/null 2>&1 && have=" [saved; Enter keeps it]"
+  local have=""; .venv/bin/python -m digest.credentials present "$1" && have=" [saved; Enter keeps it]"
   local v; read -rs "?$2${have}: " v; echo
   if [[ -n "$v" ]]; then security add-generic-password -U -a watchfloor -s "$1" -w "$v"; fi
   return 0

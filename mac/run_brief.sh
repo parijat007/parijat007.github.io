@@ -4,34 +4,34 @@
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 HERE="${0:A:h}"
+if [[ "${WF_BRIEF_CREDENTIALS_LOADED:-}" != 1 ]]; then
+  cd "${HERE:h}"
+  export WF_BRIEF_CREDENTIALS_LOADED=1
+  exec .venv/bin/python -m digest.credentials brief "$HERE/run_brief.sh" "$@"
+fi
+unset WF_BRIEF_CREDENTIALS_LOADED
 source "$HERE/brief.env"
 LOG="$HOME/Library/Logs/watchfloor.log"
 exec >>"$LOG" 2>&1
 say() { echo "$(date '+%F %T') $*"; }   # every step line carries a timestamp, to find stalls
 echo "=== $(date '+%F %T') brief run start ==="
 
-kc() { security find-generic-password -a watchfloor -s "$1" -w 2>/dev/null || true; }
-export CALLMEBOT_PHONE="$(kc callmebot-phone)" CALLMEBOT_APIKEY="$(kc callmebot-apikey)"
-export NVD_API_KEY="$(kc nvd-apikey)" TEAMS_WEBHOOK_URL="$(kc teams-webhook-url)"
-export GEMINI_API_KEY="$(kc gemini-apikey)"
-export TELEGRAM_BOT_TOKEN="$(kc telegram-bot-token)" TELEGRAM_CHAT_ID="$(kc telegram-chat-id)"
 export WF_LOCAL_BASE_URL="http://127.0.0.1:${LLAMA_PORT}/v1"
-GH_TOKEN="$(kc github-push-token)"
-export ZAI_API_KEY="$(kc zai-apikey)" NVIDIA_API_KEY="$(kc nvidia-apikey)"
+PUSH_TOKEN="${WF_GITHUB_PUSH_TOKEN:-}"
+unset WF_GITHUB_PUSH_TOKEN
 export WF_JOB=brief
-export GROQ_API_KEY="$(kc groq-apikey)" OPENROUTER_API_KEY="$(kc openrouter-apikey)" CLOUDFLARE_ACCOUNT_ID="$(kc cloudflare-account)" CLOUDFLARE_API_TOKEN="$(kc cloudflare-token)"
-HC_URL="$(kc healthcheck-url-brief)"
 
 cd "$REPO_DIR"
 # Use a Keychain token if one was stored; otherwise the gh CLI sign-in (gh auth setup-git) handles auth.
 # The token goes in an HTTP header through environment config, never in the URL: a URL with a token
 # is written in plain text to .git/logs (the reflog) and shows in the process list.
 REMOTE="origin"
-if [[ -n "$GH_TOKEN" ]]; then
+if [[ -n "$PUSH_TOKEN" ]]; then
   export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
-  export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+  export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 | tr -d '\n')"
   REMOTE="https://github.com/${GITHUB_REPO}.git"
 fi
+unset PUSH_TOKEN
 SELF_SUM="$(shasum "$0")"
 # A run interrupted mid-rebase would block every later run: clear it first.
 [[ -d .git/rebase-merge || -d .git/rebase-apply ]] && { echo "clearing an unfinished rebase"; git rebase --abort || true; }
@@ -101,7 +101,7 @@ else
   git checkout -q -- data state 2>/dev/null || true
   git clean -fdq -- data state 2>/dev/null || true
 fi
-[[ -n "$HC_URL" ]] && curl -fsS -m 10 "$HC_URL" >/dev/null || true
+"$REPO_DIR/.venv/bin/python" -c 'import os, requests; url = os.getenv("HC_URL_BRIEF"); url and requests.get(url, timeout=10)' >/dev/null 2>&1 || true
 echo "=== $(date '+%F %T') brief run done ==="
 [[ "${WF_FORCE:-}" == 1 ]] && exit 0      # the morning run already drafted today's note and topic
 

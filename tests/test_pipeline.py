@@ -1842,7 +1842,8 @@ def test_run_loads_only_the_jobs_keys(monkeypatch):
     assert "GEMINI_API_KEY" not in keys                            # notes never use Gemini
     monkeypatch.setenv("WF_JOB", "cloud-brief")
     assert "CLOUDFLARE_ACCOUNT_ID" in R.keys_for(cfg["llm"], [])   # from the {VAR} in its base_url
-    assert all(k in R.KEYCHAIN for k in R.keys_for(cfg["llm"], cfg["verify"]["chain"]))
+    from digest.credentials import KEYCHAIN
+    assert all(k in KEYCHAIN for k in R.keys_for(cfg["llm"], cfg["verify"]["chain"]))
 
 
 def test_run_starts_and_stops_the_model_for_drafting_jobs(monkeypatch):
@@ -3094,7 +3095,7 @@ def test_drafts_smoke_reports_a_bad_read_and_a_missing_token(monkeypatch):
     rows = dict((s, ok) for s, ok, _ in D.smoke("t"))
     assert rows["write"] and not rows["read back"] and rows["delete"] and files == {}   # still cleaned up
     monkeypatch.setattr(D, "_token", lambda: "")
-    assert D.smoke("t") == [("token", False, "no DRAFTS_TOKEN in the environment")]
+    assert D.smoke("t") == [("token", False, "no DRAFTS_TOKEN or readable drafts-token Keychain item")]
 
 
 # ---- v4.8: Press section -------------------------------------------------------------------------------------
@@ -5754,3 +5755,49 @@ def test_priority_disabled_policy_cannot_save_approvals(priority_inbox):
     Q.remember("website", "slug", "slug", "text")
     Q.resume(cfg, pytest.fail)
     assert not (Q.desk.root() / "approved").exists()
+
+
+def test_listener_claim_expires_and_previous_reader_is_fenced(priority_inbox, monkeypatch):
+    Q, cfg, path, store = priority_inbox
+    now = [1000]
+    monkeypatch.setattr(Q.time, "time", lambda: now[0])
+    monkeypatch.setattr(Q.duty, "this_host", lambda: "m1")
+    original = Q.listener_claim()
+    assert original and Q.owns_listener(original)
+    monkeypatch.setattr(Q.duty, "this_host", lambda: "m3")
+    assert Q.listener_claim() is None
+    now[0] += 901
+    assert not Q.owns_listener(original)
+    standby = Q.listener_claim()
+    assert standby and Q.owns_listener(standby)
+    renewed = Q.listener_claim()
+    assert renewed and not Q.owns_listener(standby)
+    monkeypatch.setattr(Q.drafts_store, "get_file", lambda key: None)
+    assert not Q.owns_listener(renewed)
+    assert Q.listener_claim() is None
+
+
+def test_listener_does_not_act_or_ack_after_losing_lease(priority_inbox, monkeypatch):
+    from digest import linkedin as L
+    Q, cfg, path, store = priority_inbox
+    lease = Q.listener_claim()
+    def telegram(method, **kw):
+        assert "offset" not in kw
+        store.clear()
+        return {"result": [{"update_id": 19}]}
+    monkeypatch.setattr(L, "_tg", telegram)
+    monkeypatch.setattr(L, "act", lambda *a: pytest.fail("lost listener cannot act"))
+    assert not L.listen(cfg, "42", pytest.fail, lease=lease)
+
+
+def test_standby_does_not_run_background_work_without_lease(priority_inbox, monkeypatch, tmp_path):
+    from digest import linkedin as L
+    Q, cfg, path, store = priority_inbox
+    monkeypatch.setenv("WF_SHARED_DESK", "1")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "fixture")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(Q, "listener_claim", lambda: None)
+    monkeypatch.setattr(Q, "resume", lambda *a: pytest.fail("no retry without lease"))
+    monkeypatch.setattr(L, "listen", lambda *a: pytest.fail("no polling without lease"))
+    L.autopilot(cfg)

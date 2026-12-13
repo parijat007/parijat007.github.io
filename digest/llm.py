@@ -106,19 +106,19 @@ def _openai_compat(name: str, pc: dict, system: str, user: str) -> tuple[str, di
     r = requests.post(url, json=body, headers=headers, timeout=pc.get("timeout_seconds", 180),
                       allow_redirects=False)   # a redirect turns POST into GET; surface it instead
     if 300 <= r.status_code < 400:
-        raise RuntimeError(f"{name}: redirected HTTP {r.status_code} from {url} to {r.headers.get('location')}")
+        raise RuntimeError(f"{name}: redirected HTTP {r.status_code}")
     if r.status_code >= 400:
-        raise RuntimeError(f"{name}: HTTP {r.status_code} {_error_detail(r)}")
+        detail = "" if r.status_code in (401, 403) else _error_detail(r)
+        if key:
+            detail = detail.replace(key, "[redacted]")
+        prefix = f"{name}: HTTP {r.status_code}"
+        raise RuntimeError(f"{prefix} {detail}" if detail else prefix)
     try:
         data = r.json()
     except ValueError:
-        safe = {k: v for k, v in r.headers.items() if k.lower() in ("server", "x-github-request-id", "x-ms-error-code",
-                                                                     "x-ratelimit-remaining-requests", "via", "www-authenticate")}
-        raise RuntimeError(f"{name}: non-JSON response HTTP {r.status_code} "
-                           f"content-type={r.headers.get('content-type')} url={r.url} body={r.text[:300]!r} "
-                           f"headers={safe} history={[h.status_code for h in r.history]}") from None
+        raise RuntimeError(f"{name}: non-JSON response HTTP {r.status_code}") from None
     if not data.get("choices"):
-        raise RuntimeError(f"{name}: no choices in response: {str(data)[:300]}")
+        raise RuntimeError(f"{name}: no choices in response")
     choice = data["choices"][0]
     text = THINK_RE.sub("", choice["message"].get("content") or "")
     if choice.get("finish_reason") == "length":
