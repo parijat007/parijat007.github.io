@@ -4,10 +4,24 @@ set -euo pipefail
 cd "${0:A:h:h}"
 case "${1:-doctor}" in
   doctor|provision) ;;
+  enable-standby)
+    [[ "$(git branch --show-current)" == main ]] || { echo "Use the deployed main checkout"; exit 1; }
+    for service in drafts-token telegram-bot-token telegram-chat-id linkedin-access-token linkedin-person-urn; do
+      security find-generic-password -a watchfloor -s "$service" >/dev/null 2>&1 || { echo "$service missing"; exit 1; }
+    done
+    agent=com.watchfloor.linkedin
+    file="$HOME/Library/LaunchAgents/$agent.plist"
+    mkdir -p "$HOME/Library/LaunchAgents"
+    sed "s#__REPO_DIR__#$PWD#g" "mac/$agent.plist" > "$file"
+    plutil -lint "$file"
+    launchctl bootout "gui/$(id -u)/$agent" 2>/dev/null || true
+    launchctl bootstrap "gui/$(id -u)" "$file"
+    exit 0 ;;
+
   enable-resume) mkdir -p "$HOME/.watchfloor/press"; touch "$HOME/.watchfloor/press/resume-approved"; exit 0 ;;
   disable-resume) unlink "$HOME/.watchfloor/press/resume-approved"; exit 0 ;;
   run) exec .venv/bin/python -m digest.press_queue ;;
-  *) echo "usage: zsh mac/press.sh [doctor|provision|run]" >&2; exit 2 ;;
+  *) echo "usage: zsh mac/press.sh [doctor|provision|run|enable-standby|enable-resume|disable-resume]" >&2; exit 2 ;;
 esac
 if [[ "${1:-}" == provision && ! -t 0 ]]; then
   echo "Provisioning requires a local terminal." >&2

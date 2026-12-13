@@ -13,6 +13,29 @@ from pathlib import Path
 from . import adopt, drafts_store, duty, press_desk as desk
 
 LEASE = 3600
+LISTENER = "ops/press-listener.json"
+
+
+def listener_claim() -> str | None:
+    """Only one scheduled Telegram reader. Renew on the next ten-minute launch."""
+    current = drafts_store.get_file(LISTENER)
+    old = json.loads(current[0]) if current else {}
+    host = duty.this_host()
+    if old and old["host"] != host and old["until"] > time.time():
+        return None
+    lease = json.dumps(dict(host=host, until=int(time.time()) + 900, run=uuid.uuid4().hex))
+    if drafts_store.put_file(LISTENER, lease, current[1] if current else None):
+        return lease
+    return None
+
+
+def owns_listener(lease: str) -> bool:
+    """After sleeping or a long model call, never consume updates on an expired lease."""
+    if time.time() + 65 >= json.loads(lease)["until"]:
+        return False
+    current = drafts_store.get_file(LISTENER)
+    return bool(current and current[0] == lease)
+
 
 
 def unpack(path: Path) -> tuple[int, bytes]:

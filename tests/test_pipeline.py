@@ -5754,3 +5754,49 @@ def test_priority_disabled_policy_cannot_save_approvals(priority_inbox):
     Q.remember("website", "slug", "slug", "text")
     Q.resume(cfg, pytest.fail)
     assert not (Q.desk.root() / "approved").exists()
+
+
+def test_listener_claim_expires_and_previous_reader_is_fenced(priority_inbox, monkeypatch):
+    Q, cfg, path, store = priority_inbox
+    now = [1000]
+    monkeypatch.setattr(Q.time, "time", lambda: now[0])
+    monkeypatch.setattr(Q.duty, "this_host", lambda: "m1")
+    original = Q.listener_claim()
+    assert original and Q.owns_listener(original)
+    monkeypatch.setattr(Q.duty, "this_host", lambda: "m3")
+    assert Q.listener_claim() is None
+    now[0] += 901
+    assert not Q.owns_listener(original)
+    standby = Q.listener_claim()
+    assert standby and Q.owns_listener(standby)
+    renewed = Q.listener_claim()
+    assert renewed and not Q.owns_listener(standby)
+    monkeypatch.setattr(Q.drafts_store, "get_file", lambda key: None)
+    assert not Q.owns_listener(renewed)
+    assert Q.listener_claim() is None
+
+
+def test_listener_does_not_act_or_ack_after_losing_lease(priority_inbox, monkeypatch):
+    from digest import linkedin as L
+    Q, cfg, path, store = priority_inbox
+    lease = Q.listener_claim()
+    def telegram(method, **kw):
+        assert "offset" not in kw
+        store.clear()
+        return {"result": [{"update_id": 19}]}
+    monkeypatch.setattr(L, "_tg", telegram)
+    monkeypatch.setattr(L, "act", lambda *a: pytest.fail("lost listener cannot act"))
+    assert not L.listen(cfg, "42", pytest.fail, lease=lease)
+
+
+def test_standby_does_not_run_background_work_without_lease(priority_inbox, monkeypatch, tmp_path):
+    from digest import linkedin as L
+    Q, cfg, path, store = priority_inbox
+    monkeypatch.setenv("WF_SHARED_DESK", "1")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "fixture")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(Q, "listener_claim", lambda: None)
+    monkeypatch.setattr(Q, "resume", lambda *a: pytest.fail("no retry without lease"))
+    monkeypatch.setattr(L, "listen", lambda *a: pytest.fail("no polling without lease"))
+    L.autopilot(cfg)

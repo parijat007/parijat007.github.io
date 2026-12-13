@@ -151,3 +151,20 @@ A create-only private record per issue and destination precedes the outbound wri
 write leaves the reservation in place. Check the destination and receipts before any recovery. Never clear a
 reservation to force an automatic retry. LinkedIn requires a verified website receipt, the reviewed companion,
 and its own passing judge. Lack of LinkedIn read access can leave a post unverifiable.
+
+## Standby desk
+
+Deploy the same merged main revision on both Macs before enabling standby. The scheduled script uses the existing
+private drafts store to elect one desk. The active host renews a 15-minute lease on each ten-minute launch.
+A standby may take over at its next launch after expiry. A sleeping or disconnected reader checks ownership
+before polling, acting, and acknowledging updates. No store means no scheduled reader. Keep the Macs on network
+time with distinct local host names. The ordinary brief and watch duty record is unchanged.
+
+After provisioning, the owner can run `zsh mac/press.sh enable-standby` on the second Mac. This uses the
+existing LinkedIn launch agent only. Keep the duty desk on the same code. Do not run a manual Telegram listener
+alongside launchd. A priority scan via `zsh mac/press.sh run` uses the issue claim without polling Telegram.
+
+This is takeover for pending work. Delivery, post drafts, approval records, and receipts remain local. The standby
+does not assume that a missing local receipt means a send failed. An interrupted external send or a partially
+staged issue can require reconciliation on the originating machine. A new machine cannot act on another Mac's
+unavailable local approval files.

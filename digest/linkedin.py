@@ -848,6 +848,15 @@ def autopilot(cfg: dict) -> None:
                 log.warning("reply to the owner: NOT sent")
 
     from . import press_queue
+    lease = None
+    if os.environ.get("WF_SHARED_DESK") == "1":
+        if not chat or not os.environ.get("TELEGRAM_BOT_TOKEN"):
+            log.warning("scheduled desk has no Telegram credentials")
+            return
+        lease = press_queue.listener_claim()
+        if not lease or not press_queue.owns_listener(lease):
+            log.info("another desk owns the listener or private store unavailable")
+            return
     press_queue.resume(cfg, say)
 
     # 1. every note from the last three days with no draft yet (a news note and a topic note can share a day);
@@ -905,7 +914,11 @@ def autopilot(cfg: dict) -> None:
     # 3. replies
     if chat:
         seconds = float(os.environ.get("WF_DESK_LISTEN_S") or 0)
-        listen(cfg, chat, say, seconds)
+        if lease:
+            if not listen(cfg, chat, say, seconds, lease=lease):
+                return
+        else:
+            listen(cfg, chat, say, seconds)
         if seconds > 0:
             heartbeat()                          # only a full listening run counts as "the desk is alive"
         # 4. The Architect's Perspective: import the ChatGPT replies the owner sent or saved (handoff.py)
@@ -988,15 +1001,18 @@ def check_live(say, limit_s: float = 900) -> None:
     LIVE.write_text(json.dumps(still)) if still else LIVE.unlink(missing_ok=True)
 
 
-def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
+def listen(cfg: dict, chat: str, say, seconds: float = 0, lease: str | None = None) -> bool:
     """Read the owner's taps and commands and act on each batch at once. With seconds > 0 (launchd sets 540) the desk
     keeps listening that long, each request held open up to 50 s by Telegram, so a tap is handled in seconds and its
     "Got it" popup still reaches the phone. An update is confirmed only by the next read, after it was acted on."""
+    from . import press_queue
     deadline, offset, seen = time.monotonic() + seconds, None, 0
     if seconds > 0:
         # an idle listener writes nothing else, so say when it starts and stops (4 Dec: "is it running?")
         log.info("desk: listening for taps for %d s", seconds)
     while True:
+        if lease and not press_queue.owns_listener(lease):
+            return False
         wait = int(max(0, min(50, deadline - time.monotonic())))
         kw = {"timeout": wait, "allowed_updates": ["message", "callback_query"]}
         if offset is not None:
@@ -1006,6 +1022,8 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
         if updates or wait == 0:
             log.info("telegram: %d new message(s)", len(updates))
         if updates:
+            if lease and not press_queue.owns_listener(lease):
+                return False
             offset = updates[-1]["update_id"] + 1
             seen += len(updates)
             act(cfg, chat, say, updates)
@@ -1014,10 +1032,13 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
         check_live(say)
         if time.monotonic() >= deadline:
             break
+    if lease and not press_queue.owns_listener(lease):
+        return False
     if offset is not None:                     # confirm the last batch; anything newer stays for the next run
         _tg("getUpdates", offset=offset, limit=1, timeout=0)
     if seconds > 0:
         log.info("desk: stopped listening after %d update(s); the next run starts within 10 minutes", seen)
+    return True
 
 
 def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
