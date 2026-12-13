@@ -110,9 +110,10 @@ After acceptance, new sources ChatGPT finds will be allowed only once Watchfloor
 ## Priority adoption on either Mac
 
 Use a checkout containing the approved source policy and the priority inbox changes. Keep all manuscripts private.
-Run `zsh mac/press.sh doctor` for Keychain presence, duty, registry, and reviewer eligibility. For a live model
-probe use `.venv/bin/python -m digest.press_desk reviewers --probe`. The doctor does not claim a successful
-provider call. On a new Mac, use `zsh mac/press.sh provision` once in a local terminal. macOS prompts for missing
+Run `zsh mac/press.sh doctor` for Keychain readability, duty, registry, and reviewer eligibility.
+An empty item can exist in Keychain. A readable value can still fail authentication, and the doctor does
+not start the local model. For a live model probe use `.venv/bin/python -m digest.press_desk reviewers --probe`.
+GitHub CLI sign-in is separate from the private-store token. On a new Mac, use `zsh mac/press.sh provision` once in a local terminal. macOS prompts for missing
 items under account watchfloor, with no secret in command arguments. Existing items are preserved. Use the
 private-store-only token described in RESTORE.md and the existing LinkedIn OAuth application. OAuth can require a
 browser sign-in. Never put credentials in an inbox, environment file, or repository. Check the GitHub login and

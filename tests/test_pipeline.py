@@ -1842,7 +1842,8 @@ def test_run_loads_only_the_jobs_keys(monkeypatch):
     assert "GEMINI_API_KEY" not in keys                            # notes never use Gemini
     monkeypatch.setenv("WF_JOB", "cloud-brief")
     assert "CLOUDFLARE_ACCOUNT_ID" in R.keys_for(cfg["llm"], [])   # from the {VAR} in its base_url
-    assert all(k in R.KEYCHAIN for k in R.keys_for(cfg["llm"], cfg["verify"]["chain"]))
+    from digest.credentials import KEYCHAIN
+    assert all(k in KEYCHAIN for k in R.keys_for(cfg["llm"], cfg["verify"]["chain"]))
 
 
 def test_run_starts_and_stops_the_model_for_drafting_jobs(monkeypatch):
@@ -3094,7 +3095,7 @@ def test_drafts_smoke_reports_a_bad_read_and_a_missing_token(monkeypatch):
     rows = dict((s, ok) for s, ok, _ in D.smoke("t"))
     assert rows["write"] and not rows["read back"] and rows["delete"] and files == {}   # still cleaned up
     monkeypatch.setattr(D, "_token", lambda: "")
-    assert D.smoke("t") == [("token", False, "no DRAFTS_TOKEN in the environment")]
+    assert D.smoke("t") == [("token", False, "no DRAFTS_TOKEN or readable drafts-token Keychain item")]
 
 
 # ---- v4.8: Press section -------------------------------------------------------------------------------------

@@ -13,11 +13,11 @@ import base64
 import logging
 import os
 import re
-import shutil
-import subprocess
 import sys
 
 import requests
+
+from . import credentials
 
 log = logging.getLogger("digest.drafts")
 REPO = os.environ.get("WF_DRAFTS_REPO", "parijat007/watchfloor-drafts")
@@ -26,12 +26,7 @@ NAME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(ai-(daily|spotlight|topic)|ez|pr
 
 
 def _token() -> str:
-    tok = os.environ.get("DRAFTS_TOKEN", "")
-    if not tok and sys.platform == "darwin" and shutil.which("security"):
-        r = subprocess.run(["security", "find-generic-password", "-a", "watchfloor", "-s", "drafts-token", "-w"],
-                           capture_output=True, text=True, check=False)
-        tok = r.stdout.strip() if r.returncode == 0 else ""
-    return tok
+    return credentials.get("drafts-token", "DRAFTS_TOKEN")
 
 
 def _call(method: str, path: str, raw: bool = False, **kw) -> requests.Response | None:
@@ -42,7 +37,11 @@ def _call(method: str, path: str, raw: bool = False, **kw) -> requests.Response 
     headers = {"Authorization": f"Bearer {tok}", "X-GitHub-Api-Version": "2022-11-28",
                "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json"}
     try:
-        return requests.request(method, f"{API}/repos/{REPO}/contents/{path}", headers=headers, timeout=30, **kw)
+        response = requests.request(method, f"{API}/repos/{REPO}/contents/{path}", headers=headers,
+                                    timeout=30, allow_redirects=False, **kw)
+        if response.status_code in (401, 403):
+            log.warning("drafts store: %s returned HTTP %s", method, response.status_code)
+        return response
     except requests.RequestException:
         log.warning("drafts store: a %s request did not get through (network)", method)   # nothing from the request
         return None
@@ -137,7 +136,7 @@ def smoke(tag: str = "") -> list[tuple[str, bool, str]]:
     want = hashlib.sha256(text.encode()).hexdigest()
     rows = []
     if not _token():
-        return [("token", False, "no DRAFTS_TOKEN in the environment")]
+        return [("token", False, "no DRAFTS_TOKEN or readable drafts-token Keychain item")]
     if (old := _sha(path)):                       # a leftover from an interrupted run
         _call("DELETE", path, json={"message": "smoke: clear leftover", "sha": old})
     r = _call("PUT", path, json={"message": "smoke: write", "content": base64.b64encode(text.encode()).decode()})

@@ -19,7 +19,6 @@ import json
 import logging
 import os
 import runpy
-import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -27,6 +26,7 @@ from pathlib import Path
 
 from . import llm, localmodel
 from .config import load_config
+from .credentials import load_keys
 
 log = logging.getLogger("digest.run")
 REPO = Path(__file__).resolve().parent.parent
@@ -41,18 +41,6 @@ JOBS = {
                      "background": True},
 }
 TELEGRAM = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"]
-# environment variable -> Keychain item (account "watchfloor"), where the names differ from the variable
-KEYCHAIN = {
-    "TELEGRAM_BOT_TOKEN": "telegram-bot-token", "TELEGRAM_CHAT_ID": "telegram-chat-id",
-    "GEMINI_API_KEY": "gemini-apikey", "GROQ_API_KEY": "groq-apikey", "OPENROUTER_API_KEY": "openrouter-apikey",
-    "CLOUDFLARE_ACCOUNT_ID": "cloudflare-account", "CLOUDFLARE_API_TOKEN": "cloudflare-token",
-    "ZAI_API_KEY": "zai-apikey", "NVIDIA_API_KEY": "nvidia-apikey",
-    "HC_URL_BRIEF": "healthcheck-url-brief",      # the morning run's dead-man's switch (doctor checks it)
-    "OPENAI_API_KEY": "openai-apikey",            # paid, capped executive reviewer (editorial job only)
-    "HC_URL_DESK": "healthcheck-url-desk",        # the Telegram desk's dead-man's switch (v4.7 P2)
-}
-
-
 def load_env_file(path: Path) -> None:
     """KEY=value lines (optionally `export`), with $HOME and ~ expanded. Never overrides what is already set."""
     if not path.exists():
@@ -77,24 +65,6 @@ def keys_for(llm_cfg: dict, verify_chain: list[str]) -> list[str]:
     return list(dict.fromkeys(need))
 
 
-def load_keys(names: list[str]) -> list[str]:
-    """Fill missing variables from the Keychain. Returns the names still missing (names only, never values)."""
-    have_security = sys.platform == "darwin" and shutil.which("security")
-    missing = []
-    for var in names:
-        if os.environ.get(var):
-            continue
-        item = KEYCHAIN.get(var)
-        if have_security and item:
-            r = subprocess.run(["security", "find-generic-password", "-a", "watchfloor", "-s", item, "-w"],
-                               capture_output=True, text=True, check=False)
-            if r.returncode == 0 and r.stdout.strip():
-                os.environ[var] = r.stdout.strip()
-                continue
-        missing.append(var)
-    return missing
-
-
 def prepare(wf_job: str, providers: list[str] | None = None, extra: list[str] | None = None) -> dict:
     """The environment every Mac model job needs: brief.env, the job name, the local model's address and the
     Keychain keys for its providers (names only are ever logged). Returns the config. Used by run() and by
@@ -114,19 +84,9 @@ def prepare(wf_job: str, providers: list[str] | None = None, extra: list[str] | 
 
 def run(job: str, args: list[str]) -> None:
     spec = JOBS[job]
-    os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
-    load_env_file(REPO / "mac" / "brief.env")
-    os.environ["WF_JOB"] = spec["wf_job"]
     if spec.get("background"):
         os.environ["WF_JOB_PRIORITY"] = "background"      # drafts and the judge leave Gemini for the brief
-    if os.environ.get("LLAMA_PORT"):
-        os.environ.setdefault("WF_LOCAL_BASE_URL", f"http://127.0.0.1:{os.environ['LLAMA_PORT']}/v1")
-    cfg = load_config()
-    missing = load_keys(keys_for(cfg["llm"], cfg.get("verify", {}).get("chain", [])))
-    if job == "editorial" and "openai" in cfg["llm"]["providers"]:
-        load_keys(["OPENAI_API_KEY"])   # optional: without it, Press drafts wait for the executive review
-    if missing:
-        log.info("run %s: not set: %s (those providers are skipped)", job, ", ".join(missing))
+    cfg = prepare(spec["wf_job"], extra=["OPENAI_API_KEY"] if job == "editorial" else None)
     sys.argv = [spec["module"], *(args or spec["args"])]
     if not spec["model"] or "local" in os.environ.get("WF_SKIP_PROVIDERS", ""):
         runpy.run_module(spec["module"], run_name="__main__", alter_sys=True)

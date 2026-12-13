@@ -37,9 +37,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+
+from . import credentials
 import yaml
 
-from . import llm, post_judge, post_visual
+from . import credentials, llm, post_judge, post_visual
 from .config import load_config
 from .render import is_press, note_url
 
@@ -51,7 +53,7 @@ MAX_CHARS = 3000                       # LinkedIn commentary limit
 BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|substrate|furthermore|moreover|"
                     r"in conclusion|game[- ]changer|spearhead\w*|synerg\w*|thrilled|excited to share)\b", re.I)
 URL_RE = re.compile(r"https?://[^\s)>\]\"'<]+")
-KEYCHAIN_ACCOUNT = "watchfloor"
+
 # Wording that could read as job-seeking, outside consulting, or speaking for an employer
 EMPLOYMENT_RISK = re.compile(
     r"\b(open to (work|new (roles|opportunities))|looking for (a )?(new )?(role|job|opportunit\w+)|hire me|"
@@ -104,14 +106,7 @@ def secret(name: str) -> str | None:
 
 def _keychain(name: str) -> str | None:
     env = "WF_" + name.upper().replace("-", "_")
-    if os.environ.get(env):
-        return os.environ[env]
-    if sys.platform == "darwin":
-        r = subprocess.run(["security", "find-generic-password", "-a", KEYCHAIN_ACCOUNT, "-s", name, "-w"],
-                           capture_output=True, text=True)
-        if r.returncode == 0:
-            return r.stdout.strip()
-    return None
+    return credentials.get(name, env) or None
 
 
 def setting(name: str) -> str | None:
@@ -122,7 +117,7 @@ def setting(name: str) -> str | None:
 def save_secret(name: str, value: str) -> None:
     if sys.platform != "darwin":
         raise SystemExit(f"save {name} yourself: set WF_{name.upper().replace('-', '_')} in your environment")
-    subprocess.run(["security", "add-generic-password", "-U", "-a", KEYCHAIN_ACCOUNT, "-s", name, "-w", value],
+    subprocess.run(["security", "add-generic-password", "-U", "-a", credentials.ACCOUNT, "-s", name, "-w", value],
                    check=True, capture_output=True)
 
 

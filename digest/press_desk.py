@@ -444,7 +444,9 @@ def probe(cfg: dict) -> list[dict]:
                 lc, r["provider"])), "Reply with JSON only.", 'Return {"ok": true}.'))
             out.append(r | {"probe": "answered" if isinstance(got, dict) else "unusable answer"})
         except Exception as e:  # noqa: BLE001
-            out.append(r | {"probe": f"failed: {str(e)[:120]}"})
+            status = re.search(r"\bHTTP [1-5][0-9]{2}\b", str(e))
+            reason = status[0] if status else type(e).__name__
+            out.append(r | {"probe": f"failed ({reason})"})
     return out
 
 
@@ -883,12 +885,15 @@ def status_text(r: dict) -> str:
 
 
 class _desk_env:  # noqa: N801  context manager: keys from the Keychain and the local model for the review
+    def __init__(self, start_model: bool = True):
+        self.start_model = start_model
+
     def __enter__(self):
         from . import run  # noqa: PLC0415
         cfg = load_config()
         providers = [n for n, _, _ in final_reviewers(cfg)]
         self.cfg = run.prepare("editorial", providers, extra=["OPENAI_API_KEY"])
-        self.lease = localmodel.lease(self.cfg["llm"]) if "local" in providers else None
+        self.lease = localmodel.lease(self.cfg["llm"]) if self.start_model and "local" in providers else None
         state = self.lease.__enter__() if self.lease else "unused"
         if state not in ("ready", "unused"):
             log.info("local model %s: the other final reviewers are tried", state)
@@ -951,7 +956,7 @@ def main(argv: list[str] | None = None) -> int:
               "Upload package.md to ChatGPT with the text of prompt.txt; save the reply as a .md file and run:\n"
               f"  python -m digest.press_desk import <reply.md>")
     elif a.cmd in ("import", "retry-review", "reviewers"):
-        with _desk_env() as cfg:
+        with _desk_env(start_model=a.cmd != "reviewers" or a.probe) as cfg:
             if a.cmd == "reviewers":
                 for r in (probe(cfg) if a.probe else eligibility(cfg)):
                     print(f"{r['reviewer']:45} {'ELIGIBLE' if r['eligible'] else 'not eligible':13} {r['reason']}"

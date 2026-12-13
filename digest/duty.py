@@ -23,7 +23,7 @@ PATH = "ops/duty.json"
 def this_host() -> str:
     name = ""
     if sys.platform == "darwin":
-        r = subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True, check=False)
+        r = subprocess.run(["/usr/sbin/scutil", "--get", "LocalHostName"], capture_output=True, text=True, check=False)
         name = r.stdout.strip() if r.returncode == 0 else ""
     return (name or socket.gethostname()).lower().removesuffix(".local")
 

@@ -26,7 +26,7 @@ on)
     launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.watchfloor.$a.plist
   done
   # Telegram desk and LinkedIn autopilot: only once signed in with ./mac/linkedin.sh auth
-  if security find-generic-password -a watchfloor -s linkedin-access-token >/dev/null 2>&1; then
+  if $PY -m digest.credentials check linkedin-access-token >/dev/null; then
     sed "s#__REPO_DIR__#${REPO_DIR}#" mac/com.watchfloor.linkedin.plist > ~/Library/LaunchAgents/com.watchfloor.linkedin.plist
     launchctl bootout "gui/$(id -u)/com.watchfloor.linkedin" 2>/dev/null || true
     launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.watchfloor.linkedin.plist
