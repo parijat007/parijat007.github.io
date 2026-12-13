@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-13T15:20:26+00:00",
+ "updated": "2026-12-13T16:06:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (0)",
-  "Microsoft MSRC": "ok (5)",
+  "Microsoft MSRC": "ok (1)",
   "Palo Alto PSIRT": "ok (2)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
@@ -889,10 +889,10 @@
    "id": "CVE-2026-105519",
    "kind": "ADVISORY",
    "title": "CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability",
-   "summary": "In the Security Updates table, added Microsoft Visual Studio 2017 version 15.9, Microsoft Visual Studio 2019 version 16.11, Microsoft Visual Studio 2022 version 17.14, and Microsoft Visual Studio 2026 versions 18.11 and 18.13 because these products are also affected by this vulne",
+   "summary": "Updated FAQ information. This is an informational change only.",
    "source": "Microsoft MSRC",
    "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
-   "published": "2026-12-11T16:00:00+00:00",
+   "published": "2026-12-12T16:00:00+00:00",
    "cves": [
     "CVE-2026-105519"
    ],
