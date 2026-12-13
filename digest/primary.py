@@ -68,6 +68,9 @@ class _Text(HTMLParser):
         return "".join(self.inner if "".join(self.inner).strip() else self.all)
 
 
+SECONDARY_HOSTS = {"apnews.com"}
+
+
 def allowed(url: str, hosts: list[str]) -> str | None:
     """Why a URL may not be fetched (None when it may)."""
     u = urlparse(url)
@@ -132,9 +135,12 @@ def redact(text: str) -> tuple[str, int]:
 
 def fetch(url: str, hosts: list[str], limit: int) -> dict:
     """{"text", "source_sha256", "final_url"} or {"error"}. Redirects are followed only to allowed hosts (3 hops)."""
+    original_host = urlparse(url).hostname
     for _ in range(4):
         if (why := allowed(url, hosts)):
             return {"error": why}
+        if urlparse(url).hostname in SECONDARY_HOSTS and original_host not in SECONDARY_HOSTS:
+            return {"error": "redirect to secondary reporting"}
         try:
             r = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=False, stream=True)
         except requests.RequestException as e:
@@ -178,6 +184,9 @@ def enrich(items: list[dict], cfg: dict, anchor_chars: int = 9000, other_chars: 
         it["redacted"] = n
         if it.get("source_tier") not in ("authority", "vendor") or not it.get("url"):
             out.append(it | {"retrieval": "feed_summary", "retrieval_note": "not an authority or vendor source"})
+            continue
+        if urlparse(it["url"]).hostname in SECONDARY_HOSTS:
+            out.append(it | {"source_tier": "press", "retrieval": "feed_summary", "retrieval_note": "secondary reporting"})
             continue
         got = fetch(it["url"], hosts, anchor_chars if it.get("role") == "anchor" else other_chars)
         feed = str(it.get("text") or "")

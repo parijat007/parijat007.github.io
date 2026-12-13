@@ -5541,3 +5541,34 @@ def test_mac_setup_never_builds_the_environment_with_apples_python_39():
     assert "python3 -m venv" not in s and '"$PYBIN" -m venv .venv' in s
     assert "python3.12" in s and "sys.version_info < (3, 12)" in s
     assert "store drafts-token" in s
+
+
+def test_press_public_hosts_and_secondary_reporting(monkeypatch):
+    from digest import adopt, primary
+
+    cfg = adopt.load_config()
+    hosts = cfg["editorial"]["primary_hosts"]
+    for host in ("nj.gov", "www.dol.gov", "www.ssa.gov", "www.whitehouse.gov", "apnews.com"):
+        assert primary.allowed(f"https://{host}/", hosts) is None
+        assert primary.allowed(f"http://{host}/", hosts)
+        assert primary.allowed(f"https://other.{host}/", hosts)
+
+    monkeypatch.setattr(primary, "fetch", lambda *args: {"text": "x" * 2000})
+    rows = [{"id": "E1", "url": "https://nj.gov/news", "note": "State announcement"},
+            {"id": "E2", "url": "https://apnews.com/article/example", "note": "Report"}]
+    items = adopt.evidence(rows, cfg)
+    assert items[0]["source_tier"] == "authority"
+    assert items[1]["source_tier"] == "press" and items[1]["retrieval"] == "secondary"
+    assert primary.sufficiency(items, cfg)["primary_items"] == 1
+    with pytest.raises(SystemExit, match="secondary reporting"):
+        adopt.evidence([rows[1] | {"id": "E1"}], cfg)
+
+
+def test_press_redirect_cannot_turn_ap_into_primary_evidence(monkeypatch):
+    from digest import primary
+
+    url = "https://APNEWS.com:443/article/example"
+    monkeypatch.setattr(primary.requests, "get", lambda *a, **k: _Resp(302, headers={"location": url}))
+    assert "secondary" in primary.fetch("https://nj.gov/news", ["nj.gov", "apnews.com"], 9000)["error"]
+    item = primary.enrich([{"url": url, "source_tier": "authority"}], {})[0]
+    assert item["source_tier"] == "press" and item["retrieval"] == "feed_summary"
