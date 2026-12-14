@@ -222,7 +222,35 @@ def compare(p: dict, golden: dict | None = None) -> list[str]:
     return out
 
 
-def stage(path: Path, external: Path | None = None, day: str | None = None, notify: bool = True) -> dict:
+def supersede_problem(prior: dict | None, new_sha: str, reason: str | None, authorized_by: str | None) -> str | None:
+    """Why a changed text may not replace the last staging attempt, or None when it may.
+
+    A held attempt (never staged, so never sent to Telegram) can be superseded by a revision that carries a reason
+    and a named authorizer. A staged attempt cannot be superseded: it must be published or dropped first."""
+    if not prior or prior.get("editorial_sha256") == new_sha:
+        return None
+    if prior.get("staged"):
+        return ("editorial: the text changed, but the last attempt was already staged and sent to Telegram; "
+                "publish or drop it before staging a revision")
+    if not (reason or "").strip() or not (authorized_by or "").strip():
+        return ("editorial: the text changed since the last staging attempt of this issue; a revision of a held "
+                "attempt needs --supersede REASON and --authorized-by NAME (the approved text must not change)")
+    return None
+
+
+def archive_held(d: Path, prior: dict, new_sha: str, reason: str, authorized_by: str, now: str) -> Path:
+    """Keep the held attempt's record, unchanged, beside the new one, with the supersede details added."""
+    path = d / f"stage.superseded-{prior['editorial_sha256'][:12]}.json"
+    if path.exists():
+        raise SystemExit(f"{path.name} already exists; refusing to overwrite an archived attempt")
+    record = {**prior, "superseded_by_sha256": new_sha, "supersede_reason": reason.strip(),
+              "authorized_by": authorized_by.strip(), "superseded_at": now}
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=1))
+    return path
+
+
+def stage(path: Path, external: Path | None = None, day: str | None = None, notify: bool = True,
+          supersede: str | None = None, authorized_by: str | None = None) -> dict:
     """Preflight first (digest.preflight): nothing is fetched and no model is called until the files, their format
     and fingerprints, the configuration, the reviewer's remaining attempts and the spending caps all check out."""
     from .preflight import Preflight  # noqa: PLC0415
@@ -247,9 +275,13 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
     reviewer = str(((cfg.get("editorial") or {}).get("series") or {}).get("reviewer") or "gemini")
     d = D.root() / f"ap-{int(fm.get('issue_no') or 0):03d}"
     prior = json.loads((d / "stage.json").read_text()) if (d / "stage.json").exists() else None
+    superseding = None
     if raw is not None and prior and prior.get("editorial_sha256") != sha(raw):
-        pf.problems.append("editorial: the text changed since the last staging attempt of this issue; stage it as a "
-                           "new attempt only after checking why (the approved text must not change)")
+        problem = supersede_problem(prior, sha(raw), supersede, authorized_by)
+        if problem:
+            pf.problems.append(problem)
+        else:
+            superseding = prior
     if prior and prior.get("staged") and raw is not None and prior.get("editorial_sha256") == sha(raw):
         raise SystemExit(f"already staged as {prior['slug']} and sent to Telegram; waiting for your Publish or Drop "
                          "(nothing fetched or called)")
@@ -259,6 +291,10 @@ def stage(path: Path, external: Path | None = None, day: str | None = None, noti
                 workflow=f"press:ap-{int(fm.get('issue_no') or 0):03d}")
     pf.check()
     day = day or (prior or {}).get("day") or datetime.now(timezone.utc).date().isoformat()
+    if superseding:  # preflight passed: archive the held record before the revision overwrites stage.json
+        archive_held(d, superseding, sha(raw), supersede, authorized_by,
+                     datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        prior = None
     slug = slug_for(fm, day)
     url = note_url(((cfg.get("site") or {}).get("url") or ""), slug)
     receipts.guard("website", slug)
@@ -338,6 +374,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("path")
     s.add_argument("--external-review")
     s.add_argument("--date")
+    s.add_argument("--supersede", metavar="REASON", help="replace a held attempt's text; records the reason")
+    s.add_argument("--authorized-by", metavar="NAME", help="who approved the revision (required with --supersede)")
     st = sub.add_parser("status")
     st.add_argument("slug")
     a = ap.parse_args(argv)
@@ -345,7 +383,8 @@ def main(argv: list[str] | None = None) -> int:
         print(receipts.summary(a.slug))
         return 0
     with D._desk_env():
-        rec = stage(Path(a.path), Path(a.external_review) if a.external_review else None, a.date)
+        rec = stage(Path(a.path), Path(a.external_review) if a.external_review else None, a.date,
+                    supersede=a.supersede, authorized_by=a.authorized_by)
     print(f"staged {rec['slug']}\n{rec['canonical_url']}\nreview {rec['review']['reviewer']} "
           f"{rec['review']['score']}/100" + "".join(f"\nflag: {x}" for x in rec["review_flags"]))
     return 0
