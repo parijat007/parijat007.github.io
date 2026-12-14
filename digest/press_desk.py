@@ -609,12 +609,13 @@ def revalidate(issue: str) -> list[str]:
     d = issue_dir(issue)
     st = _state(issue)
     records = json.loads((d / "evidence.json").read_text())
-    hosts = (load_config().get("editorial") or {}).get("primary_hosts") or []
+    ed = load_config().get("editorial") or {}
+    hosts, scoped = ed.get("primary_hosts") or [], ed.get("primary_scoped") or []
     out, rows = [], []
     for r in records:
         if r.get("retrieval") != "primary":
             continue
-        got = primary.fetch(r.get("final_url") or r["url"], hosts, max(len(str(r.get("text") or "")), 1))
+        got = primary.fetch(r.get("final_url") or r["url"], hosts, max(len(str(r.get("text") or "")), 1), scoped)
         now_text = " ".join(str(got.get("text") or "").split())[:len(str(r.get("text") or ""))]
         if "error" in got:
             out.append(f"{r['id']} could not be revalidated ({got['error']})")
