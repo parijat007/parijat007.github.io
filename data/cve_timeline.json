@@ -11407,7 +11407,8 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
    "detections": [
     {
@@ -12429,7 +12430,8 @@
    ],
    "briefs": [
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-14"
    ],
    "detections": [],
    "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)"
@@ -13407,7 +13409,9 @@
      "score": 0.0083
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-14"
+   ],
    "detections": [],
    "title": "Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy"
   },
@@ -13527,7 +13531,8 @@
     }
    ],
    "briefs": [
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-14"
    ],
    "detections": [],
    "title": "Microsoft Issues: CVE-2026-142748, CVE-2026-145705, and CVE-2026-105519"
@@ -13578,7 +13583,8 @@
     }
    ],
    "briefs": [
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-14"
    ],
    "detections": [],
    "title": "Vite Improper Encoding or Escaping of Output Vulnerability"
@@ -13900,7 +13906,8 @@
     }
    ],
    "briefs": [
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-14"
    ],
    "detections": [],
    "title": "Incus <7.7.0 Multiple Critical Container Escapes"
@@ -13993,7 +14000,8 @@
     }
    ],
    "briefs": [
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-14"
    ],
    "detections": [],
    "title": "Incus <7.7.0 Multiple Critical Container Escapes"
@@ -14081,5 +14089,5 @@
   }
  },
  "detections_checked": "2026-12-14",
- "updated": "2026-12-14T10:20:25+00:00"
+ "updated": "2026-12-14T11:07:53+00:00"
 }
