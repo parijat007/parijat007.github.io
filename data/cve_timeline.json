@@ -14086,8 +14086,45 @@
    ],
    "detections": [],
    "title": "Letta Insecure Default Config Exposes PostgreSQL Superuser"
+  },
+  "CVE-2026-123158": {
+   "cve": "CVE-2026-123158",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-14"
+    },
+    "kev_added": {
+     "date": "2026-11-09",
+     "due": "2026-11-12",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-14",
+     "source": "Fortinet PSIRT",
+     "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297"
+    },
+    "poc_first_seen": {
+     "date": "2026-11-05",
+     "count": 59,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-123158.json"
+    },
+    "published": {
+     "date": "2026-11-05",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123158"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-14",
+     "score": 0.8963
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "SSHole password authentication bypass (CVE-2026-123158)"
   }
  },
  "detections_checked": "2026-12-14",
- "updated": "2026-12-14T16:08:19+00:00"
+ "updated": "2026-12-14T16:20:27+00:00"
 }
