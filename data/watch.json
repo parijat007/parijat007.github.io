@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-14T04:20:23+00:00",
+ "updated": "2026-12-14T05:04:29+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (0)",
   "Microsoft MSRC": "ok (1)",
-  "Palo Alto PSIRT": "ok (0)",
+  "Palo Alto PSIRT": "ok (2)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
   "AWS Security Bulletins": "ok (0)"
@@ -2075,7 +2075,7 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
-   "published": "2026-12-11T23:45:00+00:00",
+   "published": "2026-12-14T04:45:00+00:00",
    "cves": [
     "CVE-2026-0342"
    ],
@@ -2335,7 +2335,7 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/CVE-2026-0343",
-   "published": "2026-12-11T23:45:00+00:00",
+   "published": "2026-12-14T04:45:00+00:00",
    "cves": [
     "CVE-2026-0343"
    ],
