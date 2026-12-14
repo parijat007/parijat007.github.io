@@ -46,7 +46,8 @@ LEDGER_ROW = re.compile(r"^(E\d+)\s*[\u2014-]+\s*(.+?)\[Source\]\((https://[^)\s
 NAMES = {"content.govdelivery.com": "CISA", "www.cisa.gov": "CISA", "www.nist.gov": "NIST", "nvd.nist.gov": "NIST",
          "genai.owasp.org": "OWASP"}     # the publisher's name, so the attribution check can test "CISA reports ..."
 TIERS = {"content.govdelivery.com": "authority", "www.cisa.gov": "authority", "www.nist.gov": "authority",
-         "nvd.nist.gov": "authority", "genai.owasp.org": "standard"}
+         "nvd.nist.gov": "authority", "genai.owasp.org": "standard",
+         "github.com": "vendor", "blog.modelcontextprotocol.io": "vendor"}
 
 
 def sha(text: str | bytes) -> str:
