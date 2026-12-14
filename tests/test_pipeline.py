@@ -5021,7 +5021,7 @@ def test_an_old_snapshot_is_revalidated_not_rejected_and_source_age_never_holds(
                    page_published="2025-01-15")                               # a two-year-old advisory: fine
     (desk["dir"] / "evidence.json").write_text(json.dumps(recs))
     _set_sufficiency(desk, sufficient=True, reasons=[])
-    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit: {"error": "HTTP 503"} if page is None
+    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit, scoped=(): {"error": "HTTP 503"} if page is None
                         else {"text": page})
     f = desk["tmp"] / "v1.md"
     f.write_text(_desk_reply(desk["st"]))
@@ -5166,7 +5166,7 @@ def _adopt_env(desk, monkeypatch, review_score=0.9, fetch_error=None):
     from digest import adopt, primary
     D, E = desk["D"], desk["E"]
     ex = {e["url"]: e["text"] for e in json.loads((AP001 / "evidence-excerpts.json").read_text())}
-    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit: {"error": fetch_error} if fetch_error else
+    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit, scoped=(): {"error": fetch_error} if fetch_error else
                         {"text": ex[url], "source_sha256": "0" * 64, "final_url": url, "http_status": 200,
                          "page_published": None, "redacted": 0})
     base = D.load_config()

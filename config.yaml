@@ -284,6 +284,10 @@ editorial:
   primary_hosts: [www.cisa.gov, aws.amazon.com, msrc.microsoft.com, nvd.nist.gov, www.ncsc.gov.uk,
                   learn.microsoft.com, cloud.google.com, security.googleblog.com,
                   content.govdelivery.com, genai.owasp.org, www.nist.gov]   # never a host of user content
+  # Path-scoped primary sources: one path prefix on one host. Never the whole host.
+  primary_scoped:
+    - {host: github.com, path_prefix: /modelcontextprotocol/servers/security/advisories/}
+    - {host: blog.modelcontextprotocol.io, path_prefix: /posts/}
   # Evidence-led formats are held at import unless the export found enough fresh primary-source text.
   evidence_sufficiency:
     formats: [investigative-analysis, incident-lessons, architectural-critique]

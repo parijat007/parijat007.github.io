@@ -99,9 +99,10 @@ def structure_problems(fm: dict, secs: dict, rows: list[dict]) -> list[str]:
 def evidence(rows: list[dict], cfg: dict) -> list[dict]:
     """Each ledger source fetched in full, with provenance; a source that cannot be fetched stops staging."""
     hosts = (cfg.get("editorial") or {}).get("primary_hosts") or []
+    scoped = (cfg.get("editorial") or {}).get("primary_scoped") or []
     out, bad = [], []
     for r in rows:
-        got = primary.fetch(r["url"], hosts, 20000)
+        got = primary.fetch(r["url"], hosts, 20000, scoped)
         if "error" in got:
             bad.append(f"{r['id']} {r['url']}: {got['error']}")
             continue
