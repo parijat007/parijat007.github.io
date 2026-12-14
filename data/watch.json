@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-14T16:20:27+00:00",
+ "updated": "2026-12-14T17:20:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (0)",
+  "CISA Advisories": "ok (1)",
   "Microsoft MSRC": "ok (0)",
   "Palo Alto PSIRT": "ok (2)",
   "Fortinet PSIRT": "ok (1)",
@@ -11,6 +11,109 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-v5f6-vr9p-5pr6",
+   "kind": "GHSA",
+   "title": "Convex Auth v1: Account takeover with phone sign-in",
+   "summary": "Packages: npm:@convex-dev/auth. ### Summary In `@convex-dev/auth` before 0.0.99, an unauthenticated attacker can take over existing user accounts in apps that use a phone (SMS) sign-in provider. Convex rolled out a temporary server-side fix to all Convex cloud deployments that ap",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6",
+   "published": "2026-12-14T16:22:22Z",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-14T17:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "@convex-dev/auth"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8294-qrgq-r2pw",
+   "kind": "GHSA",
+   "title": "Convex Auth v1: Password brute force bypassing the sign-in rate limit",
+   "summary": "Packages: npm:@convex-dev/auth. ### Summary **Convex strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99` or later.** `@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated a",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-8294-qrgq-r2pw",
+   "published": "2026-12-14T16:20:54Z",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-14T17:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "@convex-dev/auth"
+    }
+   ]
+  },
+  {
+   "id": "/node/25923",
+   "kind": "ADVISORY",
+   "title": "G7 Cybersecurity Working Group Statement on Strengthening Small and Medium-Sized Enterprises’ Cybersecurity Capabilities",
+   "summary": "This joint statement from the Cybersecurity and Infrastructure Security Agency (CISA) and Group of Seven (G7) Cybersecurity Working Group partners recognizes the important role small and medium enterprises (SMEs) play in national economies, employment, and global supply chains. C",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises",
+   "published": "2026-12-14T12:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-14T17:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other"
+    }
+   ]
+  },
   {
    "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
    "kind": "ADVISORY",
