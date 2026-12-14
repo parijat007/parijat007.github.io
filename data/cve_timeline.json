@@ -14123,8 +14123,34 @@
    "briefs": [],
    "detections": [],
    "title": "SSHole password authentication bypass (CVE-2026-123158)"
+  },
+  "CVE-2026-130134": {
+   "cve": "CVE-2026-130134",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-14"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-14",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130134"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130134"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-14",
+     "score": 0.0263
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-130134 Microsoft Office Visio Remote Code Execution Vulnerability"
   }
  },
  "detections_checked": "2026-12-14",
- "updated": "2026-12-14T18:20:29+00:00"
+ "updated": "2026-12-14T19:20:26+00:00"
 }

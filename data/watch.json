@@ -1,16 +1,54 @@
 {
- "updated": "2026-12-14T18:20:29+00:00",
+ "updated": "2026-12-14T19:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (1)",
-  "Microsoft MSRC": "ok (0)",
+  "Microsoft MSRC": "ok (1)",
   "Palo Alto PSIRT": "ok (2)",
   "Fortinet PSIRT": "ok (1)",
-  "Cisco PSIRT": "ok (0)",
+  "Cisco PSIRT": "ok (1)",
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-130134",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-130134 Microsoft Office Visio Remote Code Execution Vulnerability",
+   "summary": "Corrected CVSS score. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130134",
+   "published": "2026-12-14T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-130134"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0263,
+    "percentile": 0.863
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-14T19:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app"
+    }
+   ]
+  },
   {
    "id": "GHSA-v5f6-vr9p-5pr6",
    "kind": "GHSA",
@@ -3630,7 +3668,7 @@
    "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable)",
    "source": "Cisco PSIRT",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
-   "published": "2026-12-08T19:25:19+00:00",
+   "published": "2026-12-14T18:58:44+00:00",
    "cves": [
     "CVE-2026-113425",
     "CVE-2026-121810",
@@ -3639,10 +3677,10 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.4884,
-    "percentile": 0.989
+    "score": 0.3109,
+    "percentile": 0.984
    },
-   "poc": 42,
+   "poc": 43,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
@@ -4488,44 +4526,6 @@
      "category": "dev",
      "label": "Code & CI/CD",
      "product": "github.com/openbao/openbao"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-145693",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-145693 Microsoft Exchange Server Spoofing Vulnerability",
-   "summary": "Added an FAQ explaining special circumstances regarding the installation of Exchange Subscription Edition (SE) Cumulative Update 1. Customer running Exchange Server should read this [Exchange Blog Post](https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscript",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
-   "published": "2026-12-10T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-145693"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.2379,
-    "percentile": 0.979
-   },
-   "poc": 6,
-   "kev_due": "2026-12-10",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-07T18:32:19+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "email",
-     "label": "Email & collaboration",
-     "product": "Microsoft Exchange Server"
     }
    ]
   }
