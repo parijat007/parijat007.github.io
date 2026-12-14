@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:20:26+00:00",
+ "updated": "2026-12-14T21:20:25+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -4449,83 +4449,6 @@
      "category": "dev",
      "label": "Code & CI/CD",
      "product": "github.com/versity/versitygw"
-    }
-   ]
-  },
-  {
-   "id": "/node/25887",
-   "kind": "ADVISORY",
-   "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
-   "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This ty",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
-   "published": "2026-12-07T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-145693"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0306,
-    "percentile": 0.881
-   },
-   "poc": 2,
-   "kev_due": "2026-12-10",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-07T21:03:44+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Cross-site scripting",
-    "compensating_controls": [
-     "Enforce a strict Content-Security-Policy on the affected application",
-     "Limit administrative sessions and require re-authentication for sensitive actions"
-    ],
-    "verify": "Review web logs for script payloads in parameters"
-   },
-   "affected": [
-    {
-     "category": "email",
-     "label": "Email & collaboration",
-     "product": "Microsoft Exchange Server"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-rh46-vc3j-w2w3",
-   "kind": "GHSA",
-   "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
-   "summary": "Packages: go:github.com/openbao/openbao, go:github.com/openbao/openbao/v2. ### Impact OpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types w",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
-   "published": "2026-12-07T20:15:04Z",
-   "cves": [
-    "CVE-2026-104088"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0108,
-    "percentile": 0.665
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-07T20:20:34+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "github.com/openbao/openbao"
     }
    ]
   }
