@@ -15164,8 +15164,72 @@
    "briefs": [],
    "detections": [],
    "title": "Siemens SCALANCE LPE9403 and LPE9423"
+  },
+  "CVE-2026-142119": {
+   "cve": "CVE-2026-142119",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "kev_added": {
+     "date": "2026-12-15",
+     "due": "2026-12-18",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-07",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142119.json"
+    },
+    "published": {
+     "date": "2026-12-07",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0586
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability"
+  },
+  "CVE-2026-123903": {
+   "cve": "CVE-2026-123903",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "kev_added": {
+     "date": "2026-12-15",
+     "due": "2026-12-18",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-11-24",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-123903.json"
+    },
+    "published": {
+     "date": "2026-11-26",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.2071
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Broadcom VMware vCenter Server Improper Authentication Vulnerability"
   }
  },
  "detections_checked": "2026-12-15",
- "updated": "2026-12-15T17:20:40+00:00"
+ "updated": "2026-12-15T18:20:23+00:00"
 }
