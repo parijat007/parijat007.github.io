@@ -13519,6 +13519,10 @@
      "date": "2026-12-10",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713"
+    },
+    "published": {
+     "date": "2026-12-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145713"
     }
    },
    "epss": [],
@@ -13858,6 +13862,10 @@
      "date": "2026-12-10",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712"
+    },
+    "published": {
+     "date": "2026-12-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145712"
     }
    },
    "epss": [],
@@ -13875,6 +13883,10 @@
      "date": "2026-12-10",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145711"
+    },
+    "published": {
+     "date": "2026-12-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145711"
     }
    },
    "epss": [],
@@ -15431,6 +15443,10 @@
      "date": "2026-12-15",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147853"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147853"
     }
    },
    "epss": [
@@ -15453,6 +15469,10 @@
      "date": "2026-12-15",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148060"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148060"
     }
    },
    "epss": [
@@ -15475,6 +15495,10 @@
      "date": "2026-12-15",
      "source": "Microsoft MSRC",
      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147991"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147991"
     }
    },
    "epss": [
@@ -15489,5 +15513,5 @@
   }
  },
  "detections_checked": "2026-12-15",
- "updated": "2026-12-15T20:20:29+00:00"
+ "updated": "2026-12-15T21:20:27+00:00"
 }
