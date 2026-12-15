@@ -15510,8 +15510,331 @@
    "briefs": [],
    "detections": [],
    "title": "Chromium CVE-2026-147991: Improper input validation in Sync in Google Chrome"
+  },
+  "CVE-2026-141685": {
+   "cve": "CVE-2026-141685",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141685"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141685"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0077
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141685: Use after free"
+  },
+  "CVE-2026-141683": {
+   "cve": "CVE-2026-141683",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141683"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141683"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0039
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141683: Use after free"
+  },
+  "CVE-2026-141717": {
+   "cve": "CVE-2026-141717",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141717"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141717"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0044
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141717: Use after free"
+  },
+  "CVE-2026-141724": {
+   "cve": "CVE-2026-141724",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141724"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141724"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0041
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141724: Use after free"
+  },
+  "CVE-2026-141752": {
+   "cve": "CVE-2026-141752",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141752"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141752"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0038
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141752: Use after free"
+  },
+  "CVE-2026-141765": {
+   "cve": "CVE-2026-141765",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141765"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141765"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0073
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141765: Use after free"
+  },
+  "CVE-2026-141770": {
+   "cve": "CVE-2026-141770",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141770"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141770"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0049
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141770: Concurrent execution using shared resource with improper synchronization"
+  },
+  "CVE-2026-141830": {
+   "cve": "CVE-2026-141830",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141830"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141830"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0082
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141830: Use after free"
+  },
+  "CVE-2026-141875": {
+   "cve": "CVE-2026-141875",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141875"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141875"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0042
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141875: Use after free"
+  },
+  "CVE-2026-152803": {
+   "cve": "CVE-2026-152803",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-217-aws/"
+    },
+    "published": {
+     "date": "2026-12-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152803"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Media Resource Manager - API authentication and authorization issues (CVE-2026-151562, CVE-2026-152803, CVE-CVE-2026-152804)"
+  },
+  "CVE-2026-151562": {
+   "cve": "CVE-2026-151562",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-217-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Media Resource Manager - API authentication and authorization issues (CVE-2026-151562, CVE-2026-152803, CVE-CVE-2026-152804)"
+  },
+  "CVE-2026-152804": {
+   "cve": "CVE-2026-152804",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-217-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Media Resource Manager - API authentication and authorization issues (CVE-2026-151562, CVE-2026-152803, CVE-CVE-2026-152804)"
+  },
+  "CVE-2026-151630": {
+   "cve": "CVE-2026-151630",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-219-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-151630 - Improper preservation of per-user storage permissions in the Gen2 migration generator in AWS Amplify CLI"
+  },
+  "CVE-2026-151629": {
+   "cve": "CVE-2026-151629",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-220-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-151629 - Uncontrolled search path element in the update command in AWS CLI v2 on Windows"
   }
  },
  "detections_checked": "2026-12-15",
- "updated": "2026-12-15T22:20:25+00:00"
+ "updated": "2026-12-15T23:20:26+00:00"
 }
