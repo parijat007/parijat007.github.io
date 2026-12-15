@@ -11778,7 +11778,8 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
    ],
    "detections": [
     {
@@ -14152,7 +14153,8 @@
    ],
    "briefs": [
     "2026-12-12",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
    ],
    "detections": [],
    "title": "Vite Improper Encoding or Escaping of Output Vulnerability"
@@ -14756,7 +14758,9 @@
      "score": 0.8963
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-15"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -14813,7 +14817,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-15"
+   ],
    "detections": [],
    "title": "CVE-2026-150272 - Missing authentication for the Chef local mode server in the AWS-ApplyChefRecipes document in AWS Systems Manager"
   },
@@ -14879,8 +14885,44 @@
    "briefs": [],
    "detections": [],
    "title": "Issue with AWS Defect Detection Application - Edge CV Portal authorization issues (CVE-2026-150126, CVE-2026-150290, CVE-2026-150291) Scope: AWS"
+  },
+  "CVE-2026-151681": {
+   "cve": "CVE-2026-151681",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "published": {
+     "date": "2026-12-14",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151681"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-15"
+   ],
+   "detections": [],
+   "title": "Red Hat Automation Orchestrator bypasses"
+  },
+  "CVE-2026-151682": {
+   "cve": "CVE-2026-151682",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "published": {
+     "date": "2026-12-14",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151682"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-15"
+   ],
+   "detections": [],
+   "title": "Red Hat Automation Orchestrator bypasses"
   }
  },
  "detections_checked": "2026-12-15",
- "updated": "2026-12-15T10:20:22+00:00"
+ "updated": "2026-12-15T11:20:29+00:00"
 }
