@@ -1,16 +1,449 @@
 {
- "updated": "2026-12-15T19:20:24+00:00",
+ "updated": "2026-12-15T20:20:29+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (10)",
-  "Microsoft MSRC": "ok (2)",
+  "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (2)",
   "Fortinet PSIRT": "ok (1)",
   "Cisco PSIRT": "ok (1)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "/node/25946",
+   "kind": "ADVISORY",
+   "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-123903 Broadcom VMware vCenter Server Improper Authentication Vulnerability CVE-2026-142119 ONLYOFFICE Workspace Insufficient Verificat",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-15T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-123903",
+    "CVE-2026-142119"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.2071,
+    "percentile": 0.976
+   },
+   "poc": 2,
+   "kev_due": "2026-12-18",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "VMware"
+   ],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "virtual",
+     "label": "Virtualisation & containers",
+     "product": "Broadcom VMware vCenter Server"
+    },
+    {
+     "category": "desktop",
+     "label": "Desktop & office app",
+     "product": "ONLYOFFICE Workspace"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-142720",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-142720 Windows Workstation Service Security Feature Bypass Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142720",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-142720"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.168
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "virtual",
+     "label": "Virtualisation & containers",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147965",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147965: Out of bounds write in Tint in Google Chrome on on Windows",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147965",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147965"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0044,
+    "percentile": 0.4
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147917",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147917: Confused deputy in Network in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147917",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147917"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0048,
+    "percentile": 0.429
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147852",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147852: Improper input validation in FileSystem in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147852",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147852"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0047,
+    "percentile": 0.423
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147988",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147988: Security issue in Desktop in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147988",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147988"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.003,
+    "percentile": 0.238
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147918",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147918: UI misrepresentation in Browser in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147918",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147918"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.166
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147990",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147990: Missing authorization in Enterprise in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147990",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147990"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0045,
+    "percentile": 0.405
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147853",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147853: Incorrect authorization in Paint in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147853",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147853"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.175
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-148060",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-148060: Type confusion in V8 in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148060",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-148060"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0058,
+    "percentile": 0.494
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-147991",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-147991: Improper input validation in Sync in Google Chrome",
+   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147991",
+   "published": "2026-12-15T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-147991"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0053,
+    "percentile": 0.464
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-15T20:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-142119",
    "kind": "KEV",
@@ -4127,87 +4560,6 @@
     {
      "category": "cloud",
      "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-2grc-qr7q-6m36",
-   "kind": "GHSA",
-   "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary",
-   "summary": "Packages: go:gogs.io/gogs. ## Summary The `DiffBinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary ` without `--end-of-options`. An attacker who pushes a branch named `--output=/path/to/target` can trigger arbitrary file wr",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-2grc-qr7q-6m36",
-   "published": "2026-12-08T19:30:28Z",
-   "cves": [
-    "CVE-2026-82401"
-   ],
-   "cvss": 9.6,
-   "epss": {
-    "score": 0.008,
-    "percentile": 0.581
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-08T20:12:05+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "gogs.io/gogs"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
-   "kind": "ADVISORY",
-   "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
-   "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable)",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
-   "published": "2026-12-14T18:58:44+00:00",
-   "cves": [
-    "CVE-2026-113425",
-    "CVE-2026-121810",
-    "CVE-2026-123007",
-    "CVE-2026-123633"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.4884,
-    "percentile": 0.989
-   },
-   "poc": 43,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-08T20:12:05+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "web",
-     "label": "Web & app server"
     }
    ]
   }
