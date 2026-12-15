@@ -1,0 +1,376 @@
+{
+ "run_date": "2026-12-15",
+ "quiet_day": false,
+ "executive_pulse": "Active exploitation of CVE-2026-142748 (NemesIIS) via self-spreading worm targets IIS/ASP.NET. AI tooling supply chain compromised via CVE-2026-140097 (Vite). Multiple critical identity and cloud control-plane flaws disclosed.",
+ "notes": "CVE-2026-142748 is an update to a previously reported item; status changed to active campaign with self-spreading malware.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "NemesIIS worm exploits IIS/ASP.NET RCE",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": true,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "Microsoft IIS / ASP.NET / .NET Framework",
+   "identifiers": [
+    "CVE-2026-142748",
+    "T1190"
+   ],
+   "kev_due_date": "2026-12-12",
+   "summary": "Self-spreading worm NemesIIS Autohunt actively exploits CVE-2026-142748 to scan and compromise Microsoft IIS servers. Etherscan confirmed breach via this flaw. EPSS 0.9999.",
+   "action": "Patch .NET Framework and IIS immediately. Hunt for IIS/HTTPERR logs indicating exploitation attempts.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+   ],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "Vite RCE used to plant AI backdoors",
+   "category": "SUPPLY_CHAIN",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Vite / AI Coding Tools (Claude Code, Codex)",
+   "identifiers": [
+    "CVE-2026-140097"
+   ],
+   "kev_due_date": "2026-12-14",
+   "summary": "Attackers exploit CVE-2026-140097 (CVSS 9.1) in Vite to deliver implants targeting Anthropic Claude Code, OpenAI Codex, and Google Gemini CLI. Steals credentials and tokens.",
+   "action": "Update Vite to patched version. Audit build pipelines for unauthorized plugin injections.",
+   "hunt": "Build logs: unexpected npm/yarn install commands or modified package-lock.json hashes",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+   "corroborating_sources": [
+    "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/"
+   ],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0426,
+     "percentile": 0.916
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "OpenSSH SSHole auth bypass on musl libc",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "OpenSSH < 10.6p2 on Linux (musl libc)",
+   "identifiers": [
+    "CVE-2026-123158"
+   ],
+   "kev_due_date": "2026-11-12",
+   "summary": "CVE-2026-123158 allows password authentication bypass in OpenSSH on musl libc without PAM. Any password between 256-1024 chars succeeds. EPSS 0.8963.",
+   "action": "Upgrade OpenSSH to 10.6p2 or enable PAM.",
+   "hunt": "SSH auth logs: successful logins with unusually long or malformed password fields",
+   "fixed_versions": "10.6p2",
+   "confidence": "LOW",
+   "primary_source": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": "10.6p2"
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.8963,
+     "percentile": 0.998
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "AWS SSM Chef local mode RCE",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "AWS"
+   ],
+   "target": "AWS Systems Manager / Chef Client 11-12",
+   "identifiers": [
+    "CVE-2026-150272"
+   ],
+   "kev_due_date": null,
+   "summary": "CVE-2026-150272: AWS-ApplyChefRecipes document starts local server without authentication, allowing local users to run code as root.",
+   "action": "Review AWS SSM documents and restrict local user access on managed instances.",
+   "hunt": "AWS CloudTrail: RunDocument API calls to AWS-ApplyChefRecipes",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-215-aws/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 5,
+   "headline": "Red Hat Automation Orchestrator bypasses",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "target": "Red Hat OpenShift / Automation Orchestrator Operator",
+   "identifiers": [
+    "CVE-2026-151681",
+    "CVE-2026-151682"
+   ],
+   "kev_due_date": null,
+   "summary": "CVE-2026-151681 and CVE-2026-151682 allow unauthorized operator installation and custom-host authorization bypass in Red Hat Automation Orchestrator Operator.",
+   "action": null,
+   "hunt": "OpenShift logs: ClusterExtension or OperatorGroup creation by non-admin tenants",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-151681",
+   "corroborating_sources": [
+    "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "offseq/nemesiis-check detection toolkit",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "Splunk / Sentinel / IIS",
+   "identifiers": [
+    "offseq/nemesiis-check"
+   ],
+   "kev_due_date": null,
+   "summary": "Detection toolkit for CVE-2026-142748 (NemesIIS). Includes host patch check, ASP.NET scanner, IIS/HTTPERR log hunter, and KQL/Splunk queries.",
+   "action": "Deploy Splunk queries for IIS/HTTPERR log hunting. Use host patch check for inventory.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 7,
+   "headline": "therandomsecurityguy/aperture agent observability",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "AI Agents / LLMs",
+   "identifiers": [
+    "therandomsecurityguy/aperture"
+   ],
+   "kev_due_date": null,
+   "summary": "Agentic security observability tool with PQC-only crypto, observe-then-enforce governance, and lightweight 3-OS sensor.",
+   "action": "Evaluate for AI agent monitoring and governance requirements.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/therandomsecurityguy/aperture",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-15T10:46:23+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-14 04:46 UTC",
+  "window_end": "2026-12-15 10:46 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "hunt: removed a sentence with 500 (not in inputs): NemesIIS worm exploits IIS/ASP.NET RCE",
+   "action: removed a sentence with RHSB-2026-022 (not in inputs): Red Hat Automation Orchestrator bypasses"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (27)",
+   "GitHub Advisory": "ok (6)",
+   "GitHub": "ok (13)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (2)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (1)",
+   "Cisco PSIRT": "ok (1)",
+   "AWS Security Bulletins": "ok (2)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (14)",
+   "The Hacker News": "ok (13)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "NemesIIS worm exploits IIS/ASP.NET RCE",
+     "unsupported": [
+      "Etherscan confirmed breach via this flaw.",
+      "EPSS 0.9999."
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "OpenSSH SSHole auth bypass on musl libc",
+     "unsupported": [
+      "EPSS 0.8963."
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "AWS SSM Chef local mode RCE",
+     "unsupported": [
+      "AWS SSM Chef local mode RCE"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 22.1,
+   "llm_s": 84.7,
+   "total_s": 106.8,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 82.9,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
