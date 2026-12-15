@@ -14951,8 +14951,221 @@
    ],
    "detections": [],
    "title": "Red Hat Automation Orchestrator bypasses"
+  },
+  "CVE-2026-81573": {
+   "cve": "CVE-2026-81573",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
+    },
+    "published": {
+     "date": "2026-08-27",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81573"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0036
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens WIBU CodeMeter Runtime"
+  },
+  "CVE-2026-81574": {
+   "cve": "CVE-2026-81574",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
+    },
+    "published": {
+     "date": "2026-08-27",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81574"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0032
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens WIBU CodeMeter Runtime"
+  },
+  "CVE-2026-81572": {
+   "cve": "CVE-2026-81572",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
+    },
+    "published": {
+     "date": "2026-08-27",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81572"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0013
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens WIBU CodeMeter Runtime"
+  },
+  "CVE-2026-81575": {
+   "cve": "CVE-2026-81575",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
+    },
+    "published": {
+     "date": "2026-08-27",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81575"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0028
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens WIBU CodeMeter Runtime"
+  },
+  "CVE-2026-98432": {
+   "cve": "CVE-2026-98432",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11"
+    },
+    "poc_first_seen": {
+     "date": "2026-10-29",
+     "count": 85,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-98432.json"
+    },
+    "published": {
+     "date": "2026-10-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98432"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.8666
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens SENTRON 7KT PAC1261 Data Manager"
+  },
+  "CVE-2026-127148": {
+   "cve": "CVE-2026-127148",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04"
+    },
+    "published": {
+     "date": "2026-11-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127148"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.025
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System"
+  },
+  "CVE-2026-101198": {
+   "cve": "CVE-2026-101198",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101198"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0043
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens SCALANCE LPE9403 and LPE9423"
+  },
+  "CVE-2026-101197": {
+   "cve": "CVE-2026-101197",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-15"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-15",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101197"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-15",
+     "score": 0.0033
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Siemens SCALANCE LPE9403 and LPE9423"
   }
  },
  "detections_checked": "2026-12-15",
- "updated": "2026-12-15T15:20:28+00:00"
+ "updated": "2026-12-15T16:20:24+00:00"
 }
