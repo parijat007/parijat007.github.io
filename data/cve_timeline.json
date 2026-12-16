@@ -16711,6 +16711,12 @@
     "published": {
      "date": "2026-12-16",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [],
@@ -16738,8 +16744,557 @@
    "briefs": [],
    "detections": [],
    "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
+  },
+  "CVE-2022-32793": {
+   "cve": "CVE-2022-32793",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2022-08-24",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0119
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability"
+  },
+  "CVE-2022-26771": {
+   "cve": "CVE-2022-26771",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2022-05-26",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.011
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability"
+  },
+  "CVE-2024-3157": {
+   "cve": "CVE-2024-3157",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-30",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2024-04-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0086
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Google Chromium Out-of-Bounds Write Vulnerability"
+  },
+  "CVE-2026-120017": {
+   "cve": "CVE-2026-120017",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0044
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability"
+  },
+  "CVE-2025-29927": {
+   "cve": "CVE-2025-29927",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2025-03-22",
+     "count": 140,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2025/CVE-2025-29927.json"
+    },
+    "published": {
+     "date": "2025-03-21",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.9922
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Vercel Next.js Improper Authorization Vulnerability"
+  },
+  "CVE-2026-86934": {
+   "cve": "CVE-2026-86934",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-09-23",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0032
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability"
+  },
+  "CVE-2026-58072": {
+   "cve": "CVE-2026-58072",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-08-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0047
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Veeam Service Provider Console Path Traversal Vulnerability"
+  },
+  "CVE-2026-58073": {
+   "cve": "CVE-2026-58073",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-08-25",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-58073.json"
+    },
+    "published": {
+     "date": "2026-08-04",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0032
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+  },
+  "CVE-2026-41225": {
+   "cve": "CVE-2026-41225",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-05-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0037
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability"
+  },
+  "CVE-2025-54249": {
+   "cve": "CVE-2025-54249",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-30",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2025-09-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0225
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Adobe Experience Manager Server-Side Request Forgery Vulnerability"
+  },
+  "CVE-2025-4576": {
+   "cve": "CVE-2025-4576",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2025-08-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0065
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability"
+  },
+  "CVE-2025-4123": {
+   "cve": "CVE-2025-4123",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-30",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2025-05-22",
+     "count": 6,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2025/CVE-2025-4123.json"
+    },
+    "published": {
+     "date": "2025-05-22",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.974
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability"
+  },
+  "CVE-2025-4388": {
+   "cve": "CVE-2025-4388",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2025-05-06",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0389
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability"
+  },
+  "CVE-2025-46337": {
+   "cve": "CVE-2025-46337",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2025-05-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0077
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "ADOdb SQL Injection Vulnerability"
+  },
+  "CVE-2024-38474": {
+   "cve": "CVE-2024-38474",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-16",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2024/CVE-2024-38474.json"
+    },
+    "published": {
+     "date": "2024-07-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0246
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
+  },
+  "CVE-2024-25608": {
+   "cve": "CVE-2024-25608",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-30",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2024-02-20",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0097
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Liferay Portal and DXP Open Redirect Vulnerability"
+  },
+  "CVE-2024-37152": {
+   "cve": "CVE-2024-37152",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0235
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Argo Project Argo CD Improper Authentication Vulnerability"
+  },
+  "CVE-2023-45648": {
+   "cve": "CVE-2023-45648",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0588
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Apache Tomcat Improper Input Validation Vulnerability"
+  },
+  "CVE-2022-0342": {
+   "cve": "CVE-2022-0342",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.9487
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Zyxel Multiple Firewalls Improper Authentication Vulnerability"
+  },
+  "CVE-2026-142383": {
+   "cve": "CVE-2026-142383",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-10",
+     "count": 5,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142383.json"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0247
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Fortinet FortiWeb Path Traversal Vulnerability"
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T18:20:37+00:00"
+ "updated": "2026-12-16T18:56:24+00:00"
 }
