@@ -13994,7 +13994,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145713"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0049
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-145713 Microsoft AutoUpdate (MAU) Elevation of Privilege Vulnerability"
@@ -14365,7 +14370,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145712"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0066
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-145712 Windows Distributed File System (DFS) Elevation of Privilege Vulnerability"
@@ -14386,7 +14396,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145711"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0176
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-145711 Windows Admin Center Elevation of Privilege Vulnerability"
@@ -16524,7 +16539,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152803"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0064
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with Media Resource Manager - API authentication and authorization issues (CVE-2026-151562, CVE-2026-152803, CVE-CVE-2026-152804)"
@@ -16545,7 +16565,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151562"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0113
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with Media Resource Manager - API authentication and authorization issues (CVE-2026-151562, CVE-2026-152803, CVE-CVE-2026-152804)"
@@ -16566,7 +16591,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152804"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0096
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with Media Resource Manager - API authentication and authorization issues (CVE-2026-151562, CVE-2026-152803, CVE-CVE-2026-152804)"
@@ -16587,7 +16617,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151630"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0094
+    }
+   ],
    "briefs": [
     "2026-12-16"
    ],
@@ -16610,12 +16645,85 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151629"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0038
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-151629 - Uncontrolled search path element in the update command in AWS CLI v2 on Windows"
+  },
+  "CVE-2026-131526": {
+   "cve": "CVE-2026-131526",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Cisco PSIRT",
+     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
+  },
+  "CVE-2026-131525": {
+   "cve": "CVE-2026-131525",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Cisco PSIRT",
+     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
+  },
+  "CVE-2026-131524": {
+   "cve": "CVE-2026-131524",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Cisco PSIRT",
+     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
+  },
+  "CVE-2026-131527": {
+   "cve": "CVE-2026-131527",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-10"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Cisco PSIRT",
+     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T15:20:24+00:00"
+ "updated": "2026-12-16T16:20:35+00:00"
 }

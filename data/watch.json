@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:20:24+00:00",
+ "updated": "2026-12-16T16:20:35+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,10 +7,80 @@
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (1)",
+  "Cisco PSIRT": "ok (4)",
   "AWS Security Bulletins": "ok (6)"
  },
  "entries": [
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+   "kind": "ADVISORY",
+   "title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability",
+   "summary": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. This vulnerability is",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+   "published": "2026-12-16T16:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-16T16:20:35+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "remote",
+     "label": "VPN & remote access"
+    }
+   ]
+  },
+  {
+   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+   "kind": "ADVISORY",
+   "title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities",
+   "summary": "Multiple vulnerabilities in the remote access SSL VPN feature of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to bypass authentication and obtain a valid VP",
+   "source": "Cisco PSIRT",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+   "published": "2026-12-16T16:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "Cisco"
+   ],
+   "first_seen": "2026-12-16T16:20:35+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "remote",
+     "label": "VPN & remote access"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-141685",
    "kind": "ADVISORY",
@@ -24,8 +94,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0077,
-    "percentile": 0.573
+    "score": 0.0073,
+    "percentile": 0.558
    },
    "poc": 0,
    "kev_due": null,
@@ -61,8 +131,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0039,
-    "percentile": 0.354
+    "score": 0.0037,
+    "percentile": 0.326
    },
    "poc": 0,
    "kev_due": null,
@@ -173,7 +243,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0038,
-    "percentile": 0.34
+    "percentile": 0.339
    },
    "poc": 0,
    "kev_due": null,
@@ -247,7 +317,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0049,
-    "percentile": 0.44
+    "percentile": 0.439
    },
    "poc": 0,
    "kev_due": null,
@@ -284,7 +354,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0082,
-    "percentile": 0.589
+    "percentile": 0.59
    },
    "poc": 0,
    "kev_due": null,
@@ -358,7 +428,10 @@
     "CVE-2026-152804"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0113,
+    "percentile": 0.679
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -428,7 +501,10 @@
     "CVE-2026-151630"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0094,
+    "percentile": 0.626
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -464,7 +540,10 @@
     "CVE-2026-151629"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0038,
+    "percentile": 0.341
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -548,8 +627,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.2071,
-    "percentile": 0.976
+    "score": 0.8524,
+    "percentile": 0.997
    },
    "poc": 2,
    "kev_due": "2026-12-18",
@@ -980,8 +1059,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0586,
-    "percentile": 0.935
+    "score": 0.2646,
+    "percentile": 0.981
    },
    "poc": 1,
    "kev_due": "2026-12-18",
@@ -1018,8 +1097,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.2071,
-    "percentile": 0.976
+    "score": 0.8524,
+    "percentile": 0.997
    },
    "poc": 2,
    "kev_due": "2026-12-18",
@@ -1128,7 +1207,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0036,
-    "percentile": 0.317
+    "percentile": 0.316
    },
    "poc": 0,
    "kev_due": null,
@@ -1337,7 +1416,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0043,
-    "percentile": 0.39
+    "percentile": 0.389
    },
    "poc": 0,
    "kev_due": null,
@@ -1405,8 +1484,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0015,
-    "percentile": 0.044
+    "score": 0.0026,
+    "percentile": 0.179
    },
    "poc": 0,
    "kev_due": null,
@@ -1447,8 +1526,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0061,
-    "percentile": 0.506
+    "score": 0.0118,
+    "percentile": 0.693
    },
    "poc": 0,
    "kev_due": null,
@@ -2870,11 +2949,16 @@
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
    "kind": "ADVISORY",
    "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories",
-   "summary": "On December 16, 2026, the Cisco Product Security Incident Response Team (PSIRT) will publish advisories to disclose security vulnerability information along with fixed software releases for the following Cisco products: Secure Firewall Adaptive Security Appliance (ASA) Software S",
+   "summary": "On December 16, 2026, the Cisco Product Security Incident Response Team (PSIRT) published the following advisories: Cisco Security Advisory CVE ID Security Impact Rating CVSS Base Score Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software ",
    "source": "Cisco PSIRT",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
-   "published": "2026-12-10T19:15:00+00:00",
-   "cves": [],
+   "published": "2026-12-16T16:00:53+00:00",
+   "cves": [
+    "CVE-2026-131524",
+    "CVE-2026-131525",
+    "CVE-2026-131526",
+    "CVE-2026-131527"
+   ],
    "cvss": null,
    "epss": null,
    "poc": 0,
@@ -2886,13 +2970,13 @@
    "first_seen": "2026-12-10T19:20:32+00:00",
    "required_action": null,
    "fix": {
-    "weakness": "Vulnerability",
+    "weakness": "Command or code injection",
     "compensating_controls": [
      "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
     ],
-    "verify": "Confirm the installed version on every instance after patching"
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
    },
    "affected": [
     {
@@ -3833,7 +3917,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0021,
-    "percentile": 0.117
+    "percentile": 0.116
    },
    "poc": 0,
    "kev_due": null,
@@ -4929,41 +5013,6 @@
      "category": "os",
      "label": "Operating system",
      "product": "Microsoft .NET Framework"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
-   "kind": "ADVISORY",
-   "title": "Cisco Secure Email Gateway Code Injection Vulnerability",
-   "summary": "A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system. This vulnerability is ",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
-   "published": "2026-12-09T16:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-09T16:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "security",
-     "label": "Security software"
     }
    ]
   }
