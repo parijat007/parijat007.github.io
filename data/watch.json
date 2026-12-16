@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:20:27+00:00",
+ "updated": "2026-12-16T21:07:15+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,47 @@
   "AWS Security Bulletins": "ok (6)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-145705",
+   "kind": "KEV",
+   "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
+   "summary": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+   "published": "2026-12-16",
+   "cves": [
+    "CVE-2026-145705"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.7691,
+    "percentile": 0.996
+   },
+   "poc": 16,
+   "kev_due": "2026-12-19",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-16T21:07:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "product": "Microsoft Windows",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
   {
    "id": "6565c66f94a5fd522cb418009181122a8c4bb76a",
    "kind": "ADVISORY",

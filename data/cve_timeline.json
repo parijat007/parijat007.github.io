@@ -14611,6 +14611,12 @@
     "published": {
      "date": "2026-12-08",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+    },
+    "kev_added": {
+     "date": "2026-12-16",
+     "due": "2026-12-19",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -17349,5 +17355,5 @@
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T20:20:27+00:00"
+ "updated": "2026-12-16T21:07:15+00:00"
 }
