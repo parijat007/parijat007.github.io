@@ -16665,6 +16665,10 @@
      "date": "2026-12-16",
      "source": "Cisco PSIRT",
      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    },
+    "published": {
+     "date": "2026-12-16",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131526"
     }
    },
    "epss": [],
@@ -16682,6 +16686,10 @@
      "date": "2026-12-16",
      "source": "Cisco PSIRT",
      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    },
+    "published": {
+     "date": "2026-12-16",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131525"
     }
    },
    "epss": [],
@@ -16699,6 +16707,10 @@
      "date": "2026-12-16",
      "source": "Cisco PSIRT",
      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    },
+    "published": {
+     "date": "2026-12-16",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
     }
    },
    "epss": [],
@@ -16716,6 +16728,10 @@
      "date": "2026-12-16",
      "source": "Cisco PSIRT",
      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1"
+    },
+    "published": {
+     "date": "2026-12-16",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131527"
     }
    },
    "epss": [],
@@ -16725,5 +16741,5 @@
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T17:04:17+00:00"
+ "updated": "2026-12-16T17:20:23+00:00"
 }
