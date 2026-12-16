@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-15",
- "generated_at": "2026-12-15T02:40:01+00:00",
+ "through": "2026-12-16",
+ "generated_at": "2026-12-16T02:38:14+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 16,
+ "total": 18,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -75,6 +75,11 @@
    2
   ],
   [
+   "CWE-287",
+   "Improper authentication",
+   2
+  ],
+  [
    "CWE-732",
    "",
    1
@@ -87,11 +92,6 @@
   [
    "CWE-79",
    "Cross-site scripting",
-   1
-  ],
-  [
-   "CWE-94",
-   "Code injection",
    1
   ]
  ],
@@ -109,6 +109,11 @@
   [
    "identity",
    "Identity & access",
+   2
+  ],
+  [
+   "desktop",
+   "Desktop & office app",
    2
   ],
   [
@@ -130,11 +135,6 @@
    "security",
    "Security software",
    1
-  ],
-  [
-   "desktop",
-   "Desktop & office app",
-   1
   ]
  ],
  "ransomware_known": 1,
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "1 of this month's entries reach their federal due date within a week (first: CVE-2026-87887, Acronis Acronis Backup, due 2026-12-17)."
+   "text": "5 of this month's entries reach their federal due date within a week (first: CVE-2026-87887, Acronis Acronis Backup, due 2026-12-17)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Microsoft first: 4 of 16 entries this month."
+   "text": "Check exposure to Microsoft first: 4 of 18 entries this month."
   },
   {
    "verb": "Hunt",
@@ -364,6 +364,33 @@
     "CWE-116"
    ],
    "category": "other"
+  },
+  {
+   "cve": "CVE-2026-123903",
+   "vendor": "Broadcom",
+   "product": "VMware vCenter Server",
+   "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+   "added": "2026-12-15",
+   "due": "2026-12-18",
+   "ransomware": false,
+   "cwes": [
+    "CWE-287"
+   ],
+   "category": "virtual"
+  },
+  {
+   "cve": "CVE-2026-142119",
+   "vendor": "ONLYOFFICE",
+   "product": "Workspace",
+   "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+   "added": "2026-12-15",
+   "due": "2026-12-18",
+   "ransomware": false,
+   "cwes": [
+    "CWE-345",
+    "CWE-502"
+   ],
+   "category": "desktop"
   }
  ]
 }
