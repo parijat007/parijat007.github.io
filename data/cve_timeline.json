@@ -16669,6 +16669,11 @@
     "published": {
      "date": "2026-12-16",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131526"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-16",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131526.json"
     }
    },
    "epss": [],
@@ -16690,6 +16695,11 @@
     "published": {
      "date": "2026-12-16",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131525"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-16",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131525.json"
     }
    },
    "epss": [],
@@ -16717,6 +16727,11 @@
      "due": "2026-12-19",
      "ransomware": "Unknown",
      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-16",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json"
     }
    },
    "epss": [],
@@ -16738,6 +16753,11 @@
     "published": {
      "date": "2026-12-16",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131527"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-16",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131527.json"
     }
    },
    "epss": [],
@@ -17309,8 +17329,25 @@
    "briefs": [],
    "detections": [],
    "title": "Fortinet FortiWeb Path Traversal Vulnerability"
+  },
+  "CVE-2026-152905": {
+   "cve": "CVE-2026-152905",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-221-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-152905 - Incomplete list of approval-required options for trusted commands in Kiro CLI"
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T19:36:50+00:00"
+ "updated": "2026-12-16T20:20:27+00:00"
 }
