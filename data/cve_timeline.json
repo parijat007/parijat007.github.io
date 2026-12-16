@@ -12096,7 +12096,8 @@
     "2026-12-12",
     "2026-12-13",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
    ],
    "detections": [
     {
@@ -15872,7 +15873,9 @@
      "score": 0.0586
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-16"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -15923,7 +15926,9 @@
      "score": 0.2071
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-16"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -16583,7 +16588,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-16"
+   ],
    "detections": [],
    "title": "CVE-2026-151630 - Improper preservation of per-user storage permissions in the Gen2 migration generator in AWS Amplify CLI"
   },
@@ -16610,5 +16617,5 @@
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T10:20:34+00:00"
+ "updated": "2026-12-16T11:20:28+00:00"
 }
