@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:07:15+00:00",
+ "updated": "2026-12-16T21:20:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,95 @@
   "AWS Security Bulletins": "ok (6)"
  },
  "entries": [
+  {
+   "id": "/node/25971",
+   "kind": "ADVISORY",
+   "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multiple Products Out-of-Bounds Write Vulnerabi",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-16T12:00:00+00:00",
+   "cves": [
+    "CVE-2022-0342",
+    "CVE-2022-26771",
+    "CVE-2022-32793",
+    "CVE-2023-45648"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.9487,
+    "percentile": 0.999
+   },
+   "poc": 0,
+   "kev_due": "2026-12-19",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-16T21:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "Zyxel Multiple Firewalls"
+    },
+    {
+     "category": "mobile",
+     "label": "Mobile & chipsets",
+     "product": "Apple"
+    },
+    {
+     "category": "web",
+     "label": "Web & app server",
+     "product": "Apache Tomcat"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-118740",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-118740 Aspire Security Feature Bypass Vulnerability",
+   "summary": "Added Aspire Dashboard CLI 17.0.2 to the Security Updates table. Customers who use the Aspire Dashboard CLI should update to version 17.0.2 or later.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118740",
+   "published": "2026-12-16T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-118740"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0092,
+    "percentile": 0.621
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-16T21:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-145705",
    "kind": "KEV",
@@ -5422,125 +5511,6 @@
     {
      "category": "network",
      "label": "Network device"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-23871",
-   "kind": "KEV",
-   "title": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
-   "summary": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displaye",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
-   "published": "2026-12-09",
-   "cves": [
-    "CVE-2026-23871"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0159,
-    "percentile": 0.768
-   },
-   "poc": 1,
-   "kev_due": "2026-12-23",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-09T21:20:26+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "desktop",
-     "label": "Desktop & office app",
-     "product": "Meta Platforms WhatsApp"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-52910",
-   "kind": "KEV",
-   "title": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
-   "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may e",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
-   "published": "2026-12-09",
-   "cves": [
-    "CVE-2026-52910"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0036,
-    "percentile": 0.318
-   },
-   "poc": 4,
-   "kev_due": "2026-12-12",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-09T21:20:26+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Memory corruption",
-    "compensating_controls": [
-     "Remove internet exposure of the affected service until patched",
-     "Enable platform exploit mitigations and restart the service after patching"
-    ],
-    "verify": "Monitor for crashes or unexpected restarts of the affected service"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "Linux Kernel",
-     "platforms": [
-      "Linux"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-136558",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-136558 Microsoft Azure Kubernetes Service Elevation of Privilege Vulnerability",
-   "summary": "Added FAQ information. This is an informational change only.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136558",
-   "published": "2026-12-09T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-136558"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0131,
-    "percentile": 0.719
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Azure",
-    "Kubernetes"
-   ],
-   "first_seen": "2026-12-09T21:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "virtual",
-     "label": "Virtualisation & containers"
     }
    ]
   }

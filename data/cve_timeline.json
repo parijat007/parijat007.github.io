@@ -16786,6 +16786,11 @@
     "published": {
      "date": "2022-08-24",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -16813,6 +16818,11 @@
     "published": {
      "date": "2022-05-26",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -16840,6 +16850,11 @@
     "published": {
      "date": "2024-04-10",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -17211,6 +17226,11 @@
     "published": {
      "date": "2024-02-20",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -17238,6 +17258,11 @@
     "published": {
      "date": "2024-06-06",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -17265,6 +17290,11 @@
     "published": {
      "date": "2023-10-10",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-45648"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -17292,6 +17322,11 @@
     "published": {
      "date": "2022-03-28",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -17352,8 +17387,34 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-152905 - Incomplete list of approval-required options for trusted commands in Kiro CLI"
+  },
+  "CVE-2026-118740": {
+   "cve": "CVE-2026-118740",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118740"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118740"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0092
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-118740 Aspire Security Feature Bypass Vulnerability"
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T21:07:15+00:00"
+ "updated": "2026-12-16T21:20:28+00:00"
 }
