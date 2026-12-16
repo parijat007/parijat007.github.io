@@ -1,0 +1,126 @@
+{
+ "vendor": "oracle",
+ "id": "2026-Dec",
+ "kind": "cspu",
+ "source": "https://www.oracle.com/security-alerts/cspudec2026.html",
+ "total": 156,
+ "critical": 17,
+ "remote_noauth": 52,
+ "exploited": [],
+ "top": [
+  {
+   "cve": "CVE-2026-127430",
+   "title": "Service Delivery Platform",
+   "cvss": 9.9,
+   "severity": "Critical",
+   "remote_noauth": false,
+   "families": [
+    "Oracle Fusion Middleware"
+   ],
+   "exploited": false
+  },
+  {
+   "cve": "CVE-2026-127470",
+   "title": "Oracle Forms",
+   "cvss": 9.9,
+   "severity": "Critical",
+   "remote_noauth": false,
+   "families": [
+    "Oracle Fusion Middleware"
+   ],
+   "exploited": false
+  },
+  {
+   "cve": "CVE-2026-127506",
+   "title": "Oracle Text",
+   "cvss": 9.9,
+   "severity": "Critical",
+   "remote_noauth": false,
+   "families": [
+    "Oracle Database Server"
+   ],
+   "exploited": false
+  },
+  {
+   "cve": "CVE-2026-127583",
+   "title": "Oracle Hyperion Calculation Manager",
+   "cvss": 9.9,
+   "severity": "Critical",
+   "remote_noauth": false,
+   "families": [
+    "Oracle Hyperion"
+   ],
+   "exploited": false
+  },
+  {
+   "cve": "CVE-2026-127438",
+   "title": "Oracle Managed File Transfer",
+   "cvss": 9.8,
+   "severity": "Critical",
+   "remote_noauth": true,
+   "families": [
+    "Oracle Fusion Middleware"
+   ],
+   "exploited": false
+  },
+  {
+   "cve": "CVE-2026-127448",
+   "title": "Oracle Internet Directory",
+   "cvss": 9.8,
+   "severity": "Critical",
+   "remote_noauth": true,
+   "families": [
+    "Oracle Fusion Middleware"
+   ],
+   "exploited": false
+  },
+  {
+   "cve": "CVE-2026-127451",
+   "title": "Oracle Internet Directory",
+   "cvss": 9.8,
+   "severity": "Critical",
+   "remote_noauth": true,
+   "families": [
+    "Oracle Fusion Middleware"
+   ],
+   "exploited": false
+  },
+  {
+   "cve": "CVE-2026-127454",
+   "title": "Oracle Internet Directory",
+   "cvss": 9.8,
+   "severity": "Critical",
+   "remote_noauth": true,
+   "families": [
+    "Oracle Fusion Middleware"
+   ],
+   "exploited": false
+  }
+ ],
+ "families": [
+  [
+   "Oracle Fusion Middleware",
+   58
+  ],
+  [
+   "Oracle E-Business Suite",
+   26
+  ],
+  [
+   "Oracle Analytics",
+   14
+  ],
+  [
+   "Oracle Siebel CRM",
+   10
+  ],
+  [
+   "Oracle PeopleSoft",
+   10
+  ],
+  [
+   "Oracle Hospitality Applications",
+   6
+  ]
+ ]
+}
