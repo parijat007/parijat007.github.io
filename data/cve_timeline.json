@@ -1552,6 +1552,11 @@
     "published": {
      "date": "2026-11-20",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-qc22-rmgc-vg94"
     }
    },
    "epss": [
@@ -17381,6 +17386,10 @@
      "date": "2026-12-16",
      "source": "AWS Security Bulletins",
      "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-221-aws/"
+    },
+    "published": {
+     "date": "2026-12-16",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152905"
     }
    },
    "epss": [],
@@ -17413,8 +17422,60 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-118740 Aspire Security Feature Bypass Vulnerability"
+  },
+  "CVE-2026-134401": {
+   "cve": "CVE-2026-134401",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134401"
+    },
+    "published": {
+     "date": "2026-11-24",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134401"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0223
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-134401: Improper input validation"
+  },
+  "CVE-2026-126882": {
+   "cve": "CVE-2026-126882",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-16"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-16",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126882"
+    },
+    "published": {
+     "date": "2026-11-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126882"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-16",
+     "score": 0.0024
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-126882: Information leak"
   }
  },
  "detections_checked": "2026-12-16",
- "updated": "2026-12-16T21:20:28+00:00"
+ "updated": "2026-12-16T22:18:02+00:00"
 }
