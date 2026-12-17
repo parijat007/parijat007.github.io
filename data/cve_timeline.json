@@ -19087,6 +19087,10 @@
      "date": "2026-12-17",
      "source": "AWS Security Bulletins",
      "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-229-aws/"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150292"
     }
    },
    "epss": [],
@@ -19104,6 +19108,10 @@
      "date": "2026-12-17",
      "source": "AWS Security Bulletins",
      "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-229-aws/"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150370"
     }
    },
    "epss": [],
@@ -19121,6 +19129,10 @@
      "date": "2026-12-17",
      "source": "AWS Security Bulletins",
      "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-231-aws/"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154223"
     }
    },
    "epss": [],
@@ -19130,5 +19142,5 @@
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T23:20:37+00:00"
+ "updated": "2026-12-17T23:38:13+00:00"
 }
