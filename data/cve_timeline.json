@@ -15143,7 +15143,8 @@
    "briefs": [
     "2026-12-12",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-17"
    ],
    "detections": [
     {
@@ -17400,7 +17401,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-17"
+   ],
    "detections": [],
    "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
   },
@@ -17605,7 +17608,9 @@
      "score": 0.9922
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-17"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -17867,7 +17872,9 @@
      "score": 0.974
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-17"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -18159,7 +18166,9 @@
      "score": 0.9487
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-17"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -18360,5 +18369,5 @@
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T11:20:23+00:00"
+ "updated": "2026-12-17T12:20:31+00:00"
 }
