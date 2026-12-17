@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:20:09+00:00",
+ "updated": "2026-12-17T14:24:18+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -4672,38 +4672,6 @@
      "category": "network",
      "label": "Network device",
      "product": "Palo Alto Networks PAN-OS"
-    }
-   ]
-  },
-  {
-   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
-   "kind": "ADVISORY",
-   "title": "Out-of-bound write",
-   "summary": "CVSSv3 Score: 7.7 An Out-of-bounds Write vulnerability [CWE-787] in FortiMail, FortiVoice, FortiRecorder and FortiNDR may allow an unauthenticated attacker to execute arbitrary code or command via crafted HTTP requests. Revised on 2026-12-10 00:00:00",
-   "source": "Fortinet PSIRT",
-   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
-   "published": "2026-12-10T07:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-10T14:20:25+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Memory corruption",
-    "compensating_controls": [
-     "Remove internet exposure of the affected service until patched",
-     "Enable platform exploit mitigations and restart the service after patching"
-    ],
-    "verify": "Monitor for crashes or unexpected restarts of the affected service"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device"
     }
    ]
   }
