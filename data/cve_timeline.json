@@ -18452,8 +18452,138 @@
    "briefs": [],
    "detections": [],
    "title": "Oxford Instruments Imaris Viewer"
+  },
+  "CVE-2026-109500": {
+   "cve": "CVE-2026-109500",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109500"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109500"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0069
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-109500 Microsoft Office Word Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-110054": {
+   "cve": "CVE-2026-110054",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-110054"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110054"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0095
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-110054 Microsoft Office Word Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-112720": {
+   "cve": "CVE-2026-112720",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112720"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112720"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0056
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-112720 Microsoft Office Word Information Disclosure Vulnerability"
+  },
+  "CVE-2026-119987": {
+   "cve": "CVE-2026-119987",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119987"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119987"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0045
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-119987 Microsoft Windows App Store Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-118732": {
+   "cve": "CVE-2026-118732",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118732"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118732"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0093
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-118732 Microsoft Office Excel Remote Code Execution Vulnerability"
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T16:25:05+00:00"
+ "updated": "2026-12-17T17:20:30+00:00"
 }

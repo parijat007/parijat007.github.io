@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:25:05+00:00",
+ "updated": "2026-12-17T17:20:30+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,199 @@
   "AWS Security Bulletins": "ok (7)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-109500",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-109500 Microsoft Office Word Remote Code Execution Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109500",
+   "published": "2026-12-17T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-109500"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0069,
+    "percentile": 0.545
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-17T17:20:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-110054",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-110054 Microsoft Office Word Remote Code Execution Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-110054",
+   "published": "2026-12-17T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-110054"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0095,
+    "percentile": 0.629
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-17T17:20:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-112720",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-112720 Microsoft Office Word Information Disclosure Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112720",
+   "published": "2026-12-17T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-112720"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0056,
+    "percentile": 0.48
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-17T17:20:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-119987",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-119987 Microsoft Windows App Store Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119987",
+   "published": "2026-12-17T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-119987"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0045,
+    "percentile": 0.404
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-17T17:20:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-118732",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-118732 Microsoft Office Excel Remote Code Execution Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118732",
+   "published": "2026-12-17T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-118732"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0093,
+    "percentile": 0.623
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-17T17:20:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "desktop",
+     "label": "Desktop & office app"
+    }
+   ]
+  },
   {
    "id": "/node/25972",
    "kind": "ADVISORY",
@@ -4380,295 +4573,6 @@
      "category": "network",
      "label": "Network device",
      "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
-    }
-   ]
-  },
-  {
-   "id": "/node/25913",
-   "kind": "ADVISORY",
-   "title": "Systerel S2OPC",
-   "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow an attacker to forge a discovery entry. The following versions of Systerel S2OPC are affected: S2OPC =1.0.0| CVSS Vendor Equipment v3 6.5 Systerel S2OPC 1 Vulnerability Missing Authentication for Critical F",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-142466"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0036,
-    "percentile": 0.319
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25911",
-   "kind": "ADVISORY",
-   "title": "Sungrow Logger1000A",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow for an attacker to execute arbitrary code, gain unauthorized access to privileged accounts, or access hard-coded credentials. The following versions of Sungrow Logger1000A are affected: Logger1000A CVS",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-04",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Hard-coded credentials",
-    "compensating_controls": [
-     "Restrict network access to the affected service to known management hosts",
-     "Change any credentials the vendor allows you to change and monitor for logins by built-in accounts"
-    ],
-    "verify": "Search authentication logs for logins by built-in or service accounts from unexpected sources"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25910",
-   "kind": "ADVISORY",
-   "title": "Dynon SkyView HDX EFIS",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to execute unauthorized commands, which would impact the confidentiality, integrity, and availability of the product. The following versions of Dynon SkyView HDX EFIS are affected: SkyView ",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-03",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25909",
-   "kind": "ADVISORY",
-   "title": "CyberPower Systems PowerPanel Business Edition (PPBE)",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to upload and execute arbitrary code. The following versions of CyberPower Systems PowerPanel Business Edition (PPBE) are affected: PowerPanel Business 4.12.4 (CVE-2026-120992, CVE-2026-123",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-02",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-120992",
-    "CVE-2026-123004"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0126,
-    "percentile": 0.709
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Path traversal",
-    "compensating_controls": [
-     "Block requests containing traversal sequences at the WAF or reverse proxy",
-     "Restrict the service account's file system permissions"
-    ],
-    "verify": "Search web logs for '../' and encoded variants against the affected paths"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25907",
-   "kind": "ADVISORY",
-   "title": "Mindray TE5, TE7, TE7 Max Ultrasound Machines",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to utilize an insecure update mechanism, obtain sensitive information, and use hard-coded credentials. The following versions of Mindray TE5, TE7, TE7 Max Ultrasound Machines are affected: ",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-344-01",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Hard-coded credentials",
-    "compensating_controls": [
-     "Restrict network access to the affected service to known management hosts",
-     "Change any credentials the vendor allows you to change and monitor for logins by built-in accounts"
-    ],
-    "verify": "Search authentication logs for logins by built-in or service accounts from unexpected sources"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25908",
-   "kind": "ADVISORY",
-   "title": "Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition. The following versions of Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition are affected: AWS Injector (Kinesis / Dyna",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS",
-    "Azure"
-   ],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25912",
-   "kind": "ADVISORY",
-   "title": "Sunhillo Sureline",
-   "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device. The following versions of Sunhillo Sureline are affected: Sureline CVSS Vendor Equipment v3 9.8 ",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Hard-coded credentials",
-    "compensating_controls": [
-     "Restrict network access to the affected service to known management hosts",
-     "Change any credentials the vendor allows you to change and monitor for logins by built-in accounts"
-    ],
-    "verify": "Search authentication logs for logins by built-in or service accounts from unexpected sources"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "/node/25918",
-   "kind": "ADVISORY",
-   "title": "Critical Vulnerabilities Impacting ASP.NET and .NET Framework Require Immediate Patching",
-   "summary": "Update December 11, 2026 : CISA has updated this Alert to include CVE-2026-105519 and reflect its addition to the Known Exploited Vulnerabilities (KEV) Catalog on Dec. 10, 2026. Purpose CISA strongly urges organizations to patch critical vulnerabilities affecting ASP.NET on Micro",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-105519",
-    "CVE-2026-142748"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.9999,
-    "percentile": 1.0
-   },
-   "poc": 179,
-   "kev_due": "2026-12-13",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-10T17:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "Microsoft Windows",
-     "platforms": [
-      "Windows"
-     ]
-    },
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "Microsoft .NET Framework"
     }
    ]
   }
