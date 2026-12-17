@@ -17342,7 +17342,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131526.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0094
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
@@ -17368,7 +17373,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131525.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0112
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
@@ -17400,7 +17410,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0944
+    }
+   ],
    "briefs": [
     "2026-12-17"
    ],
@@ -17428,7 +17443,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131527.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0092
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
@@ -18230,7 +18250,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152905"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0027
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-152905 - Incomplete list of approval-required options for trusted commands in Kiro CLI"
@@ -18341,7 +18366,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151802"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0107
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-151802 - Field-Level Security Bypass via terms_lookup Document-Level Security in OpenSearch Security Plugin"
@@ -18362,12 +18392,17 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149930"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0042
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-149930 - Command injection through alias arguments in AWS CLI on Windows"
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T14:24:18+00:00"
+ "updated": "2026-12-17T15:04:19+00:00"
 }
