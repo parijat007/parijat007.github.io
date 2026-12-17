@@ -18412,6 +18412,10 @@
      "date": "2026-12-17",
      "source": "CISA Advisories",
      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147536"
     }
    },
    "epss": [],
@@ -18429,6 +18433,10 @@
      "date": "2026-12-17",
      "source": "CISA Advisories",
      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125131"
     }
    },
    "epss": [],
@@ -18741,5 +18749,5 @@
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T21:20:53+00:00"
+ "updated": "2026-12-17T22:20:29+00:00"
 }
