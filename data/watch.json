@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T23:20:32+00:00",
+ "updated": "2026-12-17T00:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,122 @@
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (4)",
-  "AWS Security Bulletins": "ok (5)"
+  "AWS Security Bulletins": "ok (7)"
  },
  "entries": [
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-0337",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-0337 Idira PAM Self-Hosted - PSM: Sensitive Information Disclosure in Deployment Logs (Severity: MEDIUM)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-0337",
+   "published": "2026-12-15T22:45:00+00:00",
+   "cves": [
+    "CVE-2026-0337"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0021,
+    "percentile": 0.116
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-17T00:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
+  {
+   "id": "c0ae777cbda24dc9181c2ae4789409d1096d5a24",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-151802 - Field-Level Security Bypass via terms_lookup Document-Level Security in OpenSearch Security Plugin",
+   "summary": "Bulletin ID: 2026-222-AWS Publication Date: 12/16/2026 11:30 AM PST Description: AWS is aware of CVE-2026-151802, an issue in the Field-Level Security enforcement logic in the OpenSearch Security plugin. An authenticated user with read access to multiple indices might be able to ",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-222-aws/",
+   "published": "2026-12-16T23:36:10+00:00",
+   "cves": [
+    "CVE-2026-151802"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-17T00:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
+  {
+   "id": "8d7acaf58c94670faef646fbad1f1cf2c2e04d7a",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-149930 - Command injection through alias arguments in AWS CLI on Windows",
+   "summary": "Bulletin ID: 2026-224-AWS Publication Date: 12/16/2026 12:30 PM PST Description: We identified CVE-2026-149930, an issue in the external alias argument handling of the AWS CLI on Windows that might allow a context-dependent actor to execute arbitrary commands with the privileges ",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-224-aws/",
+   "published": "2026-12-16T23:39:14+00:00",
+   "cves": [
+    "CVE-2026-149930"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-17T00:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
   {
    "id": "GHSA-qc22-rmgc-vg94",
    "kind": "GHSA",
@@ -23,7 +136,10 @@
     "CVE-2026-133968"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.7821,
+    "percentile": 0.996
+   },
    "poc": 5,
    "kev_due": "2026-11-26",
    "ransomware": "Unknown",
@@ -60,7 +176,10 @@
     "CVE-2026-134401"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0223,
+    "percentile": 0.837
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -95,7 +214,10 @@
     "CVE-2026-126882"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0024,
+    "percentile": 0.151
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -133,7 +255,10 @@
     "CVE-2023-45648"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.9487,
+    "percentile": 0.999
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -179,7 +304,10 @@
     "CVE-2026-118740"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0092,
+    "percentile": 0.621
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -213,7 +341,10 @@
     "CVE-2026-145705"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.7691,
+    "percentile": 0.996
+   },
    "poc": 16,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -287,7 +418,10 @@
     "CVE-2022-32793"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0119,
+    "percentile": 0.695
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -322,7 +456,10 @@
     "CVE-2022-26771"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.011,
+    "percentile": 0.674
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -357,7 +494,10 @@
     "CVE-2024-3157"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0086,
+    "percentile": 0.601
+   },
    "poc": 0,
    "kev_due": "2026-12-30",
    "ransomware": "Unknown",
@@ -393,7 +533,10 @@
     "CVE-2026-120017"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0044,
+    "percentile": 0.399
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -428,7 +571,10 @@
     "CVE-2025-29927"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.9922,
+    "percentile": 0.999
+   },
    "poc": 140,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -463,7 +609,10 @@
     "CVE-2026-86934"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0032,
+    "percentile": 0.261
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -498,7 +647,10 @@
     "CVE-2026-58072"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0047,
+    "percentile": 0.425
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -533,7 +685,10 @@
     "CVE-2026-58073"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0032,
+    "percentile": 0.263
+   },
    "poc": 1,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -569,7 +724,10 @@
     "CVE-2026-41225"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0037,
+    "percentile": 0.324
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -604,7 +762,10 @@
     "CVE-2025-54249"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0225,
+    "percentile": 0.838
+   },
    "poc": 0,
    "kev_due": "2026-12-30",
    "ransomware": "Unknown",
@@ -639,7 +800,10 @@
     "CVE-2025-4576"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0065,
+    "percentile": 0.527
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -674,7 +838,10 @@
     "CVE-2025-4123"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.974,
+    "percentile": 0.999
+   },
    "poc": 6,
    "kev_due": "2026-12-30",
    "ransomware": "Unknown",
@@ -709,7 +876,10 @@
     "CVE-2025-4388"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0389,
+    "percentile": 0.907
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -744,7 +914,10 @@
     "CVE-2025-46337"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0077,
+    "percentile": 0.574
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -779,7 +952,10 @@
     "CVE-2024-38474"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0246,
+    "percentile": 0.852
+   },
    "poc": 1,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -814,7 +990,10 @@
     "CVE-2024-25608"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0097,
+    "percentile": 0.635
+   },
    "poc": 0,
    "kev_due": "2026-12-30",
    "ransomware": "Unknown",
@@ -849,7 +1028,10 @@
     "CVE-2024-37152"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0235,
+    "percentile": 0.845
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -885,7 +1067,10 @@
     "CVE-2023-45648"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0588,
+    "percentile": 0.935
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -920,7 +1105,10 @@
     "CVE-2022-0342"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.9487,
+    "percentile": 0.999
+   },
    "poc": 0,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -956,7 +1144,10 @@
     "CVE-2026-142383"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0247,
+    "percentile": 0.853
+   },
    "poc": 5,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
@@ -1031,7 +1222,10 @@
     "CVE-2026-140097"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.5638,
+    "percentile": 0.991
+   },
    "poc": 7,
    "kev_due": "2026-12-14",
    "ransomware": "Unknown",
@@ -1069,8 +1263,11 @@
     "CVE-2026-114938"
    ],
    "cvss": null,
-   "epss": null,
-   "poc": 0,
+   "epss": {
+    "score": 0.7197,
+    "percentile": 0.994
+   },
+   "poc": 88,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
@@ -1176,7 +1373,10 @@
     "CVE-2026-141685"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0073,
+    "percentile": 0.558
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1210,7 +1410,10 @@
     "CVE-2026-141683"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0037,
+    "percentile": 0.326
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1244,7 +1447,10 @@
     "CVE-2026-141717"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0044,
+    "percentile": 0.402
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1278,7 +1484,10 @@
     "CVE-2026-141724"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0041,
+    "percentile": 0.371
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1312,7 +1521,10 @@
     "CVE-2026-141752"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0038,
+    "percentile": 0.339
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1346,7 +1558,10 @@
     "CVE-2026-141765"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0073,
+    "percentile": 0.561
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1493,7 +1708,10 @@
     "CVE-2026-152804"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0113,
+    "percentile": 0.679
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1563,7 +1781,10 @@
     "CVE-2026-151630"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0094,
+    "percentile": 0.626
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1599,7 +1820,10 @@
     "CVE-2026-151629"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0038,
+    "percentile": 0.341
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -1682,7 +1906,10 @@
     "CVE-2026-142119"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.8524,
+    "percentile": 0.997
+   },
    "poc": 2,
    "kev_due": "2026-12-18",
    "ransomware": "Unknown",
@@ -1725,7 +1952,10 @@
     "CVE-2026-142720"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.168
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -2108,7 +2338,10 @@
     "CVE-2026-142119"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.2646,
+    "percentile": 0.981
+   },
    "poc": 1,
    "kev_due": "2026-12-18",
    "ransomware": "Unknown",
@@ -2143,7 +2376,10 @@
     "CVE-2026-123903"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.8524,
+    "percentile": 0.997
+   },
    "poc": 2,
    "kev_due": "2026-12-18",
    "ransomware": "Unknown",
@@ -2249,7 +2485,10 @@
     "CVE-2026-81575"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0036,
+    "percentile": 0.316
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -2315,8 +2554,11 @@
     "CVE-2026-98432"
    ],
    "cvss": null,
-   "epss": null,
-   "poc": 0,
+   "epss": {
+    "score": 0.8666,
+    "percentile": 0.997
+   },
+   "poc": 85,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [],
@@ -2381,7 +2623,10 @@
     "CVE-2026-127148"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.025,
+    "percentile": 0.855
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
