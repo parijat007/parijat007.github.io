@@ -18582,8 +18582,42 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-118732 Microsoft Office Excel Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-146833": {
+   "cve": "CVE-2026-146833",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Inductive Automation Ignition"
+  },
+  "CVE-2026-144285": {
+   "cve": "CVE-2026-144285",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Netis Systems MW5360"
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T17:25:24+00:00"
+ "updated": "2026-12-17T18:20:27+00:00"
 }
