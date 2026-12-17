@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-16T23:16:19+00:00",
+ "updated": "2026-12-17T20:49:18+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
    "scores": {
-    "performance": 0.96,
+    "performance": 0.95,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 999,
+   "lcp_ms": 945,
    "cls": 0,
-   "tbt_ms": 231,
-   "bytes": 165603
+   "tbt_ms": 254,
+   "bytes": 165597
   },
   "today": {
    "url": "https://theparijat.com/today/",
@@ -22,66 +22,67 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 999,
+   "lcp_ms": 907,
    "cls": 0,
-   "tbt_ms": 3,
-   "bytes": 110197
+   "tbt_ms": 0,
+   "bytes": 110359
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
    "scores": {
-    "performance": 0.93,
-    "accessibility": 0.97,
+    "performance": 1,
+    "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 946,
-   "cls": 0.039,
-   "tbt_ms": 297,
-   "bytes": 166108
+   "lcp_ms": 1030,
+   "cls": 0,
+   "tbt_ms": 48,
+   "bytes": 164111
   }
  },
  "pipeline": {
   "brief": {
-   "runs": 41,
+   "runs": 43,
    "success_rate": 1.0,
-   "p50_s": 30,
+   "p50_s": 22,
    "max_s": 519,
-   "scheduled_runs": 25,
-   "schedule_delay_p50_min": 910,
+   "scheduled_runs": 27,
+   "schedule_delay_p50_min": 907,
    "schedule_delay_max_min": 1292
   },
   "watch": {
    "runs": 100,
-   "success_rate": 0.97,
-   "p50_s": 227,
+   "success_rate": 0.96,
+   "p50_s": 241,
    "max_s": 785,
-   "scheduled_runs": 5,
-   "schedule_delay_p50_min": 41,
+   "scheduled_runs": 8,
+   "schedule_delay_p50_min": 37,
    "schedule_delay_max_min": 49
   },
   "health": {
    "runs": 100,
-   "success_rate": 0.99,
+   "success_rate": 1.0,
    "p50_s": 24,
-   "max_s": 213,
-   "scheduled_runs": 6,
-   "schedule_delay_p50_min": 20,
-   "schedule_delay_max_min": 44
+   "max_s": 237,
+   "scheduled_runs": 9,
+   "schedule_delay_p50_min": 30,
+   "schedule_delay_max_min": 59
   }
  },
  "models": {
-  "briefs": 26,
+  "briefs": 27,
   "written_by": {
    "gemini": 6,
    "local": 17,
-   "groq": 3
+   "groq": 4
   },
   "analyst_rate": 1.0,
   "llm_s_p50": 83,
-  "total_s_p50": 104,
+  "total_s_p50": 102,
   "top_failures": {
-   "local: under-reported": 1
+   "local: under-reported": 1,
+   "groq: under-reported": 1
   }
  },
  "alerts": []
