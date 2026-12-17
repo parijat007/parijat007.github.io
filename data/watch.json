@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:20:27+00:00",
+ "updated": "2026-12-17T19:08:42+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,81 @@
   "AWS Security Bulletins": "ok (7)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-151754",
+   "kind": "KEV",
+   "title": "Barracuda Networks Email Security Gateway (ESG): Barracuda Email Security Gateway OS Command Injection Vulnerability",
+   "summary": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the app",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
+   "published": "2026-12-17",
+   "cves": [
+    "CVE-2026-151754"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0115,
+    "percentile": 0.684
+   },
+   "poc": 0,
+   "kev_due": "2026-12-20",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-17T19:08:42+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Barracuda Networks Email Security Gateway (ESG)"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-154269",
+   "kind": "KEV",
+   "title": "Drupal Core Missing Authorization Vulnerability",
+   "summary": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that shou",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
+   "published": "2026-12-17",
+   "cves": [
+    "CVE-2026-154269"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 2,
+   "kev_due": "2026-12-20",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-17T19:08:42+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "web",
+     "label": "Web & app server",
+     "product": "Drupal Core"
+    }
+   ]
+  },
   {
    "id": "/node/25976",
    "kind": "ADVISORY",
