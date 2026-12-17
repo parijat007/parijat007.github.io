@@ -312,6 +312,10 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .pub-status { display: inline-block; font-size: .76rem; padding: .05rem .45rem; border-radius: var(--radius-s);
               border: 1px solid var(--rule); color: var(--text); margin-right: .35rem; }
 .pub-status.s-published { border-color: var(--tooling); color: var(--tooling); }
+.research-gate { max-width: 72ch; margin: 0 0 1.5rem; padding: 1rem 1.2rem; border-left: 4px solid var(--info); background: var(--panel); }
+.research-gate h2 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.research-gate p { margin: 0; color: var(--muted); }
+.research-list { max-width: 860px; }
 .svc-role { margin: 0 0 .1rem; font-size: .84rem; color: var(--deadline); font-weight: 600; }
 .svc-detail { color: #B8C2D1; }
 .impact { display: grid; gap: .6rem; margin: 0; }
