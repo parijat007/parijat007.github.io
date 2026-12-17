@@ -306,6 +306,18 @@ def test_profile_drafts_never_publish():
     assert not re.search(r"\[[a-z][^\]]*\]", yaml.safe_dump(live, allow_unicode=True)), "placeholder in published profile"
 
 
+def test_research_page_only_exposes_approved_published_records():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_build_research", HERE.parent / "site" / "build.py")
+    sb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sb)
+    records = [{"title": "published", "status": "published"},
+               {"title": "submitted", "status": "submitted", "confirm": True},
+               {"title": "unconfirmed", "status": "published", "confirm": True}]
+    assert [r["title"] for r in sb.research_view(records, False)] == ["published"]
+    assert [r["title"] for r in sb.research_view(records, True)] == ["published", "submitted", "unconfirmed"]
+
+
 def test_linkedin_little_text_and_checks(monkeypatch):
     from digest import linkedin as L
     t = L.little_text("Patch (now) #CloudSecurity see https://theparijat.com/notes/x_y/ a_b")

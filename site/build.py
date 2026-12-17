@@ -315,6 +315,12 @@ def gate_profile(p, preview: bool):
     return p
 
 
+def research_view(publications: list[dict], preview: bool) -> list[dict]:
+    """Return publication records allowed in the public Research section."""
+    return [w for w in publications or []
+            if preview or (w.get("status") == "published" and not w.get("confirm"))]
+
+
 def build(out: Path) -> None:
     preview = os.environ.get("WF_PREVIEW") == "1"
     p = gate_profile(yaml.safe_load((SITE / "profile.yaml").read_text()), preview)
@@ -433,9 +439,11 @@ def build(out: Path) -> None:
         ld["image"] = base + "/static/portrait-og.jpg"
     if base:
         ld["url"] = base + "/"
+    research = research_view(p.get("publications"), preview)
     page("home.html", "", "", og_type="profile", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
          brief_count=len(briefs), latest_note=next((n for n in load_notes() if n["kind"] == "expert"), None),
-         latest_press=next((n for n in load_notes() if n["kind"] == "press"), None), person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
+         latest_press=next((n for n in load_notes() if n["kind"] == "press"), None), research=research,
+         person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
     page("today.html", "today/", "today/", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
          og_image=f"og/brief-{today['run_date']}.png" if today else None)
     sys.path.insert(0, str(SITE / "og"))
@@ -459,6 +467,7 @@ def build(out: Path) -> None:
     notes = [n for n in allnotes if n["kind"] == "expert"]
     press = [n for n in allnotes if n["kind"] == "press"]
     page("press.html", f"{PRESS_DIR}/", f"{PRESS_DIR}/", pieces=press)
+    page("research.html", "research/", "research/", publications=research)
     from digest import featured as FEAT  # noqa: PLC0415
     featured = FEAT.load(DATA / "featured.yaml", cfg, p.get("name", ""), preview)
     if featured:                                  # the section appears only once an entry is published
