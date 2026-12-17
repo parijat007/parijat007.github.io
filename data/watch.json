@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T21:04:34+00:00",
+ "updated": "2026-12-17T21:20:53+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,57 @@
   "AWS Security Bulletins": "ok (8)"
  },
  "entries": [
+  {
+   "id": "/node/25986",
+   "kind": "ADVISORY",
+   "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Security Gateway OS Co",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-17T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-133146",
+    "CVE-2026-151754",
+    "CVE-2026-154269"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0115,
+    "percentile": 0.684
+   },
+   "poc": 2,
+   "kev_due": "2026-12-20",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-17T21:20:53+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "identity",
+     "label": "Identity & access",
+     "product": "Ping Identity PingAM"
+    },
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Barracuda Networks Email Security Gateway (ESG)"
+    },
+    {
+     "category": "web",
+     "label": "Web & app server",
+     "product": "Drupal Core"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-133146",
    "kind": "KEV",
@@ -4518,103 +4569,6 @@
      "category": "browser",
      "label": "Browser",
      "product": "Google Brotli"
-    }
-   ]
-  },
-  {
-   "id": "/node/25920",
-   "kind": "ADVISORY",
-   "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-   "summary": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolu",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-   "published": "2026-12-10T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-0342",
-    "CVE-2026-105519",
-    "CVE-2026-136858",
-    "CVE-2026-147577"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.1079,
-    "percentile": 0.961
-   },
-   "poc": 16,
-   "kev_due": "2026-12-24",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "Palo Alto",
-    "Fortinet"
-   ],
-   "first_seen": "2026-12-10T21:20:35+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device",
-     "product": "Palo Alto Networks PAN-OS"
-    },
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "Microsoft Windows",
-     "platforms": [
-      "Windows"
-     ]
-    },
-    {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "JetBrains TeamCity"
-    },
-    {
-     "category": "network",
-     "label": "Network device",
-     "product": "Fortinet FortiAnalyzer and FortiManager"
-    }
-   ]
-  },
-  {
-   "id": "ADV260002",
-   "kind": "ADVISORY",
-   "title": "ADV260002 Microsoft guidance on email spoofing through Exchange Online inbound connector configurations",
-   "summary": "Microsoft is aware of a technique, reported through coordinated vulnerability disclosure, that could allow an attacker to send email from an attacker-controlled Microsoft 365 tenant that appears to come from a domain the attacker does not own. Under certain inbound connector conf",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260002",
-   "published": "2026-12-10T16:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Microsoft 365"
-   ],
-   "first_seen": "2026-12-10T21:20:35+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "email",
-     "label": "Email & collaboration"
     }
    ]
   }
