@@ -18746,8 +18746,389 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-149929 - Unverified ownership of the default S3 bucket in the SageMaker Python SDK"
+  },
+  "CVE-2026-109489": {
+   "cve": "CVE-2026-109489",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109489"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109489"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-109489 Microsoft Entra ID Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-122186": {
+   "cve": "CVE-2026-122186",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-122186 Microsoft Dataverse Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-124115": {
+   "cve": "CVE-2026-124115",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124115"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124115"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-124115 M365 Copilot Information Disclosure Vulnerability"
+  },
+  "CVE-2026-124132": {
+   "cve": "CVE-2026-124132",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124132"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124132"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-124132 M365 Copilot Information Disclosure Vulnerability"
+  },
+  "CVE-2026-116716": {
+   "cve": "CVE-2026-116716",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-116716"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116716"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-116716 Azure AI Foundry Information Disclosure Vulnerability"
+  },
+  "CVE-2026-125457": {
+   "cve": "CVE-2026-125457",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125457"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125457"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-125457 M365 Copilot Information Disclosure Vulnerability"
+  },
+  "CVE-2026-125148": {
+   "cve": "CVE-2026-125148",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-125148 Microsoft Purview Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-139928": {
+   "cve": "CVE-2026-139928",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139928"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139928"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-139928 Microsoft Exchange Online Spoofing Vulnerability"
+  },
+  "CVE-2026-136560": {
+   "cve": "CVE-2026-136560",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136560"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136560"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-136560 Azure Synapse Spoofing Vulnerability"
+  },
+  "CVE-2026-127508": {
+   "cve": "CVE-2026-127508",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-225-aws/"
+    },
+    "published": {
+     "date": "2026-12-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127508"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.005
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Amazon RDS for Oracle - Oracle Database December 2026 Critical Security Patch Update (CVE-2026-127507, CVE-2026-127506, CVE-2026-127508)"
+  },
+  "CVE-2026-127506": {
+   "cve": "CVE-2026-127506",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-225-aws/"
+    },
+    "published": {
+     "date": "2026-12-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127506"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.0079
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Amazon RDS for Oracle - Oracle Database December 2026 Critical Security Patch Update (CVE-2026-127507, CVE-2026-127506, CVE-2026-127508)"
+  },
+  "CVE-2026-127507": {
+   "cve": "CVE-2026-127507",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-225-aws/"
+    },
+    "published": {
+     "date": "2026-12-15",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-17",
+     "score": 0.015
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Amazon RDS for Oracle - Oracle Database December 2026 Critical Security Patch Update (CVE-2026-127507, CVE-2026-127506, CVE-2026-127508)"
+  },
+  "CVE-2026-151628": {
+   "cve": "CVE-2026-151628",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-226-aws/"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151628"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with AWS CDK - OS command injection issues in Go and Python Lambda function bundling (CVE-2026-151627, CVE-2026-151628)"
+  },
+  "CVE-2026-151627": {
+   "cve": "CVE-2026-151627",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-226-aws/"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151627"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with AWS CDK - OS command injection issues in Go and Python Lambda function bundling (CVE-2026-151627, CVE-2026-151628)"
+  },
+  "CVE-2026-152764": {
+   "cve": "CVE-2026-152764",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-227-aws/"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152764"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-152764 - Allocation of resources without limits in aws-smithy-http-server request handling"
+  },
+  "CVE-2026-150292": {
+   "cve": "CVE-2026-150292",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-229-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Strands Shell - URL path scope enforcement issues (CVE-2026-150292, CVE-2026-150370)"
+  },
+  "CVE-2026-150370": {
+   "cve": "CVE-2026-150370",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-229-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with Strands Shell - URL path scope enforcement issues (CVE-2026-150292, CVE-2026-150370)"
+  },
+  "CVE-2026-154223": {
+   "cve": "CVE-2026-154223",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-231-aws/"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-154223 - Type confusion in the MQTT5 client acknowledgement handling in aws-c-mqtt"
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T22:20:29+00:00"
+ "updated": "2026-12-17T23:20:37+00:00"
 }
