@@ -18401,8 +18401,59 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-149930 - Command injection through alias arguments in AWS CLI on Windows"
+  },
+  "CVE-2026-147536": {
+   "cve": "CVE-2026-147536",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Crebri Technologies ERP"
+  },
+  "CVE-2026-125131": {
+   "cve": "CVE-2026-125131",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "OFFIS DCMTK"
+  },
+  "CVE-2026-1234": {
+   "cve": "CVE-2026-1234",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-17"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Oxford Instruments Imaris Viewer"
   }
  },
  "detections_checked": "2026-12-17",
- "updated": "2026-12-17T16:20:33+00:00"
+ "updated": "2026-12-17T16:25:05+00:00"
 }
