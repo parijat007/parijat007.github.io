@@ -20038,8 +20038,264 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-154223 - Type confusion in the MQTT5 client acknowledgement handling in aws-c-mqtt"
+  },
+  "CVE-2026-152070": {
+   "cve": "CVE-2026-152070",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2027-01-01",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0014
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Acronis Backup Improper Authorization Vulnerability"
+  },
+  "CVE-2026-152079": {
+   "cve": "CVE-2026-152079",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2027-01-01",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0082
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Acronis Backup OS Command Injection Vulnerability"
+  },
+  "CVE-2026-146888": {
+   "cve": "CVE-2026-146888",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab OS Command Injection Vulnerability"
+  },
+  "CVE-2026-146879": {
+   "cve": "CVE-2026-146879",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability"
+  },
+  "CVE-2026-146868": {
+   "cve": "CVE-2026-146868",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability"
+  },
+  "CVE-2026-146859": {
+   "cve": "CVE-2026-146859",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab OS Command Injection Vulnerability"
+  },
+  "CVE-2026-146857": {
+   "cve": "CVE-2026-146857",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab SQL Injection Vulnerability"
+  },
+  "CVE-2026-155117": {
+   "cve": "CVE-2026-155117",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab Untrusted Search Path Vulnerability"
+  },
+  "CVE-2026-155111": {
+   "cve": "CVE-2026-155111",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability"
+  },
+  "CVE-2026-155112": {
+   "cve": "CVE-2026-155112",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "kev_added": {
+     "date": "2026-12-18",
+     "due": "2026-12-21",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Mitel MiCollab OS Command Injection Vulnerability"
+  },
+  "CVE-2026-143945": {
+   "cve": "CVE-2026-143945",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-18"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-17",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-x786-6gw9-p85p"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0122
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Node.js: V8's JSON parser has a use-after-free"
   }
  },
  "detections_checked": "2026-12-18",
- "updated": "2026-12-18T19:20:32+00:00"
+ "updated": "2026-12-18T20:20:28+00:00"
 }
