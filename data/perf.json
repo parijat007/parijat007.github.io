@@ -1,51 +1,51 @@
 {
- "updated": "2026-12-17T20:49:18+00:00",
+ "updated": "2026-12-18T20:50:44+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
    "scores": {
-    "performance": 0.95,
+    "performance": 0.8,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 945,
+   "lcp_ms": 1111,
    "cls": 0,
-   "tbt_ms": 254,
-   "bytes": 165597
+   "tbt_ms": 829,
+   "bytes": 165521
   },
   "today": {
    "url": "https://theparijat.com/today/",
    "scores": {
-    "performance": 1,
+    "performance": 0.98,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 907,
+   "lcp_ms": 830,
    "cls": 0,
-   "tbt_ms": 0,
-   "bytes": 110359
+   "tbt_ms": 163,
+   "bytes": 109135
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
    "scores": {
-    "performance": 1,
+    "performance": 0.83,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 1030,
-   "cls": 0,
-   "tbt_ms": 48,
-   "bytes": 164111
+   "lcp_ms": 1038,
+   "cls": 0.039,
+   "tbt_ms": 665,
+   "bytes": 166203
   }
  },
  "pipeline": {
   "brief": {
    "runs": 43,
    "success_rate": 1.0,
-   "p50_s": 22,
+   "p50_s": 23,
    "max_s": 519,
    "scheduled_runs": 27,
    "schedule_delay_p50_min": 907,
@@ -53,37 +53,40 @@
   },
   "watch": {
    "runs": 100,
-   "success_rate": 0.96,
-   "p50_s": 241,
-   "max_s": 785,
-   "scheduled_runs": 8,
-   "schedule_delay_p50_min": 37,
-   "schedule_delay_max_min": 49
+   "success_rate": 0.97,
+   "p50_s": 249,
+   "max_s": 768,
+   "scheduled_runs": 11,
+   "schedule_delay_p50_min": 33,
+   "schedule_delay_max_min": 52
   },
   "health": {
    "runs": 100,
    "success_rate": 1.0,
-   "p50_s": 24,
+   "p50_s": 25,
    "max_s": 237,
-   "scheduled_runs": 9,
-   "schedule_delay_p50_min": 30,
+   "scheduled_runs": 11,
+   "schedule_delay_p50_min": 20,
    "schedule_delay_max_min": 59
   }
  },
  "models": {
-  "briefs": 27,
+  "briefs": 28,
   "written_by": {
    "gemini": 6,
-   "local": 17,
+   "local": 18,
    "groq": 4
   },
   "analyst_rate": 1.0,
   "llm_s_p50": 83,
-  "total_s_p50": 102,
+  "total_s_p50": 101,
   "top_failures": {
    "local: under-reported": 1,
    "groq: under-reported": 1
   }
  },
- "alerts": []
+ "alerts": [
+  "Site home: performance score 0.80 (below 0.90)",
+  "Site watch: performance score 0.83 (below 0.90)"
+ ]
 }
