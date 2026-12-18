@@ -1,16 +1,49 @@
 {
- "updated": "2026-12-18T01:20:54+00:00",
+ "updated": "2026-12-18T02:20:22+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (10)",
   "Microsoft MSRC": "ok (10)",
-  "Palo Alto PSIRT": "ok (0)",
+  "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (5)",
   "AWS Security Bulletins": "ok (10)"
  },
  "entries": [
+  {
+   "id": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
+   "kind": "ADVISORY",
+   "title": "PAN-SA-2026-0006 Informational Bulletin: Impact assessment of OSS CVEs in PAN-OS (Severity: INFORMATIONAL)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
+   "published": "2026-12-18T02:00:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-18T02:20:22+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-109489",
    "kind": "ADVISORY",
@@ -689,7 +722,7 @@
     "score": 0.0944,
     "percentile": 0.956
    },
-   "poc": 2,
+   "poc": 3,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
    "stack_match": [
@@ -2464,7 +2497,7 @@
     "score": 0.0479,
     "percentile": 0.923
    },
-   "poc": 7,
+   "poc": 8,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
    "stack_match": [
@@ -2504,7 +2537,7 @@
     "score": 0.0944,
     "percentile": 0.956
    },
-   "poc": 2,
+   "poc": 3,
    "kev_due": "2026-12-19",
    "ransomware": "Unknown",
    "stack_match": [
@@ -3188,7 +3221,7 @@
     "score": 0.4884,
     "percentile": 0.989
    },
-   "poc": 45,
+   "poc": 44,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
