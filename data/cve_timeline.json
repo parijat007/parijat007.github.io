@@ -19346,6 +19346,10 @@
      "date": "2026-12-17",
      "source": "CISA Advisories",
      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146833"
     }
    },
    "epss": [],
@@ -19917,5 +19921,5 @@
   }
  },
  "detections_checked": "2026-12-18",
- "updated": "2026-12-18T00:20:37+00:00"
+ "updated": "2026-12-18T01:20:54+00:00"
 }
