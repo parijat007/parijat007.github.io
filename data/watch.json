@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:07:25+00:00",
+ "updated": "2026-12-18T18:20:34+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -4842,57 +4842,6 @@
     {
      "category": "cloud",
      "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "3d78b0e36d08266270b4a2c36a0931843f9bfe04",
-   "kind": "ADVISORY",
-   "title": "Microsoft Issues: CVE-2026-142748, CVE-2026-145705, and CVE-2026-105519",
-   "summary": "Bulletin ID: 2026-212-AWS Publication Date: 12/11/2026 09:00 AM PST Description: Microsoft .NET Framework is a software development platform included in Windows Server that provides runtime services for web applications, including Internet Information Services (IIS) and ASP.NET. ",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-212-aws/",
-   "published": "2026-12-11T17:53:38+00:00",
-   "cves": [
-    "CVE-2026-105519",
-    "CVE-2026-142748",
-    "CVE-2026-145705"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.9999,
-    "percentile": 1.0
-   },
-   "poc": 202,
-   "kev_due": "2026-12-13",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-11T18:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "Microsoft Windows",
-     "platforms": [
-      "Windows"
-     ]
-    },
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "Microsoft .NET Framework"
     }
    ]
   }
