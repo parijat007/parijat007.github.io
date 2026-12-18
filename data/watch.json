@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:20:28+00:00",
+ "updated": "2026-12-18T21:20:29+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,52 @@
   "AWS Security Bulletins": "ok (10)"
  },
  "entries": [
+  {
+   "id": "/node/25999",
+   "kind": "ADVISORY",
+   "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mite",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-18T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-146857",
+    "CVE-2026-146859",
+    "CVE-2026-146868",
+    "CVE-2026-146879"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0082,
+    "percentile": 0.59
+   },
+   "poc": 0,
+   "kev_due": "2026-12-21",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-18T21:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Hard-coded credentials",
+    "compensating_controls": [
+     "Restrict network access to the affected service to known management hosts",
+     "Change any credentials the vendor allows you to change and monitor for logins by built-in accounts"
+    ],
+    "verify": "Search authentication logs for logins by built-in or service accounts from unexpected sources"
+   },
+   "affected": [
+    {
+     "category": "email",
+     "label": "Email & collaboration",
+     "product": "Mitel MiCollab"
+    },
+    {
+     "category": "email",
+     "label": "Email & collaboration",
+     "product": "Mitel MiCollab and MiVoice"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-152070",
    "kind": "KEV",
