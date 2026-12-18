@@ -19143,7 +19143,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147536"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.005
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Crebri Technologies ERP"
@@ -19164,7 +19169,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125131"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0051
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "OFFIS DCMTK"
@@ -19352,7 +19362,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146833"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0038
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Inductive Automation Ignition"
@@ -19373,7 +19388,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144285"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0105
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Netis Systems MW5360"
@@ -19446,7 +19466,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.006
+    }
+   ],
    "briefs": [
     "2026-12-18"
    ],
@@ -19480,7 +19505,12 @@
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-133146.json"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0085
+    }
+   ],
    "briefs": [
     "2026-12-18"
    ],
@@ -19503,7 +19533,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149929"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0045
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-149929 - Unverified ownership of the default S3 bucket in the SageMaker Python SDK"
@@ -19524,7 +19559,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109489"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0079
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-109489 Microsoft Entra ID Elevation of Privilege Vulnerability"
@@ -19545,7 +19585,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0062
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-122186 Microsoft Dataverse Elevation of Privilege Vulnerability"
@@ -19566,7 +19611,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124115"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0105
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-124115 M365 Copilot Information Disclosure Vulnerability"
@@ -19587,7 +19637,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124132"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0055
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-124132 M365 Copilot Information Disclosure Vulnerability"
@@ -19608,7 +19663,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116716"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0099
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-116716 Azure AI Foundry Information Disclosure Vulnerability"
@@ -19629,7 +19689,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125457"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0077
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-125457 M365 Copilot Information Disclosure Vulnerability"
@@ -19650,7 +19715,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0092
+    }
+   ],
    "briefs": [
     "2026-12-18"
    ],
@@ -19673,7 +19743,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139928"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0039
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-139928 Microsoft Exchange Online Spoofing Vulnerability"
@@ -19694,7 +19769,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136560"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0094
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-136560 Azure Synapse Spoofing Vulnerability"
@@ -19815,7 +19895,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151628"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0096
+    }
+   ],
    "briefs": [
     "2026-12-18"
    ],
@@ -19838,7 +19923,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151627"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.01
+    }
+   ],
    "briefs": [
     "2026-12-18"
    ],
@@ -19861,7 +19951,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152764"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0063
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-152764 - Allocation of resources without limits in aws-smithy-http-server request handling"
@@ -19882,7 +19977,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150292"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0017
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with Strands Shell - URL path scope enforcement issues (CVE-2026-150292, CVE-2026-150370)"
@@ -19903,7 +20003,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150370"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0016
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with Strands Shell - URL path scope enforcement issues (CVE-2026-150292, CVE-2026-150370)"
@@ -19924,12 +20029,17 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154223"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-18",
+     "score": 0.0061
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-154223 - Type confusion in the MQTT5 client acknowledgement handling in aws-c-mqtt"
   }
  },
  "detections_checked": "2026-12-18",
- "updated": "2026-12-18T14:20:32+00:00"
+ "updated": "2026-12-18T15:20:28+00:00"
 }
