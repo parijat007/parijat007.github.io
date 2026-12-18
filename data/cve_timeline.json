@@ -19447,7 +19447,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-18"
+   ],
    "detections": [],
    "title": "Drupal Core Missing Authorization Vulnerability"
   },
@@ -19479,7 +19481,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-18"
+   ],
    "detections": [],
    "title": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability"
   },
@@ -19647,7 +19651,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-18"
+   ],
    "detections": [],
    "title": "CVE-2026-125148 Microsoft Purview Elevation of Privilege Vulnerability"
   },
@@ -19810,7 +19816,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-18"
+   ],
    "detections": [],
    "title": "Issue with AWS CDK - OS command injection issues in Go and Python Lambda function bundling (CVE-2026-151627, CVE-2026-151628)"
   },
@@ -19831,7 +19839,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-18"
+   ],
    "detections": [],
    "title": "Issue with AWS CDK - OS command injection issues in Go and Python Lambda function bundling (CVE-2026-151627, CVE-2026-151628)"
   },
@@ -19921,5 +19931,5 @@
   }
  },
  "detections_checked": "2026-12-18",
- "updated": "2026-12-18T10:20:22+00:00"
+ "updated": "2026-12-18T11:20:27+00:00"
 }
