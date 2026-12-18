@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-17",
- "generated_at": "2026-12-17T13:45:01+00:00",
+ "through": "2026-12-18",
+ "generated_at": "2026-12-18T13:20:34+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 40,
+ "total": 43,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -13,16 +13,16 @@
    5
   ],
   [
+   "Ping Identity",
+   3
+  ],
+  [
    "F5",
    3
   ],
   [
    "Liferay",
    3
-  ],
-  [
-   "Ping Identity",
-   2
   ],
   [
    "Cisco",
@@ -104,7 +104,7 @@
   [
    "web",
    "Web & app server",
-   7
+   8
   ],
   [
    "other",
@@ -122,18 +122,18 @@
    3
   ],
   [
+   "identity",
+   "Identity & access",
+   3
+  ],
+  [
    "desktop",
    "Desktop & office app",
    3
   ],
   [
-   "identity",
-   "Identity & access",
-   2
-  ],
-  [
-   "mobile",
-   "Mobile & chipsets",
+   "security",
+   "Security software",
    2
   ]
  ],
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "24 of this month's entries reach their federal due date within a week (first: CVE-2026-87887, Acronis Acronis Backup, due 2026-12-17)."
+   "text": "26 of this month's entries reach their federal due date within a week (first: CVE-2026-123903, Broadcom VMware vCenter Server, due 2026-12-18)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Microsoft first: 5 of 40 entries this month."
+   "text": "Check exposure to Microsoft first: 5 of 43 entries this month."
   },
   {
    "verb": "Inventory",
@@ -683,6 +683,46 @@
     "CWE-693"
    ],
    "category": "other"
+  },
+  {
+   "cve": "CVE-2026-133146",
+   "vendor": "Ping Identity",
+   "product": "PingAM",
+   "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+   "added": "2026-12-17",
+   "due": "2026-12-20",
+   "ransomware": false,
+   "cwes": [
+    "CWE-184"
+   ],
+   "category": "identity"
+  },
+  {
+   "cve": "CVE-2026-151754",
+   "vendor": "Barracuda Networks",
+   "product": "Email Security Gateway (ESG)",
+   "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+   "added": "2026-12-17",
+   "due": "2026-12-20",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78",
+    "CWE-306"
+   ],
+   "category": "security"
+  },
+  {
+   "cve": "CVE-2026-154269",
+   "vendor": "Drupal",
+   "product": "Core",
+   "name": "Drupal Core Missing Authorization Vulnerability",
+   "added": "2026-12-17",
+   "due": "2026-12-20",
+   "ransomware": false,
+   "cwes": [
+    "CWE-862"
+   ],
+   "category": "web"
   }
  ]
 }
