@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:20:34+00:00",
+ "updated": "2026-12-18T19:20:32+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,40 @@
   "AWS Security Bulletins": "ok (10)"
  },
  "entries": [
+  {
+   "id": "ddb89df52d71863e5084ee5b43cdf5e6826226d0",
+   "kind": "ADVISORY",
+   "title": "PHP Foundation Security Releases – December 17, 2026",
+   "summary": "Bulletin ID: 2026-232-AWS Publication Date: 12/17/2026 14:00 PM PST Description: AWS is aware of security releases that the PHP Foundation published on December 17, 2026. PHP versions 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 address 15 issues across the PHP 8.2, 8.3, 8.4, 8.5, a",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-232-aws/",
+   "published": "2026-12-17T22:42:51+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-18T19:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD"
+    }
+   ]
+  },
   {
    "id": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
    "kind": "ADVISORY",
