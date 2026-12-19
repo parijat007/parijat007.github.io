@@ -20916,7 +20916,9 @@
      "score": 0.0082
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-19"
+   ],
    "detections": [],
    "title": "Acronis Backup OS Command Injection Vulnerability"
   },
@@ -20943,7 +20945,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-19"
+   ],
    "detections": [],
    "title": "Mitel MiCollab OS Command Injection Vulnerability"
   },
@@ -20970,7 +20974,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-19"
+   ],
    "detections": [],
    "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability"
   },
@@ -20997,7 +21003,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-19"
+   ],
    "detections": [],
    "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability"
   },
@@ -21024,7 +21032,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-19"
+   ],
    "detections": [],
    "title": "Mitel MiCollab OS Command Injection Vulnerability"
   },
@@ -21497,5 +21507,5 @@
   }
  },
  "detections_checked": "2026-12-19",
- "updated": "2026-12-19T11:20:52+00:00"
+ "updated": "2026-12-19T12:20:33+00:00"
 }
