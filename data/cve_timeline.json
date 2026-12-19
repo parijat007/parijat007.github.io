@@ -20944,7 +20944,12 @@
      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0307
+    }
+   ],
    "briefs": [
     "2026-12-19"
    ],
@@ -20973,7 +20978,12 @@
      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0157
+    }
+   ],
    "briefs": [
     "2026-12-19"
    ],
@@ -21002,7 +21012,12 @@
      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0209
+    }
+   ],
    "briefs": [
     "2026-12-19"
    ],
@@ -21031,7 +21046,12 @@
      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.034
+    }
+   ],
    "briefs": [
     "2026-12-19"
    ],
@@ -21060,7 +21080,12 @@
      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0165
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Mitel MiCollab SQL Injection Vulnerability"
@@ -21082,7 +21107,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.006
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Mitel MiCollab Untrusted Search Path Vulnerability"
@@ -21104,7 +21134,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0164
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability"
@@ -21126,7 +21161,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0321
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Mitel MiCollab OS Command Injection Vulnerability"
@@ -21437,7 +21477,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155222"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0077
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with Deep Java Library (DJL) - Model loading and remote URL loading issues (CVE-2026-155221, CVE-2026-155222)"
@@ -21458,7 +21503,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155221"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0088
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with Deep Java Library (DJL) - Model loading and remote URL loading issues (CVE-2026-155221, CVE-2026-155222)"
@@ -21479,7 +21529,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155687"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0104
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with AWS Lambda Deploy GitHub Action - Credential disclosure issues in deployment package creation (CVE-2026-155687, CVE-2026-155688)"
@@ -21500,12 +21555,17 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155688"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0115
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "Issue with AWS Lambda Deploy GitHub Action - Credential disclosure issues in deployment package creation (CVE-2026-155687, CVE-2026-155688)"
   }
  },
  "detections_checked": "2026-12-19",
- "updated": "2026-12-19T14:20:29+00:00"
+ "updated": "2026-12-19T15:20:29+00:00"
 }
