@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:20:26+00:00",
+ "updated": "2026-12-19T20:20:31+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,10 +7,51 @@
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (4)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (2)",
+  "Cisco PSIRT": "ok (1)",
   "AWS Security Bulletins": "ok (10)"
  },
  "entries": [
+  {
+   "id": "5ee6f2d56d479eaa419ede797e0b1c8df129dfe1",
+   "kind": "ADVISORY",
+   "title": "Issue with FreeRTOS-Plus-TCP - TCP, NetBIOS and DHCP packet handling issues (CVE-2026-154233, CVE-2026-154234, CVE-2026-154235)",
+   "summary": "Bulletin ID: 2026-235-AWS Publication Date: 12/18/2026 12:30 PM PST Description: We are aware of CVE-2026-154233, an issue in TCP reply option handling in FreeRTOS-Plus-TCP versions 4.0.0 through 4.4.2. On builds with IPv6 support enabled that use buffer allocation scheme 2 with ",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-235-aws/",
+   "published": "2026-12-18T22:21:56+00:00",
+   "cves": [
+    "CVE-2026-154233",
+    "CVE-2026-154234",
+    "CVE-2026-154235"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0066,
+    "percentile": 0.534
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-19T20:20:31+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "https://security.paloaltonetworks.com/CVE-2026-0332",
    "kind": "ADVISORY",

@@ -21564,8 +21564,86 @@
    "briefs": [],
    "detections": [],
    "title": "Issue with AWS Lambda Deploy GitHub Action - Credential disclosure issues in deployment package creation (CVE-2026-155687, CVE-2026-155688)"
+  },
+  "CVE-2026-154234": {
+   "cve": "CVE-2026-154234",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-19"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-18",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-235-aws/"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154234"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0053
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with FreeRTOS-Plus-TCP - TCP, NetBIOS and DHCP packet handling issues (CVE-2026-154233, CVE-2026-154234, CVE-2026-154235)"
+  },
+  "CVE-2026-154235": {
+   "cve": "CVE-2026-154235",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-19"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-18",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-235-aws/"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154235"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0051
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with FreeRTOS-Plus-TCP - TCP, NetBIOS and DHCP packet handling issues (CVE-2026-154233, CVE-2026-154234, CVE-2026-154235)"
+  },
+  "CVE-2026-154233": {
+   "cve": "CVE-2026-154233",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-19"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-18",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-235-aws/"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154233"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0066
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Issue with FreeRTOS-Plus-TCP - TCP, NetBIOS and DHCP packet handling issues (CVE-2026-154233, CVE-2026-154234, CVE-2026-154235)"
   }
  },
  "detections_checked": "2026-12-19",
- "updated": "2026-12-19T19:20:26+00:00"
+ "updated": "2026-12-19T20:20:31+00:00"
 }
