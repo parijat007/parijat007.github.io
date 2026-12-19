@@ -21642,8 +21642,34 @@
    "briefs": [],
    "detections": [],
    "title": "Issue with FreeRTOS-Plus-TCP - TCP, NetBIOS and DHCP packet handling issues (CVE-2026-154233, CVE-2026-154234, CVE-2026-154235)"
+  },
+  "CVE-2026-144287": {
+   "cve": "CVE-2026-144287",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-19"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-18",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-236-aws/"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144287"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-19",
+     "score": 0.0081
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-144287 - Use after free in the TCP listen handler in FreeRTOS-Plus-TCP"
   }
  },
  "detections_checked": "2026-12-19",
- "updated": "2026-12-19T22:20:28+00:00"
+ "updated": "2026-12-19T23:20:26+00:00"
 }

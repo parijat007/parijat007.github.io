@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:20:28+00:00",
+ "updated": "2026-12-19T23:20:26+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,48 @@
   "Palo Alto PSIRT": "ok (4)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
-  "AWS Security Bulletins": "ok (10)"
+  "AWS Security Bulletins": "ok (4)"
  },
  "entries": [
+  {
+   "id": "f08fd54035984affbd3e93ec4d132a9c01ee8f72",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-144287 - Use after free in the TCP listen handler in FreeRTOS-Plus-TCP",
+   "summary": "Bulletin ID: 2026-236-AWS Publication Date: 12/18/2026 12:30 PM PST Description: We are aware of CVE-2026-144287, an issue in the TCP listen handler in FreeRTOS-Plus-TCP. A remote unauthenticated actor who can exhaust the device's heap and then send a TCP connection request might",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-236-aws/",
+   "published": "2026-12-18T22:22:05+00:00",
+   "cves": [
+    "CVE-2026-144287"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0081,
+    "percentile": 0.589
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-19T23:20:26+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "5ee6f2d56d479eaa419ede797e0b1c8df129dfe1",
    "kind": "ADVISORY",
