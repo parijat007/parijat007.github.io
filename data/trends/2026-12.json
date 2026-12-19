@@ -1,19 +1,23 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-18",
- "generated_at": "2026-12-18T13:20:34+00:00",
+ "through": "2026-12-19",
+ "generated_at": "2026-12-19T12:45:00+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 43,
+ "total": 51,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
+  [
+   "Mitel",
+   8
+  ],
   [
    "Microsoft",
    5
   ],
   [
-   "Ping Identity",
+   "Acronis",
    3
   ],
   [
@@ -35,20 +39,20 @@
   [
    "Apple",
    2
-  ],
-  [
-   "Apache",
-   2
   ]
  ],
  "products": [
   [
-   "Liferay Portal and DXP",
+   "Mitel MiCollab",
+   7
+  ],
+  [
+   "Acronis Acronis Backup",
    3
   ],
   [
-   "Ping Identity PingIDM",
-   2
+   "Liferay Portal and DXP",
+   3
   ],
   [
    "Microsoft Windows",
@@ -57,13 +61,14 @@
   [
    "Apple Multiple Products",
    2
-  ],
-  [
-   "Veeam Service Provider Console",
-   2
   ]
  ],
  "cwes": [
+  [
+   "CWE-78",
+   "OS command injection",
+   5
+  ],
   [
    "CWE-79",
    "Cross-site scripting",
@@ -75,27 +80,27 @@
    4
   ],
   [
+   "CWE-863",
+   "Incorrect authorization",
+   3
+  ],
+  [
    "CWE-787",
    "Out-of-bounds write",
    3
   ],
   [
-   "CWE-863",
-   "Incorrect authorization",
-   2
-  ],
-  [
    "CWE-95",
    "",
-   2
-  ],
-  [
-   "CWE-918",
-   "Server-side request forgery",
    2
   ]
  ],
  "categories": [
+  [
+   "email",
+   "Email & collaboration",
+   9
+  ],
   [
    "network",
    "Network device",
@@ -107,6 +112,11 @@
    8
   ],
   [
+   "itops",
+   "IT management & backup",
+   5
+  ],
+  [
    "other",
    "Other",
    5
@@ -115,16 +125,6 @@
    "os",
    "Operating system",
    4
-  ],
-  [
-   "itops",
-   "IT management & backup",
-   3
-  ],
-  [
-   "identity",
-   "Identity & access",
-   3
   ],
   [
    "desktop",
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "26 of this month's entries reach their federal due date within a week (first: CVE-2026-123903, Broadcom VMware vCenter Server, due 2026-12-18)."
+   "text": "32 of this month's entries reach their federal due date within a week (first: CVE-2022-0342, Zyxel Multiple Firewalls, due 2026-12-19)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Microsoft first: 5 of 43 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 51 entries this month."
   },
   {
    "verb": "Inventory",
@@ -186,32 +186,6 @@
     "CWE-863"
    ],
    "category": "cloud"
-  },
-  {
-   "cve": "CVE-2026-80325",
-   "vendor": "Ping Identity",
-   "product": "PingIDM",
-   "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
-   "added": "2026-12-04",
-   "due": "2026-12-07",
-   "ransomware": false,
-   "cwes": [
-    "CWE-732"
-   ],
-   "category": "identity"
-  },
-  {
-   "cve": "CVE-2026-80326",
-   "vendor": "Ping Identity",
-   "product": "PingIDM",
-   "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-   "added": "2026-12-04",
-   "due": "2026-12-07",
-   "ransomware": false,
-   "cwes": [
-    "CWE-281"
-   ],
-   "category": "identity"
   },
   {
    "cve": "CVE-2026-145693",
@@ -723,6 +697,136 @@
     "CWE-862"
    ],
    "category": "web"
+  },
+  {
+   "cve": "CVE-2026-146857",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab SQL Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-89"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146859",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146868",
+   "vendor": "Mitel",
+   "product": "MiCollab and MiVoice",
+   "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-434"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146879",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-798"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146888",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-152070",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "name": "Acronis Backup Improper Authorization Vulnerability",
+   "added": "2026-12-18",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-863"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "name": "Acronis Backup OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-155111",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-1188"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-155112",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-155117",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-426"
+   ],
+   "category": "email"
   }
  ]
 }
