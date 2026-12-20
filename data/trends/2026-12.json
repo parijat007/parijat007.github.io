@@ -1,8 +1,8 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-19",
- "generated_at": "2026-12-19T12:45:00+00:00",
+ "through": "2026-12-20",
+ "generated_at": "2026-12-20T12:51:02+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 51,
  "previous_month": 44,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "32 of this month's entries reach their federal due date within a week (first: CVE-2022-0342, Zyxel Multiple Firewalls, due 2026-12-19)."
+   "text": "14 of this month's entries reach their federal due date within a week (first: CVE-2026-133146, Ping Identity PingAM, due 2026-12-20)."
   },
   {
    "verb": "Inventory",
