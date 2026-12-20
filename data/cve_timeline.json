@@ -21755,6 +21755,11 @@
      "date": "2026-12-18",
      "source": "CISA Advisories",
      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-20",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-146888.json"
     }
    },
    "epss": [
@@ -22615,5 +22620,5 @@
   }
  },
  "detections_checked": "2026-12-20",
- "updated": "2026-12-20T13:20:30+00:00"
+ "updated": "2026-12-20T14:20:30+00:00"
 }
