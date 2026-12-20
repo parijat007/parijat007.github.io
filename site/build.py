@@ -121,7 +121,9 @@ def rss(briefs: list[dict], p: dict, base: str) -> str:
     for b in briefs[:30]:
         link = f"{base}/brief/{b['run_date']}/"
         pub = datetime.fromisoformat(b["run_date"]).replace(hour=12, tzinfo=timezone.utc)
-        body = "".join(f"<p><b>{escape(e['headline'])}</b><br>{escape(e['summary'])}</p>" for e in b["items"])
+        # A stored item can lack a summary (19 Dec 2026: null); show the headline alone, never crash the build
+        body = "".join(f"<p><b>{escape(e.get('headline') or '')}</b>"
+                       + (f"<br>{escape(e['summary'])}" if e.get("summary") else "") + "</p>" for e in b["items"])
         items.append(f"<item><title>Threat brief, {escape(longdate(b['run_date']))}</title><link>{link}</link>"
                      f"<guid isPermaLink=\"true\">{link}</guid><pubDate>{format_datetime(pub)}</pubDate>"
                      f"<description>{escape(b.get('executive_pulse', '') + body)}</description></item>")
@@ -149,7 +151,7 @@ def topic_feeds(briefs: list[dict], watch: dict, watchlist: list[str], base: str
                 keys.add(slugify(AI_TOPIC))
             link = f"{base}/brief/{b['run_date']}/#item-{e['rank']}"
             for k in keys:
-                topics[k]["items"].append({"title": e["headline"], "link": link, "pub": pub, "desc": e.get("summary", "")})
+                topics[k]["items"].append({"title": e["headline"], "link": link, "pub": pub, "desc": e.get("summary") or ""})
     for w in watch.get("entries", []):
         try:
             pub = datetime.fromisoformat((w.get("first_seen") or w.get("published") or "").replace("Z", "+00:00"))
@@ -159,7 +161,7 @@ def topic_feeds(briefs: list[dict], watch: dict, watchlist: list[str], base: str
             k = by_name.get(m.lower())
             if k:
                 topics[k]["items"].append({"title": w.get("title", ""), "link": safe_url(w.get("url")) or f"{base}/watch/",
-                                           "pub": pub, "desc": w.get("summary", "")})
+                                           "pub": pub, "desc": w.get("summary") or ""})
     for t in topics.values():
         t["items"].sort(key=lambda i: i["pub"], reverse=True)
         t["items"] = t["items"][:40]
@@ -188,7 +190,7 @@ def category_feeds(briefs: list[dict], watch: dict, base: str, affected_for, PRI
             add([a["category"] for a in affected_for(e.get("identifiers"), e.get("target") or "")],
                 (PRI.for_item(e, ransom) or {}).get("level"),
                 {"title": e["headline"], "link": f"{base}/brief/{b['run_date']}/#item-{e['rank']}", "pub": pub,
-                 "desc": e.get("summary", "")})
+                 "desc": e.get("summary") or ""})
     for w in watch.get("entries", []):
         try:
             pub = datetime.fromisoformat((w.get("first_seen") or w.get("published") or "").replace("Z", "+00:00"))
@@ -197,7 +199,7 @@ def category_feeds(briefs: list[dict], watch: dict, base: str, affected_for, PRI
         add([a["category"] for a in (w.get("affected") or affected_for(w.get("cves"), w.get("title", ""), w.get("source")))],
             PRI.for_watch(w, ransom)["level"],
             {"title": w.get("title", ""), "link": safe_url(w.get("url")) or f"{base}/watch/", "pub": pub,
-             "desc": w.get("summary", "")})
+             "desc": w.get("summary") or ""})
     for t in feeds.values():
         t["items"].sort(key=lambda i: i["pub"], reverse=True)
         t["items"] = t["items"][:40]
@@ -208,7 +210,7 @@ def topic_rss(t: dict, slug: str, p: dict, base: str) -> str:
     items = "".join(
         f"<item><title>{escape(i['title'])}</title><link>{escape(i['link'])}</link>"
         f"<guid isPermaLink=\"false\">{escape(i['link'] + '|' + i['title'][:60])}</guid>"
-        f"<pubDate>{format_datetime(i['pub'])}</pubDate><description>{escape(i['desc'])}</description></item>"
+        f"<pubDate>{format_datetime(i['pub'])}</pubDate><description>{escape(i['desc'] or '')}</description></item>"
         for i in t["items"])
     return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
             f"<title>{escape(p['site_title'])}: {escape(t['name'])}</title><link>{base}/feeds/</link>"

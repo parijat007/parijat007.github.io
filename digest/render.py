@@ -171,6 +171,11 @@ def validate(digest: dict, items: list[dict], tiers: dict | None = None) -> tupl
         if e.get("category") == "GITHUB_REPO" and e.get("hunt"):   # tooling has no hunt query (prompt rule)
             e["hunt"] = None
             problems.append(f"cleared hunt line on repo item: {e.get('headline', '?')[:60]}")
+        # A model can return null for a field (19 Dec 2026: a repo item with summary null broke every deploy)
+        if not (isinstance(e.get("headline"), str) and e["headline"].strip()) or (
+                "summary" in e and not (isinstance(e["summary"], str) and e["summary"].strip())):
+            problems.append(f"dropped (no headline or summary): {str(e.get('headline') or '?')[:60]}")
+            continue
         if e.get("primary_source") not in allowed:
             problems.append(f"dropped (URL not in input): {e.get('headline', '?')[:60]}")
             continue

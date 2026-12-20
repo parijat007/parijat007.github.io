@@ -39,7 +39,8 @@ def test_validate_drops_urls_not_in_input():
 
 
 def test_validate_enforces_caps():
-    many = {"items": [{"headline": f"t{i}", "category": "VULNERABILITY", "primary_source": ITEMS[0]["url"]}
+    many = {"items": [{"headline": f"t{i}", "summary": f"s{i}", "category": "VULNERABILITY",
+                       "primary_source": ITEMS[0]["url"]}
                       for i in range(9)]}
     digest, _ = validate(many, ITEMS)
     assert len(digest["items"]) == 5
@@ -5553,3 +5554,27 @@ def test_mac_setup_never_builds_the_environment_with_apples_python_39():
     assert "python3 -m venv" not in s and '"$PYBIN" -m venv .venv' in s
     assert "python3.12" in s and "sys.version_info < (3, 12)" in s
     assert "store drafts-token" in s
+
+
+def test_validate_drops_items_without_a_summary():
+    """19 Dec 2026: a repo item with summary null reached the brief and broke every deploy."""
+    base = {"category": "VULNERABILITY", "primary_source": ITEMS[0]["url"]}
+    digest, problems = validate({"items": [{**base, "headline": "kept", "summary": "ok"},
+                                           {**base, "headline": "no summary", "summary": None},
+                                           {**base, "headline": "blank", "summary": "  "},
+                                           {**base, "headline": None, "summary": "no headline"}]}, ITEMS)
+    assert [e["headline"] for e in digest["items"]] == ["kept"]
+    assert sum("no headline or summary" in p for p in problems) == 3
+
+
+def test_site_builds_when_a_stored_brief_item_has_no_summary():
+    """Old briefs on disk are not re-validated, so the feed and pages must tolerate a missing summary."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_build_nullsum", ROOT / "site" / "build.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    brief = {"run_date": "2026-12-19", "executive_pulse": "p",
+             "items": [{"headline": "With summary", "summary": "Fine."},
+                       {"headline": "Repo item", "summary": None}]}
+    feed = b.rss([brief], {"site_title": "T"}, "https://example.test")
+    assert "Repo item" in feed and "None" not in feed and "Fine." in feed

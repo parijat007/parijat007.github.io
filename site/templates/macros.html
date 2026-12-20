@@ -52,7 +52,7 @@
   <details>
     <summary><h3>{{ e.headline }}</h3>{{ tags(e) }}</summary>
     <dl class="detail">
-      <dt>What happened</dt><dd>{{ e.summary }}</dd>
+      {% if e.summary %}<dt>What happened</dt><dd>{{ e.summary }}</dd>{% endif %}
       {% if prio_item(e) %}<dt>Priority</dt><dd>{{ prio(prio_item(e), true) }}</dd>{% endif %}
       <dt>Affected</dt><dd>{{ affected(aff_e, "/") }}{% if e.target %}<span class="muted">{{ e.target }}</span>{% endif %}</dd>
       {% if e.risk %}<dt>Risk</dt><dd class="risk">{{ e.risk | riskline }}</dd>{% endif %}
