@@ -1,0 +1,324 @@
+{
+ "run_date": "2026-12-21",
+ "quiet_day": false,
+ "executive_pulse": "Multiple Mitel MiCollab vulnerabilities have entered the CISA KEV catalog with confirmed active exploitation. Apply vendor mitigations immediately to protect voice‑collaboration services.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Mitel MiCollab SQL Injection (CVE-2026-146857)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Mitel MiCollab",
+   "identifiers": [
+    "CVE-2026-146857"
+   ],
+   "kev_due_date": "2026-12-21",
+   "summary": "Unauthenticated remote attacker can execute arbitrary SQL commands via the Audio, Web and Video Conferencing component, leading to full system compromise.",
+   "action": "Apply Mitel’s security advisory patches and follow CISA BOD 26‑04 mitigation guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+   "corroborating_sources": [
+    "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Unrestricted file upload",
+    "compensating_controls": [
+     "Disable or restrict the upload feature, or block it at the WAF",
+     "Prevent execution in upload directories"
+    ],
+    "verify": "Search web roots for recently created script files",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.035,
+     "percentile": 0.898
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "Mitel MiCollab OS Command Injection (CVE-2026-146859)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Mitel MiCollab",
+   "identifiers": [
+    "CVE-2026-146859"
+   ],
+   "kev_due_date": "2026-12-21",
+   "summary": "Authenticated remote attacker with admin rights can execute arbitrary OS commands via the Audio, Web and Video Conferencing component.",
+   "action": "Deploy Mitel’s advisory patches and enforce CISA BOD 26‑04 mitigation steps.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+   "corroborating_sources": [
+    "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Unrestricted file upload",
+    "compensating_controls": [
+     "Disable or restrict the upload feature, or block it at the WAF",
+     "Prevent execution in upload directories"
+    ],
+    "verify": "Search web roots for recently created script files",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.035,
+     "percentile": 0.898
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "Mitel MiCollab Unrestricted File Upload (CVE-2026-146868)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Mitel MiCollab and MiVoice",
+   "identifiers": [
+    "CVE-2026-146868"
+   ],
+   "kev_due_date": "2026-12-21",
+   "summary": "File upload component accepts dangerous file types without validation, enabling remote code execution on MiCollab Client Service.",
+   "action": "Apply Mitel’s security advisory updates and follow CISA BOD 26‑04 guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+   "corroborating_sources": [
+    "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Unrestricted file upload",
+    "compensating_controls": [
+     "Disable or restrict the upload feature, or block it at the WAF",
+     "Prevent execution in upload directories"
+    ],
+    "verify": "Search web roots for recently created script files",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.035,
+     "percentile": 0.898
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "Mitel MiCollab OS Command Injection (CVE-2026-146888)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Mitel MiCollab",
+   "identifiers": [
+    "CVE-2026-146888"
+   ],
+   "kev_due_date": "2026-12-21",
+   "summary": "Unauthenticated remote attacker can execute arbitrary OS commands due to insufficient input validation in MiCollab services.",
+   "action": "Install Mitel’s patched binaries and adhere to CISA BOD 26‑04 mitigation recommendations.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+   "corroborating_sources": [
+    "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Unrestricted file upload",
+    "compensating_controls": [
+     "Disable or restrict the upload feature, or block it at the WAF",
+     "Prevent execution in upload directories"
+    ],
+    "verify": "Search web roots for recently created script files",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.035,
+     "percentile": 0.898
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "Mitel MiCollab Untrusted Search Path (CVE-2026-155117)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "Mitel MiCollab",
+   "identifiers": [
+    "CVE-2026-155117"
+   ],
+   "kev_due_date": "2026-12-21",
+   "summary": "Authenticated local attacker can exploit an untrusted search path in the NuPoint Unified Messaging component to execute arbitrary commands.",
+   "action": "Apply Mitel’s advisory fix and enforce CISA BOD 26‑04 mitigation steps.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+   "corroborating_sources": [
+    "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Unrestricted file upload",
+    "compensating_controls": [
+     "Disable or restrict the upload feature, or block it at the WAF",
+     "Prevent execution in upload directories"
+    ],
+    "verify": "Search web roots for recently created script files",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.006,
+     "percentile": 0.504
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-21T11:25:25+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-18 05:25 UTC",
+  "window_end": "2026-12-21 11:25 UTC",
+  "items_screened": 40,
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (10 new)",
+   "NVD": "ok (40)",
+   "GitHub Advisory": "ok (4)",
+   "GitHub": "ok (14)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (2)",
+   "Palo Alto PSIRT": "ok (3)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (4)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (13)",
+   "The Hacker News": "ok (13)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "Mitel MiCollab SQL Injection (CVE-2026-146857)",
+     "unsupported": [
+      "Unauthenticated remote attacker can execute arbitrary SQL commands",
+      "leading to full system compromise"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Mitel MiCollab Unrestricted File Upload (CVE-2026-146868)",
+     "unsupported": [
+      "enabling remote code execution on MiCollab Client Service"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 26.5,
+   "llm_s": 70.3,
+   "total_s": 96.8,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 2.9,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 2,
+     "seconds": 2.4,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
