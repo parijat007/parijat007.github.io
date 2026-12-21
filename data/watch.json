@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:20:26+00:00",
+ "updated": "2026-12-21T16:20:33+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -5543,45 +5543,6 @@
     {
      "category": "other",
      "label": "Other"
-    }
-   ]
-  },
-  {
-   "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
-   "kind": "ADVISORY",
-   "title": "SSHole password authentication bypass (CVE-2026-123158)",
-   "summary": "CVSSv3 Score: 8.1 CVE-2026-123158sshd in OpenSSH before 10.6p2 on Linux, when musl libc is used without PAM, lacks a workaround for a password authentication bypass (related to misinterpretation of whether a string is intended to be a password hash). For some configurations of ac",
-   "source": "Fortinet PSIRT",
-   "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
-   "published": "2026-12-14T07:00:00+00:00",
-   "cves": [
-    "CVE-2026-123158"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.8963,
-    "percentile": 0.998
-   },
-   "poc": 60,
-   "kev_due": "2026-11-12",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-14T16:20:27+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "os",
-     "label": "Operating system",
-     "product": "OpenBSD OpenSSH"
     }
    ]
   }
