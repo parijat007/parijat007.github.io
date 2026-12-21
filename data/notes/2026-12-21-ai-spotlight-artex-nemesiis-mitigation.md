@@ -70,7 +70,6 @@ sources:
   url: https://support.microsoft.com/en-us/kb/2915218
 - title: Vectra, NemesIIS, ARTEX ran full attack chains hours after the first exploit
   url: https://www.vectra.ai/blog/nemesiis-artex-ran-full-attack-chains-hours-after-the-first-exploit
-drafted_by: Claude for the owner from public sources; approved by the owner
 ---
 
 ARTEX gives attackers no new techniques. The UK National Cyber Security Centre (NCSC) says none of the weaknesses that agentic offensive frameworks exploit are new, and that the tools give a typical threat actor no new capability. What changed is speed, persistence and cost. The clearest live case is NemesIIS, and it shows why a fast patch is not the end of an incident.
