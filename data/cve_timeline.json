@@ -22594,7 +22594,8 @@
     }
    ],
    "briefs": [
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-21"
    ],
    "detections": [],
    "title": "Mitel MiCollab OS Command Injection Vulnerability"
@@ -22678,7 +22679,8 @@
     }
    ],
    "briefs": [
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-21"
    ],
    "detections": [],
    "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability"
@@ -22720,7 +22722,8 @@
     }
    ],
    "briefs": [
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-21"
    ],
    "detections": [],
    "title": "Mitel MiCollab OS Command Injection Vulnerability"
@@ -22761,7 +22764,9 @@
      "score": 0.0165
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-21"
+   ],
    "detections": [],
    "title": "Mitel MiCollab SQL Injection Vulnerability"
   },
@@ -22796,7 +22801,9 @@
      "score": 0.006
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-21"
+   ],
    "detections": [],
    "title": "Mitel MiCollab Untrusted Search Path Vulnerability"
   },
@@ -23549,5 +23556,5 @@
   }
  },
  "detections_checked": "2026-12-21",
- "updated": "2026-12-21T11:20:47+00:00"
+ "updated": "2026-12-21T12:20:29+00:00"
 }
