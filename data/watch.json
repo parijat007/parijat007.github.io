@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:20:28+00:00",
+ "updated": "2026-12-21T22:20:53+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -7,7 +7,7 @@
   "Microsoft MSRC": "ok (0)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
-  "Cisco PSIRT": "ok (0)",
+  "Cisco PSIRT": "ok (1)",
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
@@ -4465,7 +4465,7 @@
    "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable)",
    "source": "Cisco PSIRT",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
-   "published": "2026-12-17T20:53:21+00:00",
+   "published": "2026-12-21T21:31:42+00:00",
    "cves": [
     "CVE-2026-113425",
     "CVE-2026-121810",
@@ -4474,8 +4474,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.4884,
-    "percentile": 0.989
+    "score": 0.9065,
+    "percentile": 0.998
    },
    "poc": 45,
    "kev_due": null,
@@ -5356,88 +5356,6 @@
     {
      "category": "ics",
      "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "46ecf33a4667ae5fccb8c8aec55cea52eb3f445d",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-150272 - Missing authentication for the Chef local mode server in the AWS-ApplyChefRecipes document in AWS Systems Manager",
-   "summary": "Bulletin ID: 2026-215-AWS Publication Date: 12/14/2026 09:30 AM PST Description: We are aware of CVE-2026-150272, an issue in the AWS-ApplyChefRecipes document in AWS Systems Manager when it runs with Chef Client 11 or 12. During an active document run, Chef local mode starts a l",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-215-aws/",
-   "published": "2026-12-14T17:54:16+00:00",
-   "cves": [
-    "CVE-2026-150272"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0026,
-    "percentile": 0.179
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-14T22:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "cloud",
-     "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "1e8597b7802980ed894dd812925da49e9ed30133",
-   "kind": "ADVISORY",
-   "title": "Issue with AWS Defect Detection Application - Edge CV Portal authorization issues (CVE-2026-150126, CVE-2026-150290, CVE-2026-150291) Scope: AWS",
-   "summary": "Bulletin ID: 2026-216-AWS Publication Date: 12/14/2026 12:00 PM PST Description: We are aware of CVE-2026-150126, an issue in the Edge CV Portal in AWS Defect Detection Application before commit d02a182b. Authorization bypass through a user-controlled bucket name might allow an a",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-216-aws/",
-   "published": "2026-12-14T22:00:47+00:00",
-   "cves": [
-    "CVE-2026-150126",
-    "CVE-2026-150290",
-    "CVE-2026-150291"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0118,
-    "percentile": 0.693
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-14T22:20:26+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser"
     }
    ]
   }
