@@ -1178,28 +1178,28 @@
   "date": "2026-12-21",
   "site": {
    "home": {
-    "performance": 0.82,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1,
-    "lcp_ms": 968,
-    "bytes": 165494
+    "lcp_ms": 993,
+    "bytes": 165510
    },
    "today": {
     "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1,
-    "lcp_ms": 938,
-    "bytes": 108386
+    "lcp_ms": 824,
+    "bytes": 108223
    },
    "watch": {
-    "performance": 0.76,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1,
-    "lcp_ms": 951,
-    "bytes": 165762
+    "lcp_ms": 962,
+    "bytes": 165645
    }
   },
   "pipeline": {
