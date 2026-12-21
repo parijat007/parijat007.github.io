@@ -23553,8 +23553,29 @@
    ],
    "detections": [],
    "title": "Google Project Zero reveals new Linux kernel TCP exploit technique"
+  },
+  "CVE-2026-155803": {
+   "cve": "CVE-2026-155803",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-21"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-21",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-237-aws/"
+    },
+    "published": {
+     "date": "2026-12-21",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155803"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-155803 - Template injection in the web application deployment tool of AWS Serverless MCP Server"
   }
  },
  "detections_checked": "2026-12-21",
- "updated": "2026-12-21T19:20:30+00:00"
+ "updated": "2026-12-21T20:20:28+00:00"
 }
