@@ -1052,6 +1052,8 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                     ai_notes.drafts_store.remove(did, "dropped")
                     from . import memory  # noqa: PLC0415
                     memory.on_dropped(did)               # a proposed lesson; the owner may add the reason later
+                    from . import training  # noqa: PLC0415
+                    training.on_dropped(did)
                     say(f"Dropped note {did}. Nothing was published.")
             except (SystemExit, OSError) as e:
                 say(f"Note {did}: {e}")
