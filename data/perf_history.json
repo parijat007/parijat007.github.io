@@ -1220,5 +1220,52 @@
    }
   },
   "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-22",
+  "site": {
+   "home": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1033,
+    "bytes": 165693
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 842,
+    "bytes": 109114
+   },
+   "watch": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1078,
+    "bytes": 165668
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 0.955,
+    "p50_s": 26,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.66,
+    "p50_s": 246,
+    "delay_max_min": 51
+   },
+   "health": {
+    "success_rate": 1.0,
+    "p50_s": 29,
+    "delay_max_min": 55
+   }
+  },
+  "analyst_rate": 1.0
  }
 ]
