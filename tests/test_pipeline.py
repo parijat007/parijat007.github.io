@@ -3132,7 +3132,7 @@ def test_site_publishes_press_separately_with_opinion_labels(tmp_path, monkeypat
     out = tmp_path / "_site"
     sb.build(out)
     art = (out / "press" / "2026-12-08-press-patching-is-not-defense" / "index.html").read_text()
-    assert "Opinion · Editorial" in art and "By " in art and "Not news reporting" in art and "Challenge the Status Quo" in art
+    assert "Opinion · Editorial" in art and "Edited by " in art and "Not news reporting" in art and "Challenge the Status Quo" in art
     assert "<script>" not in art and "style=" not in art                                  # CSP: no inline code
     assert not (out / "expert-zone" / "2026-12-08-press-patching-is-not-defense").exists()  # one copy only
     idx = (out / "press" / "index.html").read_text()
@@ -5621,3 +5621,20 @@ def test_training_examples_never_block_a_publish(tmp_path, monkeypatch):
     monkeypatch.setattr(T, "DIR", blocker / "sub")                       # unwritable: a file, not a folder
     T.on_drafted("s", "daily", "local", "u", "d")
     T.on_published("s", "f")                                            # logs, does not raise
+def test_bylines_follow_authorship_and_never_claim_sole_authorship_by_default(tmp_path, monkeypatch):
+    """Only `authorship: owner` renders "By <name>"; every other note is labelled AI-drafted and owner-approved,
+    so a missing field can never turn a model-drafted piece into a claim of sole authorship."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_build_bylines", ROOT / "site" / "build.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    head = "---\ntitle: T\ndate: '2026-12-01'\nsummary: S\n"
+    (notes / "2026-12-01-ai-spotlight-model.md").write_text(head + "---\nBody.\n")
+    (notes / "2026-12-02-ai-spotlight-owner.md").write_text(head + "authorship: owner\n---\nBody.\n")
+    monkeypatch.setattr(b, "DATA", tmp_path)
+    got = {n["slug"]: n["authorship"] for n in b.load_notes()}
+    assert got == {"2026-12-01-ai-spotlight-model": "model-drafted", "2026-12-02-ai-spotlight-owner": "owner"}
+    tpl = (ROOT / "site" / "templates" / "note.html").read_text()
+    assert 'n.authorship != "owner"' in tpl and "Written by" not in (ROOT / "site" / "templates" / "notes.html").read_text()
