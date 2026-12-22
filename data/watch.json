@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:20:33+00:00",
+ "updated": "2026-12-22T19:20:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,206 @@
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-138442",
+   "kind": "KEV",
+   "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+   "summary": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+   "published": "2026-12-22",
+   "cves": [
+    "CVE-2026-138442"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0158,
+    "percentile": 0.769
+   },
+   "poc": 0,
+   "kev_due": "2026-12-25",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-22T19:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS",
+     "product": "ServiceNow ServiceNow AI Platform"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-145459",
+   "kind": "KEV",
+   "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+   "summary": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+   "published": "2026-12-22",
+   "cves": [
+    "CVE-2026-145459"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0036,
+    "percentile": 0.309
+   },
+   "poc": 0,
+   "kev_due": "2026-12-25",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-22T19:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "SQL injection",
+    "compensating_controls": [
+     "Apply WAF rules for SQL injection on the affected application paths",
+     "Use a least-privilege database account for the application"
+    ],
+    "verify": "Review web logs for SQL syntax in parameters and database logs for errors from the application account"
+   },
+   "affected": [
+    {
+     "category": "mobile",
+     "label": "Mobile & chipsets",
+     "product": "Apple iOS and iPadOS",
+     "platforms": [
+      "iOS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jg5c-8mvg-5wph",
+   "kind": "GHSA",
+   "title": "pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store",
+   "summary": "Packages: npm:pnpm. ## Summary On the Rust pnpm v12 install path, a dependency's `package.json` `version` string is copied verbatim into the global-virtual-store slot directory and never checked for path traversal. When a project runs with `enable-global-virtual-store=true`, a fr",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph",
+   "published": "2026-12-22T18:44:10Z",
+   "cves": [
+    "CVE-2026-145650"
+   ],
+   "cvss": 10.0,
+   "epss": {
+    "score": 0.0137,
+    "percentile": 0.735
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-22T19:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "pnpm"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6454-5x88-m6jw",
+   "kind": "GHSA",
+   "title": "vm2 host Promise species handling allows sandbox escape",
+   "summary": "Packages: npm:vm2. ### Summary When the embedder hands the sandbox a **host-realm `Promise`** (the return value of any exposed async host API), vm2 relies on its bridge to sanitize rejection reasons before they reach sandbox code. Two facts combine to bypass that: 1. The sandbox-",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-6454-5x88-m6jw",
+   "published": "2026-12-22T18:36:08Z",
+   "cves": [
+    "CVE-2026-93606"
+   ],
+   "cvss": 10.0,
+   "epss": {
+    "score": 0.0052,
+    "percentile": 0.456
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-22T19:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "vm2"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-j89j-5m6r-cr2q",
+   "kind": "GHSA",
+   "title": "vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function",
+   "summary": "Packages: npm:vm2. **Affected:** vm2 3.11.8 (fork), Node.js 26 **Impact:** Full host code execution from sandboxed script **Requires:** the embedder exposes a non-strict (sloppy-mode) host function to the sandbox ## Summary If the host exposes an ordinary function into the sandbo",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q",
+   "published": "2026-12-22T18:36:06Z",
+   "cves": [
+    "CVE-2026-93603"
+   ],
+   "cvss": 10.0,
+   "epss": {
+    "score": 0.0053,
+    "percentile": 0.462
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "npm"
+   ],
+   "first_seen": "2026-12-22T19:20:28+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "vm2"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-141687",
    "kind": "ADVISORY",

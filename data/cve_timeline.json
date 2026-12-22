@@ -24814,8 +24814,140 @@
    "briefs": [],
    "detections": [],
    "title": "Chromium CVE-2026-141849: Uninitialized resource in GPU in Google Chrome on on Windows"
+  },
+  "CVE-2026-138442": {
+   "cve": "CVE-2026-138442",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "kev_added": {
+     "date": "2026-12-22",
+     "due": "2026-12-25",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0158
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability"
+  },
+  "CVE-2026-145459": {
+   "cve": "CVE-2026-145459",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "kev_added": {
+     "date": "2026-12-22",
+     "due": "2026-12-25",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-21",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0036
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Apple iOS and iPadOS SQL Injection Vulnerability"
+  },
+  "CVE-2026-145650": {
+   "cve": "CVE-2026-145650",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph"
+    },
+    "published": {
+     "date": "2026-12-06",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0137
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store"
+  },
+  "CVE-2026-93606": {
+   "cve": "CVE-2026-93606",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-6454-5x88-m6jw"
+    },
+    "published": {
+     "date": "2026-09-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93606"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0052
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "vm2 host Promise species handling allows sandbox escape"
+  },
+  "CVE-2026-93603": {
+   "cve": "CVE-2026-93603",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q"
+    },
+    "published": {
+     "date": "2026-09-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93603"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0053
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function"
   }
  },
  "detections_checked": "2026-12-22",
- "updated": "2026-12-22T18:20:33+00:00"
+ "updated": "2026-12-22T19:20:28+00:00"
 }
