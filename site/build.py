@@ -272,7 +272,10 @@ def load_notes() -> list[dict]:
         press = bool(PRESS_ID.match(f.stem))         # one copy per piece: the id decides the section
         meta.update(slug=f.stem, html=Markup(rendered), tags=meta.get("tags", []), tlp=meta.get("tlp", "CLEAR"),
                     series=series, series_slug=slugify(series), kind="press" if press else "expert",
-                    section=PRESS_DIR if press else NOTES_DIR)
+                    section=PRESS_DIR if press else NOTES_DIR,
+                    # Bylines follow authorship, never the template: only `authorship: owner` claims
+                    # sole authorship; anything else is shown as AI-drafted and owner-approved.
+                    authorship="owner" if meta.get("authorship") == "owner" else "model-drafted")
         notes.append(meta)
     return sorted(notes, key=lambda n: n["date"], reverse=True)
 
