@@ -24499,7 +24499,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155803"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0031
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-155803 - Template injection in the web application deployment tool of AWS Serverless MCP Server"
@@ -24538,7 +24543,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147724"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0096
+    }
+   ],
    "briefs": [
     "2026-12-22"
    ],
@@ -24547,5 +24557,5 @@
   }
  },
  "detections_checked": "2026-12-22",
- "updated": "2026-12-22T14:20:33+00:00"
+ "updated": "2026-12-22T15:00:56+00:00"
 }
