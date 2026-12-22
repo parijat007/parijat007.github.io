@@ -5596,6 +5596,31 @@ def test_humanize_check_keeps_the_reviewer_output_unchanged():
     assert "WRITE WITHOUT THESE" in writer
 
 
+def test_training_examples_pair_inputs_with_approved_text_and_mark_provenance(tmp_path, monkeypatch):
+    """Drafts save their input; publish pairs it with the approved text; drop keeps a rejected example. Only
+    local-model drafts are eligible for training, because commercial model terms restrict training on outputs."""
+    from digest import training as T
+    monkeypatch.setattr(T, "DIR", tmp_path)
+    T.on_drafted("2026-12-22-ai-daily-a", "daily", "local", "<items>a</items>", "draft A")
+    T.on_drafted("2026-12-22-ai-daily-b", "daily", "gemini", "<items>b</items>", "draft B")
+    T.on_drafted("2026-12-22-ai-daily-c", "daily", "local", "<items>c</items>", "draft C")
+    T.on_published("2026-12-22-ai-daily-a", "draft A edited")
+    T.on_published("2026-12-22-ai-daily-b", "draft B")
+    T.on_dropped("2026-12-22-ai-daily-c", "off topic")
+    T.on_published("2026-12-22-ai-daily-missing", "no input saved")      # skipped, never guessed
+    rows = [json.loads(x) for x in (tmp_path / "approved.jsonl").read_text().splitlines()]
+    assert [(r["slug"][-1], r["eligible"], r["edited"]) for r in rows] == [("a", True, True), ("b", False, False)]
+    assert rows[0]["user"] == "<items>a</items>" and rows[0]["final"] == "draft A edited"
+    assert T.stats()["rejected"] == {"total": 1, "eligible": 1, "edited": 0}
+
+
+def test_training_examples_never_block_a_publish(tmp_path, monkeypatch):
+    from digest import training as T
+    blocker = tmp_path / "file"
+    blocker.write_text("x")
+    monkeypatch.setattr(T, "DIR", blocker / "sub")                       # unwritable: a file, not a folder
+    T.on_drafted("s", "daily", "local", "u", "d")
+    T.on_published("s", "f")                                            # logs, does not raise
 def test_bylines_follow_authorship_and_never_claim_sole_authorship_by_default(tmp_path, monkeypatch):
     """Only `authorship: owner` renders "By <name>"; every other note is labelled AI-drafted and owner-approved,
     so a missing field can never turn a model-drafted piece into a claim of sole authorship."""

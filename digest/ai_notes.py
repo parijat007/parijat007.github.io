@@ -330,6 +330,8 @@ def run(kind: str, dry: bool = False, today: date | None = None) -> Path | None:
     f = DRAFTS / f"{slug}.md"
     f.write_text(md)
     drafts_store.push(slug, md)            # private store: the other machine sees it too (v4.6-3)
+    from . import training  # noqa: PLC0415
+    training.on_drafted(slug, kind, provider, _user(items), md)   # private, for a future fine-tune
     log.info("draft %s (%s); %d sentence(s) removed", f, provider, len(removed))
     notify(slug, md, removed)
     return f
@@ -418,6 +420,8 @@ def publish(slug: str) -> str:
     drafts_store.remove(slug, "published")
     from . import memory  # noqa: PLC0415
     memory.on_published(slug, text)                  # an approved example for editorial memory (v5.0 PR 2b)
+    from . import training  # noqa: PLC0415
+    training.on_published(slug, text)
     from .linkedin import _site  # noqa: PLC0415
     return note_url(_site(load_config()), slug)
 
