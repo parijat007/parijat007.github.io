@@ -3691,9 +3691,10 @@ def test_registry_loads_every_role_and_the_rubric():
                               position="", linkedin="1,300")
     ids = [a["id"] for a in meta["assets"]]
     assert ids == ["editorial-voice/charter", "editorial-voice/profile-press", "editorial-voice/linkedin",
-                   "editorial-craft/method", "editorial-writer/writer"]
-    assert [a["id"] for a in R.assemble("reviewer")[1]["assets"]][:2] == ["editorial-voice/charter",
-                                                                          "editorial-craft/checklist"]
+                   "editorial-craft/method", "editorial-humanize/avoid", "editorial-writer/writer"]
+    assert [a["id"] for a in R.assemble("reviewer")[1]["assets"]][:3] == ["editorial-voice/charter",
+                                                                          "editorial-craft/checklist",
+                                                                          "editorial-humanize/review"]
     assert system.startswith("WATCHFLOOR EDITORIAL CHARTER") and "{" not in system.split("Return JSON")[0]
     assert R.assemble("reviewer")[1]["assets"][0]["id"] == "editorial-voice/charter"     # reviewers judge by it too
     assert R.assemble("executive")[1]["assets"][0]["id"] == "editorial-voice/charter"
@@ -4473,7 +4474,8 @@ def test_editorial_instructions_load_only_from_the_repository_skills(tmp_path):
     from digest import registry as R
     m = R.manifest()
     assert set(m["skills"]) == {"editorial-voice", "editorial-writer", "editorial-qa", "editorial-strategist",
-                                "editorial-desk", "editorial-craft", "architects-perspective"}
+                                "editorial-desk", "editorial-craft", "architects-perspective",
+                                "editorial-humanize"}
     for refs in m["roles"].values():
         for ref in refs:
             assert ref.split("/")[0] in m["skills"]
@@ -5578,3 +5580,17 @@ def test_site_builds_when_a_stored_brief_item_has_no_summary():
                        {"headline": "Repo item", "summary": None}]}
     feed = b.rss([brief], {"site_title": "T"}, "https://example.test")
     assert "Repo item" in feed and "None" not in feed and "Fine." in feed
+
+
+def test_humanize_check_keeps_the_reviewer_output_unchanged():
+    """The AI-writing check loads for the writer and the reviewer, reports only in fields the reviewer already
+    returns, and protects security vocabulary, so parsing and scoring do not change."""
+    from digest import registry as R
+    review = R.asset("editorial-humanize/review")["text"]
+    assert all(f in review for f in ('"generic"', '"revise"', "writing score"))
+    assert "detection-as-code" in review and "{" not in review
+    reviewer, _ = R.assemble("reviewer")
+    assert reviewer.index("AI-WRITING CHECK") < reviewer.index("Return JSON only")
+    writer, _ = R.assemble("writer", kind="expert", series="S", words="w", floor=1, voice="v", position="",
+                           linkedin="1")
+    assert "WRITE WITHOUT THESE" in writer
