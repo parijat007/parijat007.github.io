@@ -24830,6 +24830,11 @@
     "published": {
      "date": "2026-12-17",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -24857,6 +24862,11 @@
     "published": {
      "date": "2026-12-21",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -25036,8 +25046,60 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-158040 - Code execution via loading of bundled precompiled classes in Amazon Deep Java Library"
+  },
+  "CVE-2026-96321": {
+   "cve": "CVE-2026-96321",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96321"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96321"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0044
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-96321 Remote Desktop Display Driver Information Disclosure Vulnerability"
+  },
+  "CVE-2026-105537": {
+   "cve": "CVE-2026-105537",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105537"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105537"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0052
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-105537 Mailslot File System Information Disclosure Vulnerability"
   }
  },
  "detections_checked": "2026-12-22",
- "updated": "2026-12-22T20:20:31+00:00"
+ "updated": "2026-12-22T21:14:02+00:00"
 }

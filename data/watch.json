@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22T20:20:31+00:00",
+ "updated": "2026-12-22T21:14:02+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (0)",
+  "CISA Advisories": "ok (1)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
@@ -11,6 +11,129 @@
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "/node/26002",
+   "kind": "ADVISORY",
+   "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These ty",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-22T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-138442",
+    "CVE-2026-145459"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0158,
+    "percentile": 0.769
+   },
+   "poc": 0,
+   "kev_due": "2026-12-25",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-22T21:14:02+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "SQL injection",
+    "compensating_controls": [
+     "Apply WAF rules for SQL injection on the affected application paths",
+     "Use a least-privilege database account for the application"
+    ],
+    "verify": "Review web logs for SQL syntax in parameters and database logs for errors from the application account"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS",
+     "product": "ServiceNow ServiceNow AI Platform"
+    },
+    {
+     "category": "mobile",
+     "label": "Mobile & chipsets",
+     "product": "Apple iOS and iPadOS",
+     "platforms": [
+      "iOS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-96321",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-96321 Remote Desktop Display Driver Information Disclosure Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96321",
+   "published": "2026-12-22T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-96321"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0044,
+    "percentile": 0.398
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T21:14:02+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "remote",
+     "label": "VPN & remote access"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-105537",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-105537 Mailslot File System Information Disclosure Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105537",
+   "published": "2026-12-22T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-105537"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0052,
+    "percentile": 0.453
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T21:14:02+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
   {
    "id": "GHSA-cj6c-8r52-wgg4",
    "kind": "GHSA",
