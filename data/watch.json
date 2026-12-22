@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:20:33+00:00",
+ "updated": "2026-12-22T18:20:33+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -5307,85 +5307,6 @@
     {
      "category": "browser",
      "label": "Browser"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-142119",
-   "kind": "KEV",
-   "title": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
-   "summary": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
-   "published": "2026-12-15",
-   "cves": [
-    "CVE-2026-142119"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.2841,
-    "percentile": 0.982
-   },
-   "poc": 1,
-   "kev_due": "2026-12-18",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-15T18:20:23+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Unsafe deserialization",
-    "compensating_controls": [
-     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
-     "Run the service with least privilege and no outbound internet access where possible"
-    ],
-    "verify": "Hunt for unexpected child processes spawned by the application server process"
-   },
-   "affected": [
-    {
-     "category": "desktop",
-     "label": "Desktop & office app",
-     "product": "ONLYOFFICE Workspace"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-123903",
-   "kind": "KEV",
-   "title": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
-   "summary": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations,",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
-   "published": "2026-12-15",
-   "cves": [
-    "CVE-2026-123903"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.8556,
-    "percentile": 0.997
-   },
-   "poc": 2,
-   "kev_due": "2026-12-18",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "VMware"
-   ],
-   "first_seen": "2026-12-15T18:20:23+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "virtual",
-     "label": "Virtualisation & containers",
-     "product": "Broadcom VMware vCenter Server"
     }
    ]
   }
