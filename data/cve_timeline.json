@@ -24946,8 +24946,98 @@
    "briefs": [],
    "detections": [],
    "title": "vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function"
+  },
+  "CVE-2026-97386": {
+   "cve": "CVE-2026-97386",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-cj6c-8r52-wgg4"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97386"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0099
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer"
+  },
+  "CVE-2026-63468": {
+   "cve": "CVE-2026-63468",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-f4gj-9m66-8rcx"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "OpenAM has remote code execution via XACML policy import"
+  },
+  "CVE-2026-62261": {
+   "cve": "CVE-2026-62261",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-5hgj-6j53-p729"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62261"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0107
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "OpenAM: Groovy script sandbox escape leads to authenticated RCE"
+  },
+  "CVE-2026-158040": {
+   "cve": "CVE-2026-158040",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-238-aws/"
+    },
+    "published": {
+     "date": "2026-12-22",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158040"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-158040 - Code execution via loading of bundled precompiled classes in Amazon Deep Java Library"
   }
  },
  "detections_checked": "2026-12-22",
- "updated": "2026-12-22T19:20:28+00:00"
+ "updated": "2026-12-22T20:20:31+00:00"
 }
