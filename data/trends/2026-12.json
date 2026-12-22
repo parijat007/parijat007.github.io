@@ -1,8 +1,8 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-21",
- "generated_at": "2026-12-21T16:10:08+00:00",
+ "through": "2026-12-22",
+ "generated_at": "2026-12-22T14:36:13+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 51,
  "previous_month": 44,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "11 of this month's entries reach their federal due date within a week (first: CVE-2026-146857, Mitel MiCollab, due 2026-12-21)."
+   "text": "3 of this month's entries reach their federal due date within a week (first: CVE-2026-144435, F5 AI Guardrails and Red Team, due 2026-12-23)."
   },
   {
    "verb": "Inventory",
