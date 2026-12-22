@@ -24554,8 +24554,268 @@
    ],
    "detections": [],
    "title": "CVE‑2026‑: Bricksforge WordPress Plugin Arbitrary File Upload"
+  },
+  "CVE-2026-141687": {
+   "cve": "CVE-2026-141687",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141687"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141687"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0041
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141687: Use after free in SVG in Google Chrome"
+  },
+  "CVE-2026-141701": {
+   "cve": "CVE-2026-141701",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141701"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141701"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0069
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141701: Use after free in Chromoting in Google Chrome"
+  },
+  "CVE-2026-141714": {
+   "cve": "CVE-2026-141714",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141714"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141714"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0042
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141714: Use after free in FedCM in Google Chrome"
+  },
+  "CVE-2026-141726": {
+   "cve": "CVE-2026-141726",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141726"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141726"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0027
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141726: Out of bounds read in FileSystem in Google Chrome"
+  },
+  "CVE-2026-141760": {
+   "cve": "CVE-2026-141760",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141760"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141760"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0042
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141760: Out of bounds write in Loader in Google Chrome"
+  },
+  "CVE-2026-141774": {
+   "cve": "CVE-2026-141774",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141774"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141774"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0073
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141774: Use after free in Safebrowsing in Google Chrome"
+  },
+  "CVE-2026-141782": {
+   "cve": "CVE-2026-141782",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141782"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141782"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0047
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141782: Use after free in Bluetooth in Google Chrome"
+  },
+  "CVE-2026-141766": {
+   "cve": "CVE-2026-141766",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141766"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141766"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0042
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141766: Use after free in Network in Google Chrome"
+  },
+  "CVE-2026-141859": {
+   "cve": "CVE-2026-141859",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141859"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141859"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0047
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141859: Use after free in FedCM in Google Chrome"
+  },
+  "CVE-2026-141849": {
+   "cve": "CVE-2026-141849",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-22"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-22",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141849"
+    },
+    "published": {
+     "date": "2026-12-09",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141849"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-22",
+     "score": 0.0028
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Chromium CVE-2026-141849: Uninitialized resource in GPU in Google Chrome on on Windows"
   }
  },
  "detections_checked": "2026-12-22",
- "updated": "2026-12-22T15:20:33+00:00"
+ "updated": "2026-12-22T16:37:30+00:00"
 }

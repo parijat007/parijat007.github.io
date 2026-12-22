@@ -1,16 +1,389 @@
 {
- "updated": "2026-12-22T15:20:33+00:00",
+ "updated": "2026-12-22T16:37:30+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (0)",
-  "Microsoft MSRC": "ok (0)",
+  "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (1)",
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-141687",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141687: Use after free in SVG in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141687",
+   "published": "2026-12-22T08:28:00+00:00",
+   "cves": [
+    "CVE-2026-141687"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0041,
+    "percentile": 0.367
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141701",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141701: Use after free in Chromoting in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141701",
+   "published": "2026-12-22T08:28:06+00:00",
+   "cves": [
+    "CVE-2026-141701"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0069,
+    "percentile": 0.545
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141714",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141714: Use after free in FedCM in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141714",
+   "published": "2026-12-22T08:28:12+00:00",
+   "cves": [
+    "CVE-2026-141714"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.384
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141726",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141726: Out of bounds read in FileSystem in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141726",
+   "published": "2026-12-22T08:28:19+00:00",
+   "cves": [
+    "CVE-2026-141726"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0027,
+    "percentile": 0.192
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141760",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141760: Out of bounds write in Loader in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141760",
+   "published": "2026-12-22T08:28:25+00:00",
+   "cves": [
+    "CVE-2026-141760"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.377
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141774",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141774: Use after free in Safebrowsing in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141774",
+   "published": "2026-12-22T08:28:39+00:00",
+   "cves": [
+    "CVE-2026-141774"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0073,
+    "percentile": 0.562
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141782",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141782: Use after free in Bluetooth in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141782",
+   "published": "2026-12-22T08:28:46+00:00",
+   "cves": [
+    "CVE-2026-141782"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0047,
+    "percentile": 0.419
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141766",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141766: Use after free in Network in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141766",
+   "published": "2026-12-22T08:28:32+00:00",
+   "cves": [
+    "CVE-2026-141766"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.384
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141859",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141859: Use after free in FedCM in Google Chrome",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141859",
+   "published": "2026-12-22T08:29:04+00:00",
+   "cves": [
+    "CVE-2026-141859"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0047,
+    "percentile": 0.419
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-141849",
+   "kind": "ADVISORY",
+   "title": "Chromium CVE-2026-141849: Uninitialized resource in GPU in Google Chrome on on Windows",
+   "summary": "Information published.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141849",
+   "published": "2026-12-22T08:28:58+00:00",
+   "cves": [
+    "CVE-2026-141849"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0028,
+    "percentile": 0.216
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-22T16:37:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
   {
    "id": "63b7fb6ef9682af4e36b40a70f1b8a0b15ae466d",
    "kind": "ADVISORY",
@@ -5013,352 +5386,6 @@
      "category": "virtual",
      "label": "Virtualisation & containers",
      "product": "Broadcom VMware vCenter Server"
-    }
-   ]
-  },
-  {
-   "id": "/node/25933",
-   "kind": "ADVISORY",
-   "title": "Siemens Polarion",
-   "summary": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the latest version. The",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Server-side request forgery",
-    "compensating_controls": [
-     "Restrict the server's outbound traffic to required destinations only",
-     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
-    ],
-    "verify": "Review egress and metadata-service access logs from the affected host"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25932",
-   "kind": "ADVISORY",
-   "title": "Siemens COMOS",
-   "summary": "View CSAF Summary COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file. Siemens has releas",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25942",
-   "kind": "ADVISORY",
-   "title": "Siemens WIBU CodeMeter Runtime",
-   "summary": "View CSAF Summary WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released new versions for several of the affected ",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-81572",
-    "CVE-2026-81573",
-    "CVE-2026-81574",
-    "CVE-2026-81575"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0036,
-    "percentile": 0.316
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25930",
-   "kind": "ADVISORY",
-   "title": "Schneider Electric PowerLogic Engineering Suite",
-   "summary": "View CSAF Summary Schneider Electric is aware of a vulnerability in its PowerLogic Engineering Suite (PLES) product The PowerLogic Engineering Suite (PLES) product is a configuration software for digital protection, metering and control devices, providing a unified environment fo",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25936",
-   "kind": "ADVISORY",
-   "title": "Siemens SENTRON 7KT PAC1261 Data Manager",
-   "summary": "View CSAF Summary SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel’s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory corruption, a denial of service, or poten",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-98432"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.8666,
-    "percentile": 0.997
-   },
-   "poc": 85,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Memory corruption",
-    "compensating_controls": [
-     "Remove internet exposure of the affected service until patched",
-     "Enable platform exploit mitigations and restart the service after patching"
-    ],
-    "verify": "Monitor for crashes or unexpected restarts of the affected service"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25938",
-   "kind": "ADVISORY",
-   "title": "Siemens SIMATIC S7 PLCs Web Server",
-   "summary": "View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes through cross-site request forgery. Successful",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25929",
-   "kind": "ADVISORY",
-   "title": "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System",
-   "summary": "View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mitigations provided below may risk unauth",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-127148"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.025,
-    "percentile": 0.855
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25928",
-   "kind": "ADVISORY",
-   "title": "Schneider Electric Google Brotli Decoder",
-   "summary": "View CSAF Summary Schneider Electric is aware of a critical vulnerability, commonly referred to as Node2Shell, Brotli2Shell, HTTP2Shell, or Broccoli2Shell, affecting the Google Brotli decompression library. This vulnerability impacts several third-party software components, inclu",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25935",
-   "kind": "ADVISORY",
-   "title": "Siemens SCALANCE LPE9403 and LPE9423",
-   "summary": "View CSAF Summary SCALANCE LPE9403 and LPE9423 with Firmware ≤ V5.0 contain memory corruption vulnerabilities. This could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. Siemens recommends mitigations for products where fixes",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-101197",
-    "CVE-2026-101198"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0043,
-    "percentile": 0.389
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Memory corruption",
-    "compensating_controls": [
-     "Remove internet exposure of the affected service until patched",
-     "Enable platform exploit mitigations and restart the service after patching"
-    ],
-    "verify": "Monitor for crashes or unexpected restarts of the affected service"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
-    }
-   ]
-  },
-  {
-   "id": "/node/25943",
-   "kind": "ADVISORY",
-   "title": "Siemens debsbom",
-   "summary": "View CSAF Summary debsbom contains an improper checksum verification vulnerability in its download functionality that could allow an attacker to introduce modified source files without detection. Successful exploitation could compromise the integrity of downloaded source packages",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18",
-   "published": "2026-12-15T12:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-15T16:20:24+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ics",
-     "label": "Industrial (ICS/OT)"
     }
    ]
   }
