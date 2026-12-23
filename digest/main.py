@@ -19,6 +19,7 @@ from pathlib import Path
 import yaml
 
 from . import collectors as C
+from . import novelty
 from .config import load_config
 from .notify import send
 from .render import parse_json, render, to_markdown, validate
@@ -66,11 +67,14 @@ def collect(cfg: dict, since: datetime, until: datetime) -> tuple[list[dict], di
     uniq = {it["url"]: it for it in items}
     items = list(uniq.values())
     C.enrich(items, kev, cfg["stack_watchlist"])
-    items.sort(key=C.prerank(items), reverse=True)
-    return items[: cfg.get("max_items_to_llm", 60)], status
+    # Sentinel item 4: items with no CVE score on what they are about; one slot is reserved for the best of them,
+    # placed where even the smallest model input sees it
+    cov = novelty.covered(ROOT, until, cfg["repeat_suppression_days"], load_state())
+    slot_by = min(pc.get("max_items", 40) for pc in cfg["llm"]["providers"].values())
+    return novelty.rank(items, C.prerank(items), cov, cfg.get("max_items_to_llm", 60), slot_by), status
 
 
-PROMPT_VERSION = "v2.1"
+PROMPT_VERSION = "v2.2"
 
 
 def must_report(items: list[dict]) -> set[str]:
@@ -143,7 +147,7 @@ def call_llm(cfg: dict, items: list[dict], ctx: dict) -> tuple[str, str]:
         n, chars = pc.get("max_items", 40), pc.get("max_text_chars", 400)
         # empty fields and JSON spacing cost tokens on every item and tell the model nothing
         slim = [{k: (v[:chars] if k == "text" and isinstance(v, str) else v)
-                 for k, v in it.items() if k not in ("source_tier",) and v not in ("", None, [], {})} for it in items[:n]]
+                 for k, v in it.items() if k not in ("source_tier", "_novelty") and v not in ("", None, [], {})} for it in items[:n]]
         payload = json.dumps(slim, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")   # no way to close the data block
         user = ("<untrusted_items>\n" + payload +
                 "\n</untrusted_items>\n\nProduce today's digest JSON.")
@@ -372,7 +376,7 @@ def run(args) -> int:
             "model": writer_model if mode == "analyst" else None,
             "provider": provider,
             "window_start": ctx["WINDOW_START"], "window_end": ctx["WINDOW_END"],
-            "items_screened": len(items), "dropped": problems, "sources": status, "verification": verification,
+            "items_screened": len(items), "reserved_slot": novelty.slot_report(items, digest), "dropped": problems, "sources": status, "verification": verification,
             "perf": {"collect_s": round(t_collected - t_start, 1), "llm_s": round(t_llm - t_collected, 1),
                      "total_s": round(time.monotonic() - t_start, 1), "attempts": PERF,
                      "runner": "github" if os.environ.get("GITHUB_ACTIONS") else "mac",
