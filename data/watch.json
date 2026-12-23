@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:20:30+00:00",
+ "updated": "2026-12-23T17:11:23+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -4832,116 +4832,6 @@
      "category": "other",
      "label": "Other",
      "product": "Vite Vite"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
-   "kind": "ADVISORY",
-   "title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
-   "summary": "On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded conte",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
-   "published": "2026-12-16T16:44:54+00:00",
-   "cves": [
-    "CVE-2026-114938"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.7197,
-    "percentile": 0.994
-   },
-   "poc": 88,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-16T17:04:17+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
-   "kind": "ADVISORY",
-   "title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability",
-   "summary": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. This vulnerability is",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
-   "published": "2026-12-16T16:00:00+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-16T16:20:35+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "remote",
-     "label": "VPN & remote access"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
-   "kind": "ADVISORY",
-   "title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities",
-   "summary": "Multiple vulnerabilities in the remote access SSL VPN feature of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to bypass authentication and obtain a valid VP",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
-   "published": "2026-12-17T19:43:20+00:00",
-   "cves": [],
-   "cvss": null,
-   "epss": null,
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-16T16:20:35+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "remote",
-     "label": "VPN & remote access"
     }
    ]
   }
