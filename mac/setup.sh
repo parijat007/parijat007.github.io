@@ -25,7 +25,7 @@ store() {
   if [[ -n "$v" ]]; then security add-generic-password -U -a watchfloor -s "$1" -w "$v"; fi
   return 0
 }
-store drafts-token       "Private drafts store token (fine-grained, watchfloor-drafts only; needed for duty status and Press)"
+store drafts-token       "Private drafts store token (fine-grained, watchfloor-drafts only; needed for Press and cloud drafts)"
 store github-push-token   "GitHub token (optional: press Enter to use your gh sign-in instead)"
 store gemini-apikey       "Gemini API key from aistudio.google.com (optional backup)"
 store groq-apikey         "Groq API key from console.groq.com/keys (optional backup)"
@@ -44,5 +44,5 @@ store linkedin-client-secret "LinkedIn app Client Secret (optional)"
 store healthcheck-url-brief "Healthchecks.io ping URL (optional)"
 store healthcheck-url-desk "Healthchecks.io ping URL for the Telegram desk (optional)"
 
-echo "3/3 Scheduled jobs, only if this Mac is on duty (mac/duty.sh)"
-zsh mac/duty.sh on || echo "   Not on duty: scheduled jobs not installed here. Interactive work is fine on this Mac."
+echo "3/3 Scheduled jobs (mac/schedule.sh)"
+zsh mac/schedule.sh on

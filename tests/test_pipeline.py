@@ -5468,75 +5468,32 @@ def test_the_repository_featured_file_holds_the_oneindia_feature_unpublished():
     assert all(e["publisher"] != "OneIndia" for e in F.load(HERE.parent / "data" / "featured.yaml", cfg, "Parijat Sharma"))  # held stays off
 
 
-# ---- duty Mac: only one Mac runs the scheduled jobs (9 Dec) ---------------------------------------------------
-@pytest.fixture
-def duty_store(monkeypatch):
-    from digest import drafts_store, duty
-    box = {"text": None, "sha": None, "up": True, "n": 0}
-
-    def get_file(path):
-        assert path == "ops/duty.json"
-        return None if box["text"] is None or not box["up"] else (box["text"], box["sha"])
-
-    def put_file(path, text, sha):
-        if not box["up"]:
-            return None
-        if sha != box["sha"]:
-            return False                                     # compare-and-swap: someone wrote first
-        box["n"] += 1
-        box["text"], box["sha"] = text, f"s{box['n']}"
-        return True
-
-    class _R:
-        status_code = 200
-    monkeypatch.setattr(drafts_store, "get_file", get_file)
-    monkeypatch.setattr(drafts_store, "put_file", put_file)
-    monkeypatch.setattr(drafts_store, "_call", lambda *a, **k: _R() if box["up"] else None)
-    return duty, box
-
-
-def test_a_fresh_mac_never_takes_duty_and_only_one_mac_holds_it(duty_store):
-    duty, box = duty_store
-    assert not duty.claim(host="parijats-mbp-2")[0]                              # no record: fresh Mac refuses
-    assert duty.claim(force=True, host="parijats-mbp")[0]                        # owner seeds it on the M1
-    ok, msg = duty.claim(host="parijats-mbp-2")
-    assert not ok and "parijats-mbp holds duty" in msg                            # the M3's setup.sh stops here
-    assert duty.claim(host="parijats-mbp")[0]                                     # re-running on the holder is fine
-    assert duty.release(host="parijats-mbp-2")[0] and json.loads(box["text"])["host"] == "parijats-mbp"
-    assert duty.release(host="parijats-mbp")[0] and json.loads(box["text"])["host"] is None
-    assert duty.claim(host="parijats-mbp-2")[0]                                   # handover after a release
-    ok, msg = duty.claim(force=True, host="parijats-mbp")
-    assert ok and "taken from parijats-mbp-2" in msg and json.loads(box["text"])["forced"]
-
-
-def test_duty_fails_closed_when_the_store_is_unreachable(duty_store):
-    duty, box = duty_store
-    duty.claim(force=True, host="parijats-mbp")
-    box["up"] = False
-    ok, msg = duty.claim(force=True, host="parijats-mbp-2")
-    assert not ok and "fails closed" in msg
-    box["up"] = True
-    assert json.loads(box["text"])["host"] == "parijats-mbp"
-
-
-def test_setup_installs_scheduled_jobs_only_through_the_duty_switch():
+# ---- one Mac: scheduled jobs pinned to Eastern time (22 Dec) --------------------------------------------------
+def test_setup_installs_the_schedule_directly_on_the_one_mac():
+    """The two-Mac duty switch is gone (owner, 22 Dec): setup installs the jobs through mac/schedule.sh."""
     setup = (HERE.parent / "mac" / "setup.sh").read_text()
-    switch = (HERE.parent / "mac" / "duty.sh").read_text()
-    assert "launchctl bootstrap" not in setup and "pmset" not in setup and "zsh mac/duty.sh on" in setup
-    on = switch.split("\non)")[1].split("\n  ;;")[0]
-    assert on.index("digest.duty claim") < on.index("launchctl bootstrap")      # claim first; refusal stops it
-    assert "set -euo pipefail" in switch and "pmset repeat cancel" in switch
+    sched = (HERE.parent / "mac" / "schedule.sh").read_text()
+    assert "zsh mac/schedule.sh on" in setup and "duty" not in setup and "launchctl bootstrap" not in setup
+    assert not (HERE.parent / "mac" / "duty.sh").exists() and not (HERE.parent / "digest" / "duty.py").exists()
+    assert "set -euo pipefail" in sched and "pmset repeat cancel" in sched and "duty" not in sched
 
 
-def test_the_daily_wake_comes_just_after_the_brief_time_so_a_dark_wake_cannot_sleep_through_it():
-    """A scheduled wake before 5:45 let the Mac fall back asleep first (10 Dec: cloud brief). launchd runs a missed
-    calendar job as soon as the Mac wakes, so the wake must come after the job's time, by a minute or two."""
+def test_the_brief_and_wake_follow_eastern_time_whatever_the_macs_clock():
+    """launchd and pmset use the Mac's local clock. On Pacific time a fixed 5:45 ran at 8:45 Eastern, after the
+    cloud backup (Dec 2026). schedule.sh fills the plist from 5:45 America/New_York, and the wake comes one minute
+    after the brief time: a wake before it let the Mac fall back asleep first (10 Dec)."""
     plist = (HERE.parent / "mac" / "com.watchfloor.daily.plist").read_text()
-    h = int(re.search(r"<key>Hour</key><integer>(\d+)</integer>", plist).group(1))
-    m = int(re.search(r"<key>Minute</key><integer>(\d+)</integer>", plist).group(1))
-    wake = re.search(r"pmset repeat wakeorpoweron MTWRFSU (\d\d):(\d\d)", (HERE.parent / "mac" / "duty.sh").read_text())
-    gap = (int(wake.group(1)) * 60 + int(wake.group(2))) - (h * 60 + m)
-    assert 1 <= gap <= 5
+    sched = (HERE.parent / "mac" / "schedule.sh").read_text()
+    assert "<integer>__HOUR__</integer>" in plist and "<integer>__MINUTE__</integer>" in plist
+    assert 'ZoneInfo("America/New_York")' in sched and "replace(hour=5, minute=45" in sched
+    assert "timedelta(minutes=1)" in sched and 'wakeorpoweron MTWRFSU "${WAKE}"' in sched
+    assert 's#__HOUR__#${BH}#' in sched and 's#__MINUTE__#${BM}#' in sched
+    # the same arithmetic, run for a Pacific Mac: 5:45 Eastern is 2:45 local, wake 2:46
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    et = datetime(2026, 12, 22, 5, 45, tzinfo=ZoneInfo("America/New_York"))
+    local = et.astimezone(ZoneInfo("America/Los_Angeles"))
+    assert (local.hour, local.minute, (local + timedelta(minutes=1)).strftime("%H:%M")) == (2, 45, "02:46")
 
 
 def test_event_notifier_uses_plain_pull_request_and_never_checks_out_pr_code():
