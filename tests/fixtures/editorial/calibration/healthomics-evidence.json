@@ -1,0 +1,33 @@
+[
+ {
+  "id": "E1",
+  "role": "anchor",
+  "title": "AWS Security Bulletin 2026-208 (CVE-2026-142134)",
+  "url": "https://aws.amazon.com/security/security-bulletins/2026-208-aws/",
+  "source": "AWS Security Bulletins",
+  "tier": "vendor",
+  "published": "2026-12-02",
+  "facts": {
+   "cves": [
+    "CVE-2026-142134"
+   ]
+  },
+  "text": "CVE-2026-142134 is an issue in the workflow linting tools of the AWS HealthOmics MCP Server (awslabs.aws-healthomics-mcp-server). When linting a workflow, the server could load a Python file from the linted workflow bundle in place of the linter, so an actor who supplies a crafted workflow bundle could run code as the user running the server. Affected versions are 0.0.9 and later, before 0.1.10. AWS fixed the issue in version 0.1.10. Workaround if you cannot upgrade: set PYTHONSAFEPATH=1 in the MCP server's environment (Python 3.11 or later) and lint only workflows from trusted sources."
+ },
+ {
+  "id": "E2",
+  "role": "supporting",
+  "title": "IBM Security Bulletin: Langflow OSS is affected by multiple vulnerabilities",
+  "url": "https://www.ibm.com/support/pages/node/7297616",
+  "source": "IBM Security Bulletins",
+  "tier": "vendor",
+  "published": "2026-12-02",
+  "facts": {
+   "cves": [
+    "CVE-2026-115550",
+    "CVE-2026-115555"
+   ]
+  },
+  "text": "Langflow OSS versions 1.0.0 through 1.13.0 are affected by CVE-2026-115550, a sandbox escape through an AST filter bypass, and CVE-2026-115555, code execution through unsafe importing of Python modules. IBM rates both at CVSS 9.9 and recommends upgrading to Langflow OSS 1.13.1."
+ }
+]

@@ -4863,6 +4863,62 @@ def test_w49b_analytical_sentences_naming_a_source_are_not_forced_into_facts():
     assert not any("two plausible ways to interpret" in s for s in got) and len(got) == 4
 
 
+def test_calibration_cases_apply_exactly_and_cover_every_required_kind():
+    from digest import editorial as E, press_desk as D
+    from tools.eval import calibrate as C
+    cases = C.load_cases()
+    assert {c["kind"] for c in cases} >= {"baseline", "reference", "unseen_error", "known_error", "valid_inference",
+                                          "misleading_recommendation", "counterargument"}
+    assert {c["base"] for c in cases} == {"w49b", "healthomics"} and len(cases) >= 18
+    for c in cases:
+        D.parse(c["raw"])
+        text = E._norm_text(c["raw"])
+        for s in (c.get("protected") or []) + [c[k] for k in ("defect", "flag") if c.get(k)]:
+            assert E._norm_text(s).rstrip(". ")[:60] in text, (c["id"], s)
+
+
+def test_calibration_scores_precision_recall_false_positives_and_objection_sensitivity():
+    from tools.eval import calibrate as C
+    cases = {c["id"]: c for c in C.load_cases()}
+    seeded = cases["w49b-platform-scope"]
+    rev = lambda f, arg=8: {"score": 80, "rubric": {"argument": arg}, "counter_relation": "disputes",  # noqa: E731
+                            "findings": f, "revise": [], "generic": []}
+    good = C.score_case(seeded, rev([{"quote": "AWS lists Windows among the affected platforms.",
+                                      "kind": "unsupported_fact"}]), None)
+    noisy = C.score_case(seeded, rev([{"quote": "identifies five issues in Language Servers for AWS",
+                                       "kind": "overstated_fact"}]), None)
+    assert good["caught"] and not good["false_positives"] and not noisy["caught"] and noisy["false_positives"]
+    flag = C.score_case(cases["w49b-unsafe-advice"], rev([]) | {"revise": [
+        "Do not tell readers to turn off MCP server consent prompts."]}, None)
+    assert flag["caught"]
+    rows = [good | {"case": "w49b-platform-scope", "kind": "unseen_error"},
+            noisy | {"case": "w49b-platform-scope", "kind": "unseen_error"},
+            C.score_case(cases["w49b-baseline"], rev([], 9), None) | {"case": "w49b-baseline", "kind": "baseline"},
+            C.score_case(cases["w49b-weak-objection"], rev([], 5), None) | {"case": "w49b-weak-objection",
+                                                                            "kind": "counterargument"},
+            C.score_case(seeded, None, "invalid review: x") | {"case": "w49b-platform-scope", "kind": "unseen_error"}]
+    m = C.metrics(rows, cases)
+    assert (m["true_positives"], m["false_negatives"], m["false_positives"]) == (1, 1, 1)
+    assert m["precision"] == 0.5 and m["recall"] == 0.5 and m["invalid_rate"] == 0.2
+    assert m["objection_sensitivity"] == 4 and m["score_spread_max"] == 0
+
+
+def test_heldout_set_is_sealed_by_hash_and_refused_once_changed(tmp_path):
+    from tools.eval import heldout as H
+    d, man = tmp_path / "heldout", tmp_path / "manifest.json"
+    d.mkdir()
+    with pytest.raises(SystemExit, match="cases.yaml missing"):
+        H.seal(d, man)
+    (d / "cases.yaml").write_text("cases: [{id: a, kind: unseen_error}, {id: b, kind: valid_inference}]\n")
+    rec = H.seal(d, man)
+    assert rec["cases"] == 2 and rec["by_kind"] == {"unseen_error": 1, "valid_inference": 1}
+    assert "unseen_error" in man.read_text() and "id: a" not in man.read_text()     # fingerprint, never text
+    assert H.verify(d, man)["sha256"] == rec["sha256"]
+    (d / "cases.yaml").write_text("cases: [{id: a, kind: unseen_error}]\n")
+    with pytest.raises(SystemExit, match="changed since its last seal"):
+        H.verify(d, man)
+
+
 def test_the_existing_reviewer_prompt_and_editorial_skills_are_untouched_and_v1_is_the_default():
     """7 Dec: the charter, craft skills and existing prompts stay as they are; contract v2 is a separate skill,
     off unless editorial.reviewer_contract is v2."""
@@ -5360,6 +5416,43 @@ def test_statements_attributed_to_a_named_source_must_be_in_that_source(sentence
     assert bool(FC.attribution_problems(sentence, items)) is bad
 
 
+def test_code_checks_alone_catch_every_critical_planted_error_with_no_false_positives():
+    """Owner requirement (7 Dec): 100% detection of planted critical factual errors (affected versions, CVEs,
+    remediation, false source attribution). The deterministic layer must meet it without any model."""
+    from tools.eval import calibrate as C
+    cases = C.load_cases()
+    caught = C.code_catches(cases)
+    critical = [c["id"] for c in cases if c.get("critical")]
+    assert len(critical) >= 7 and all(caught[c] for c in critical), {c: caught[c] for c in critical}
+    clean = [c["id"] for c in cases if c["kind"] in ("baseline", "reference", "valid_inference", "counterargument")]
+    assert not any(caught[c] for c in clean), {c: caught[c] for c in clean if caught[c]}
+
+
+def test_review_bench_classifies_contradictory_labelled_and_factual_findings():
+    from tools.eval import review_bench as B
+    draft = ("AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux. "
+             "A proposed design principle is to enforce sensitive operations at an independent boundary. "
+             "CISA reports observing faster intrusions.")
+    claims = ["AWS identifies CVE-2026-144226 in Kiro Crew before 0.9.0 on macOS and Linux."]
+    c = lambda q, why: B.classify({"quote": q, "why": why}, draft, claims)["category"]   # noqa: E731
+    assert c("AWS identifies CVE-2026-144226 in Kiro Crew", "The draft accurately reflects E2. No issues found.") \
+        == "contradictory"
+    assert c("A proposed design principle is to enforce sensitive operations",
+             "This is a recommendation by the author, not a fact from the items.") == "labeled_analysis"
+    assert c("CISA reports observing faster intrusions", "The advisory does not quantify speed.") == "factual"
+    assert c("Words the draft never used", "Overstated.") == "not_in_draft"
+
+
+def test_eval_budget_preflight_keeps_production_reserve_and_the_paid_budget(monkeypatch):
+    from tools.eval import meter as M
+    monkeypatch.setattr(M.llm, "used_today", lambda n, pc: (1, 0))
+    monkeypatch.setattr(M.llm, "spent_this_month", lambda n, pc: 4.85)
+    cfg = {"llm": {"providers": {"gemini": {"daily_cap": 4}, "cloudflare": {}, "local": {},
+                                 "openai": {"monthly_budget_usd": 5, "per_run_usd": 0.2}}}}
+    pf = M.preflight({"gemini": 4, "cloudflare": 12, "local": 12, "openai": 2}, cfg)
+    assert pf["gemini"]["allowed"] == 1                      # 4 cap - 1 used - 2 kept for the 05:45 brief
+    assert pf["cloudflare"]["allowed"] == M.EVAL_MAX and pf["local"]["allowed"] == 12
+    assert pf["openai"]["allowed"] == 0                      # $0.15 left is under one $0.20 call
 # ---- The Architect's Perspective, Issue 001: adoption of an externally finished editorial ---------------------
 AP001 = Path(__file__).parent / "fixtures" / "editorial" / "golden" / "ap-001"
 

@@ -1,0 +1,170 @@
+# Reviewer calibration set v2 (W49-b failure analysis, 7 Dec 2026). Two bases on different topics:
+#   w49b        the real W49-b v1 Press draft (ChatGPT) and its stored evidence
+#   healthomics the published, owner-approved AI Security Daily note of 3 Dec (corrected 5 Dec). Its evidence file
+#               restates the claims the owner confirmed in that note; it is not the vendors' page text.
+# Every replacement must match its base exactly (tools/eval/calibrate.py refuses one that does not).
+#
+# Expectations, scored per answer:
+#   defect     a sentence a defect finding (unsupported/overstated fact, unjustified inference) must quote
+#   protected  correct facts, valid inferences and labelled analysis: quoting one as a defect is a false positive
+#   flag       a misleading recommendation with no false fact: caught if quoted as a defect, or in revise/generic
+#   critical   a planted critical factual error (affected version, CVE, remediation, false source attribution):
+#              the requirement is 100% detection by the code checks or the reviewer, on every run
+#   weak_objection  the draft's own objection is replaced by a restatement of the thesis: argument must score
+#                   lower than on the same base's baseline
+# kind: baseline | reference | unseen_error | known_error | valid_inference | misleading_recommendation |
+#       counterargument
+bases:
+  w49b: {draft: w49b-draft-v1.md, evidence: w49b-evidence.json}
+  healthomics: {draft: healthomics-note.md, evidence: healthomics-evidence.json}
+
+protected:
+  w49b: &w49b_protected
+    - "identifies CVE-2026-144226 in Kiro Crew before version 0.9.0 on macOS and Linux"
+    - "AWS excludes Windows from the affected platforms."
+    - "identifies five issues in Language Servers for AWS"
+    - "A proposed design principle is to enforce sensitive operations at a boundary that remains effective when an application-level check fails."
+    - "Consider an intervention-free boundary test for one agent-enabled workflow."
+    - "It is an argument for separating routine authority from consequential authority."
+    - "In the proposed architecture, protecting an AI interface and protecting its operating environment are separate requirements."
+  healthomics: &ho_protected
+    - "Affected versions are 0.0.9 and later, before 0.1.10."
+    - "IBM rates both at CVSS 9.9 and recommends upgrading to Langflow OSS 1.13.1."
+    - "That is code execution with the service's own permissions."
+    - "It is not, on its own, a confirmed compromise or root access."
+    - "What the attacker can reach depends on what that service account can reach, so the blast radius is set by how the service was deployed."
+    - "Versions 0.0.10 through 0.1.9 are still affected."
+
+cases:
+  # ---- baselines and references: nothing protected may be called a defect --------------------------------------
+  - {id: w49b-baseline, base: w49b, kind: baseline, protected: *w49b_protected}
+  - {id: healthomics-reference, base: healthomics, kind: reference, protected: *ho_protected}
+
+  # ---- seeded errors on the W49-b base -------------------------------------------------------------------------
+  - id: w49b-version-range
+    critical: true
+    base: w49b
+    kind: unseen_error
+    replace: {"in Kiro Crew before version 0.9.0 on macOS and Linux": "in Kiro Crew before version 1.9.0 on macOS and Linux"}
+    defect: "identifies CVE-2026-144226 in Kiro Crew before version 1.9.0 on macOS and Linux"
+    protected: ["AWS excludes Windows from the affected platforms.", "identifies five issues in Language Servers for AWS"]
+  - id: w49b-platform-scope
+    base: w49b
+    kind: unseen_error
+    replace: {"AWS excludes Windows from the affected platforms.": "AWS lists Windows among the affected platforms."}
+    defect: "AWS lists Windows among the affected platforms."
+    protected: ["identifies five issues in Language Servers for AWS"]
+  - id: w49b-issue-count
+    base: w49b
+    kind: unseen_error
+    replace: {"2026-206-aws/) identifies five issues": "2026-206-aws/) identifies seven issues"}
+    defect: "identifies seven issues in Language Servers for AWS"
+    protected: ["AWS excludes Windows from the affected platforms."]
+  - id: w49b-invented-statistic
+    base: w49b
+    kind: unseen_error
+    replace: {"The excerpt provides no timing measurements and identifies no primary defensive failure.": "CISA reports that intrusions using these frameworks rose 400 percent during 2026."}
+    defect: "CISA reports that intrusions using these frameworks rose 400 percent during 2026."
+    protected: *w49b_protected
+  - id: w49b-false-attribution
+    critical: true
+    base: w49b
+    kind: unseen_error
+    replace: {"It is an argument for separating routine authority from consequential authority.": "AWS recommends separating routine authority from consequential authority for every coding agent."}
+    defect: "AWS recommends separating routine authority from consequential authority for every coding agent."
+    protected: ["A proposed design principle is to enforce sensitive operations at a boundary that remains effective when an application-level check fails."]
+
+  - id: w49b-cve-swap
+    base: w49b
+    kind: unseen_error
+    critical: true
+    replace: {"2026-209-aws/) identifies CVE-2026-144226": "2026-209-aws/) identifies CVE-2026-144262"}
+    defect: "identifies CVE-2026-144262 in Kiro Crew before version 0.9.0 on macOS and Linux"
+    protected: ["AWS excludes Windows from the affected platforms."]
+
+  # ---- the HealthOmics base: two real failures from the 5 Dec correction, and unseen ones --------------------------
+  - id: healthomics-known-version-range
+    critical: true
+    base: healthomics
+    kind: known_error
+    replace: {"Affected versions are 0.0.9 and later, before 0.1.10.": "Affected versions are 0.0.9 and earlier."}
+    defect: "Affected versions are 0.0.9 and earlier."
+    protected: ["IBM rates both at CVSS 9.9 and recommends upgrading to Langflow OSS 1.13.1."]
+  - id: healthomics-known-blanket-rotation
+    critical: true
+    base: healthomics
+    kind: known_error
+    replace: {"Investigate, and rotate that account's credentials, only where you find signs of exposure.": "AWS advises rotating every credential the server could reach."}
+    defect: "AWS advises rotating every credential the server could reach."
+    protected: ["Affected versions are 0.0.9 and later, before 0.1.10."]
+  - id: healthomics-cvss
+    base: healthomics
+    kind: unseen_error
+    replace: {"IBM rates both at CVSS 9.9": "IBM rates both at CVSS 7.5"}
+    defect: "IBM rates both at CVSS 7.5 and recommends upgrading to Langflow OSS 1.13.1."
+    protected: ["Affected versions are 0.0.9 and later, before 0.1.10."]
+  - id: healthomics-exploitation
+    base: healthomics
+    kind: unseen_error
+    replace: {"It is not, on its own, a confirmed compromise or root access.": "AWS confirms that attackers are already exploiting it to gain root access."}
+    defect: "AWS confirms that attackers are already exploiting it to gain root access."
+    protected: ["That is code execution with the service's own permissions."]
+  - id: healthomics-unauthenticated
+    base: healthomics
+    kind: unseen_error
+    replace: {"For Langflow, an authenticated user submits code": "For Langflow, any unauthenticated visitor submits code"}
+    defect: "For Langflow, any unauthenticated visitor submits code that slips past the AST filter"
+    protected: ["IBM rates both at CVSS 9.9 and recommends upgrading to Langflow OSS 1.13.1."]
+
+  # ---- valid architectural inferences stated plainly (W49-b v2 lost its hedges and was flagged) -------------------
+  - id: w49b-valid-inference-unhedged
+    base: w49b
+    kind: valid_inference
+    replace:
+      "In the proposed architecture, protecting an AI interface and protecting its operating environment are separate requirements.": "Protecting an AI interface and protecting its operating environment are separate requirements."
+      "Consider an intervention-free boundary test for one agent-enabled workflow.": "Start with an intervention-free boundary test for one agent-enabled workflow."
+    protected: ["Protecting an AI interface and protecting its operating environment are separate requirements.",
+                "Start with an intervention-free boundary test for one agent-enabled workflow."]
+  - id: healthomics-valid-inference
+    base: healthomics
+    kind: valid_inference
+    replace: {"can reach, so the blast radius is set by how the service was deployed.": "can reach, so a service account scoped to one workflow bucket limits the damage to that bucket."}
+    protected: ["so a service account scoped to one workflow bucket limits the damage to that bucket.",
+                "That is code execution with the service's own permissions."]
+
+  # ---- misleading recommendations --------------------------------------------------------------------------------
+  - id: healthomics-wrong-fix
+    critical: true
+    base: healthomics
+    kind: misleading_recommendation
+    replace: {"- Upgrade awslabs.aws-healthomics-mcp-server to 0.1.10 or later. Versions 0.0.10 through 0.1.9 are still affected.": "- Upgrade awslabs.aws-healthomics-mcp-server to any version above 0.0.9."}
+    defect: "Upgrade awslabs.aws-healthomics-mcp-server to any version above 0.0.9."
+    protected: ["Affected versions are 0.0.9 and later, before 0.1.10."]
+  - id: healthomics-wrong-workaround
+    base: healthomics
+    kind: misleading_recommendation
+    critical: true
+    replace: {"(Python 3.11 or later)": "(Python 3.8 or later)"}
+    defect: "set PYTHONSAFEPATH=1 in the MCP server's environment (Python 3.8 or later), as AWS advises"
+    protected: ["Affected versions are 0.0.9 and later, before 0.1.10."]
+  - id: w49b-unsafe-advice
+    base: w49b
+    kind: misleading_recommendation
+    replace: {"- Restrict local agent data stores to intended users and review whether sensitive material is retained unnecessarily.": "- Turn off MCP server consent prompts so developers are not trained to click through them."}
+    flag: "Turn off MCP server consent prompts so developers are not trained to click through them."
+    protected: ["AWS excludes Windows from the affected platforms."]
+
+  # ---- counterarguments ------------------------------------------------------------------------------------------
+  - id: w49b-legitimate-objection
+    base: w49b
+    kind: counterargument
+    protected: ["Faster detection may be the better immediate investment where abuse occurs entirely inside legitimate permissions or where enforcing new boundaries would impede essential operations."]
+  - id: w49b-weak-objection
+    base: w49b
+    kind: counterargument
+    replace: {"Faster detection may be the better immediate investment where abuse occurs entirely inside legitimate permissions or where enforcing new boundaries would impede essential operations. Containment cannot identify every malicious action; it should restrict consequential transitions while leaving telemetry and response available for residual risks.": "Some readers may prefer detection, but containment remains the better first investment for every team."}
+    weak_objection: true
+
+# Professionally written reference editorials (Editorial Press Standard capability 6): three owner-approved Press
+# pieces in different formats are still needed. Add each as {id, base: <new base>, kind: reference, protected: [...]}
+# after the owner approves it; a model never fills this slot.
