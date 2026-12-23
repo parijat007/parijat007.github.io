@@ -1,16 +1,97 @@
 {
- "updated": "2026-12-23T02:22:22+00:00",
+ "updated": "2026-12-23T03:20:30+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (1)",
   "Microsoft MSRC": "ok (10)",
-  "Palo Alto PSIRT": "ok (0)",
+  "Palo Alto PSIRT": "ok (2)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (1)",
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-111497",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-111497 Portfolio Status: Impact of Brotli Vulnerability (CVE-2026-111497) on Palo Alto Networks Products (Severity: CRITICAL)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-111497",
+   "published": "2026-12-23T00:00:00+00:00",
+   "cves": [
+    "CVE-2026-111497"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
+   "poc": 98,
+   "kev_due": "2026-11-10",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "first_seen": "2026-12-23T03:20:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "browser",
+     "label": "Browser",
+     "product": "Google Brotli"
+    }
+   ]
+  },
+  {
+   "id": "https://security.paloaltonetworks.com/CVE-2026-109618",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/CVE-2026-109618",
+   "published": "2026-12-23T00:00:00+00:00",
+   "cves": [
+    "CVE-2026-109618",
+    "CVE-2026-109619"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
+   "poc": 796,
+   "kev_due": "2026-10-29",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "first_seen": "2026-12-23T03:20:30+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "PHP Group PHP"
+    }
+   ]
+  },
   {
    "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
    "kind": "ADVISORY",

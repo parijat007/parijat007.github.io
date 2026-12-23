@@ -25970,8 +25970,82 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-105537 Mailslot File System Information Disclosure Vulnerability"
+  },
+  "CVE-2026-109619": {
+   "cve": "CVE-2026-109619",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-23"
+    },
+    "kev_added": {
+     "date": "2026-10-26",
+     "due": "2026-10-29",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-23",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-109618"
+    },
+    "poc_first_seen": {
+     "date": "2023-10-27",
+     "count": 796,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-109619.json"
+    },
+    "published": {
+     "date": "2026-10-21",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 1.0
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)"
+  },
+  "CVE-2026-109618": {
+   "cve": "CVE-2026-109618",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-23"
+    },
+    "kev_added": {
+     "date": "2026-10-26",
+     "due": "2026-10-29",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-23",
+     "source": "Palo Alto PSIRT",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-109618"
+    },
+    "poc_first_seen": {
+     "date": "2023-10-27",
+     "count": 796,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-109618.json"
+    },
+    "published": {
+     "date": "2026-10-21",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 1.0
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)"
   }
  },
  "detections_checked": "2026-12-23",
- "updated": "2026-12-23T02:22:22+00:00"
+ "updated": "2026-12-23T03:20:30+00:00"
 }
