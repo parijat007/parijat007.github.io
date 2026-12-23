@@ -46,11 +46,13 @@ Status: these are framework definitions, so status may be empty; never invent in
 Voice: confident, specific, plain. No hype, no emojis, no rhetorical questions. Never use: landscape, delve,
 elevate, paradigm, testament, substrate, furthermore, moreover, in conclusion, game-changer.
 
+""" + A.SIMPLE + """
+
 Return JSON only:
 {{"title": "AI Security Topics: {name}", "summary": "<2 sentences: what it is and why a defender should care>",
  "body": [{{"heading": "What it is" | "How the attack works" | "Problem, risk, mitigation", "markdown": "<text>"}}],
  "actions": [{{"verb": "...", "text": "..."}}], "hunt": null, "status": [],
- "sources": [{{"title": "...", "url": "<one of the item urls>"}}],
+""" + A.SIMPLE_JSON + """ "sources": [{{"title": "...", "url": "<one of the item urls>"}}],
  "visual": {{"title": "<under 60 characters>", "steps": ["<the attack sequence from the source, 3 to 5 steps>"]}}}}
 Length: 350 to 600 words in body."""
 

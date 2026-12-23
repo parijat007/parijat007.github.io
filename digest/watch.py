@@ -108,6 +108,12 @@ def run(no_alert: bool = False) -> int:
     except Exception as e:  # noqa: BLE001  the watch must not fail over the timeline
         log.warning("timeline update failed: %s", e)
 
+    try:                                     # shadow sources for the missed-topics check (digest/shadow.py)
+        from .shadow import update as update_shadow
+        update_shadow(cfg, now)
+    except Exception as e:  # noqa: BLE001  the watch must not fail over shadow sources
+        log.warning("shadow sources failed: %s", type(e).__name__)
+
     hot = [e for e in fresh if e["kind"] == "KEV" and e["stack_match"]]
     if hot and not no_alert and w.get("alert_on_stack_kev", True):
         lines = [f"*🚨 New KEV on your watchlist*"]

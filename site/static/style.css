@@ -273,6 +273,23 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .claim.reported .state { background: rgba(255, 176, 32, .14); color: var(--deadline); }
 .claim.refuted .state { background: var(--panel-2); color: var(--muted); }
 .claim .muted { font-size: .9rem; }
+.plain { margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); max-width: 72ch; }
+.plain h2, .affected h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
+.plain p { margin: .45rem 0; overflow-wrap: anywhere; }
+.plain .terms { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .3rem 1rem; margin: .8rem 0 0; font-size: .92rem; }
+.plain .terms dt { font-weight: 600; }
+.plain .terms dd { margin: 0; color: var(--muted); }
+.affected { margin: 1.5rem 0 2rem; max-width: 72ch; }
+.affected ul { margin: 0 0 .5rem; padding-left: 1.2rem; }
+.affected li { margin: .35rem 0; overflow-wrap: anywhere; }
+.selfcheck { margin: 1.5rem 0 2rem; max-width: 72ch; }
+.selfcheck h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
+.selfcheck h3 { font-size: .95rem; font-weight: 600; margin: 1rem 0 .3rem; }
+.selfcheck .disclaimer { padding: .7rem .9rem; border-left: 3px solid var(--deadline); background: var(--panel); font-size: .9rem; }
+.selfcheck p, .selfcheck code { overflow-wrap: anywhere; }
+.selfcheck .sha code { font-size: .78rem; }
+.selfcheck pre { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 1rem; overflow-x: auto; font-size: .8rem; line-height: 1.45; max-height: 28rem; }
+.selfcheck summary { cursor: pointer; font-size: .9rem; }
 .note-body { max-width: 72ch; }
 .note-body h2 { font-variation-settings: var(--wide); font-size: 1.3rem; margin: 2.25rem 0 .6rem; }
 .note-body table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0 1.25rem; }
@@ -312,6 +329,10 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .pub-status { display: inline-block; font-size: .76rem; padding: .05rem .45rem; border-radius: var(--radius-s);
               border: 1px solid var(--rule); color: var(--text); margin-right: .35rem; }
 .pub-status.s-published { border-color: var(--tooling); color: var(--tooling); }
+.research-gate { max-width: 72ch; margin: 0 0 1.5rem; padding: 1rem 1.2rem; border-left: 4px solid var(--info); background: var(--panel); }
+.research-gate h2 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.research-gate p { margin: 0; color: var(--muted); }
+.research-list { max-width: 860px; }
 .svc-role { margin: 0 0 .1rem; font-size: .84rem; color: var(--deadline); font-weight: 600; }
 .svc-detail { color: #B8C2D1; }
 .impact { display: grid; gap: .6rem; margin: 0; }
@@ -510,3 +531,7 @@ table.watch tbody tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--info)
 .opinion-label { text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; font-weight: 700; }
 .byline { margin: .2rem 0 .3rem; font-weight: 600; }
 .opinion-note { font-size: .88rem; }
+
+/* Featured in: media coverage (kept apart from Press) */
+.featured .featured-by { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
+.featured .featured-sum { display: block; margin-top: .3rem; overflow-wrap: anywhere; }

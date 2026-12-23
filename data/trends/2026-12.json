@@ -1,87 +1,163 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-06",
- "generated_at": "2026-12-06T15:56:57+00:00",
+ "through": "2026-12-23",
+ "generated_at": "2026-12-23T14:19:18+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 4,
+ "total": 53,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
   [
-   "Ping Identity",
-   2
-  ],
-  [
-   "Acronis",
-   1
+   "Mitel",
+   8
   ],
   [
    "Microsoft",
-   1
+   5
+  ],
+  [
+   "Acronis",
+   3
+  ],
+  [
+   "F5",
+   3
+  ],
+  [
+   "Apple",
+   3
+  ],
+  [
+   "Liferay",
+   3
+  ],
+  [
+   "Cisco",
+   2
+  ],
+  [
+   "Fortinet",
+   2
   ]
  ],
  "products": [
   [
-   "Ping Identity PingIDM",
-   2
+   "Mitel MiCollab",
+   7
   ],
   [
    "Acronis Acronis Backup",
-   1
+   3
   ],
   [
-   "Microsoft Azure API Management (APIM)",
-   1
+   "Liferay Portal and DXP",
+   3
+  ],
+  [
+   "Microsoft Windows",
+   2
+  ],
+  [
+   "Apple Multiple Products",
+   2
   ]
  ],
  "cwes": [
   [
+   "CWE-78",
+   "OS command injection",
+   5
+  ],
+  [
+   "CWE-79",
+   "Cross-site scripting",
+   4
+  ],
+  [
+   "CWE-287",
+   "Improper authentication",
+   4
+  ],
+  [
    "CWE-863",
    "Incorrect authorization",
-   2
+   3
   ],
   [
-   "CWE-732",
-   "",
-   1
+   "CWE-787",
+   "Out-of-bounds write",
+   3
   ],
   [
-   "CWE-281",
-   "",
-   1
+   "CWE-89",
+   "SQL injection",
+   3
   ]
  ],
  "categories": [
   [
-   "identity",
-   "Identity & access",
-   2
+   "email",
+   "Email & collaboration",
+   9
+  ],
+  [
+   "network",
+   "Network device",
+   8
+  ],
+  [
+   "web",
+   "Web & app server",
+   8
   ],
   [
    "itops",
    "IT management & backup",
-   1
+   5
   ],
   [
-   "cloud",
-   "Cloud & SaaS",
-   1
+   "other",
+   "Other",
+   5
+  ],
+  [
+   "os",
+   "Operating system",
+   4
+  ],
+  [
+   "desktop",
+   "Desktop & office app",
+   3
+  ],
+  [
+   "mobile",
+   "Mobile & chipsets",
+   3
   ]
  ],
- "ransomware_known": 0,
- "old_cves": 0,
+ "ransomware_known": 1,
+ "old_cves": 8,
  "old_cutoff_year": 2024,
  "median_window": 3,
  "median_window_prev": 3,
  "actions": [
   {
    "verb": "Patch",
-   "text": "3 of this month's entries reach their federal due date within a week (first: CVE-2026-139934, Microsoft Azure API Management (APIM), due 2026-12-07)."
+   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2026-144435, F5 AI Guardrails and Red Team, due 2026-12-23)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Ping Identity first: 2 of 4 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 53 entries this month."
+  },
+  {
+   "verb": "Inventory",
+   "text": "8 entries carry CVE ids from 2024 or earlier: old, unpatched systems are still being exploited, so include end-of-life assets in the scan."
+  },
+  {
+   "verb": "Hunt",
+   "text": "Known ransomware use: CVE-2026-142748 (Microsoft .NET Framework)."
   }
  ],
  "entries": [
@@ -112,30 +188,671 @@
    "category": "cloud"
   },
   {
-   "cve": "CVE-2026-80325",
-   "vendor": "Ping Identity",
-   "product": "PingIDM",
-   "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
-   "added": "2026-12-04",
-   "due": "2026-12-07",
+   "cve": "CVE-2026-145693",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+   "added": "2026-12-07",
+   "due": "2026-12-10",
    "ransomware": false,
    "cwes": [
-    "CWE-732"
+    "CWE-79"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-131530",
+   "vendor": "Cisco",
+   "product": "Secure Email Gateway",
+   "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "cwes": [
+    "CWE-95"
+   ],
+   "category": "security"
+  },
+  {
+   "cve": "CVE-2026-142748",
+   "vendor": "Microsoft",
+   "product": ".NET Framework",
+   "name": "Microsoft .NET Framework Code Injection Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": true,
+   "cwes": [
+    "CWE-94"
+   ],
+   "category": "os"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "vendor": "F5",
+   "product": "AI Guardrails and Red Team",
+   "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-23",
+   "ransomware": false,
+   "cwes": [
+    "CWE-918"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-145717",
+   "vendor": "F5",
+   "product": "BIG-IP APM",
+   "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "cwes": [
+    "CWE-95"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-23871",
+   "vendor": "Meta Platforms",
+   "product": "WhatsApp",
+   "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-23",
+   "ransomware": false,
+   "cwes": [
+    "CWE-20"
+   ],
+   "category": "desktop"
+  },
+  {
+   "cve": "CVE-2026-52910",
+   "vendor": "Linux",
+   "product": "Kernel",
+   "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "cwes": [
+    "CWE-362"
+   ],
+   "category": "os"
+  },
+  {
+   "cve": "CVE-2026-0342",
+   "vendor": "Palo Alto Networks",
+   "product": "PAN-OS",
+   "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-24",
+   "ransomware": false,
+   "cwes": [
+    "CWE-347"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-41"
+   ],
+   "category": "os"
+  },
+  {
+   "cve": "CVE-2026-136858",
+   "vendor": "JetBrains",
+   "product": "TeamCity",
+   "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-639"
+   ],
+   "category": "dev"
+  },
+  {
+   "cve": "CVE-2026-147577",
+   "vendor": "Fortinet",
+   "product": "FortiAnalyzer and FortiManager",
+   "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-287"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-140097",
+   "vendor": "Vite",
+   "product": "Vite",
+   "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+   "added": "2026-12-11",
+   "due": "2026-12-14",
+   "ransomware": false,
+   "cwes": [
+    "CWE-116"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-123903",
+   "vendor": "Broadcom",
+   "product": "VMware vCenter Server",
+   "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+   "added": "2026-12-15",
+   "due": "2026-12-18",
+   "ransomware": false,
+   "cwes": [
+    "CWE-287"
+   ],
+   "category": "virtual"
+  },
+  {
+   "cve": "CVE-2026-142119",
+   "vendor": "ONLYOFFICE",
+   "product": "Workspace",
+   "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+   "added": "2026-12-15",
+   "due": "2026-12-18",
+   "ransomware": false,
+   "cwes": [
+    "CWE-345",
+    "CWE-502"
+   ],
+   "category": "desktop"
+  },
+  {
+   "cve": "CVE-2022-0342",
+   "vendor": "Zyxel",
+   "product": "Multiple Firewalls",
+   "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-287"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2022-26771",
+   "vendor": "Apple",
+   "product": "Multiple Products",
+   "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-787"
+   ],
+   "category": "mobile"
+  },
+  {
+   "cve": "CVE-2022-32793",
+   "vendor": "Apple",
+   "product": "Multiple Products",
+   "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-787"
+   ],
+   "category": "mobile"
+  },
+  {
+   "cve": "CVE-2023-45648",
+   "vendor": "Apache",
+   "product": "Tomcat",
+   "name": "Apache Tomcat Improper Input Validation Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-20"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2024-25608",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "name": "Liferay Portal and DXP Open Redirect Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-30",
+   "ransomware": false,
+   "cwes": [
+    "CWE-601"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2024-3157",
+   "vendor": "Google",
+   "product": "Chromium",
+   "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-30",
+   "ransomware": false,
+   "cwes": [
+    "CWE-787"
+   ],
+   "category": "browser"
+  },
+  {
+   "cve": "CVE-2024-37152",
+   "vendor": "Argo Project",
+   "product": "Argo CD",
+   "name": "Argo Project Argo CD Improper Authentication Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-287",
+    "CWE-306"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2024-38474",
+   "vendor": "Apache",
+   "product": "HTTP Server",
+   "name": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-116"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2025-29927",
+   "vendor": "Vercel",
+   "product": "Next.js",
+   "name": "Vercel Next.js Improper Authorization Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-285"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2025-4123",
+   "vendor": "Grafana",
+   "product": "Grafana",
+   "name": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-30",
+   "ransomware": false,
+   "cwes": [
+    "CWE-79",
+    "CWE-601"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2025-4388",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-79"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2025-4576",
+   "vendor": "Liferay",
+   "product": "Portal and DXP",
+   "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-79"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2025-46337",
+   "vendor": "ADOdb",
+   "product": "ADOdb",
+   "name": "ADOdb SQL Injection Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-89"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2025-54249",
+   "vendor": "Adobe",
+   "product": "Experience Manager",
+   "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-30",
+   "ransomware": false,
+   "cwes": [
+    "CWE-918"
+   ],
+   "category": "desktop"
+  },
+  {
+   "cve": "CVE-2026-120017",
+   "vendor": "SAP",
+   "product": "NetWeaver AS ABAP and ABAP Platform",
+   "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-347"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2026-131524",
+   "vendor": "Cisco",
+   "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+   "name": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-122"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-142383",
+   "vendor": "Fortinet",
+   "product": "FortiWeb",
+   "name": "Fortinet FortiWeb Path Traversal Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-22"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-145705",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-125"
+   ],
+   "category": "os"
+  },
+  {
+   "cve": "CVE-2026-41225",
+   "vendor": "F5",
+   "product": "BIG-IP",
+   "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-648"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-58072",
+   "vendor": "Veeam",
+   "product": "Service Provider Console",
+   "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-22"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-58073",
+   "vendor": "Veeam",
+   "product": "Service Provider Console",
+   "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-288"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-86934",
+   "vendor": "Claris",
+   "product": "FileMaker Server",
+   "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "cwes": [
+    "CWE-693"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-133146",
+   "vendor": "Ping Identity",
+   "product": "PingAM",
+   "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+   "added": "2026-12-17",
+   "due": "2026-12-20",
+   "ransomware": false,
+   "cwes": [
+    "CWE-184"
    ],
    "category": "identity"
   },
   {
-   "cve": "CVE-2026-80326",
-   "vendor": "Ping Identity",
-   "product": "PingIDM",
-   "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-   "added": "2026-12-04",
-   "due": "2026-12-07",
+   "cve": "CVE-2026-151754",
+   "vendor": "Barracuda Networks",
+   "product": "Email Security Gateway (ESG)",
+   "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+   "added": "2026-12-17",
+   "due": "2026-12-20",
    "ransomware": false,
    "cwes": [
-    "CWE-281"
+    "CWE-78",
+    "CWE-306"
    ],
-   "category": "identity"
+   "category": "security"
+  },
+  {
+   "cve": "CVE-2026-154269",
+   "vendor": "Drupal",
+   "product": "Core",
+   "name": "Drupal Core Missing Authorization Vulnerability",
+   "added": "2026-12-17",
+   "due": "2026-12-20",
+   "ransomware": false,
+   "cwes": [
+    "CWE-862"
+   ],
+   "category": "web"
+  },
+  {
+   "cve": "CVE-2026-146857",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab SQL Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-89"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146859",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146868",
+   "vendor": "Mitel",
+   "product": "MiCollab and MiVoice",
+   "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-434"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146879",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-798"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-146888",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-152070",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "name": "Acronis Backup Improper Authorization Vulnerability",
+   "added": "2026-12-18",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-863"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "vendor": "Acronis",
+   "product": "Acronis Backup",
+   "name": "Acronis Backup OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-155111",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-1188"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-155112",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-155117",
+   "vendor": "Mitel",
+   "product": "MiCollab",
+   "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+   "added": "2026-12-18",
+   "due": "2026-12-21",
+   "ransomware": false,
+   "cwes": [
+    "CWE-426"
+   ],
+   "category": "email"
+  },
+  {
+   "cve": "CVE-2026-138442",
+   "vendor": "ServiceNow",
+   "product": "ServiceNow AI Platform",
+   "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+   "added": "2026-12-22",
+   "due": "2026-12-25",
+   "ransomware": false,
+   "cwes": [
+    "CWE-470"
+   ],
+   "category": "cloud"
+  },
+  {
+   "cve": "CVE-2026-145459",
+   "vendor": "Apple",
+   "product": "iOS and iPadOS",
+   "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+   "added": "2026-12-22",
+   "due": "2026-12-25",
+   "ransomware": false,
+   "cwes": [
+    "CWE-89"
+   ],
+   "category": "mobile"
   }
  ]
 }

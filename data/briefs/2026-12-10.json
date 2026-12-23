@@ -1,0 +1,215 @@
+{
+ "run_date": "2026-12-10",
+ "quiet_day": false,
+ "executive_pulse": "Two KEV-listed flaws are being exploited: Cisco Secure Email Gateway (CVE-2026-131530) and Microsoft .NET Framework ASP.NET (CVE-2026-142748). A new detection repo for IIS logs is available.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Cisco Secure Email Gateway vulnerability (CVE-2026-131530) actively exploited",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Cisco"
+   ],
+   "target": "Cisco Secure Email Gateway",
+   "identifiers": [
+    "CVE-2026-131530"
+   ],
+   "kev_due_date": "2026-12-12",
+   "summary": "Unauthenticated remote attacker can gain root on Cisco Secure Email Gateway. Active exploitation confirmed in the wild.",
+   "action": "Apply Cisco security update for CVE-2026-131530 per advisory.",
+   "hunt": "Secure Email Gateway logs: process creation with root privileges from unauthenticated source",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+    "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0918,
+     "percentile": 0.955
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "Microsoft .NET Framework ASP.NET (CVE-2026-142748) exploitation reported hours after disclosure",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [],
+   "target": ".NET Framework / ASP.NET on IIS",
+   "identifiers": [
+    "CVE-2026-142748"
+   ],
+   "kev_due_date": "2026-12-12",
+   "summary": "Critical unauthenticated RCE flaw in ASP.NET allows code execution via a single HTTP request; exploitation attempts observed within 24 hours.",
+   "action": "Deploy Microsoft patch for CVE-2026-142748 and verify IIS version is updated.",
+   "hunt": "IIS logs: single unauthenticated HTTP request followed by abnormal process spawn",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+    "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
+   ],
+   "source_tiers": [
+    "authority",
+    "press",
+    "research"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0918,
+     "percentile": 0.955
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 3,
+   "headline": "offseq/nemesiis-check – IIS/ASP.NET detection toolkit",
+   "category": "GITHUB_REPO",
+   "severity": "HIGH",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "IIS/ASP.NET detection and response",
+   "identifiers": [
+    "offseq/nemesiis-check"
+   ],
+   "kev_due_date": null,
+   "summary": "Toolkit provides host patch checks, ASP.NET scanner, IIS log hunter, and Splunk/KQL queries for NemesIIS detection.",
+   "action": "Clone repo, review KQL queries, and integrate into Splunk for IIS log monitoring.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0918,
+     "percentile": 0.955
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-10T11:25:20+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-09 05:25 UTC",
+  "window_end": "2026-12-10 11:25 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "primary source switched to official record: Cisco Secure Email Gateway vulnerability (CVE-2026",
+   "primary source switched to official record: Microsoft .NET Framework ASP.NET (CVE-2026-142748)"
+  ],
+  "sources": {
+   "CISA KEV": "ok (6 new)",
+   "NVD": "ok (14)",
+   "GitHub Advisory": "ok (40)",
+   "GitHub": "ok (11)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (3)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (13)",
+   "Fortinet PSIRT": "ok (15)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (1)",
+   "Unit 42": "ok (2)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 3,
+   "flagged": [
+    {
+     "rank": 2,
+     "headline": "Microsoft .NET Framework ASP.NET (CVE-2026-142748) exploitation reported hours after discl",
+     "unsupported": [
+      "Microsoft .NET Framework ASP.NET (CVE-2026-142748) exploitation reported hours after disclosure",
+      "Critical unauthenticated RCE flaw in ASP.NET allows code execution via a single HTTP request; exploitation attempts observed within 24 hours."
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 18.4,
+   "llm_s": 9.6,
+   "total_s": 28.0,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 3.6,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}

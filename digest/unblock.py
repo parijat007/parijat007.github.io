@@ -182,7 +182,7 @@ TODO = [
     ("orcid", "ORCID works public", "orcid.org > Works: set visibility to Everyone", None),
     ("vulncheck", "VulnCheck key", "free key at vulncheck.com, then the VULNCHECK_API_KEY secret", None),
     ("cronjob", "cron-job.org token rotation", "replace the GitHub token used by cron-job.org (see mac/EXTERNAL_CRON.md)",
-     "2026-12-23"),
+     "2027-03-21"),
 ]
 
 

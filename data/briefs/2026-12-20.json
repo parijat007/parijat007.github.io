@@ -1,0 +1,259 @@
+{
+ "run_date": "2026-12-20",
+ "quiet_day": false,
+ "executive_pulse": "Critical .NET Framework CVE now KEV-listed; active social‑engineering campaign targeting OpenAI/Claude GitHub issues; new Linux kernel TCP flaw disclosed. Relevant detection tooling for Splunk and LLM guardrails released.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CVE-2026-142748 (.NET Framework) added to CISA KEV, active exploitation",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": ".NET Framework",
+   "identifiers": [
+    "CVE-2026-142748",
+    "offseq/nemesiis-check"
+   ],
+   "kev_due_date": "2026-12-12",
+   "summary": "KEV‑listed .NET Framework vulnerability with public detection toolkit for host patch check, ASP.NET scanner, IIS log hunting, and Splunk queries.",
+   "action": "Deploy Microsoft‑released .NET Framework patches; ingest provided Splunk queries to detect exploitation attempts.",
+   "hunt": "Splunk logs: IIS/HTTPERR events matching toolkit signatures",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9984,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "Fake‑fix PowerShell attacks on OpenAI Codex and Claude Code GitHub issues",
+   "category": "ACTIVE_ATTACK",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "OpenAI Codex, Anthropic Claude Code repositories",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "Threat actors reply to GitHub bug reports with malicious PowerShell commands masquerading as fixes, tricking developers into installing malware.",
+   "action": "Block execution of PowerShell commands from GitHub issue comments; train developers to verify code provenance before running snippets.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "Google Project Zero reveals new Linux kernel TCP exploit technique",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Linux kernel TCP stack",
+   "identifiers": [
+    "CVE-2026-153233"
+   ],
+   "kev_due_date": null,
+   "summary": "Research demonstrates a lab‑only trigger for a critical use‑after‑free in the kernel’s Canvas implementation, exposing a novel TCP‑based attack vector.",
+   "action": "Monitor vendor advisories for a patch; apply kernel updates promptly when released.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153233",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+   ],
+   "source_tiers": [
+    "press",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0057,
+     "percentile": 0.49
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "magpie‑armor: LLM guardrail plugin for prompt hardening",
+   "category": "GITHUB_REPO",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "LLM applications using Magpie/OpenCode",
+   "identifiers": [
+    "hg552/magpie-armor"
+   ],
+   "kev_due_date": null,
+   "summary": "Open‑source plugin that adds prompt‑hardening, refusal retries, and optional best‑of‑N provider selection to mitigate LLM jailbreaks.",
+   "action": "Evaluate the repository for integration into LLM deployment pipelines; test guardrail effectiveness in staging.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/hg552/magpie-armor",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "dynamic‑immunity: AI‑assisted runtime defense framework",
+   "category": "GITHUB_REPO",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Web services and enterprise systems employing AI agents",
+   "identifiers": [
+    "dkssudgo112/dynamic-immunity"
+   ],
+   "kev_due_date": null,
+   "summary": "Pre‑release framework that learns from incidents and tests new defenses between attacks, targeting AI‑driven workloads.",
+   "action": "Clone in an isolated lab; assess compatibility with existing services before production rollout.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/dkssudgo112/dynamic-immunity",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-20T11:25:23+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-19 05:25 UTC",
+  "window_end": "2026-12-20 11:25 UTC",
+  "items_screened": 19,
+  "dropped": [
+   "primary source switched to official record: Google Project Zero reveals new Linux kernel TCP e"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (0)",
+   "GitHub Advisory": "ok (0)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (1)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (2)",
+   "The Hacker News": "ok (3)",
+   "SecurityWeek": "ok (3)",
+   "The Record": "ok (0)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CVE-2026-142748 (.NET Framework) added to CISA KEV, active exploitation",
+     "unsupported": [
+      "added to CISA KEV",
+      "active exploitation"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Google Project Zero reveals new Linux kernel TCP exploit technique",
+     "unsupported": [
+      "critical use‑after‑free in the kernel’s Canvas implementation"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 14.1,
+   "llm_s": 12.9,
+   "total_s": 26.9,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 3.3,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}

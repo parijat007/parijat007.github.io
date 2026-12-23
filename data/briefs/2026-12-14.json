@@ -1,0 +1,380 @@
+{
+ "run_date": "2026-12-14",
+ "quiet_day": false,
+ "executive_pulse": "Active exploitation of Microsoft IIS/ASP.NET (NemesIIS) continues with confirmed breaches including Etherscan. CISA KEV added for Vite (CVE-2026-140097) with active weaponization targeting AI coding tools. Palo Alto PAN-OS SAML bypass (CVE-2026-0342) confirmed in the wild.",
+ "notes": "CVE-2026-142748, CVE-2026-145705, CVE-2026-105519, CVE-2026-0342, CVE-2026-140097, and offseq/nemesiis-check are new for this run.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Microsoft IIS/ASP.NET NemesIIS Active Exploitation Confirmed",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "AWS"
+   ],
+   "target": "Microsoft IIS / ASP.NET / .NET Framework",
+   "identifiers": [
+    "CVE-2026-142748",
+    "CVE-2026-145705",
+    "CVE-2026-142748"
+   ],
+   "kev_due_date": "2026-12-13",
+   "summary": "Active exploitation of NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) confirmed. Etherscan disclosed server compromise. CVE-2026-142748 also KEV-listed. EPSS 0.9999.",
+   "action": "Apply Microsoft security updates for IIS and .NET Framework immediately. Monitor for unauthenticated RCE attempts.",
+   "hunt": "IIS/HTTPERR logs: unauthenticated POST requests to ASP.NET endpoints or abnormal HTTP.sys traffic patterns.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-212-aws/",
+   "corroborating_sources": [
+    "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+    "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+   ],
+   "source_tiers": [
+    "press",
+    "research",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 2,
+   "headline": "Vite CVE-2026-140097 KEV Listed, Weaponized Against AI Tools",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Vite (Frontend Build Tool)",
+   "identifiers": [
+    "CVE-2026-140097"
+   ],
+   "kev_due_date": "2026-12-14",
+   "summary": "CISA added CVE-2026-140097 to KEV. Attackers exploit improper escaping to plant backdoors targeting Claude Code, Codex, and Gemini CLI. EPSS 0.0426.",
+   "action": "Update Vite to patched version. Audit build pipelines for unauthorized module identifier injections.",
+   "hunt": "CI/CD logs: module identifiers containing encoded shellcode or unexpected payload structures.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0426,
+     "percentile": 0.916
+    },
+    "ssvc": {
+     "exploitation": "poc",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 3,
+   "headline": "Palo Alto PAN-OS SAML Bypass CVE-2026-0342 Active",
+   "category": "ACTIVE_ATTACK",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "target": "Palo Alto Networks PAN-OS",
+   "identifiers": [
+    "CVE-2026-0342"
+   ],
+   "kev_due_date": "2026-12-24",
+   "summary": "Improper signature validation in PAN-OS SAML authentication allows DoS. KEV listed. EPSS 0.0161.",
+   "action": "Apply PAN-OS patch. Review SAML configuration for improper validation settings.",
+   "hunt": "PAN-OS logs: SAML authentication failures or unusual DoS patterns targeting SAML endpoints.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://security.paloaltonetworks.com/CVE-2026-0342",
+   "corroborating_sources": [
+    "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/"
+   ],
+   "source_tiers": [
+    "press",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0161,
+     "percentile": 0.772
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "Incus Privilege Escalation and Path Traversal",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Incus < 7.7.0",
+   "identifiers": [
+    "CVE-2026-150340",
+    "CVE-2026-150314"
+   ],
+   "kev_due_date": null,
+   "summary": "Incus < 7.7.0 vulnerable to path traversal/symlink following (CVE-2026-150340) and privilege escalation via environment variable injection (CVE-2026-150314). CVSS 9.4.",
+   "action": "Upgrade Incus to 7.7.0 or later. Restrict project-scoped client permissions.",
+   "hunt": null,
+   "fixed_versions": "7.7.0",
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-150340",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Path traversal",
+    "compensating_controls": [
+     "Block requests containing traversal sequences at the WAF or reverse proxy",
+     "Restrict the service account's file system permissions"
+    ],
+    "verify": "Search web logs for '../' and encoded variants against the affected paths",
+    "fixed_versions": "7.7.0"
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0086,
+     "percentile": 0.601
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 5,
+   "headline": "Kubeflow Model Registry Cross-Tenant Access",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Kubeflow Model Registry",
+   "identifiers": [
+    "CVE-2026-63631"
+   ],
+   "kev_due_date": null,
+   "summary": "Kubeflow Model Registry lacks authentication/authorization, relying solely on Istio AuthorizationPolicy. CVSS 9.9.",
+   "action": "Enforce strict Istio AuthorizationPolicies. Deploy one Model Registry per profile namespace.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/advisories/GHSA-r7g8-78wq-m666",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0083,
+     "percentile": 0.594
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 6,
+   "headline": "offseq/nemesiis-check Detection Toolkit",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "offseq/nemesiis-check",
+   "identifiers": [
+    "offseq/nemesiis-check"
+   ],
+   "kev_due_date": null,
+   "summary": "NemesIIS (CVE-2026-142748) exposure and detection toolkit. Includes host patch check, external ASP.NET scanner, IIS/HTTPERR log hunter, and Sentinel/Splunk queries.",
+   "action": "Evaluate for deployment in Splunk/Sentinel environments to detect NemesIIS exploitation.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-14T10:45:14+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-11 04:45 UTC",
+  "window_end": "2026-12-14 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "CVE-2026-105519 belongs to another product per CISA KEV; replaced with CVE-2026-142748",
+   "primary source switched to official record: Microsoft IIS/ASP.NET NemesIIS Active Exploitation",
+   "cleared hunt line on repo item: offseq/nemesiis-check Detection Toolkit"
+  ],
+  "sources": {
+   "CISA KEV": "ok (1 new)",
+   "NVD": "ok (26)",
+   "GitHub Advisory": "ok (37)",
+   "GitHub": "ok (13)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (6)",
+   "Microsoft Security": "ok (3)",
+   "Palo Alto PSIRT": "ok (2)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (3)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (1)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 6,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "Microsoft IIS/ASP.NET NemesIIS Active Exploitation Confirmed",
+     "unsupported": [
+      "EPSS 0.9999"
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "Vite CVE-2026-140097 KEV Listed, Weaponized Against AI Tools",
+     "unsupported": [
+      "Attackers exploit improper escaping to plant backdoors targeting Claude Code, Codex, and Gemini CLI",
+      "EPSS 0.0426"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Palo Alto PAN-OS SAML Bypass CVE-2026-0342 Active",
+     "unsupported": [
+      "EPSS 0.0161"
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "Incus Privilege Escalation and Path Traversal",
+     "unsupported": [
+      "privilege escalation via environment variable injection (CVE-2026-150314)",
+      "CVSS 9.4"
+     ]
+    },
+    {
+     "rank": 5,
+     "headline": "Kubeflow Model Registry Cross-Tenant Access",
+     "unsupported": [
+      "CVSS 9.9"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 19.9,
+   "llm_s": 83.9,
+   "total_s": 103.8,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 81.9,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}

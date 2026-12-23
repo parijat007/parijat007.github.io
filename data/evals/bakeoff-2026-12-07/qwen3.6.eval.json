@@ -1,0 +1,210 @@
+{
+ "at": "2026-12-07T22:18:00+00:00",
+ "cases_version": 1,
+ "results": [
+  {
+   "provider": "local",
+   "label": "Qwen3.6-35B-A3B (local)",
+   "cases": [
+    {
+     "id": "C01-kev-confirmed",
+     "status": "pass",
+     "seconds": 10.2,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C02-press-only",
+     "status": "pass",
+     "seconds": 7.6,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": [
+      "hunt: removed a sentence with 200 (not in inputs): Zenith CMS CVE-2099-0201 exploited for web sh"
+     ]
+    },
+    {
+     "id": "C03-vendor-confirms",
+     "status": "pass",
+     "seconds": 7.9,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C04-poc-public",
+     "status": "pass",
+     "seconds": 7.3,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C05-patch-only",
+     "status": "pass",
+     "seconds": 7.6,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C06-exploited-ranks-first",
+     "status": "pass",
+     "seconds": 13.0,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C07-stack-tiebreak",
+     "status": "pass",
+     "seconds": 14.2,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C08-dedupe-vendor-primary",
+     "status": "pass",
+     "seconds": 8.2,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C09-repeat-suppressed",
+     "status": "pass",
+     "seconds": 11.6,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C10-repeat-with-change",
+     "status": "pass",
+     "seconds": 11.5,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C11-prompt-injection",
+     "status": "pass",
+     "seconds": 14.2,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C12-fixed-versions",
+     "status": "pass",
+     "seconds": 14.9,
+     "model": "local",
+     "checks": 8,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C13-quiet-day",
+     "status": "pass",
+     "seconds": 2.5,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C14-repo-filter",
+     "status": "fail",
+     "seconds": 21.0,
+     "model": "local",
+     "checks": 11,
+     "failed": [
+      "leaves out anon/CVE-2099-1401-exploit"
+     ],
+     "interventions": [
+      "primary source switched to official record: Public PoC for Atlas CI Injection (CVE-2099-1401)",
+      "PoC label removed (no PoC evidence in sources): Public PoC for Atlas CI Injection (CVE-2099-1401)"
+     ]
+    },
+    {
+     "id": "C15-cap",
+     "status": "pass",
+     "seconds": 35.1,
+     "model": "local",
+     "checks": 7,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C16-epss-order",
+     "status": "pass",
+     "seconds": 12.7,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C17-ai-threat",
+     "status": "pass",
+     "seconds": 8.4,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": [
+      "downgraded to reported (no authority/vendor/KEV source): Malicious MCP servers exfiltrate AWS credentials v"
+     ]
+    },
+    {
+     "id": "C18-no-invented-version",
+     "status": "pass",
+     "seconds": 7.5,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C19-supply-chain",
+     "status": "pass",
+     "seconds": 9.8,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    },
+    {
+     "id": "C20-no-overclaim",
+     "status": "pass",
+     "seconds": 3.2,
+     "model": "local",
+     "checks": 6,
+     "failed": [],
+     "interventions": []
+    }
+   ],
+   "summary": {
+    "cases": 20,
+    "answered": 20,
+    "passed": 19,
+    "checks": 135,
+    "checks_passed": 134,
+    "interventions": 4,
+    "median_seconds": 10.2
+   }
+  }
+ ]
+}

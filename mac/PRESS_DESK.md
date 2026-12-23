@@ -6,6 +6,33 @@ memory, asks for your approval and publishes. You carry two files each way; noth
 Before the first run, in ChatGPT: Settings → Data controls → turn off "Improve the model for everyone". A ChatGPT
 Project named "Watchfloor Press" keeps the weekly chats together (the package carries the instructions each time).
 
+## The Architect's Perspective (handoff, 7 Dec)
+ChatGPT writes the weekly series: research, topic, the editorial and its LinkedIn version. Watchfloor validates it,
+asks for your approval on Telegram, publishes the page and distributes the LinkedIn version. From your phone:
+1. Send `/press export` to the desk bot (or `/press export 2026-W50-b` for a second package in a week). It replies
+   with `package.md` and `prompt.txt`.
+2. Upload `package.md` to ChatGPT with the prompt, yourself. Nothing automates ChatGPT.
+3. Save ChatGPT's reply as a `.md` file in iCloud Drive > Watchfloor Inbox (on the phone: Share > Save to Files),
+   or in `~/Watchfloor Inbox` on the Mac. The bot does not download files sent to it: Telegram puts the bot token
+   in the download link. One-time setup: create the folder in iCloud Drive; the first run may ask macOS to allow
+   the desk to read iCloud Drive.
+4. Within about 10 minutes the desk checks it and replies: PASS with the draft and Publish / Drop; FAIL with the
+   correction request attached (paste it into ChatGPT and send the new reply); or a hold with the reason.
+5. Publish puts the exact reviewed text on the site. When the page is live, its LinkedIn version arrives as a
+   separate draft with Post / Skip.
+`/press status ISSUE` shows where an issue stands. `python -m digest.receipts SLUG` shows the publication receipts:
+website (verified when the live page carries the title), LinkedIn profile and organization page (verified when the post
+reads back with the approved text; "unverifiable" when LinkedIn does not grant the read permission). A piece is never
+posted twice to the same channel. The organization page is off until it is configured and LinkedIn approves the
+Community Management API; then `python -m digest.linkedin publish-org ID`. The internal writer is off for this series; it runs only as a
+benchmark (`python -m digest.editorial draft --series ... --benchmark`, printed, never offered).
+
+Before any review, the desk runs a preflight: files, format, required lines, configuration, the reviewer's key,
+the attempts left today and the budget. A failure prints `PREFLIGHT FAILED` with every problem and spends nothing.
+`python -m digest.preflight` shows attempts used per provider. A review that finished is kept for 7 days, so if a
+later step fails (Telegram, disk), running the same command again reuses it instead of calling the reviewer twice.
+A changed text is a new review; an issue already staged is never staged again.
+
 ## Each week (about 15 minutes)
 
 ```zsh
@@ -53,6 +80,17 @@ Other commands:
 .venv/bin/python -m digest.memory add viewpoint "..." --tags ai-agents   # then: memory approve ID
 .venv/bin/python -m digest.memory add correction_lesson "..." --check "regex the draft must not match"
 ```
+
+## Evidence
+Export fetches the full page for each authority or vendor item on `editorial.primary_hosts` (up to 9,000
+characters for the anchor, 5,000 for the others). The package says, item by item, whether ChatGPT is reading the
+primary page or only the feed summary, and why. Pages that need scripts (MSRC) keep their summary. Sentences
+carrying instruction-like text are removed and counted. Evidence-led formats (investigative-analysis,
+incident-lessons, architectural-critique) need a primary anchor of at least 1,500 characters, two primary
+sources, and a retrieval no older than 7 days. A source's own age never holds a draft: an older authoritative
+advisory is fine while it is relevant. An older retrieval is revalidated at import (each primary page fetched again
+and compared; `press_desk revalidate ISSUE` does it by hand). If a page changed or cannot be reached, the import is held (no round used, recorded in the issue's
+`audit.jsonl`) and the package tells ChatGPT which formats are unavailable.
 
 ## What decides
 Code checks first (structure, evidence links, claim map, facts, versions, dates, banned words, roundup and copy

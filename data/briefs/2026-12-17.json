@@ -1,0 +1,356 @@
+{
+ "run_date": "2026-12-17",
+ "quiet_day": false,
+ "executive_pulse": "Multiple new KEV listings hit critical cloud and network assets, including Cisco ASA, Vercel Next.js, and Vite dev server. A detection toolkit for .NET IIS logs is now available on GitHub.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Cisco ASA/FTD heap overflow (CVE-2026-131524) enables remote code execution",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Cisco"
+   ],
+   "target": "Cisco Secure Firewall ASA and FTD software (all versions)",
+   "identifiers": [
+    "CVE-2026-131524"
+   ],
+   "kev_due_date": "2026-12-19",
+   "summary": "Heap‑based buffer overflow allows unauthenticated attackers to execute arbitrary code on Cisco ASA/FTD appliances. Active exploitation confirmed in the wild.",
+   "action": "Apply Cisco advisory patches immediately; verify firmware version after update.",
+   "hunt": "Firewall syslog: presence of unexpected process launch from privileged context",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+    "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
+   ],
+   "source_tiers": [
+    "press",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "Zyxel firewalls authentication bypass (CVE-2022-0342)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Zyxel USG, ZyWALL, USG FLEX, ATP, VPN, NSG series firewalls",
+   "identifiers": [
+    "CVE-2022-0342"
+   ],
+   "kev_due_date": "2026-12-19",
+   "summary": "Improper authentication in CGI program permits unauthenticated access to firewall management functions.",
+   "action": "Upgrade to Zyxel‑provided firmware or apply vendor‑issued mitigation.",
+   "hunt": "Firewall management logs: successful admin login from unknown IP without MFA",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9487,
+     "percentile": 0.999
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "Vercel Next.js authorization bypass (CVE-2025-29927)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Vercel Next.js framework (all versions)",
+   "identifiers": [
+    "CVE-2025-29927"
+   ],
+   "kev_due_date": "2026-12-19",
+   "summary": "Improper authorization allows attackers to bypass middleware checks and access protected routes.",
+   "action": "Apply Vercel security advisory patch or upgrade to fixed version per vendor guidance.",
+   "hunt": "Web server access logs: requests to protected endpoints without valid session token",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9922,
+     "percentile": 0.999
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "headline": "Grafana XSS and open‑redirect flaws (CVE-2025-4123)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Grafana (all supported versions)",
+   "identifiers": [
+    "CVE-2025-4123"
+   ],
+   "kev_due_date": "2026-12-30",
+   "summary": "Client‑side path traversal leads to XSS; open‑redirect can send users to malicious plugins.",
+   "action": "Update Grafana to version containing the security fix per vendor advisory.",
+   "hunt": "Browser console logs: unexpected script injection events from Grafana UI",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Cross-site scripting",
+    "compensating_controls": [
+     "Enforce a strict Content-Security-Policy on the affected application",
+     "Limit administrative sessions and require re-authentication for sensitive actions"
+    ],
+    "verify": "Review web logs for script payloads in parameters",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.974,
+     "percentile": 0.999
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "no",
+     "technical_impact": "partial"
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "Vite dev server remote code execution (CVE-2026-140097)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "Vite development server (npm package)",
+   "identifiers": [
+    "CVE-2026-140097",
+    "GHSA-p4f5-76q4-ffq7"
+   ],
+   "kev_due_date": "2026-12-14",
+   "summary": "Network‑exposed dev server permits arbitrary code execution via crafted HTTP request.",
+   "action": "Upgrade Vite to patched version; restrict dev server to localhost or trusted network.",
+   "hunt": "Node.js process logs: inbound HTTP request triggering exec of unexpected command",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.5638,
+     "percentile": 0.991
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 6,
+   "headline": "offseq/nemesiis‑check – IIS and .NET detection toolkit",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "Microsoft .NET Framework / IIS environments",
+   "identifiers": [
+    "offseq/nemesiis-check"
+   ],
+   "kev_due_date": null,
+   "summary": "Open‑source toolkit provides host patch checks, ASP.NET scanner, IIS log hunting queries for Splunk and Sentinel.",
+   "action": "Clone repository and integrate provided KQL queries into Splunk detection pipelines.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-17T11:25:18+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-16 05:25 UTC",
+  "window_end": "2026-12-17 11:25 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "primary source switched to official record: FortiWeb path‑traversal flaw (CVE-2026-142383)",
+   "dropped (cap): FortiWeb path‑traversal flaw (CVE-2026-142383)"
+  ],
+  "sources": {
+   "CISA KEV": "ok (22 new)",
+   "NVD": "ok (11)",
+   "GitHub Advisory": "ok (4)",
+   "GitHub": "ok (13)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (13)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (4)",
+   "AWS Security Bulletins": "ok (3)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (15)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 6,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "Cisco ASA/FTD heap overflow (CVE-2026-131524) enables remote code execution",
+     "unsupported": [
+      "Heap‑based buffer overflow",
+      "unauthenticated attackers"
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "Zyxel firewalls authentication bypass (CVE-2022-0342)",
+     "unsupported": [
+      "in CGI program"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 16.6,
+   "llm_s": 76.0,
+   "total_s": 92.6,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 5.8,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 2,
+     "seconds": 4.8,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}

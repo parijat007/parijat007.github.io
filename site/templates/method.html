@@ -10,7 +10,7 @@
 <div class="table-scroll"><table class="watch sources">
 <thead><tr><th scope="col">Source</th><th scope="col">Tier</th><th scope="col">Operator</th><th scope="col">Why it is trusted</th><th scope="col">Last run</th></tr></thead>
 <tbody>
-{% for s in sources %}<tr><td><a href="{{ s.url | safe_url }}" rel="noopener nofollow">{{ s.name }}</a></td><td><span class="kind tier-{{ s.tier }}">{{ s.tier | title }}</span></td><td>{{ s.operator }}</td><td>{{ s.basis }}</td><td class="num">{{ health.get(s.name, "–") }}</td></tr>
+{% for s in sources %}<tr><td><a href="{{ s.url | safe_url }}" rel="noopener nofollow">{{ s.name }}</a></td><td><span class="kind tier-{{ s.tier }}">{{ s.tier | title }}</span></td><td>{{ s.operator }}</td><td>{{ s.basis }}{% if s.stage == "shadow" %} <span class="muted">(on trial: collected for comparison, not yet used in the brief)</span>{% endif %}</td><td class="num">{{ health.get(s.name, "–") }}</td></tr>
 {% endfor %}</tbody></table></div>
 <div class="prose">
 <h2>Exploitation labels</h2>

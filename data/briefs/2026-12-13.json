@@ -1,0 +1,362 @@
+{
+ "run_date": "2026-12-13",
+ "quiet_day": false,
+ "executive_pulse": "Active exploitation of NemesIIS (CVE-2026-142748) confirmed with AI-assisted post-exploitation. HashiCorp HCP Terraform breach confirmed. Incus cluster authentication bypasses disclosed.",
+ "notes": "CVE-2026-142748 is an update to a previously reported ID; status changed to EXPLOITED_CONFIRMED with KEV listing and confirmed AI-assisted TTPs.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "NemesIIS (CVE-2026-142748) Active Exploitation with AI Post-Exploitation",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": true,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "Microsoft .NET Framework / IIS",
+   "identifiers": [
+    "CVE-2026-142748",
+    "T1190"
+   ],
+   "kev_due_date": "2026-12-12",
+   "summary": "CISA KEV listed. Attackers using ARTEX AI framework to hunt for machine keys and secrets on compromised classic ASP.NET servers post-exploitation.",
+   "action": "Patch IIS/ASP.NET immediately. Hunt for ARTEX AI artifacts and machine key access.",
+   "hunt": "IIS/HTTPERR logs: ASP.NET compilation followed by rapid file enumeration or credential access.",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+   ],
+   "source_tiers": [
+    "data",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 2,
+   "headline": "HashiCorp HCP Terraform Breach Confirmed",
+   "category": "SUPPLY_CHAIN",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [
+    "Terraform"
+   ],
+   "target": "HashiCorp HCP Terraform",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "HashiCorp confirms unauthorized access to HCP Terraform impacted a small subset of customers. Service remains offline.",
+   "action": "Audit Terraform state files and provider configurations for unauthorized changes.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "Incus Authentication Bypass and Privilege Escalation",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "target": "Incus < 7.7.0",
+   "identifiers": [
+    "CVE-2026-150683",
+    "CVE-2026-150684"
+   ],
+   "kev_due_date": null,
+   "summary": "CVE-2026-150683 allows authentication bypass via X-Incus-forwarded-* headers. CVE-2026-150684 allows privilege escalation by bypassing project restrictions.",
+   "action": "Upgrade Incus to 7.7.0 or later.",
+   "hunt": "Incus logs: requests containing X-Incus-forwarded-* headers or unexpected /internal/sql calls.",
+   "fixed_versions": "7.7.0",
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-150683",
+   "corroborating_sources": [
+    "https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": "7.7.0"
+   },
+   "risk": null,
+   "verify_flags": 2
+  },
+  {
+   "rank": 4,
+   "headline": "Convex Auth Account Takeover and Local Code Execution",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "npm @convex-dev/auth, convex",
+   "identifiers": [
+    "GHSA-hmvv-g278-4x95",
+    "GHSA-qw8j-4xj7-6f28",
+    "GHSA-p8mc-r577-q897"
+   ],
+   "kev_due_date": null,
+   "summary": "Convex ecosystem vulnerabilities: account takeover via verification-code brute force (GHSA-hmvv-g278-4x95) and local code execution via DNS rebinding/CORS in dev mode (GHSA-qw8j-4xj7-6f28, GHSA-p8mc-r577-q897).",
+   "action": "Update @convex-dev/auth to >=0.0.98 and convex to >=1.48.0.",
+   "hunt": null,
+   "fixed_versions": "@convex-dev/auth@0.0.98, convex@1.48.0",
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-hmvv-g278-4x95",
+   "corroborating_sources": [
+    "https://github.com/advisories/GHSA-qw8j-4xj7-6f28"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": "@convex-dev/auth@0.0.98, convex@1.48.0"
+   },
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "Letta Insecure Default Config Exposes PostgreSQL Superuser",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Letta <= 0.16.8",
+   "identifiers": [
+    "CVE-2026-150649"
+   ],
+   "kev_due_date": null,
+   "summary": "Letta compose.yaml exposes PostgreSQL superuser on port 5432 with default credentials, allowing remote unauthenticated access and OS command execution.",
+   "action": "Update Letta and restrict PostgreSQL access; change default credentials.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
+   "corroborating_sources": [
+    "https://www.lasso.security/vulnerability-database/cve-2026-77936"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Hard-coded credentials",
+    "compensating_controls": [
+     "Restrict network access to the affected service to known management hosts",
+     "Change any credentials the vendor allows you to change and monitor for logins by built-in accounts"
+    ],
+    "verify": "Search authentication logs for logins by built-in or service accounts from unexpected sources",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "therandomsecurityguy/aperture: Agentic Security Observability",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "LLM Security / AI Agents",
+   "identifiers": [
+    "therandomsecurityguy/aperture"
+   ],
+   "kev_due_date": null,
+   "summary": "Agentic security observability tool with PQC-only crypto, observe-then-enforce governance, and a lightweight 3-OS sensor.",
+   "action": "Evaluate for LLM agent monitoring and PQC compliance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/therandomsecurityguy/aperture",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 7,
+   "headline": "ParityLock/VoidBox: Local Windows Sandbox Malware Analysis",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Windows / Malware Analysis",
+   "identifiers": [
+    "ParityLock/VoidBox"
+   ],
+   "kev_due_date": null,
+   "summary": "Local Windows Sandbox malware analysis tool with behavioral analysis, YARA scanning, TLS SNI/PCAP-Lite, and crypto-clipper watchdog.",
+   "action": "Deploy for isolated malware analysis and behavioral telemetry.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/ParityLock/VoidBox",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 8,
+   "headline": "DanielSYN/SAFEAI: AI Agent Web App Auditor",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Application Security / AI Agents",
+   "identifiers": [
+    "DanielSYN/SAFEAI"
+   ],
+   "kev_due_date": null,
+   "summary": "AI agent that audits web apps and APIs from an external attacker's perspective, providing recon, vuln discovery, and prioritized fix reports.",
+   "action": "Use for automated external attack surface testing.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/DanielSYN/SAFEAI",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-13T10:45:18+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-12 04:45 UTC",
+  "window_end": "2026-12-13 10:45 UTC",
+  "items_screened": 36,
+  "dropped": [
+   "downgraded to reported (no authority/vendor/KEV source): HashiCorp HCP Terraform Breach Confirmed"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (9)",
+   "GitHub Advisory": "ok (6)",
+   "GitHub": "ok (11)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (1)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (3)",
+   "The Hacker News": "ok (5)",
+   "SecurityWeek": "ok (1)",
+   "The Record": "ok (0)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 8,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "NemesIIS (CVE-2026-142748) Active Exploitation with AI Post-Exploitation",
+     "unsupported": [
+      "Active Exploitation with AI Post-Exploitation"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Incus Authentication Bypass and Privilege Escalation",
+     "unsupported": [
+      "allows privilege escalation by bypassing project restrictions",
+      "CVE-2026-150684 allows privilege escalation"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 14.0,
+   "llm_s": 78.5,
+   "total_s": 92.5,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 76.5,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}

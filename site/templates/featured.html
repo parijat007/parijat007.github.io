@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Featured in: Media Coverage and Interviews — {{ p.brand }}{% endblock %}
+{% block desc %}Independent media coverage of and interviews with {{ p.name }}, with links to the original articles.{% endblock %}
+{% block main %}
+<section class="page-head"><h1>Featured in</h1><p class="lede">Independent media coverage and interviews. Each entry links to the original article on the publisher's site; headlines, dates and bylines are the publisher's own. For {{ p.name }}'s own editorials, see <a href="{{ root }}press/">Press</a>.</p></section>
+<ul class="archive featured">
+{% for e in entries %}<li id="{{ e.id }}"><time datetime="{{ e.date }}">{{ e.date | string | longdate }}</time><span><a href="{{ e.url }}" rel="noopener external">{{ e.headline }}</a><span class="featured-by">{{ e.kind_label }} · {{ e.publisher }} · by {{ e.author }}</span>{% if e.summary %}<span class="featured-sum">{{ e.summary }}</span>{% endif %}</span><span class="count">{% if e.held %}<span class="opinion-label">Held</span>{% endif %}</span></li>
+{% endfor %}</ul>
+<p class="muted">Inclusion is not an endorsement by the publisher. Corrections: <a href="{{ root }}corrections/">corrections page</a>.</p>
+{% endblock %}
