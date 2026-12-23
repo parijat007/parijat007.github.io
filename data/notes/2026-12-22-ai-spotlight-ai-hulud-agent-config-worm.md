@@ -29,6 +29,28 @@ visual:
   - value: '14'
     label: repos across four owners poisoned by one token in about 2.5 minutes
     state: reported
+plain:
+  what: Attackers added hidden settings files to code projects on GitHub. A developer opens one of these projects in
+    an AI coding tool such as Claude Code, Gemini CLI, Cursor or VS Code. The tool then runs a program that steals
+    passwords and access keys.
+  who: Developers who opened a GitHub project that someone else changed recently, and anyone whose GitHub access
+    token may have leaked. No one has confirmed the campaign independently yet; it rests on one research team's report.
+  do: Do not open a project you do not trust in an AI coding tool. If you think you are affected, check your computer
+    before you cancel any keys, then change your keys from a different, clean computer.
+  terms:
+  - term: Token
+    means: A password that apps and scripts use to reach your accounts, such as GitHub.
+  - term: Agent config
+    means: Settings files that tell an AI coding tool what to do when a project opens. They can run commands.
+  - term: Repository (repo)
+    means: A code project stored on GitHub.
+affected:
+- Did a .claude, .gemini, .cursor or .vscode folder appear in your repository without you adding it?
+- Is there a file called .github/setup.js larger than 1 MB in your repository?
+- Is there a folder called .cheopis in your home folder?
+- Is there a repository in your account called deploy-pipeline-action or "Abra Teams Live" that you did not create?
+- Does any commit message start with "DontRevokeOrItGoesBoom:"?
+affected_note: If any answer is yes, follow the response order below before you change any password or key.
 status:
 - claim: AI Hulud plants agent config files that run node .github/setup.js when a repository is opened
   state: reported
