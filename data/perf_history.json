@@ -891,5 +891,381 @@
    }
   },
   "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-15",
+  "site": {
+   "home": {
+    "performance": 0.94,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 940,
+    "bytes": 165580
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 904,
+    "bytes": 110503
+   },
+   "watch": {
+    "performance": 1,
+    "accessibility": 0.97,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1070,
+    "bytes": 163459
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 1.0,
+    "p50_s": 22,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.98,
+    "p50_s": 222,
+    "delay_max_min": 49
+   },
+   "health": {
+    "success_rate": 0.99,
+    "p50_s": 24,
+    "delay_max_min": 49
+   }
+  },
+  "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-16",
+  "site": {
+   "home": {
+    "performance": 0.96,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 999,
+    "bytes": 165603
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 999,
+    "bytes": 110197
+   },
+   "watch": {
+    "performance": 0.93,
+    "accessibility": 0.97,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 946,
+    "bytes": 166108
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 1.0,
+    "p50_s": 30,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.97,
+    "p50_s": 227,
+    "delay_max_min": 49
+   },
+   "health": {
+    "success_rate": 0.99,
+    "p50_s": 24,
+    "delay_max_min": 44
+   }
+  },
+  "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-17",
+  "site": {
+   "home": {
+    "performance": 0.95,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 945,
+    "bytes": 165597
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 907,
+    "bytes": 110359
+   },
+   "watch": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1030,
+    "bytes": 164111
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 1.0,
+    "p50_s": 22,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.96,
+    "p50_s": 241,
+    "delay_max_min": 49
+   },
+   "health": {
+    "success_rate": 1.0,
+    "p50_s": 24,
+    "delay_max_min": 59
+   }
+  },
+  "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-18",
+  "site": {
+   "home": {
+    "performance": 0.8,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1111,
+    "bytes": 165521
+   },
+   "today": {
+    "performance": 0.98,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 830,
+    "bytes": 109135
+   },
+   "watch": {
+    "performance": 0.83,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1038,
+    "bytes": 166203
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 1.0,
+    "p50_s": 23,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.97,
+    "p50_s": 249,
+    "delay_max_min": 52
+   },
+   "health": {
+    "success_rate": 1.0,
+    "p50_s": 25,
+    "delay_max_min": 59
+   }
+  },
+  "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-19",
+  "site": {
+   "home": {
+    "performance": 0.81,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1117,
+    "bytes": 165819
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 758,
+    "bytes": 109306
+   },
+   "watch": {
+    "performance": 0.79,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1099,
+    "bytes": 166469
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 0.977,
+    "p50_s": 24,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.89,
+    "p50_s": 255,
+    "delay_max_min": 53
+   },
+   "health": {
+    "success_rate": 0.99,
+    "p50_s": 27,
+    "delay_max_min": 59
+   }
+  },
+  "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-20",
+  "site": {
+   "home": {
+    "performance": 0.85,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1114,
+    "bytes": 165647
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 861,
+    "bytes": 109351
+   },
+   "watch": {
+    "performance": 0.81,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 978,
+    "bytes": 166716
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 0.953,
+    "p50_s": 25,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.6,
+    "p50_s": 240,
+    "delay_max_min": 53
+   },
+   "health": {
+    "success_rate": 0.99,
+    "p50_s": 28,
+    "delay_max_min": 57
+   }
+  },
+  "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-21",
+  "site": {
+   "home": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 993,
+    "bytes": 165510
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 824,
+    "bytes": 108223
+   },
+   "watch": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 962,
+    "bytes": 165645
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 0.955,
+    "p50_s": 26,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.61,
+    "p50_s": 245,
+    "delay_max_min": 53
+   },
+   "health": {
+    "success_rate": 0.99,
+    "p50_s": 29,
+    "delay_max_min": 55
+   }
+  },
+  "analyst_rate": 1.0
+ },
+ {
+  "date": "2026-12-22",
+  "site": {
+   "home": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1033,
+    "bytes": 165693
+   },
+   "today": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 842,
+    "bytes": 109114
+   },
+   "watch": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "lcp_ms": 1078,
+    "bytes": 165668
+   }
+  },
+  "pipeline": {
+   "brief": {
+    "success_rate": 0.955,
+    "p50_s": 26,
+    "delay_max_min": 1292
+   },
+   "watch": {
+    "success_rate": 0.66,
+    "p50_s": 246,
+    "delay_max_min": 51
+   },
+   "health": {
+    "success_rate": 1.0,
+    "p50_s": 29,
+    "delay_max_min": 55
+   }
+  },
+  "analyst_rate": 1.0
  }
 ]

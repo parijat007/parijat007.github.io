@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}{% if current %}{{ current.name }} — Expert Zone{% else %}Expert Zone{% endif %} — {{ p.brand }}{% endblock %}
-{% block desc %}{% if current %}{{ current.name }}: every piece in this Expert Zone series by {{ p.name }}, newest first.{% else %}Expert Zone by {{ p.name }}: incident breakdowns that separate what is confirmed from what is claimed, with ATT&CK mapping and hunting queries.{% endif %}{% endblock %}
+{% block desc %}{% if current %}{{ current.name }}: every piece in this Expert Zone series, edited by {{ p.name }}, newest first.{% else %}Expert Zone, edited by {{ p.name }}: incident breakdowns that separate what is confirmed from what is claimed, with ATT&CK mapping and hunting queries.{% endif %}{% endblock %}
 {% block main %}
 {% if current %}
 <section class="page-head"><p class="hero-date"><a href="{{ root }}expert-zone/">Expert Zone</a></p><h1>{{ current.name }}</h1><p class="lede">Every piece in this series, newest first.</p></section>
 {% else %}
-<section class="page-head"><h1>Expert Zone</h1><p class="lede">Longer write-ups on incidents that matter to defenders: what is confirmed, what is only claimed, and how to hunt for it. Written by {{ p.name }}.</p></section>
+<section class="page-head"><h1>Expert Zone</h1><p class="lede">Longer write-ups on incidents that matter to defenders: what is confirmed, what is only claimed, and how to hunt for it. Edited and approved by {{ p.name }}.</p></section>
 {% endif %}
 {% if series %}<nav class="series-nav" aria-label="Series"><span class="muted">Series:</span>
 {% for s_slug, s in series.items() %}<a href="{{ root }}expert-zone/series/{{ s_slug }}/"{% if current and current.name == s.name %} aria-current="page"{% endif %}>{{ s.name }}</a> <span class="count">({{ s.notes | length }})</span>{% if not loop.last %} · {% endif %}{% endfor %}

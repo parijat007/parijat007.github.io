@@ -36,6 +36,7 @@
     {% for href, label in [("", "Profile"), ("today/", "Today's brief"), ("watch/", "Hourly watch"), ("expert-zone/", "Expert Zone"), ("press/", "Press")] + ([("featured/", "Featured in")] if has_featured else []) + [("archive/", "Archive"), ("trends/", "KEV trends"), ("method/", "Sources & method")] %}
     <a href="{{ root }}{{ href }}"{% if page == href %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
+    <a href="{{ root }}research/"{% if page == "research/" %} aria-current="page"{% endif %}>Research</a>
   </nav>
 </div></header>
 <main id="main" class="wrap">

@@ -29,6 +29,10 @@ apis:
      basis: "Exploit prediction score; prioritization only, never proof", verified_on: "[date]"}
   - {name: PoC-in-GitHub, tier: data, operator: "nomi-sec (community index, CC0)",
      url: "https://github.com/nomi-sec/PoC-in-GitHub", basis: "Index of public PoC repos; counts only, repos never recommended", verified_on: "[date]"}
+  - {name: GitHub Malware Advisories, tier: authority, operator: "GitHub Security Lab (malware advisories)",
+     url: "https://api.github.com/advisories", stage: shadow, basis: "Reviewed advisories of type malware: packages GitHub confirmed as malicious", verified_on: "2026-12-23"}
+  - {name: OSV Malicious Packages, tier: research, operator: "OpenSSF malicious-packages via OSV.dev (Google)",
+     url: "https://storage.googleapis.com/osv-vulnerabilities/", stage: shadow, basis: "Open (Apache-2.0) MAL- records of malicious packages", verified_on: "2026-12-23"}
   - {name: GitHub, tier: data, operator: "GitHub repository search",
      url: "https://api.github.com/search/repositories", basis: "Tooling discovery; repos filtered for license, docs, activity", verified_on: "[date]"}
 
@@ -62,5 +66,28 @@ feeds:
   - {name: Krebs on Security, tier: press, operator: "Brian Krebs", url: "https://krebsonsecurity.com/feed/",
      domains: [krebsonsecurity.com], basis: "Named investigative journalist with long track record", verified_on: "[date]"}
 
+  # Supply-chain and AI-agent research (Sentinel plan item 3, 23 Dec 2026). stage: shadow = collected into
+  # data/shadow.json for the weekly missed-topics check only; never sent to a model or shown in the brief until
+  # moved to live. ai_train: false = the site asks that its text not be used to train models (Content-Signal):
+  # usable as input, never kept as a training example.
+  - {name: Socket, tier: research, operator: "Socket Inc. (Socket Threat Research)", url: "https://socket.dev/api/blog/feed.atom",
+     domains: [socket.dev], stage: shadow, basis: "Registry-monitoring research team; first to report most npm worm waves",
+     terms: "robots.txt allows; terms page lists product contracts only", verified_on: "2026-12-23"}
+  - {name: StepSecurity, tier: research, operator: "StepSecurity Inc.", url: "https://www.stepsecurity.io/blog/rss.xml",
+     domains: [stepsecurity.io], stage: shadow, basis: "CI/CD and npm compromise research; first report of Mini Shai-Hulud",
+     terms: "robots.txt has no rules; full terms not readable here", verified_on: "2026-12-23"}
+  - {name: Snyk, tier: research, operator: "Snyk Ltd. (Snyk Security Labs)", url: "https://snyk.io/blog/feed/",
+     domains: [snyk.io], stage: shadow, ai_train: false, basis: "Named security research team",
+     terms: "robots.txt allows; Content-Signal ai-train=no, ai-input=yes", verified_on: "2026-12-23"}
+  - {name: Wiz, tier: research, operator: "Wiz Inc. (Wiz Research)", url: "https://www.wiz.io/feed/rss.xml",
+     domains: [wiz.io], stage: shadow, basis: "Named cloud and supply-chain research team (whole company blog)",
+     terms: "robots.txt allows all; no website clause against reading found", verified_on: "2026-12-23"}
+  - {name: ReversingLabs, tier: research, operator: "ReversingLabs", url: "https://www.reversinglabs.com/blog/rss.xml",
+     domains: [reversinglabs.com], stage: shadow, basis: "Named malware and software supply chain research team",
+     terms: "robots.txt allows; no website clause against reading found", verified_on: "2026-12-23"}
+
+# Not admitted (23 Dec 2026): Datadog Security Labs (acceptable-use policy bans robots and scraping), Aikido (terms
+# ban robots and data mining), Hackread (robots.txt blocks feeds), Dark Reading (blocks named AI crawlers),
+# Endor Labs and Sonatype (website terms forbid copying any part of the site).
 # Candidates under evaluation (not collected until moved above):
 #   ENISA EUVD exploited flag, Google Project Zero in-the-wild sheet, vendor PSIRTs for Okta, Ivanti, Citrix, VMware/Broadcom

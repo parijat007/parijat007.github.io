@@ -76,7 +76,8 @@ Facts (non-negotiable):
 Craft (how an expert post reads):
 1. Opening: one or two sentences, under 200 characters, that state the finding and why it matters.
    LinkedIn cuts the post at about 210 characters, so the opening must stand alone. Spell out an acronym
-   the first time ("Model Context Protocol (MCP)").
+   the first time ("Model Context Protocol (MCP)"). Write the opening in simple, everyday words that a
+   reader outside security understands; keep the technical detail for the lines after it.
 2. The evidence: a short lead-in line, then two to four "- " lines, one per data point, each with its
    number, its status (confirmed or reported) where the source gives one, and its caveat.
 3. The mechanism in two or three sentences: how the attack works and why defenders' usual controls miss it.
@@ -453,8 +454,8 @@ def notify_draft(d: dict) -> None:
         with open(d["image"], "rb") as fh:
             requests.post(f"https://api.telegram.org/bot{tok}/sendPhoto", data={"chat_id": chat,
                           "caption": f"Image for draft {d['id']}"}, files={"photo": fh}, timeout=60)
-    msg = (f"{head}\n\n{d['text']}\n\nTap Post or Skip below (acted on within 10 minutes; Post still goes "
-           f"through the judge). Typed backup: /post {d['id']}")
+    msg = (f"{head}\n\n{d['text']}\n\nNo time limit: tap Post whenever you are ready, or reply \"publish\" to this "
+           f"message. Skip drops it. Post still goes through the judge. Draft {d['id']} (typed backup: /post {d['id']})")
     r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
                       json={"chat_id": chat, "text": msg[:4000], "disable_web_page_preview": True,
                             "reply_markup": {"inline_keyboard": [[{"text": "Post", "callback_data": f"p:{d['id']}"},
@@ -602,6 +603,45 @@ UNKNOWN_HELP = ("LinkedIn may or may not have published it, so I will not post i
                 "`python -m digest.linkedin publish {did} --retry-unknown` on the Mac.")
 
 
+WAITING_DAYS = 7
+
+
+def already_posted(d: dict) -> str | None:
+    """URL of another, already published draft from the same source page. Used to leave such drafts out of
+    "publish" (23 Dec: the desk drafted AI Hulud again after it was posted). Posting twice is refused anyway by
+    receipts.guard in publish()."""
+    link = (d.get("source") or {}).get("link")
+    if not link:
+        return None
+    for f in STORE.glob("*.json"):
+        if f.stem == d.get("id"):
+            continue
+        try:
+            o = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(o, dict) and o.get("status") == "published" and (o.get("source") or {}).get("link") == link:
+            return o.get("url") or o.get("post_urn") or o.get("id")
+    return None
+
+
+def waiting_drafts(now: datetime | None = None) -> list[dict]:
+    """Drafts from the last week that are still waiting and whose source is not already on LinkedIn."""
+    now = now or datetime.now(timezone.utc)
+    out = []
+    for f in sorted(STORE.glob("*.json")):
+        try:
+            d = json.loads(f.read_text())
+            made = datetime.fromisoformat(d.get("created", "")) if isinstance(d, dict) else None
+        except (OSError, ValueError):
+            continue
+        if made is None:
+            continue
+        if d.get("status") == "draft" and now - made <= timedelta(days=WAITING_DAYS) and not already_posted(d):
+            out.append(d)
+    return out
+
+
 def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, retry_unknown: bool = False) -> None:
     f = STORE / f"{did}.json"
     if not f.exists():
@@ -719,6 +759,8 @@ CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
 BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
 PRESS_CMD = re.compile(r"^/press\s+(export|status)(?:\s+(\S+))?\s*$")
+APPROVE = re.compile(r"^(?:publish|post|yes|approve|approved|go|go ahead|ok)(?:\s+(?:it|now|it now))?\s*[.!]*$", re.I)
+DROP = re.compile(r"^(?:skip|drop|no)\s*[.!]*$", re.I)
 NOTE_CMD = re.compile(r"^/note\s+(ok|drop)\s+([0-9]{4}-[0-9]{2}-[0-9]{2}-(?:ai-(?:daily|spotlight|topic)|ez|press)-[a-z0-9-]{1,60})\s*$")
 
 
@@ -787,6 +829,17 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
         elif (c := NOTE_CMD.match(text)):
             log.info("update %d: typed note command accepted", uid)
             out.append(("note-" + c.group(1), c.group(2)))
+        elif APPROVE.match(text) or DROP.match(text):
+            # "publish" typed as a reply to a draft notice acts on that draft; typed on its own it acts on the one
+            # draft waiting (act() asks which, if several). No time limit: the notice can be answered any time.
+            rep = m.get("reply_to_message") or {}
+            ids = re.findall(DRAFT_ID, f"{rep.get('text') or ''} {rep.get('caption') or ''}")
+            post = bool(APPROVE.match(text))
+            log.info("update %d: typed %s accepted%s", uid, "approval" if post else "skip", " (reply)" if ids else "")
+            if ids:
+                out.append(("post" if post else "skip", ids[-1]))
+            else:
+                out.append(("post-latest" if post else "skip-latest", ""))
         else:
             log.info("update %d: a message from the owner was not a desk command", uid)
             out.append(("help", ""))
@@ -795,7 +848,8 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
 
 
 UNKNOWN_BUTTON = "I don't act on that button. Publish / Drop and Post / Skip under a draft do work."
-HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft. Typed commands also work, "
+HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft, at any time. You can also reply "
+        "\"publish\" or \"skip\" to a draft's message, or type \"publish\" when one draft is waiting. Typed commands also work, "
         "in full on one line: /post ID, /skip ID, /note ok ID or /note drop ID. "
         "The Architect's Perspective: /press export sends you this week's package for ChatGPT; save ChatGPT's reply "
         "as a .md file in iCloud Drive > Watchfloor Inbox; /press status ISSUE shows where an issue stands. "
@@ -1011,7 +1065,8 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
     log.info("telegram: %d desk command(s) to act on", len(cmds))
     labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help",
               "unknown": "unknown button", "press-document": "explain the handoff folder",
-              "press-export": "export a Press package", "press-status": "Press status"}
+              "press-export": "export a Press package", "press-status": "Press status",
+              "post-latest": "post the waiting draft", "skip-latest": "skip the waiting draft"}
     for cmd, did in cmds:
         log.info("acting on a '%s' command", labels.get(cmd, "unknown"))
         if cmd == "help":
@@ -1052,10 +1107,20 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                     ai_notes.drafts_store.remove(did, "dropped")
                     from . import memory  # noqa: PLC0415
                     memory.on_dropped(did)               # a proposed lesson; the owner may add the reason later
+                    from . import training  # noqa: PLC0415
+                    training.on_dropped(did)
                     say(f"Dropped note {did}. Nothing was published.")
             except (SystemExit, OSError) as e:
                 say(f"Note {did}: {e}")
             continue
+        if cmd in ("post-latest", "skip-latest"):
+            waiting = waiting_drafts()
+            if len(waiting) != 1:
+                say("No draft is waiting to be posted." if not waiting else
+                    "Several drafts are waiting. Reply \"publish\" to the draft's own message, or send one of:\n"
+                    + "\n".join(f"/post {w['id']}  ({w['source'].get('title', '')[:60]})" for w in waiting))
+                continue
+            cmd, did = cmd.split("-")[0], waiting[0]["id"]
         f = STORE / f"{did}.json"
         if not f.exists():
             say(f"No draft {did}.")

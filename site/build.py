@@ -9,6 +9,7 @@ so text from feeds or the model can never run as script on the page.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import os
@@ -121,7 +122,9 @@ def rss(briefs: list[dict], p: dict, base: str) -> str:
     for b in briefs[:30]:
         link = f"{base}/brief/{b['run_date']}/"
         pub = datetime.fromisoformat(b["run_date"]).replace(hour=12, tzinfo=timezone.utc)
-        body = "".join(f"<p><b>{escape(e['headline'])}</b><br>{escape(e['summary'])}</p>" for e in b["items"])
+        # A stored item can lack a summary (19 Dec 2026: null); show the headline alone, never crash the build
+        body = "".join(f"<p><b>{escape(e.get('headline') or '')}</b>"
+                       + (f"<br>{escape(e['summary'])}" if e.get("summary") else "") + "</p>" for e in b["items"])
         items.append(f"<item><title>Threat brief, {escape(longdate(b['run_date']))}</title><link>{link}</link>"
                      f"<guid isPermaLink=\"true\">{link}</guid><pubDate>{format_datetime(pub)}</pubDate>"
                      f"<description>{escape(b.get('executive_pulse', '') + body)}</description></item>")
@@ -149,7 +152,7 @@ def topic_feeds(briefs: list[dict], watch: dict, watchlist: list[str], base: str
                 keys.add(slugify(AI_TOPIC))
             link = f"{base}/brief/{b['run_date']}/#item-{e['rank']}"
             for k in keys:
-                topics[k]["items"].append({"title": e["headline"], "link": link, "pub": pub, "desc": e.get("summary", "")})
+                topics[k]["items"].append({"title": e["headline"], "link": link, "pub": pub, "desc": e.get("summary") or ""})
     for w in watch.get("entries", []):
         try:
             pub = datetime.fromisoformat((w.get("first_seen") or w.get("published") or "").replace("Z", "+00:00"))
@@ -159,7 +162,7 @@ def topic_feeds(briefs: list[dict], watch: dict, watchlist: list[str], base: str
             k = by_name.get(m.lower())
             if k:
                 topics[k]["items"].append({"title": w.get("title", ""), "link": safe_url(w.get("url")) or f"{base}/watch/",
-                                           "pub": pub, "desc": w.get("summary", "")})
+                                           "pub": pub, "desc": w.get("summary") or ""})
     for t in topics.values():
         t["items"].sort(key=lambda i: i["pub"], reverse=True)
         t["items"] = t["items"][:40]
@@ -188,7 +191,7 @@ def category_feeds(briefs: list[dict], watch: dict, base: str, affected_for, PRI
             add([a["category"] for a in affected_for(e.get("identifiers"), e.get("target") or "")],
                 (PRI.for_item(e, ransom) or {}).get("level"),
                 {"title": e["headline"], "link": f"{base}/brief/{b['run_date']}/#item-{e['rank']}", "pub": pub,
-                 "desc": e.get("summary", "")})
+                 "desc": e.get("summary") or ""})
     for w in watch.get("entries", []):
         try:
             pub = datetime.fromisoformat((w.get("first_seen") or w.get("published") or "").replace("Z", "+00:00"))
@@ -197,7 +200,7 @@ def category_feeds(briefs: list[dict], watch: dict, base: str, affected_for, PRI
         add([a["category"] for a in (w.get("affected") or affected_for(w.get("cves"), w.get("title", ""), w.get("source")))],
             PRI.for_watch(w, ransom)["level"],
             {"title": w.get("title", ""), "link": safe_url(w.get("url")) or f"{base}/watch/", "pub": pub,
-             "desc": w.get("summary", "")})
+             "desc": w.get("summary") or ""})
     for t in feeds.values():
         t["items"].sort(key=lambda i: i["pub"], reverse=True)
         t["items"] = t["items"][:40]
@@ -208,7 +211,7 @@ def topic_rss(t: dict, slug: str, p: dict, base: str) -> str:
     items = "".join(
         f"<item><title>{escape(i['title'])}</title><link>{escape(i['link'])}</link>"
         f"<guid isPermaLink=\"false\">{escape(i['link'] + '|' + i['title'][:60])}</guid>"
-        f"<pubDate>{format_datetime(i['pub'])}</pubDate><description>{escape(i['desc'])}</description></item>"
+        f"<pubDate>{format_datetime(i['pub'])}</pubDate><description>{escape(i['desc'] or '')}</description></item>"
         for i in t["items"])
     return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
             f"<title>{escape(p['site_title'])}: {escape(t['name'])}</title><link>{base}/feeds/</link>"
@@ -270,9 +273,31 @@ def load_notes() -> list[dict]:
         press = bool(PRESS_ID.match(f.stem))         # one copy per piece: the id decides the section
         meta.update(slug=f.stem, html=Markup(rendered), tags=meta.get("tags", []), tlp=meta.get("tlp", "CLEAR"),
                     series=series, series_slug=slugify(series), kind="press" if press else "expert",
-                    section=PRESS_DIR if press else NOTES_DIR)
+                    section=PRESS_DIR if press else NOTES_DIR,
+                    # Bylines follow authorship, never the template: only `authorship: owner` claims
+                    # sole authorship; anything else is shown as AI-drafted and owner-approved.
+                    authorship="owner" if meta.get("authorship") == "owner" else "model-drafted")
+        meta["checks"] = load_checks(f.stem)
         notes.append(meta)
     return sorted(notes, key=lambda n: n["date"], reverse=True)
+
+
+CHECK_FILES = (("check.sh", "macOS and Linux (Terminal)", "bash check.sh ~/code"),
+               ("check.ps1", "Windows (PowerShell)", "powershell -ExecutionPolicy Bypass -File check.ps1 C:\\code"))
+
+
+def load_checks(slug: str) -> list[dict]:
+    """Read-only self-check scripts for a note (data/checks/<slug>/): shown in full on the page, offered as a
+    download, with a SHA-256 so a reader can confirm the file matches what they read."""
+    d = DATA / "checks" / slug
+    out = []
+    for name, label, run in CHECK_FILES:
+        f = d / name
+        if f.is_file():
+            body = f.read_text()
+            out.append({"name": name, "label": label, "run": run, "body": body,
+                        "sha256": hashlib.sha256(body.encode()).hexdigest()})
+    return out
 
 
 def _norm_title(t: str) -> str:
@@ -313,6 +338,12 @@ def gate_profile(p, preview: bool):
         return [gate_profile(x, preview) for x in p
                 if preview or not (isinstance(x, dict) and x.get("confirm"))]
     return p
+
+
+def research_view(publications: list[dict], preview: bool) -> list[dict]:
+    """Return publication records allowed in the public Research section."""
+    return [w for w in publications or []
+            if preview or (w.get("status") == "published" and not w.get("confirm"))]
 
 
 def build(out: Path) -> None:
@@ -433,9 +464,11 @@ def build(out: Path) -> None:
         ld["image"] = base + "/static/portrait-og.jpg"
     if base:
         ld["url"] = base + "/"
+    research = research_view(p.get("publications"), preview)
     page("home.html", "", "", og_type="profile", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
          brief_count=len(briefs), latest_note=next((n for n in load_notes() if n["kind"] == "expert"), None),
-         latest_press=next((n for n in load_notes() if n["kind"] == "press"), None), person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
+         latest_press=next((n for n in load_notes() if n["kind"] == "press"), None), research=research,
+         person_ld=Markup(json.dumps(ld).replace("</", "<\\/")))
     page("today.html", "today/", "today/", brief=today, watch=watch, cells=cells, watch_due_soon=due_soon,
          og_image=f"og/brief-{today['run_date']}.png" if today else None)
     sys.path.insert(0, str(SITE / "og"))
@@ -459,6 +492,7 @@ def build(out: Path) -> None:
     notes = [n for n in allnotes if n["kind"] == "expert"]
     press = [n for n in allnotes if n["kind"] == "press"]
     page("press.html", f"{PRESS_DIR}/", f"{PRESS_DIR}/", pieces=press)
+    page("research.html", "research/", "research/", publications=research)
     from digest import featured as FEAT  # noqa: PLC0415
     featured = FEAT.load(DATA / "featured.yaml", cfg, p.get("name", ""), preview)
     if featured:                                  # the section appears only once an entry is published
@@ -479,6 +513,8 @@ def build(out: Path) -> None:
         card(out / "og" / f"note-{n['slug']}.png", "Expert Zone", n["title"], n.get("summary", ""), accent=TOOLING)
         page("note.html", f"{zone}{n['slug']}/", zone, lastmod=str(n["date"]), og_type="article", n=n,
              og_image=f"og/note-{n['slug']}.png")
+        for c in n.get("checks") or []:              # downloadable copies, byte-identical to what the page shows
+            (out / zone / n["slug"] / c["name"]).write_text(c["body"])
     # Old /notes/ addresses keep working: a stub at each one sends readers on (left out of the sitemap).
     for old, new, title in [("", "", "Expert Zone"), *((f"{n['slug']}/", f"{n['slug']}/", n["title"]) for n in notes)]:
         dest = out / OLD_NOTES_DIR / old / "index.html"
