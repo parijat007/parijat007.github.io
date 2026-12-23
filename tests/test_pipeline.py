@@ -1789,6 +1789,7 @@ def test_empty_note_falls_through_to_the_next_model(monkeypatch):
     monkeypatch.setattr(llm, "local_up", lambda cfg: True)
     calls = []
     good = {"title": "AI Security Daily: Agents", "summary": "Agents call tools.", "body": "Agents call tools.",
+            "plain": {"what": "Agents call tools.", "who": "Agents.", "do": "Check tools."},
             "sources": [{"title": "T", "url": "https://e.x/a"}]}
     def fake(name, cfg, system, user):
         calls.append(name)
@@ -5632,3 +5633,55 @@ def test_plain_language_boxes_stay_short():
                 continue
             for s in SENT.split(str(text)):
                 assert len(s.split()) <= 30, f"{f.name} plain.{key}: {s}"
+
+
+# ---- In simple words: drafting fields (Sentinel plan item 2) -----------------------------------------------------
+def test_drafting_prompts_ask_for_simple_words_fields():
+    from digest import ai_notes as A, ai_topics as T
+    for s in (A.SYSTEM.format(kind="daily", label="Daily", size=A.SIZE["daily"]),
+              A.SYSTEM.format(kind="spotlight", label="Spotlight", size=A.SIZE["weekly"]),
+              T.SYSTEM.format(code="LLM01", name="Prompt Injection", framework="OWASP")):
+        assert "In simple words" in s and '"plain"' in s and '"affected"' in s and '"affected_note"' in s
+
+
+def test_simple_words_check_sends_back_missing_long_or_jargon_text():
+    from digest import ai_notes as A
+    assert A.simple_problems({}) == [f"plain.{k} is required (In simple words)" for k in ("what", "who", "do")]
+    long = " ".join(["word"] * 31) + "."
+    got = A.simple_problems({"plain": {"what": long, "who": "We utilize it.", "do": "Check."},
+                             "affected": ["Is the folder there", "Is .cheopis in your home folder?"]})
+    assert any("split this sentence" in g for g in got)
+    assert any("use 'use' instead of 'utilize'" in g for g in got)
+    assert any("yes/no question" in g and "Is the folder there" in g for g in got)
+    assert not any(".cheopis" in g for g in got)
+    ok = {"plain": {"what": "Bad files ran a stealer.", "who": "Developers.", "do": "Check first."}, "affected": []}
+    assert A.simple_problems(ok) == []
+
+
+def test_simple_words_fields_are_grounded_and_reach_front_matter():
+    from datetime import date
+    import yaml
+    from digest import ai_notes as A
+    items = [{"title": "Worm plants .claude/settings.json", "url": "https://e.x/a", "source_tier": "research",
+              "text": "The worm plants .claude/settings.json in 345 repositories."}]
+    note = {"title": "AI Security Daily: Worm", "summary": "A worm plants agent config.",
+            "body": [{"heading": "What happened", "markdown": "The worm plants .claude/settings.json."}],
+            "plain": {"what": "A worm hit 345 repositories. It hit 999 more.", "who": "Developers.", "do": "Check.",
+                      "terms": [{"term": "Repository", "means": "A code project."},
+                                {"term": "CVE-2026-99999", "means": "Made up."}]},
+            "affected": ["Is .claude/settings.json in your repo?", "Are you on version 9.9.9?"],
+            "affected_note": "If yes, check first.", "sources": [{"title": "T", "url": "https://e.x/a"}]}
+    A.scrub(note, items)
+    assert "345" in note["plain"]["what"] and "999" not in note["plain"]["what"]        # invented figure removed
+    assert [t["term"] for t in note["plain"]["terms"]] == ["Repository"]
+    assert note["affected"] == ["Is .claude/settings.json in your repo?"]
+    _, md = A.to_markdown(note, "daily", date(2026, 12, 23), "local")
+    fm = yaml.safe_load(md.split("---", 2)[1])
+    assert fm["plain"]["what"].startswith("A worm hit 345") and fm["affected"] and fm["affected_note"] == "If yes, check first."
+    _, bare = A.to_markdown({"title": "T", "summary": "S", "body": []}, "daily", date(2026, 12, 23), "local")
+    assert "plain:" not in bare and "affected:" not in bare
+
+
+def test_linkedin_prompt_asks_for_a_simple_words_opening():
+    src = (ROOT / "digest" / "linkedin.py").read_text()
+    assert "simple, everyday words" in src

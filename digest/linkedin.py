@@ -76,7 +76,8 @@ Facts (non-negotiable):
 Craft (how an expert post reads):
 1. Opening: one or two sentences, under 200 characters, that state the finding and why it matters.
    LinkedIn cuts the post at about 210 characters, so the opening must stand alone. Spell out an acronym
-   the first time ("Model Context Protocol (MCP)").
+   the first time ("Model Context Protocol (MCP)"). Write the opening in simple, everyday words that a
+   reader outside security understands; keep the technical detail for the lines after it.
 2. The evidence: a short lead-in line, then two to four "- " lines, one per data point, each with its
    number, its status (confirmed or reported) where the source gives one, and its caveat.
 3. The mechanism in two or three sentences: how the attack works and why defenders' usual controls miss it.

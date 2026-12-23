@@ -48,6 +48,19 @@ AI = re.compile(r"\b(AI|LLMs?|large language models?|agents?|agentic|MCP|model c
 PENDING = "awaiting the owner's approval"     # draft metadata; publish() turns it into "approved by the owner"
 BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|substrate|furthermore|moreover|in conclusion|game-?changer)\b", re.I)
 
+SIMPLE = """In simple words: also write for a reader who is not a security expert.
+- "plain": "what" (what happened), "who" (who is affected) and "do" (the one thing to do now). Each one to three
+  short sentences of under 25 words, everyday words, no acronyms. Name the tools or products readers use.
+- "plain.terms": up to four technical words the page uses, each explained in one short everyday sentence.
+- "affected": two to five yes/no questions a reader can check alone (a file, folder, version, setting or product
+  named in the items), each ending with "?". Use only details from the items; use [] if they give none.
+- "affected_note": one sentence on what to do if any answer is yes, or null.
+The same fact rules apply: nothing in these fields that is not in the items."""
+
+SIMPLE_JSON = (' "plain": {{"what": "<...>", "who": "<...>", "do": "<...>", "terms": [{{"term": "<word>", '
+               '"means": "<everyday sentence>"}}]}},\n "affected": ["<yes/no question?>"], "affected_note": "<sentence or null>",\n')
+PLAIN_MAX_WORDS = 30
+
 SYSTEM = """You are a senior detection and response architect writing an AI Security {kind} note for practitioners.
 Write ONLY from the items in <items>. Never add a fact, number, CVE, version, product, date or name that is not
 in them. If the items do not support a section, leave it out.
@@ -59,6 +72,8 @@ A fix step is copied whole (upgrade AND the rotation/restriction the item requir
 Voice: confident, specific, plain. No hype, no emojis, no rhetorical questions. Never use: landscape, delve,
 elevate, paradigm, testament, substrate, furthermore, moreover, in conclusion, game-changer. Spell out a less common acronym the first time (MCP, RAG); "AI" and "LLM" need no expansion.
 
+""" + SIMPLE + """
+
 Return JSON only:
 {{"title": "AI Security {label}: <specific finding, under 80 characters>",
  "summary": "<2-3 sentences: what happened and why a defender should care>",
@@ -66,7 +81,7 @@ Return JSON only:
  "actions": [{{"verb": "Patch|Inventory|Contain|Hunt|Detect", "text": "<one concrete step>"}}],
  "hunt": "<log source and event names to look for, only if an item gives them, else null>",
  "status": [{{"claim": "<short claim>", "state": "confirmed|reported", "note": "<who says so>"}}],
- "sources": [{{"title": "<item title>", "url": "<item url, exactly as given>"}}],
+""" + SIMPLE_JSON + """ "sources": [{{"title": "<item title>", "url": "<item url, exactly as given>"}}],
  "visual": {{"title": "<image headline, under 60 characters>", "steps": ["<only if the items describe a real sequence>"],
             "figures": [{{"value": "<a number from the items>", "label": "<what it counts>", "state": "confirmed|reported"}}]}}}}
 {size}"""
@@ -122,12 +137,31 @@ def check(note: dict, items: list[dict]) -> list[str]:
             backed = [by_url[s["url"]] for s in note.get("sources") or [] if s.get("url") in by_url]
             if not any(b.get("source_tier") in CAN_CONFIRM or b.get("kev") for b in backed):
                 problems.append(f"'{st.get('claim')}' is marked confirmed but no authority or vendor source backs it")
+    problems += simple_problems(note)
     text = json.dumps(note, ensure_ascii=False)
     for t in sorted(tokens(text) - known):
         problems.append(f"{t} is not in the items: remove it or the sentence carrying it")
     if (m := BANNED.search(text)):
         problems.append(f"banned word: {m[0]}")
     return problems
+
+
+def simple_problems(note: dict) -> list[str]:
+    """The "In simple words" box is for non-experts: required, short sentences, everyday words."""
+    from .readability import PLAIN, SENT  # noqa: PLC0415
+    pl = note.get("plain") or {}
+    out = [f"plain.{k} is required (In simple words)" for k in ("what", "who", "do") if not str(pl.get(k) or "").strip()]
+    for k in ("what", "who", "do"):
+        for s in SENT.split(str(pl.get(k) or "").strip()):
+            if len(s.split()) > PLAIN_MAX_WORDS:
+                out.append(f"plain.{k}: split this sentence (over {PLAIN_MAX_WORDS} words): {s[:80]}")
+            for hard, easy in PLAIN.items():
+                if re.search(r"\b" + re.escape(hard) + r"\b", s, re.I):
+                    out.append(f"plain.{k}: use '{easy}' instead of '{hard}'")
+    for q in note.get("affected") or []:
+        if not str(q).strip().endswith("?"):
+            out.append(f"affected: make this a yes/no question ending with '?': {str(q)[:80]}")
+    return out
 
 
 def require_content(note: dict) -> None:
@@ -164,6 +198,17 @@ def scrub(note: dict, items: list[dict]) -> list[str]:
     e = {"summary": note.get("summary", ""), "hunt": note.get("hunt") or "", "headline": note.get("title", "")}
     notes += ground_facts(e, known)
     note.update(summary=e["summary"] or "", hunt=e["hunt"] or None, title=e["headline"])
+    pl = note.get("plain") or {}
+    for k in ("what", "who", "do"):
+        e = {"summary": str(pl.get(k) or ""), "headline": ""}
+        notes += ground_facts(e, known)
+        pl[k] = e["summary"] or ""
+    pl["terms"] = [x for x in pl.get("terms") or [] if not (tokens(f"{x.get('term')} {x.get('means')}") - known)]
+    if pl:
+        note["plain"] = pl
+    keep = [q for q in note.get("affected") or [] if not (tokens(str(q)) - known)]
+    notes += [f"affected question removed (detail not in the inputs): {q}" for q in note.get("affected") or [] if q not in keep]
+    note["affected"] = keep
     v = note.get("visual") or {}
     v["figures"] = [f for f in v.get("figures") or [] if not (tokens(f"{f.get('value')} {f.get('label')}") - known)]
     return notes
@@ -217,6 +262,7 @@ def to_markdown(note: dict, kind: str, day: date, provider: str, extra: dict | N
         visual["figures"] = v["figures"][:3]
     fm = {"title": title, "date": day.isoformat(), "summary": note["summary"], "tlp": "CLEAR",
           "tags": [label, "AI security", *(extra or {}).pop("tags", [])], **(extra or {}), "visual": visual,
+          **_simple_fields(note),
           "status": note.get("status") or [], "sources": note.get("sources") or [],
           "drafted_by": f"{provider} (model), {PENDING}"}
     body = []
@@ -232,6 +278,18 @@ def to_markdown(note: dict, kind: str, day: date, provider: str, extra: dict | N
         body.append("")
     md = "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=110) + "---\n\n" + "\n".join(body)
     return slug, md
+
+
+def _simple_fields(note: dict) -> dict:
+    out = {}
+    pl = {k: v for k, v in (note.get("plain") or {}).items() if v}
+    if pl:
+        out["plain"] = pl
+    if note.get("affected"):
+        out["affected"] = [str(q) for q in note["affected"]][:5]
+        if note.get("affected_note"):
+            out["affected_note"] = note["affected_note"]
+    return out
 
 
 VERBS = ("Patch", "Inventory", "Contain", "Hunt", "Detect")
