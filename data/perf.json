@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:42:33+00:00",
+ "updated": "2026-12-23T21:37:33+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
@@ -9,10 +9,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 1033,
+   "lcp_ms": 977,
    "cls": 0,
-   "tbt_ms": 62,
-   "bytes": 165693
+   "tbt_ms": 4,
+   "bytes": 165870
   },
   "today": {
    "url": "https://theparijat.com/today/",
@@ -22,10 +22,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 842,
+   "lcp_ms": 928,
    "cls": 0,
    "tbt_ms": 0,
-   "bytes": 109114
+   "bytes": 109956
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
@@ -35,10 +35,10 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 1078,
+   "lcp_ms": 964,
    "cls": 0,
-   "tbt_ms": 72,
-   "bytes": 165668
+   "tbt_ms": 43,
+   "bytes": 162070
   }
  },
  "pipeline": {
@@ -46,46 +46,44 @@
    "runs": 44,
    "success_rate": 0.955,
    "p50_s": 26,
-   "max_s": 519,
+   "max_s": 733,
    "scheduled_runs": 27,
-   "schedule_delay_p50_min": 367,
-   "schedule_delay_max_min": 1292
+   "schedule_delay_p50_min": 309,
+   "schedule_delay_max_min": 1037
   },
   "watch": {
    "runs": 100,
-   "success_rate": 0.66,
-   "p50_s": 246,
+   "success_rate": 0.95,
+   "p50_s": 262,
    "max_s": 2532,
-   "scheduled_runs": 13,
-   "schedule_delay_p50_min": 28,
-   "schedule_delay_max_min": 51
+   "scheduled_runs": 11,
+   "schedule_delay_p50_min": 36,
+   "schedule_delay_max_min": 46
   },
   "health": {
    "runs": 100,
    "success_rate": 1.0,
    "p50_s": 29,
    "max_s": 1066,
-   "scheduled_runs": 15,
-   "schedule_delay_p50_min": 31,
-   "schedule_delay_max_min": 55
+   "scheduled_runs": 14,
+   "schedule_delay_p50_min": 30,
+   "schedule_delay_max_min": 50
   }
  },
  "models": {
   "briefs": 31,
   "written_by": {
-   "local": 18,
-   "groq": 8,
-   "gemini": 5
+   "groq": 9,
+   "gemini": 5,
+   "local": 17
   },
   "analyst_rate": 1.0,
-  "llm_s_p50": 80,
+  "llm_s_p50": 79,
   "total_s_p50": 99,
   "top_failures": {
    "groq: under-reported": 3,
    "local: under-reported": 1
   }
  },
- "alerts": [
-  "Hourly watch: 66% of runs succeeded in the last 7 days"
- ]
+ "alerts": []
 }
