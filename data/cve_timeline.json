@@ -25923,7 +25923,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158040"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 0.0084
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-158040 - Code execution via loading of bundled precompiled classes in Amazon Deep Java Library"
@@ -26068,5 +26073,5 @@
   }
  },
  "detections_checked": "2026-12-23",
- "updated": "2026-12-23T15:20:53+00:00"
+ "updated": "2026-12-23T16:07:47+00:00"
 }
