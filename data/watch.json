@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:58:34+00:00",
+ "updated": "2026-12-23T22:20:32+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -3900,122 +3900,6 @@
      "platforms": [
       "Windows"
      ]
-    }
-   ]
-  },
-  {
-   "id": "GHSA-qc22-rmgc-vg94",
-   "kind": "GHSA",
-   "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-   "summary": "Packages: pip:monailabel. Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622 Solved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. ### Impac",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
-   "published": "2026-12-16T21:47:55Z",
-   "cves": [
-    "CVE-2026-133968"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.7821,
-    "percentile": 0.996
-   },
-   "poc": 5,
-   "kev_due": "2026-11-26",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-16T22:18:02+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Path traversal",
-    "compensating_controls": [
-     "Block requests containing traversal sequences at the WAF or reverse proxy",
-     "Restrict the service account's file system permissions"
-    ],
-    "verify": "Search web logs for '../' and encoded variants against the affected paths"
-   },
-   "affected": [
-    {
-     "category": "ai",
-     "label": "AI & LLM tooling",
-     "product": "Project MONAI MONAI Label"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-134401",
-   "kind": "ADVISORY",
-   "title": "Chromium CVE-2026-134401: Improper input validation",
-   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134401",
-   "published": "2026-12-16T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-134401"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0223,
-    "percentile": 0.837
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-16T22:18:02+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-126882",
-   "kind": "ADVISORY",
-   "title": "Chromium CVE-2026-126882: Information leak",
-   "summary": "This CVE was assigned by Chrome. Microsoft Edge (Chromium-based) ingests Chromium, which addresses this vulnerability. Please see [Google Chrome Releases](https://chromereleases.googleblog.com/2026) for more information.",
-   "source": "Microsoft MSRC",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126882",
-   "published": "2026-12-16T16:00:00+00:00",
-   "cves": [
-    "CVE-2026-126882"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0024,
-    "percentile": 0.151
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [],
-   "first_seen": "2026-12-16T22:18:02+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "browser",
-     "label": "Browser"
     }
    ]
   }
