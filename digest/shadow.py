@@ -1,8 +1,9 @@
 """Shadow sources (Sentinel plan item 3): supply-chain research feeds and malicious-package data.
 
 Collected hourly into data/shadow.json for the weekly missed-topics check. Nothing here is sent to a model, ranked
-into the brief or shown as a claim: shadow items only show what Watchfloor would have seen. A source moves to the
-live brief only when the owner changes its `stage` in sources.yaml.
+into the brief or shown as a claim: shadow items only show what Watchfloor would have seen. Feed items carry the
+score digest/novelty.py would give them, for comparison only. A source moves to the live brief only when the owner
+changes its `stage` in sources.yaml.
 
   python -m digest.shadow            # collect once
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 import requests
 
 from . import collectors as C
+from . import novelty
 from .config import load_config
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,9 +72,11 @@ def osv_malware(since: datetime, ecosystems=OSV_ECOSYSTEMS, limit: int = 2000) -
     return out
 
 
-def _feed_entry(it: dict, now: str) -> dict:
+def _feed_entry(it: dict, now: str, cov: dict) -> dict:
+    n = novelty.score(it, cov)   # Sentinel item 4: scored as the brief would score it, never sent to the brief
     return {"id": it["id"], "title": it["title"][:200], "url": it["url"], "source": it["source_name"],
-            "tier": it.get("source_tier"), "published": it.get("published"), "first_seen": now}
+            "tier": it.get("source_tier"), "published": it.get("published"), "first_seen": now,
+            "score": n["score"], "topics": n["topics"], "covered": n["covered"]}
 
 
 def update(cfg: dict, now: datetime | None = None, fetch=None) -> dict:
@@ -88,8 +92,9 @@ def update(cfg: dict, now: datetime | None = None, fetch=None) -> dict:
 
     feeds = (fetch.get("feeds") or (lambda: C.rss_items(cfg.get("shadow_feeds", []), since,
                                                          cfg.get("max_entries_per_feed", 15), status)))()
+    cov = novelty.covered(ROOT, now, cfg.get("repeat_suppression_days", 7)) if feeds else {}
     for it in feeds:
-        items.setdefault(it["url"], _feed_entry(it, stamp))
+        items.setdefault(it["url"], _feed_entry(it, stamp, cov))
 
     for name, fn in (("GitHub Malware Advisories", fetch.get("ghsa") or (lambda: ghsa_malware(since))),
                      ("OSV Malicious Packages", fetch.get("osv") or (lambda: osv_malware(since)))):
