@@ -36,13 +36,14 @@ def _append(name: str, rec: dict) -> None:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def on_drafted(slug: str, kind: str, provider: str, user: str, draft: str) -> None:
-    """Save the model's input and its original draft, before any owner edit."""
+def on_drafted(slug: str, kind: str, provider: str, user: str, draft: str, no_train: bool = False) -> None:
+    """Save the model's input and its original draft, before any owner edit. no_train: an input came from a source
+    that asks not to be used for training (sources.yaml ai_train: false), so the example is never eligible."""
     try:
         (DIR / "inputs").mkdir(parents=True, exist_ok=True)
         (DIR / "inputs" / f"{slug}.json").write_text(json.dumps(
-            {"slug": slug, "kind": kind, "provider": provider, "user": user, "draft": draft, "drafted": _now()},
-            ensure_ascii=False))
+            {"slug": slug, "kind": kind, "provider": provider, "user": user, "draft": draft, "drafted": _now(),
+             "no_train": no_train}, ensure_ascii=False))
     except Exception:  # noqa: BLE001  never block a draft
         log.warning("training: could not save the draft input")
 
@@ -59,7 +60,8 @@ def on_published(slug: str, final: str) -> None:
         if inp is None:
             return
         _append("approved.jsonl", {**inp, "final": final, "edited": final.strip() != inp["draft"].strip(),
-                                   "eligible": inp["provider"] in ELIGIBLE, "approved": _now()})
+                                   "eligible": inp["provider"] in ELIGIBLE and not inp.get("no_train"),
+                                   "approved": _now()})
     except Exception:  # noqa: BLE001  never block a publish
         log.warning("training: could not record the approved example")
 
@@ -69,7 +71,7 @@ def on_dropped(slug: str, reason: str = "") -> None:
         inp = _input(slug)
         if inp is None:
             return
-        _append("rejected.jsonl", {**inp, "reason": reason, "eligible": inp["provider"] in ELIGIBLE,
+        _append("rejected.jsonl", {**inp, "reason": reason, "eligible": inp["provider"] in ELIGIBLE and not inp.get("no_train"),
                                    "dropped": _now()})
     except Exception:  # noqa: BLE001
         log.warning("training: could not record the rejected example")
