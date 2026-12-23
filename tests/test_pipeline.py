@@ -5846,8 +5846,10 @@ def test_hulud_powershell_check_finds_planted_files_and_changes_nothing(tmp_path
     home, code, env = _hulud_fixture(tmp_path, infected)
     before = _tree(tmp_path)
     r = subprocess.run(["pwsh", "-NoProfile", "-File", str(script), str(code)], capture_output=True, text=True,
-                       env={**env, "USERPROFILE": str(home)}, timeout=120)
-    assert _tree(tmp_path) == before
+                       env={**env, "USERPROFILE": str(home), "POWERSHELL_TELEMETRY_OPTOUT": "1"}, timeout=120)
+    # PowerShell 7 keeps its own startup cache under ~/.cache/powershell; that is the shell, not the script
+    after = {k: v for k, v in _tree(tmp_path).items() if not k.startswith("home/.cache/powershell/")}
+    assert after == before
     if infected:
         assert r.returncode == 1 and "setup.mdc exists" in r.stdout and "deploy-pipeline-action" in r.stdout, r.stdout + r.stderr
     else:
