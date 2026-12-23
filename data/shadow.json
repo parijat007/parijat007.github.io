@@ -1,16 +1,28 @@
 {
- "updated": "2026-12-23T18:20:28+00:00",
+ "updated": "2026-12-23T19:20:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
-  "Socket": "ok (1)",
+  "Socket": "ok (2)",
   "StepSecurity": "ok (2)",
   "Snyk": "ok (4)",
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (755)"
+  "OSV Malicious Packages": "ok (747)"
  },
  "items": [
+  {
+   "id": "https://socket.dev/blog/rust-steam-chrome-extensions",
+   "title": "6 Malicious Chrome Extensions Pose as Rust Game Companions to Steal Steam Sessions",
+   "url": "https://socket.dev/blog/rust-steam-chrome-extensions?utm_medium=feed",
+   "source": "Socket",
+   "tier": "research",
+   "published": "2026-12-23T18:30:17+00:00",
+   "first_seen": "2026-12-23T19:20:33+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
   {
    "id": "https://socket.dev/blog/pymilvus-compromise",
    "title": "PyMilvus Supply Chain Attack Targets Cloud and AI Developer Credentials",
@@ -123,10 +135,13 @@
      "GHSA-q453-hx77-6q57",
      "GHSA-vxqq-g3f3-8mrm",
      "GHSA-rjhg-9q87-5vf8",
-     "GHSA-h78j-2w5m-fgmj"
+     "GHSA-h78j-2w5m-fgmj",
+     "GHSA-vjxg-5m5g-7rq5",
+     "GHSA-v384-jxxm-qj8c",
+     "GHSA-97vc-v8xc-g89f"
     ],
     "by_ecosystem": {
-     "npm": 12,
+     "npm": 15,
      "pip": 6
     },
     "samples": [
@@ -160,10 +175,11 @@
      "MAL-2026-22301",
      "MAL-2026-22300",
      "MAL-2026-22298",
-     "MAL-2026-22299"
+     "MAL-2026-22299",
+     "MAL-2026-22304"
     ],
     "by_ecosystem": {
-     "npm": 12,
+     "npm": 13,
      "PyPI": 5
     },
     "samples": []
