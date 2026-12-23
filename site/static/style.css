@@ -282,6 +282,14 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .affected { margin: 1.5rem 0 2rem; max-width: 72ch; }
 .affected ul { margin: 0 0 .5rem; padding-left: 1.2rem; }
 .affected li { margin: .35rem 0; overflow-wrap: anywhere; }
+.selfcheck { margin: 1.5rem 0 2rem; max-width: 72ch; }
+.selfcheck h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
+.selfcheck h3 { font-size: .95rem; font-weight: 600; margin: 1rem 0 .3rem; }
+.selfcheck .disclaimer { padding: .7rem .9rem; border-left: 3px solid var(--deadline); background: var(--panel); font-size: .9rem; }
+.selfcheck p, .selfcheck code { overflow-wrap: anywhere; }
+.selfcheck .sha code { font-size: .78rem; }
+.selfcheck pre { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 1rem; overflow-x: auto; font-size: .8rem; line-height: 1.45; max-height: 28rem; }
+.selfcheck summary { cursor: pointer; font-size: .9rem; }
 .note-body { max-width: 72ch; }
 .note-body h2 { font-variation-settings: var(--wide); font-size: 1.3rem; margin: 2.25rem 0 .6rem; }
 .note-body table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0 1.25rem; }

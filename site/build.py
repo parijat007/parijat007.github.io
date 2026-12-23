@@ -9,6 +9,7 @@ so text from feeds or the model can never run as script on the page.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import os
@@ -276,8 +277,27 @@ def load_notes() -> list[dict]:
                     # Bylines follow authorship, never the template: only `authorship: owner` claims
                     # sole authorship; anything else is shown as AI-drafted and owner-approved.
                     authorship="owner" if meta.get("authorship") == "owner" else "model-drafted")
+        meta["checks"] = load_checks(f.stem)
         notes.append(meta)
     return sorted(notes, key=lambda n: n["date"], reverse=True)
+
+
+CHECK_FILES = (("check.sh", "macOS and Linux (Terminal)", "bash check.sh ~/code"),
+               ("check.ps1", "Windows (PowerShell)", "powershell -ExecutionPolicy Bypass -File check.ps1 C:\\code"))
+
+
+def load_checks(slug: str) -> list[dict]:
+    """Read-only self-check scripts for a note (data/checks/<slug>/): shown in full on the page, offered as a
+    download, with a SHA-256 so a reader can confirm the file matches what they read."""
+    d = DATA / "checks" / slug
+    out = []
+    for name, label, run in CHECK_FILES:
+        f = d / name
+        if f.is_file():
+            body = f.read_text()
+            out.append({"name": name, "label": label, "run": run, "body": body,
+                        "sha256": hashlib.sha256(body.encode()).hexdigest()})
+    return out
 
 
 def _norm_title(t: str) -> str:
@@ -493,6 +513,8 @@ def build(out: Path) -> None:
         card(out / "og" / f"note-{n['slug']}.png", "Expert Zone", n["title"], n.get("summary", ""), accent=TOOLING)
         page("note.html", f"{zone}{n['slug']}/", zone, lastmod=str(n["date"]), og_type="article", n=n,
              og_image=f"og/note-{n['slug']}.png")
+        for c in n.get("checks") or []:              # downloadable copies, byte-identical to what the page shows
+            (out / zone / n["slug"] / c["name"]).write_text(c["body"])
     # Old /notes/ addresses keep working: a stub at each one sends readers on (left out of the sitemap).
     for old, new, title in [("", "", "Expert Zone"), *((f"{n['slug']}/", f"{n['slug']}/", n["title"]) for n in notes)]:
         dest = out / OLD_NOTES_DIR / old / "index.html"
