@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:20:29+00:00",
+ "updated": "2026-12-23T15:20:53+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -23,7 +23,10 @@
     "CVE-2026-111497"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
    "poc": 98,
    "kev_due": "2026-11-10",
    "ransomware": "Unknown",
@@ -61,7 +64,10 @@
     "CVE-2026-109619"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 1.0,
+    "percentile": 1.0
+   },
    "poc": 796,
    "kev_due": "2026-10-29",
    "ransomware": "Unknown",
@@ -101,8 +107,11 @@
     "CVE-2026-123633"
    ],
    "cvss": null,
-   "epss": null,
-   "poc": 0,
+   "epss": {
+    "score": 0.9065,
+    "percentile": 0.998
+   },
+   "poc": 45,
    "kev_due": null,
    "ransomware": null,
    "stack_match": [
@@ -139,7 +148,10 @@
     "CVE-2026-145459"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0158,
+    "percentile": 0.769
+   },
    "poc": 1,
    "kev_due": "2026-12-25",
    "ransomware": "Unknown",
@@ -182,7 +194,10 @@
     "CVE-2026-96321"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0044,
+    "percentile": 0.398
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -217,7 +232,10 @@
     "CVE-2026-105537"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0052,
+    "percentile": 0.453
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -252,7 +270,10 @@
     "CVE-2026-97386"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0099,
+    "percentile": 0.643
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -323,7 +344,10 @@
     "CVE-2026-62261"
    ],
    "cvss": 9.9,
-   "epss": null,
+   "epss": {
+    "score": 0.0107,
+    "percentile": 0.667
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -396,7 +420,10 @@
     "CVE-2026-138442"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0158,
+    "percentile": 0.769
+   },
    "poc": 0,
    "kev_due": "2026-12-25",
    "ransomware": "Unknown",
@@ -431,7 +458,10 @@
     "CVE-2026-145459"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0036,
+    "percentile": 0.309
+   },
    "poc": 1,
    "kev_due": "2026-12-25",
    "ransomware": "Unknown",
@@ -469,7 +499,10 @@
     "CVE-2026-145650"
    ],
    "cvss": 10.0,
-   "epss": null,
+   "epss": {
+    "score": 0.0137,
+    "percentile": 0.735
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -506,7 +539,10 @@
     "CVE-2026-93606"
    ],
    "cvss": 10.0,
-   "epss": null,
+   "epss": {
+    "score": 0.0052,
+    "percentile": 0.456
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -543,7 +579,10 @@
     "CVE-2026-93603"
    ],
    "cvss": 10.0,
-   "epss": null,
+   "epss": {
+    "score": 0.0053,
+    "percentile": 0.462
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -581,7 +620,10 @@
     "CVE-2026-141687"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0041,
+    "percentile": 0.367
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -615,7 +657,10 @@
     "CVE-2026-141701"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0069,
+    "percentile": 0.545
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -649,7 +694,10 @@
     "CVE-2026-141714"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.384
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -683,7 +731,10 @@
     "CVE-2026-141726"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0027,
+    "percentile": 0.192
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -717,7 +768,10 @@
     "CVE-2026-141760"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.377
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -751,7 +805,10 @@
     "CVE-2026-141774"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0073,
+    "percentile": 0.562
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -785,7 +842,10 @@
     "CVE-2026-141782"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0047,
+    "percentile": 0.419
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -819,7 +879,10 @@
     "CVE-2026-141766"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0042,
+    "percentile": 0.384
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
@@ -930,7 +993,10 @@
     "CVE-2026-155803"
    ],
    "cvss": null,
-   "epss": null,
+   "epss": {
+    "score": 0.0031,
+    "percentile": 0.251
+   },
    "poc": 0,
    "kev_due": null,
    "ransomware": null,
