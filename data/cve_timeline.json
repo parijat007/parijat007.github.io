@@ -26070,8 +26070,126 @@
    ],
    "detections": [],
    "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)"
+  },
+  "CVE-2026-156442": {
+   "cve": "CVE-2026-156442",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-23"
+    },
+    "kev_added": {
+     "date": "2026-12-23",
+     "due": "2026-12-26",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-21",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 0.0046
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability"
+  },
+  "CVE-2026-156441": {
+   "cve": "CVE-2026-156441",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-23"
+    },
+    "kev_added": {
+     "date": "2026-12-23",
+     "due": "2026-12-26",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-22",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-156441.json"
+    },
+    "published": {
+     "date": "2026-12-21",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 0.0082
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability"
+  },
+  "CVE-2026-125615": {
+   "cve": "CVE-2026-125615",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-23"
+    },
+    "kev_added": {
+     "date": "2026-12-23",
+     "due": "2026-12-26",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-02",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125615.json"
+    },
+    "published": {
+     "date": "2026-12-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 0.2641
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Six Apart Movable Type OS Command Injection Vulnerability"
+  },
+  "CVE-2026-144980": {
+   "cve": "CVE-2026-144980",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-23"
+    },
+    "kev_added": {
+     "date": "2026-12-23",
+     "due": "2026-12-26",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-23",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 0.0076
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Six Apart Movable Type Observable Discrepancy Vulnerability"
   }
  },
  "detections_checked": "2026-12-23",
- "updated": "2026-12-23T17:21:30+00:00"
+ "updated": "2026-12-23T18:20:28+00:00"
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:21:30+00:00",
+ "updated": "2026-12-23T18:20:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,160 @@
   "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-156442",
+   "kind": "KEV",
+   "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+   "summary": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+   "published": "2026-12-23",
+   "cves": [
+    "CVE-2026-156442"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0046,
+    "percentile": 0.413
+   },
+   "poc": 0,
+   "kev_due": "2026-12-26",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-23T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "SQL injection",
+    "compensating_controls": [
+     "Apply WAF rules for SQL injection on the affected application paths",
+     "Use a least-privilege database account for the application"
+    ],
+    "verify": "Review web logs for SQL syntax in parameters and database logs for errors from the application account"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "Quantum CatDV"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-156441",
+   "kind": "KEV",
+   "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+   "summary": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+   "published": "2026-12-23",
+   "cves": [
+    "CVE-2026-156441"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0082,
+    "percentile": 0.591
+   },
+   "poc": 1,
+   "kev_due": "2026-12-26",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-23T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device",
+     "product": "Quantum CatDV"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-125615",
+   "kind": "KEV",
+   "title": "Six Apart Movable Type OS Command Injection Vulnerability",
+   "summary": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+   "published": "2026-12-23",
+   "cves": [
+    "CVE-2026-125615"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.2641,
+    "percentile": 0.981
+   },
+   "poc": 2,
+   "kev_due": "2026-12-26",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-23T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Six Apart Movable Type"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-144980",
+   "kind": "KEV",
+   "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+   "summary": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+   "published": "2026-12-23",
+   "cves": [
+    "CVE-2026-144980"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0076,
+    "percentile": 0.572
+   },
+   "poc": 0,
+   "kev_due": "2026-12-26",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-23T18:20:28+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Six Apart Movable Type"
+    }
+   ]
+  },
   {
    "id": "https://security.paloaltonetworks.com/CVE-2026-111497",
    "kind": "ADVISORY",
@@ -4791,47 +4945,6 @@
      "category": "network",
      "label": "Network device",
      "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
-    }
-   ]
-  },
-  {
-   "id": "GHSA-p4f5-76q4-ffq7",
-   "kind": "GHSA",
-   "title": "Vite: Network-exposed development server permits remote code execution",
-   "summary": "Packages: npm:vite, npm:vite, npm:vite, npm:vite. ### Summary By sending an HTTP request to the dev server, a arbitrary code execution was possible. ### Impact Only apps that match the following condition are affected: - explicitly exposes the Vite dev server to the network (usin",
-   "source": "GitHub Advisory",
-   "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
-   "published": "2026-12-16T17:26:37Z",
-   "cves": [
-    "CVE-2026-140097"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.5948,
-    "percentile": 0.992
-   },
-   "poc": 7,
-   "kev_due": "2026-12-14",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "npm"
-   ],
-   "first_seen": "2026-12-16T18:14:45+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
-     "Run the service as a non-privileged user and restrict outbound connections"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Vite Vite"
     }
    ]
   }
