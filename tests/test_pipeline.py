@@ -5612,13 +5612,13 @@ def test_note_renders_plain_language_box_and_affected_checklist(tmp_path, monkey
     out = tmp_path / "_site"
     sb.build(out)
     page = (out / "expert-zone" / "2026-12-22-ai-spotlight-plain" / "index.html").read_text()
-    for s in ("In plain words", "What happened:", "Bad files run a stealer.", "Who is affected:", "What to do now:",
+    for s in ("In simple words", "What happened:", "Bad files run a stealer.", "Who is affected:", "What to do now:",
               "<dt>Token</dt>", "Am I affected?", "Is there a .cheopis folder?", "If yes, check first."):
         assert s in page, s
-    assert page.index("In plain words") < page.index("What is confirmed") if "What is confirmed" in page else True
+    assert page.index("In simple words") < page.index("What is confirmed") if "What is confirmed" in page else True
     assert "style=" not in page and "<script>" not in page                      # CSP: classes only
     bare = (out / "expert-zone" / "2026-12-21-ai-spotlight-none" / "index.html").read_text()
-    assert "In plain words" not in bare and "Am I affected?" not in bare          # optional: old notes unchanged
+    assert "In simple words" not in bare and "Am I affected?" not in bare          # optional: old notes unchanged
 
 
 def test_plain_language_boxes_stay_short():
