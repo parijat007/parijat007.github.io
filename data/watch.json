@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:20:33+00:00",
+ "updated": "2026-12-23T20:20:48+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,7 +8,7 @@
   "Palo Alto PSIRT": "ok (2)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (1)",
-  "AWS Security Bulletins": "ok (2)"
+  "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
   {
@@ -353,7 +353,7 @@
     "score": 0.0284,
     "percentile": 0.874
    },
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-25",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -666,7 +666,7 @@
     "score": 0.0057,
     "percentile": 0.49
    },
-   "poc": 1,
+   "poc": 2,
    "kev_due": "2026-12-25",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -4146,45 +4146,6 @@
      "platforms": [
       "Windows"
      ]
-    }
-   ]
-  },
-  {
-   "id": "6565c66f94a5fd522cb418009181122a8c4bb76a",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-152905 - Incomplete list of approval-required options for trusted commands in Kiro CLI",
-   "summary": "Bulletin ID: 2026-221-AWS Publication Date: 12/16/2026 11:00 AM PST Description: We identified CVE-2026-152905, an issue in the shell command permission controls in Kiro CLI before 2.18.1. Kiro CLI keeps a list of command options that always require approval, even when the base c",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-221-aws/",
-   "published": "2026-12-16T19:17:15+00:00",
-   "cves": [
-    "CVE-2026-152905"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0027,
-    "percentile": 0.199
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-16T20:20:27+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "cloud",
-     "label": "Cloud & SaaS"
     }
    ]
   }

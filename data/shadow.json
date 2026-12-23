@@ -1,16 +1,28 @@
 {
- "updated": "2026-12-23T19:20:33+00:00",
+ "updated": "2026-12-23T20:20:48+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (2)",
   "StepSecurity": "ok (2)",
   "Snyk": "ok (4)",
   "Wiz": "ok (2)",
-  "ReversingLabs": "ok (1)",
+  "ReversingLabs": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (747)"
  },
  "items": [
+  {
+   "id": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat",
+   "title": "Threat Researcher's Notebook: NukeRAT",
+   "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat",
+   "source": "ReversingLabs",
+   "tier": "research",
+   "published": "2026-12-23T17:00:00+00:00",
+   "first_seen": "2026-12-23T20:20:48+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
   {
    "id": "https://socket.dev/blog/rust-steam-chrome-extensions",
    "title": "6 Malicious Chrome Extensions Pose as Rust Game Companions to Steal Steam Sessions",
@@ -176,10 +188,12 @@
      "MAL-2026-22300",
      "MAL-2026-22298",
      "MAL-2026-22299",
-     "MAL-2026-22304"
+     "MAL-2026-22304",
+     "MAL-2026-22230",
+     "MAL-2026-22225"
     ],
     "by_ecosystem": {
-     "npm": 13,
+     "npm": 15,
      "PyPI": 5
     },
     "samples": []
