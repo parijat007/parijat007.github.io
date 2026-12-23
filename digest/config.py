@@ -14,7 +14,10 @@ def load_config() -> dict:
     for s in src["apis"] + src["feeds"]:
         if not s["url"].startswith("https://"):
             raise ValueError(f"source {s['name']} is not HTTPS")
-    cfg["feeds"] = src["feeds"]
+    live = lambda s: s.get("stage", "live") == "live"  # noqa: E731
+    cfg["feeds"] = [f for f in src["feeds"] if live(f)]                 # shadow feeds never reach the brief
+    cfg["shadow_feeds"] = [f for f in src["feeds"] if not live(f)]
+    cfg["no_train"] = sorted(s["name"] for s in src["apis"] + src["feeds"] if s.get("ai_train") is False)
     cfg["sources"] = src
     cfg["tiers"] = {s["name"]: s["tier"] for s in src["apis"] + src["feeds"]}
     return cfg

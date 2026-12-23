@@ -44,7 +44,7 @@ from pathlib import Path
 import yaml
 
 from . import ai_notes as A
-from . import llm
+from . import llm, responses
 from . import evidence as EV
 from . import factcheck as FC
 from . import registry as R
@@ -872,6 +872,7 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
     raws: list[dict] = []
     RUN["review_attempts"] = attempts
     RUN["review_raw"] = raws          # every answer in full, for the private review record (never logged)
+    RUN["review_reused"] = None
     queue = list(routes) if routes is not None else None
 
     def nxt():
@@ -895,15 +896,22 @@ def review(pkg: dict, items: list[dict], cfg: dict, writer: str,
             attempts.append({"reviewer": label, "reason": "only the writer's model family"})
             continue
         try:
-            text = None
-            text = _call("reviewer", name, _review_budget(_pin(lc, name, ok), name), system, meta, user,
-                         attempt=len(tried) - 1)
+            text = None       # the except handler records the raw answer, if any
+            k = responses.key("reviewer", name, ok, system, user)
+            kept = responses.get(k, float(cfg["llm"].get("reuse_days", 7)))
+            text = kept["text"] if kept else _call("reviewer", name, _review_budget(_pin(lc, name, ok), name),
+                                                   system, meta, user, attempt=len(tried) - 1)
             got = parse_json(text)
             if (why := (_usable(got, pkg, items) if ver == "v2" else _usable_v1(got))):
                 raise RuntimeError(why)
             ans = got
-            attempts.append({"reviewer": label, "reason": "answered"})
-            raws.append({"reviewer": label, "outcome": "answered", "raw": text})
+            if kept:          # the same reviewer, models, instructions and request: the stored answer, no new call
+                attempts.append({"reviewer": label, "reason": f"answered (reused the stored review of {kept['at']})"})
+                RUN["review_reused"] = kept["at"]
+            else:
+                responses.put(k, text, role="reviewer", provider=name, models=ok)
+                attempts.append({"reviewer": label, "reason": "answered"})
+            raws.append({"reviewer": label, "outcome": "reused" if kept else "answered", "raw": text})
         except Exception as e:  # noqa: BLE001  quota, timeout, malformed answer: try the next reviewer
             log.warning("reviewer %s failed: %s", name, str(e)[:160])
             attempts.append({"reviewer": label, "reason": str(e)[:600]})
@@ -1017,7 +1025,12 @@ def executive_review(md: str, linkedin: str, evidence: list[dict], local: dict, 
             + json.dumps(evidence, ensure_ascii=False).replace("</", "<\\/") + "\n</evidence>\n\n<local_review>\n"
             + json.dumps(findings, ensure_ascii=False) + "\n</local_review>\n\nReview it.")
     try:
-        ans = parse_json(_call("executive", "openai", llm.any_json(cfg["llm"]), system, meta, user))
+        k = responses.key("executive", "openai", [str(pc.get("model"))], system, user)
+        kept = responses.get(k, float(cfg["llm"].get("reuse_days", 7)))
+        text = kept["text"] if kept else _call("executive", "openai", llm.any_json(cfg["llm"]), system, meta, user)
+        ans = parse_json(text)
+        if not kept:                                     # a paid answer is never paid for twice
+            responses.put(k, text, role="executive", provider="openai", models=[str(pc.get("model"))])
     except R.Hold:
         raise
     except Exception as e:  # noqa: BLE001  quota, network, malformed answer: hold, never pass
@@ -1324,7 +1337,11 @@ def set_verdict(slug: str, position: str, question: str | None = None) -> Path:
     return f
 
 
-def main() -> None:
+def internal_press_enabled() -> bool:
+    return bool(((load_config().get("editorial") or {}).get("internal_press") or {}).get("enabled"))
+
+
+def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S")
     ap = argparse.ArgumentParser()
@@ -1338,19 +1355,28 @@ def main() -> None:
     d.add_argument("--position", help="your one-line thesis; the verdict is then written in your voice")
     d.add_argument("--kind", choices=list(PREFIX), default="press", help="press: opinion; expert: technical guide")
     d.add_argument("--dry-run", action="store_true")
+    d.add_argument("--benchmark", action="store_true", help="Press only: run the internal writer as a comparison "
+                                                             "(printed, never offered or published)")
     r = sub.add_parser("review", help="re-run the executive review on a saved draft")
     r.add_argument("id")
     v = sub.add_parser("verdict")
     v.add_argument("id")
     v.add_argument("position")
     v.add_argument("--question")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     if a.cmd == "verdict":
         print(set_verdict(a.id, a.position, a.question))
         return
     if a.cmd == "review":
         print(exec_lines(rereview(a.id)))
         return
+    if a.kind == "press" and not internal_press_enabled():
+        # The weekly Press series is written by ChatGPT through the desk (press_desk, handoff). The internal writer
+        # stays available as a benchmark: printed, never offered for approval or published.
+        if not a.benchmark:
+            raise SystemExit("internal Press generation is off (editorial.internal_press.enabled: false): ChatGPT "
+                             "writes The Architect's Perspective. Use --benchmark to run it as a comparison.")
+        a.dry_run = True
     try:
         run(a.series, a.query, a.days, a.dry_run, position=a.position, kind=a.kind, any_topic=a.any_topic,
             arm=a.arm)

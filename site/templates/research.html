@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Research — {{ p.brand }}{% endblock %}
+{% block desc %}Research and publications by {{ p.name }}, with publication status and source links.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <p class="hero-date">{{ p.brand }} · Research</p>
+  <h1>Research</h1>
+  <p class="lede">Research and publications by {{ p.name }}. A manuscript or social post stays private until its exact text passes review and receives explicit approval.</p>
+</section>
+<section class="research-gate" aria-labelledby="gate-h">
+  <h2 id="gate-h">Publication gate</h2>
+  <p>Only records marked <b>published</b> and cleared of confirmation flags appear here. Press and Expert Zone keep their own editorial workflows; this section does not publish a manuscript or LinkedIn post.</p>
+</section>
+{% if publications %}
+<ul class="pubs research-list">
+{% for w in publications %}<li>
+  <p class="pub-title">{% if w.url and w.url.startswith('http') %}<a class="plain" href="{{ w.url | safe_url }}" rel="noopener">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %}</p>
+  <p class="pub-meta"><span class="pub-status s-{{ w.status | replace(' ', '-') }}">{{ w.status | capitalize }}</span> {{ w.venue }}, {{ w.year }}</p>
+</li>{% endfor %}
+</ul>
+{% else %}<p class="empty">No approved research outputs are published yet.</p>{% endif %}
+{% endblock %}

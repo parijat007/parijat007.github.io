@@ -14,7 +14,7 @@ import logging
 import re
 from datetime import datetime, timezone
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 import requests
 
@@ -68,8 +68,19 @@ class _Text(HTMLParser):
         return "".join(self.inner if "".join(self.inner).strip() else self.all)
 
 
-def allowed(url: str, hosts: list[str]) -> str | None:
-    """Why a URL may not be fetched (None when it may)."""
+def _path_in_scope(path: str, prefix: str) -> bool:
+    """True when the decoded path sits under `prefix` with no traversal, encoded escapes or backslashes."""
+    if "%" in path or "\\" in path:
+        return False
+    p = unquote(path)
+    if "%" in p or "\\" in p or any(seg in (".", "..") for seg in p.split("/")):
+        return False
+    return p.startswith(prefix) and len(p) > len(prefix)
+
+
+def allowed(url: str, hosts: list[str], scoped: list[dict] | tuple = ()) -> str | None:
+    """Why a URL may not be fetched (None when it may). `hosts` admits whole hosts; `scoped` admits one path
+    prefix on one host (for a vendor site that also hosts unrelated content)."""
     u = urlparse(url)
     if u.scheme != "https":
         return "not https"
@@ -81,9 +92,12 @@ def allowed(url: str, hosts: list[str]) -> str | None:
         pass
     if u.port not in (None, 443):
         return "not the standard port"
-    if host not in {h.lower() for h in hosts}:
-        return f"{host} is not in editorial.primary_hosts"
-    return None
+    if host in {h.lower() for h in hosts}:
+        return None
+    for s in scoped or ():
+        if host == str(s.get("host", "")).lower() and _path_in_scope(u.path, str(s.get("path_prefix", ""))):
+            return None
+    return f"{host} is not in editorial.primary_hosts"
 
 
 def extract(html: str) -> str:
@@ -130,10 +144,10 @@ def redact(text: str) -> tuple[str, int]:
     return " ".join(kept), n
 
 
-def fetch(url: str, hosts: list[str], limit: int) -> dict:
+def fetch(url: str, hosts: list[str], limit: int, scoped: list[dict] | tuple = ()) -> dict:
     """{"text", "source_sha256", "final_url"} or {"error"}. Redirects are followed only to allowed hosts (3 hops)."""
     for _ in range(4):
-        if (why := allowed(url, hosts)):
+        if (why := allowed(url, hosts, scoped)):
             return {"error": why}
         try:
             r = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=False, stream=True)
@@ -170,6 +184,7 @@ def enrich(items: list[dict], cfg: dict, anchor_chars: int = 9000, other_chars: 
     primary page final_url, retrieved_at (UTC), http_status, content_type, last_modified, source_sha256 (the full
     page) and how many instruction-like sentences were removed. Never raises."""
     hosts = (cfg.get("editorial") or {}).get("primary_hosts") or []
+    scoped = (cfg.get("editorial") or {}).get("primary_scoped") or []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     out = []
     for it in items:
@@ -179,7 +194,7 @@ def enrich(items: list[dict], cfg: dict, anchor_chars: int = 9000, other_chars: 
         if it.get("source_tier") not in ("authority", "vendor") or not it.get("url"):
             out.append(it | {"retrieval": "feed_summary", "retrieval_note": "not an authority or vendor source"})
             continue
-        got = fetch(it["url"], hosts, anchor_chars if it.get("role") == "anchor" else other_chars)
+        got = fetch(it["url"], hosts, anchor_chars if it.get("role") == "anchor" else other_chars, scoped)
         feed = str(it.get("text") or "")
         if "error" in got:
             note = got["error"]

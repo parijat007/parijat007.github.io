@@ -1,0 +1,1 @@
+qwen3.6 wall time: 292 s

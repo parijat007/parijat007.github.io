@@ -1,0 +1,134 @@
+{
+ "month": "2026-Dec",
+ "title": "December 2026 Security Updates",
+ "release_notes": "https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec",
+ "total": 1330,
+ "critical": 107,
+ "action_required": 1325,
+ "exploited": [
+  {
+   "cve": "CVE-2026-139934",
+   "title": "Azure API Management Elevation of Privilege Vulnerability",
+   "impact": "Elevation of Privilege",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": true,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-145693",
+   "title": "Microsoft Exchange Server Spoofing Vulnerability",
+   "impact": "Spoofing",
+   "severity": "Critical",
+   "cvss": 9.3,
+   "exploited": true,
+   "disclosed": false,
+   "action": true
+  }
+ ],
+ "disclosed": [
+  {
+   "cve": "CVE-2026-20961",
+   "title": "Microsoft Entra Connect Elevation of Privilege Vulnerability",
+   "impact": "Elevation of Privilege",
+   "severity": "Important",
+   "cvss": 7.2,
+   "exploited": false,
+   "disclosed": true,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-135312",
+   "title": "Windows Narrator Elevation of Privilege Vulnerability",
+   "impact": "Elevation of Privilege",
+   "severity": "Important",
+   "cvss": 6.8,
+   "exploited": false,
+   "disclosed": true,
+   "action": true
+  }
+ ],
+ "critical_list": [
+  {
+   "cve": "CVE-2026-118158",
+   "title": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-130095",
+   "title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-130098",
+   "title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-130134",
+   "title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-130196",
+   "title": "Microsoft Office SharePoint Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-132566",
+   "title": "Windows Kerberos Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-132575",
+   "title": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  },
+  {
+   "cve": "CVE-2026-135332",
+   "title": "Microsoft Defender Remote Code Execution Vulnerability",
+   "impact": "Remote Code Execution",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "exploited": false,
+   "disclosed": false,
+   "action": true
+  }
+ ]
+}

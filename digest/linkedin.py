@@ -76,7 +76,8 @@ Facts (non-negotiable):
 Craft (how an expert post reads):
 1. Opening: one or two sentences, under 200 characters, that state the finding and why it matters.
    LinkedIn cuts the post at about 210 characters, so the opening must stand alone. Spell out an acronym
-   the first time ("Model Context Protocol (MCP)").
+   the first time ("Model Context Protocol (MCP)"). Write the opening in simple, everyday words that a
+   reader outside security understands; keep the technical detail for the lines after it.
 2. The evidence: a short lead-in line, then two to four "- " lines, one per data point, each with its
    number, its status (confirmed or reported) where the source gives one, and its caveat.
 3. The mechanism in two or three sentences: how the attack works and why defenders' usual controls miss it.
@@ -386,6 +387,8 @@ def press_teaser(stem: str) -> str | None:
 
 def with_link(text: str, link: str) -> str:
     """Put the article link just before the closing hashtag line (or at the end)."""
+    if link and link in text:          # the companion already carries its canonical URL (Issue 001): never twice
+        return text.strip()
     paras = text.strip().split("\n\n")
     line = f"Read the full editorial: {link}"
     if paras and re.fullmatch(r"(?:#\w+\s*)+", paras[-1].strip()):
@@ -451,8 +454,8 @@ def notify_draft(d: dict) -> None:
         with open(d["image"], "rb") as fh:
             requests.post(f"https://api.telegram.org/bot{tok}/sendPhoto", data={"chat_id": chat,
                           "caption": f"Image for draft {d['id']}"}, files={"photo": fh}, timeout=60)
-    msg = (f"{head}\n\n{d['text']}\n\nTap Post or Skip below (acted on within 10 minutes; Post still goes "
-           f"through the judge). Typed backup: /post {d['id']}")
+    msg = (f"{head}\n\n{d['text']}\n\nNo time limit: tap Post whenever you are ready, or reply \"publish\" to this "
+           f"message. Skip drops it. Post still goes through the judge. Draft {d['id']} (typed backup: /post {d['id']})")
     r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
                       json={"chat_id": chat, "text": msg[:4000], "disable_web_page_preview": True,
                             "reply_markup": {"inline_keyboard": [[{"text": "Post", "callback_data": f"p:{d['id']}"},
@@ -483,6 +486,64 @@ def upload_image(path: str, token: str, author: str, version: str) -> str:
 
 class PostUnknown(RuntimeError):
     """LinkedIn may or may not have created the post (no answer, or a server error): never retry automatically."""
+
+
+def verify_post(channel: str, key: str, urn: str, author: str, text: str, token: str, version: str) -> dict:
+    """Read the post back by its URN and compare author and text. LinkedIn's personal read permission
+    (r_member_social) is restricted, so a 401/403 there is recorded as unverifiable, not as success."""
+    from . import receipts  # noqa: PLC0415
+    url = f"https://www.linkedin.com/feed/update/{urn}/" if urn else None
+    try:
+        r = requests.get(f"{API}/rest/posts/{urllib.parse.quote(urn, safe='')}", headers=_headers(token, version),
+                         timeout=30)
+    except requests.RequestException as e:
+        return receipts.record(channel, key, "unverifiable", url=url, post_urn=urn, note=f"read-back failed: "
+                               f"{type(e).__name__}")
+    if r.status_code in (401, 403):
+        return receipts.record(channel, key, "unverifiable", url=url, post_urn=urn, http_status=r.status_code,
+                               note="the post cannot be read back with the permissions held")
+    body = r.json() if r.ok else {}
+    ok = r.ok and body.get("author") == author and receipts.text_sha(body.get("commentary", "")) == \
+        receipts.text_sha(little_text(text))
+    return receipts.record(channel, key, "verified" if ok else "failed", url=url, post_urn=urn,
+                           http_status=r.status_code, note="author and text match" if ok else
+                           "the post read back does not match the approved text")
+
+
+def org_page(cfg: dict) -> dict:
+    """linkedin.organization: an organization page the owner administers. Off unless enabled, with its URN and name
+    set by the owner; never a page whose name matches linkedin.never_name (no employer pages)."""
+    o = (cfg.get("linkedin") or {}).get("organization") or {}
+    if not o.get("enabled"):
+        raise SystemExit("the LinkedIn organization page is not enabled (linkedin.organization.enabled)")
+    if not (str(o.get("urn") or "").startswith("urn:li:organization:") and o.get("name")):
+        raise SystemExit("set linkedin.organization.urn (urn:li:organization:...) and its name first")
+    banned = [n for n in (cfg.get("linkedin") or {}).get("never_name") or [] if n.lower() in str(o["name"]).lower()]
+    if banned:
+        raise SystemExit(f"refused: the organization page name matches never_name ({banned[0]})")
+    return o
+
+
+def publish_org(cfg: dict, did: str, yes: bool = False) -> None:
+    """Post an approved, already published profile post's exact text to the organization page; its own receipt.
+    Needs LinkedIn's Community Management API (w_organization_social) and the owner's page admin role."""
+    from . import receipts  # noqa: PLC0415
+    o = org_page(cfg)
+    d = json.loads((STORE / f"{did}.json").read_text())
+    if d.get("status") != "published":
+        raise SystemExit(f"{did}: post it to the profile first (its text is the approved text)")
+    receipts.guard("linkedin_org", d["source"]["link"])
+    token = secret("linkedin-access-token")
+    if not token:
+        raise SystemExit("not signed in: run `python -m digest.linkedin auth`")
+    if not yes and input(f"Post this to {o['name']}? [y/N] ").strip().lower() != "y":
+        print("Not posted.")
+        return
+    version = cfg.get("linkedin", {}).get("api_version", "202608")
+    urn = post(d["text"], token, o["urn"], version, None, "")
+    receipts.record("linkedin_org", d["source"]["link"], "accepted", post_urn=urn, draft=did,
+                    url=f"https://www.linkedin.com/feed/update/{urn}/", text_sha256=receipts.text_sha(d["text"]))
+    verify_post("linkedin_org", d["source"]["link"], urn, o["urn"], d["text"], token, version)
 
 
 def post(text: str, token: str, author: str, version: str, image: str | None = None, alt: str = "") -> str:
@@ -542,6 +603,45 @@ UNKNOWN_HELP = ("LinkedIn may or may not have published it, so I will not post i
                 "`python -m digest.linkedin publish {did} --retry-unknown` on the Mac.")
 
 
+WAITING_DAYS = 7
+
+
+def already_posted(d: dict) -> str | None:
+    """URL of another, already published draft from the same source page. Used to leave such drafts out of
+    "publish" (23 Dec: the desk drafted AI Hulud again after it was posted). Posting twice is refused anyway by
+    receipts.guard in publish()."""
+    link = (d.get("source") or {}).get("link")
+    if not link:
+        return None
+    for f in STORE.glob("*.json"):
+        if f.stem == d.get("id"):
+            continue
+        try:
+            o = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(o, dict) and o.get("status") == "published" and (o.get("source") or {}).get("link") == link:
+            return o.get("url") or o.get("post_urn") or o.get("id")
+    return None
+
+
+def waiting_drafts(now: datetime | None = None) -> list[dict]:
+    """Drafts from the last week that are still waiting and whose source is not already on LinkedIn."""
+    now = now or datetime.now(timezone.utc)
+    out = []
+    for f in sorted(STORE.glob("*.json")):
+        try:
+            d = json.loads(f.read_text())
+            made = datetime.fromisoformat(d.get("created", "")) if isinstance(d, dict) else None
+        except (OSError, ValueError):
+            continue
+        if made is None:
+            continue
+        if d.get("status") == "draft" and now - made <= timedelta(days=WAITING_DAYS) and not already_posted(d):
+            out.append(d)
+    return out
+
+
 def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, retry_unknown: bool = False) -> None:
     f = STORE / f"{did}.json"
     if not f.exists():
@@ -577,6 +677,8 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, re
         print("Not published.")
         return
     version = cfg.get("linkedin", {}).get("api_version", "202608")
+    from . import receipts  # noqa: PLC0415
+    receipts.guard("linkedin_personal", d["source"]["link"])        # one post per piece on the profile (7 Dec)
     image = upload_image(d["image"], token, author, version) if d.get("image") else None
     try:
         urn = post(d["text"], token, author, version, image, d.get("alt", ""))
@@ -588,6 +690,9 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, re
     d.update(status="published", published=datetime.now(timezone.utc).isoformat(timespec="seconds"),
              post_urn=urn, image_urn=image, url=f"https://www.linkedin.com/feed/update/{urn}/" if urn else None)
     f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    receipts.record("linkedin_personal", d["source"]["link"], "accepted", url=d["url"], post_urn=urn, draft=did,
+                    text_sha256=receipts.text_sha(d["text"]))
+    verify_post("linkedin_personal", d["source"]["link"], urn, author, d["text"], token, version)
     print(f"Published: {d['url'] or urn}")
 
 
@@ -653,6 +758,9 @@ def status() -> None:
 CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
 BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
+PRESS_CMD = re.compile(r"^/press\s+(export|status)(?:\s+(\S+))?\s*$")
+APPROVE = re.compile(r"^(?:publish|post|yes|approve|approved|go|go ahead|ok)(?:\s+(?:it|now|it now))?\s*[.!]*$", re.I)
+DROP = re.compile(r"^(?:skip|drop|no)\s*[.!]*$", re.I)
 NOTE_CMD = re.compile(r"^/note\s+(ok|drop)\s+([0-9]{4}-[0-9]{2}-[0-9]{2}-(?:ai-(?:daily|spotlight|topic)|ez|press)-[a-z0-9-]{1,60})\s*$")
 
 
@@ -707,13 +815,31 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
         if not _from_owner(m.get("chat") or {}, chat):
             log.info("update %d: ignored a message that did not come from the owner's private chat with the bot", uid)
             continue
+        if m.get("document"):     # never downloaded (handoff.py): the reply goes to the handoff folder instead
+            log.info("update %d: a document from the owner; replying with where to save it", uid)
+            out.append(("press-document", ""))
+            continue
         text = (m.get("text") or "").strip()
-        if (c := CMD.match(text)):
+        if (c := PRESS_CMD.match(text)):
+            log.info("update %d: typed press command accepted", uid)
+            out.append(("press-" + c.group(1), c.group(2) or ""))
+        elif (c := CMD.match(text)):
             log.info("update %d: typed command accepted", uid)
             out.append((c.group(1), c.group(2)))
         elif (c := NOTE_CMD.match(text)):
             log.info("update %d: typed note command accepted", uid)
             out.append(("note-" + c.group(1), c.group(2)))
+        elif APPROVE.match(text) or DROP.match(text):
+            # "publish" typed as a reply to a draft notice acts on that draft; typed on its own it acts on the one
+            # draft waiting (act() asks which, if several). No time limit: the notice can be answered any time.
+            rep = m.get("reply_to_message") or {}
+            ids = re.findall(DRAFT_ID, f"{rep.get('text') or ''} {rep.get('caption') or ''}")
+            post = bool(APPROVE.match(text))
+            log.info("update %d: typed %s accepted%s", uid, "approval" if post else "skip", " (reply)" if ids else "")
+            if ids:
+                out.append(("post" if post else "skip", ids[-1]))
+            else:
+                out.append(("post-latest" if post else "skip-latest", ""))
         else:
             log.info("update %d: a message from the owner was not a desk command", uid)
             out.append(("help", ""))
@@ -722,8 +848,11 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
 
 
 UNKNOWN_BUTTON = "I don't act on that button. Publish / Drop and Post / Skip under a draft do work."
-HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft. Typed commands also work, "
+HELP = ("I act on the Post / Skip and Publish / Drop buttons under each draft, at any time. You can also reply "
+        "\"publish\" or \"skip\" to a draft's message, or type \"publish\" when one draft is waiting. Typed commands also work, "
         "in full on one line: /post ID, /skip ID, /note ok ID or /note drop ID. "
+        "The Architect's Perspective: /press export sends you this week's package for ChatGPT; save ChatGPT's reply "
+        "as a .md file in iCloud Drive > Watchfloor Inbox; /press status ISSUE shows where an issue stands. "
         "Tapping a highlighted /post or /note in a message sends only that word, which I cannot act on.")
 
 
@@ -819,6 +948,13 @@ def autopilot(cfg: dict) -> None:
         listen(cfg, chat, say, seconds)
         if seconds > 0:
             heartbeat()                          # only a full listening run counts as "the desk is alive"
+        # 4. The Architect's Perspective: import the ChatGPT replies the owner sent or saved (handoff.py)
+        from . import handoff  # noqa: PLC0415
+        try:
+            handoff.process(cfg, say, handoff.sender(chat))
+        except Exception as e:  # noqa: BLE001  one bad file must not stop the desk; the owner is told
+            log.warning("press inbox: %s", type(e).__name__)
+            say(f"The Press inbox could not be processed ({type(e).__name__}); the files stay in the inbox.")
 
 
 def heartbeat() -> None:
@@ -847,6 +983,25 @@ def watch_live(url: str) -> None:
     LIVE.write_text(json.dumps(pending))
 
 
+def verify_page(url: str, html_text: str) -> dict:
+    """Website receipt: the live page carries the published piece's title (independent of the push)."""
+    import html as _html  # noqa: PLC0415
+    from . import receipts  # noqa: PLC0415
+    from .ai_notes import ROOT as NROOT  # noqa: PLC0415
+    slug = receipts.key_of(url)
+    f = NROOT / "data" / "notes" / f"{slug}.md"
+    title = ""
+    if f.exists():
+        try:
+            title = str((yaml.safe_load(f.read_text().split("---", 2)[1]) or {}).get("title") or "")
+        except (IndexError, yaml.YAMLError):
+            title = ""
+    ok = bool(title) and title in _html.unescape(html_text)
+    return receipts.record("website", slug, "verified" if ok else "failed", url=url, http_status=200,
+                           page_sha256=hashlib.sha256(html_text.encode()).hexdigest(),
+                           note="title found on the live page" if ok else "the live page does not carry the title")
+
+
 def check_live(say, limit_s: float = 900) -> None:
     """Receipts (plan v4.6-2): tell the owner when a published note's page actually answers, or that it did not
     within 15 minutes. A push is not a published page: on 4 Dec the link was opened before the deploy finished."""
@@ -855,10 +1010,12 @@ def check_live(say, limit_s: float = 900) -> None:
     still = []
     for p in json.loads(LIVE.read_text()):
         try:
-            ok = requests.get(p["url"], timeout=10).status_code == 200
+            r = requests.get(p["url"], timeout=10)
+            ok = r.status_code == 200
         except requests.RequestException:
-            ok = False
+            r, ok = None, False
         if ok:
+            verify_page(p["url"], getattr(r, "text", "") or "")
             say(f"Live: {p['url']}\nThe LinkedIn draft follows within 10 minutes"
                 + (", for your separate approval." if "/press/" in p["url"] else "."))
         elif time.time() - p["since"] > limit_s:
@@ -907,7 +1064,9 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
     cmds = owner_commands(updates, chat)
     log.info("telegram: %d desk command(s) to act on", len(cmds))
     labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help",
-              "unknown": "unknown button"}
+              "unknown": "unknown button", "press-document": "explain the handoff folder",
+              "press-export": "export a Press package", "press-status": "Press status",
+              "post-latest": "post the waiting draft", "skip-latest": "skip the waiting draft"}
     for cmd, did in cmds:
         log.info("acting on a '%s' command", labels.get(cmd, "unknown"))
         if cmd == "help":
@@ -915,6 +1074,15 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             continue
         if cmd == "unknown":
             say(UNKNOWN_BUTTON)
+            continue
+        if cmd.startswith("press-"):
+            from . import handoff  # noqa: PLC0415
+            if cmd == "press-document":
+                say(handoff.FOLDER_HELP)
+            elif cmd == "press-export":
+                handoff.export(did or None, say, handoff.sender(chat))
+            else:
+                handoff.status(did, say)
             continue
         if cmd.startswith("note-"):
             from . import ai_notes  # noqa: PLC0415
@@ -939,10 +1107,20 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                     ai_notes.drafts_store.remove(did, "dropped")
                     from . import memory  # noqa: PLC0415
                     memory.on_dropped(did)               # a proposed lesson; the owner may add the reason later
+                    from . import training  # noqa: PLC0415
+                    training.on_dropped(did)
                     say(f"Dropped note {did}. Nothing was published.")
             except (SystemExit, OSError) as e:
                 say(f"Note {did}: {e}")
             continue
+        if cmd in ("post-latest", "skip-latest"):
+            waiting = waiting_drafts()
+            if len(waiting) != 1:
+                say("No draft is waiting to be posted." if not waiting else
+                    "Several drafts are waiting. Reply \"publish\" to the draft's own message, or send one of:\n"
+                    + "\n".join(f"/post {w['id']}  ({w['source'].get('title', '')[:60]})" for w in waiting))
+                continue
+            cmd, did = cmd.split("-")[0], waiting[0]["id"]
         f = STORE / f"{did}.json"
         if not f.exists():
             say(f"No draft {did}.")
@@ -994,6 +1172,9 @@ def main() -> None:
                    help="post again after an attempt with an unknown outcome, once you have checked it is not live")
     p.add_argument("--skip-judge", action="store_true", help="publish even if no second model is available "
                    "(a FAIL still blocks)")
+    po = sub.add_parser("publish-org", help="post a published draft to the configured organization page")
+    po.add_argument("id")
+    po.add_argument("--yes", action="store_true")
     j = sub.add_parser("judge")
     j.add_argument("id")
     sub.add_parser("auth")
@@ -1018,6 +1199,8 @@ def main() -> None:
         print(json.loads((STORE / f"{a.id}.json").read_text())["text"])
     elif a.cmd == "publish":
         publish(cfg, a.id, a.yes, a.skip_judge, a.retry_unknown)
+    elif a.cmd == "publish-org":
+        publish_org(cfg, a.id, a.yes)
     elif a.cmd == "judge":
         f = STORE / f"{a.id}.json"
         d = complete_draft(json.loads(f.read_text()), cfg)

@@ -1,0 +1,269 @@
+{
+ "run_date": "2026-12-18",
+ "quiet_day": false,
+ "executive_pulse": "CISA added three KEV entries today: PingAM, Barracuda ESG, and Drupal. Cisco ASA/FTD SSL VPN auth bypass and nginx RCE in Cisco products are new critical patches. Microsoft Purview and Entra ID privilege escalation flaws disclosed.",
+ "notes": "ICS advisories (CISA CSAF) cover multiple OT/ICS devices; excluded due to lack of stack_match to reader's priority stack. Microsoft Office RCE updates are informational only.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV: PingAM, Barracuda ESG, Drupal",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Ping Identity PingAM, Barracuda ESG, Drupal Core",
+   "identifiers": [
+    "CVE-2026-133146",
+    "CVE-2026-154269"
+   ],
+   "kev_due_date": "2026-12-20",
+   "summary": "CISA added PingAM privilege escalation, Barracuda ESG OS command injection, and Drupal Core missing authorization to KEV catalog.",
+   "action": "Patch PingAM, Barracuda ESG, and Drupal Core per vendor guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0115,
+     "percentile": 0.684
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "Microsoft Purview Elevation of Privilege",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Microsoft Purview",
+   "identifiers": [
+    "CVE-2026-125148"
+   ],
+   "kev_due_date": null,
+   "summary": "Authentication bypass by spoofing in Microsoft Purview allows unauthorized privilege elevation over a network.",
+   "action": "Monitor for spoofing attempts and apply Microsoft patches.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125148"
+   ],
+   "source_tiers": [
+    "authority",
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "AWS CDK Lambda Bundling Command Injection",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "AWS"
+   ],
+   "target": "AWS CDK @aws-cdk/aws-lambda-go-alpha < 2.269.0-alpha.0",
+   "identifiers": [
+    "CVE-2026-151627",
+    "CVE-2026-151628"
+   ],
+   "kev_due_date": null,
+   "summary": "OS command injection in Go and Python Lambda function bundling allows arbitrary command execution on the CDK toolchain host.",
+   "action": "Upgrade AWS CDK to latest version.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-226-aws/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "offseq/nemesiis-check: IIS2Bleed Detection",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "offseq/nemesiis-check",
+   "identifiers": [
+    "offseq/nemesiis-check"
+   ],
+   "kev_due_date": null,
+   "summary": "Detection toolkit for CVE-2026-142748 (IIS2Bleed). Includes host patch check, ASP.NET scanner, IIS/HTTPERR log hunter, and Splunk/Sentinel queries.",
+   "action": "Deploy Splunk queries to hunt for IIS2Bleed indicators.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.998,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "hg552/magpie-armor: LLM Prompt Hardening",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "hg552/magpie-armor",
+   "identifiers": [
+    "hg552/magpie-armor"
+   ],
+   "kev_due_date": null,
+   "summary": "Prompt hardening, refusal retry, and best-of-N provider plugin for magpie/OpenCode. Supports AI red-teaming and guardrail bypass testing.",
+   "action": "Evaluate for LLM guardrail testing in isolated environments.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/hg552/magpie-armor",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-18T10:46:24+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-17 04:46 UTC",
+  "window_end": "2026-12-18 10:46 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "dropped (URL not in input): Cisco ASA/FTD SSL VPN Auth Bypass",
+   "dropped (URL not in input): Cisco nginx RCE Vulnerabilities",
+   "CVE-2026-151754 belongs to another product per CISA KEV; removed",
+   "cleared hunt line on repo item: offseq/nemesiis-check: IIS2Bleed Detection"
+  ],
+  "sources": {
+   "CISA KEV": "ok (3 new)",
+   "NVD": "ok (16)",
+   "GitHub Advisory": "ok (2)",
+   "GitHub": "ok (11)",
+   "CISA Advisories": "ok (12)",
+   "Microsoft MSRC": "ok (14)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (1)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (2)",
+   "AWS Security Bulletins": "ok (8)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (14)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (9)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 2,
+     "headline": "Microsoft Purview Elevation of Privilege",
+     "unsupported": [
+      "exploitation: \"NO_KNOWN_EXPLOIT\""
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "AWS CDK Lambda Bundling Command Injection",
+     "unsupported": [
+      "exploitation: \"NO_KNOWN_EXPLOIT\""
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 21.7,
+   "llm_s": 76.8,
+   "total_s": 98.5,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 75.6,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}

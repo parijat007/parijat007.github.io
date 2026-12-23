@@ -9,7 +9,7 @@
     <div>
       <p class="hero-date">Top item for {{ brief.run_date | longdate }}</p>
       <h1 id="top-h"{% if top.headline|length > 60 %} class="long"{% endif %}><a href="{{ root }}brief/{{ brief.run_date }}/#item-1" class="plain">{{ top.headline }}</a></h1>
-      <p class="summary">{{ top.summary }}</p>
+      {% if top.summary %}<p class="summary">{{ top.summary }}</p>{% endif %}
       {{ tags(top) }}
       {% if top.kev_due_date %}<p class="mt"><span class="deadline"><strong>{{ top.kev_due_date | days_left }}</strong> days left to patch under CISA KEV</span></p>{% endif %}
     </div>

@@ -43,4 +43,4 @@ and `git worktree remove`. Nothing in ~/watchfloor, `.venv`, Homebrew or the glo
   suggestion that introduces an error accepted automatically, under 5 s per article, nothing sent off the Mac.
 - Superpowers / Karpathy: a one-week trial in a worktree with fewer reverted changes and no extra owner questions per
   PR; no hook or skill active outside that worktree; editorial registry check unchanged.
-- RAGFlow: only after the PR 6 benchmark shows full-text retrieval falls short, on the M3 Max, with its own approval.
+- RAGFlow: only after the PR 6 benchmark shows full-text retrieval falls short, on the Mac, with its own approval.

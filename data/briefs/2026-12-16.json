@@ -1,0 +1,378 @@
+{
+ "run_date": "2026-12-16",
+ "quiet_day": false,
+ "executive_pulse": "Active exploitation of NemesIIS (CVE-2026-142748) via self-spreading worm. CISA added VMware vCenter (CVE-2026-123903) and ONLYOFFICE (CVE-2026-142119) to KEV. AWS released security bulletins for Amplify CLI and Media Resource Manager.",
+ "notes": "CVE-2026-142748 is an update to previously reported item; status changed to active campaign with self-spreading malware. VMware vCenter and ONLYOFFICE are new KEV listings. AWS items are new disclosures.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "NemesIIS worm automates exploitation of CVE-2026-142748",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": true,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "Microsoft IIS / ASP.NET Framework",
+   "identifiers": [
+    "CVE-2026-142748",
+    "T1190"
+   ],
+   "kev_due_date": "2026-12-12",
+   "summary": "Self-spreading worm (NemesIIS Autohunt) scans for and exploits CVE-2026-142748 (CVSS 9.8) on Microsoft IIS/ASP.NET systems. CISA KEV listed. EPSS 0.9999.",
+   "action": "Patch .NET Framework and IIS immediately. Hunt for ASP.NET Framework scanner artifacts and IIS/HTTPERR log anomalies.",
+   "hunt": "IIS/HTTPERR logs: scanner user-agents or unusual POST patterns to ASP.NET endpoints; Splunk: ASP.NET Framework scanner artifacts",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+   ],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "CISA adds VMware vCenter CVE-2026-123903 to KEV",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "VMware"
+   ],
+   "target": "Broadcom VMware vCenter Server",
+   "identifiers": [
+    "CVE-2026-123903"
+   ],
+   "kev_due_date": "2026-12-18",
+   "summary": "Improper authentication in VMware Directory Service (vmdir) allows unauthenticated remote attackers to bypass authentication and perform unauthorized privileged directory operations.",
+   "action": "Apply VMware mitigations per vendor instructions. Follow CISA BOD 26-04 guidance for prioritizing security updates.",
+   "hunt": "VMware vCenter logs: unauthorized directory service operations or unexpected privileged account creation",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.2071,
+     "percentile": 0.976
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "CISA adds ONLYOFFICE CVE-2026-142119 to KEV",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "ONLYOFFICE Workspace (Linux/Mono)",
+   "identifiers": [
+    "CVE-2026-142119"
+   ],
+   "kev_due_date": "2026-12-18",
+   "summary": "Insufficient verification of data authenticity in ONLYOFFICE Workspace Linux deployments allows unauthenticated remote attackers to execute arbitrary commands via ViewState manipulation.",
+   "action": "Apply ONLYOFFICE Workspace patches. Verify ViewState integrity validation is enabled.",
+   "hunt": "ONLYOFFICE logs: ViewState integrity validation failures or unexpected command execution by service account",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.2071,
+     "percentile": 0.976
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 3
+  },
+  {
+   "rank": 4,
+   "headline": "AWS Amplify CLI Gen2 migration storage permission bypass",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "AWS"
+   ],
+   "target": null,
+   "identifiers": [
+    "CVE-2026-151630"
+   ],
+   "kev_due_date": null,
+   "summary": "Gen1 to Gen2 migration storage generator in AWS Amplify CLI fails to preserve per-user scoping of Gen1 private and protected storage paths, allowing authenticated users to access other users' data.",
+   "action": "Upgrade AWS Amplify CLI to version 14.6.0 or later.",
+   "hunt": null,
+   "fixed_versions": "14.6.0",
+   "confidence": "HIGH",
+   "primary_source": "https://aws.amazon.com/security/security-bulletins/rss/2026-219-aws/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": "14.6.0"
+   },
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "npm network-ai APSAdapter fail-open signature verification",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "npm:network-ai",
+   "identifiers": [
+    "GHSA-3jf7-33vc-hgf4"
+   ],
+   "kev_due_date": null,
+   "summary": "APSAdapter in network-ai initializes with verificationMode 'local' by default. Any non-empty string is treated as a valid cryptographic signature, enabling privilege escalation via forged APS delegation payloads.",
+   "action": "Update network-ai package. Provide a custom verifySignature callback if using APSAdapter.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/advisories/GHSA-3jf7-33vc-hgf4",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "offseq/nemesiis-check detection toolkit for CVE-2026-142748",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Splunk"
+   ],
+   "target": "offseq/nemesiis-check",
+   "identifiers": [
+    "offseq/nemesiis-check",
+    "CVE-2026-142748"
+   ],
+   "kev_due_date": null,
+   "summary": "Detection toolkit for NemesIIS (CVE-2026-142748). Includes host patch check, external ASP.NET Framework scanner, IIS/HTTPERR log hunter, and Sentinel/Splunk queries.",
+   "action": "Review and deploy provided Splunk and Sentinel queries for IIS/HTTPERR log hunting.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/offseq/nemesiis-check",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.9999,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 7,
+   "headline": "hg552/magpie-armor LLM prompt hardening tool",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "hg552/magpie-armor",
+   "identifiers": [
+    "hg552/magpie-armor"
+   ],
+   "kev_due_date": null,
+   "summary": "Prompt-hardening, refusal retry, and optional best-of-N provider plugin for magpie/OpenCode. Supports AI red-teaming and alignment bypass testing.",
+   "action": "Evaluate for LLM security testing workflows. Review prompt-hardening capabilities.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/hg552/magpie-armor",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-16T10:46:25+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-15 04:46 UTC",
+  "window_end": "2026-12-16 10:46 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "target: removed a sentence with 14.5 (not in inputs): AWS Amplify CLI Gen2 migration storage permis",
+   "cleared hunt line on repo item: offseq/nemesiis-check detection toolkit for CVE-2026-142748"
+  ],
+  "sources": {
+   "CISA KEV": "ok (2 new)",
+   "NVD": "ok (33)",
+   "GitHub Advisory": "ok (5)",
+   "GitHub": "ok (13)",
+   "CISA Advisories": "ok (15)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (1)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (4)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (13)",
+   "The Hacker News": "ok (11)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (1)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "NemesIIS worm automates exploitation of CVE-2026-142748",
+     "unsupported": [
+      "CVSS 9.8",
+      "EPSS 0.9999"
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "CISA adds VMware vCenter CVE-2026-123903 to KEV",
+     "unsupported": [
+      "Improper authentication in VMware Directory Service (vmdir) allows unauthenticated remote attackers to bypass authentication and perform unauthorized privileged directory operations."
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "CISA adds ONLYOFFICE CVE-2026-142119 to KEV",
+     "unsupported": [
+      "Linux deployments",
+      "execute arbitrary commands via ViewState manipulation",
+      "unauthenticated remote attackers"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 19.5,
+   "llm_s": 78.3,
+   "total_s": 97.8,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 76.0,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}

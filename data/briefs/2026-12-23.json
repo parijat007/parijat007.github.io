@@ -1,0 +1,340 @@
+{
+ "run_date": "2026-12-23",
+ "quiet_day": false,
+ "executive_pulse": "Four KEV-listed critical flaws affect PHP, Brotli, ServiceNow AI Platform and Apple iOS/iPadOS; all show active exploitation. Immediate patching is required across cloud and endpoint stacks.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CVE-2026-109618 PHP remote code execution (KEV)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "target": "PHP (all versions)",
+   "identifiers": [
+    "CVE-2026-109618",
+    "CVE-2026-109619"
+   ],
+   "kev_due_date": "2026-10-29",
+   "summary": "Listed in CISA KEV; Palo Alto products flagged. No patch version disclosed.",
+   "action": "Apply vendor‑released PHP patches as soon as available; monitor for unofficial mitigations.",
+   "hunt": "Web server logs: unexpected PHP function calls or code injection patterns, null",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://security.paloaltonetworks.com/CVE-2026-109618",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 1.0,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "CVE-2026-111497 Brotli decompression vulnerability (KEV)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Palo Alto"
+   ],
+   "target": "Brotli library (all versions)",
+   "identifiers": [
+    "CVE-2026-111497"
+   ],
+   "kev_due_date": "2026-11-10",
+   "summary": "Active exploitation of a critical vulnerability in the Brotli compression library. Listed in CISA KEV and flagged for Palo Alto products.",
+   "action": "Upgrade to a patched Brotli version once released; block untrusted compressed payloads.",
+   "hunt": "Application logs: decompression errors or abnormal memory usage during Brotli processing, null",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://security.paloaltonetworks.com/CVE-2026-111497",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "vendor"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 1.0,
+     "percentile": 1.0
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 3,
+   "headline": "CVE-2026-138442 ServiceNow AI Platform unsafe reflection (KEV)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "ServiceNow"
+   ],
+   "target": "ServiceNow AI Platform (all versions)",
+   "identifiers": [
+    "CVE-2026-138442"
+   ],
+   "kev_due_date": "2026-12-25",
+   "summary": "Active exploitation of unsafe reflection in ServiceNow AI Platform allowing unauthenticated code execution. Listed in CISA KEV.",
+   "action": "Apply ServiceNow‑provided mitigations; restrict external input to reflection APIs.",
+   "hunt": "ServiceNow logs: unexpected class loading events from external parameters, null",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+   "corroborating_sources": [
+    "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0158,
+     "percentile": 0.769
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "CVE-2026-145459 iOS/iPadOS SQLite backup code execution (KEV)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Apple"
+   ],
+   "target": "Apple iOS and iPadOS (all supported versions)",
+   "identifiers": [
+    "CVE-2026-145459"
+   ],
+   "kev_due_date": "2026-12-25",
+   "summary": "SQL injection in MobileBackup can lead to arbitrary code execution during backup. Listed in CISA KEV with active exploitation.",
+   "action": "Install Apple security updates immediately; enforce encrypted backups.",
+   "hunt": "Device logs: backup process crashes or unexpected code execution alerts, null",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+   "corroborating_sources": [
+    "https://support.apple.com/en-us/150281"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "SQL injection",
+    "compensating_controls": [
+     "Apply WAF rules for SQL injection on the affected application paths",
+     "Use a least-privilege database account for the application"
+    ],
+    "verify": "Review web logs for SQL syntax in parameters and database logs for errors from the application account",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0158,
+     "percentile": 0.769
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 5,
+   "headline": "CVE-2026-143945 Node.js JSON.parse denial‑of‑service and RCE",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Node.js"
+   ],
+   "target": "Node.js runtime (versions prior to patch)",
+   "identifiers": [
+    "CVE-2026-143945"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated attackers can crash Node.js apps and potentially achieve code execution via crafted JSON.parse inputs. No confirmed exploitation yet.",
+   "action": "Update to the patched Node.js version once released; validate JSON inputs before parsing.",
+   "hunt": "Application logs: JSON.parse exceptions or crashes correlated with untrusted input sources, null",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "research"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.1767,
+     "percentile": 0.973
+    },
+    "ssvc": {
+     "exploitation": "none",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-23T11:25:18+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-22 05:25 UTC",
+  "window_end": "2026-12-23 11:25 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "summary: removed a sentence with 109619 (not in inputs): CVE-2026-109618 PHP remote code execution (KE"
+  ],
+  "sources": {
+   "CISA KEV": "ok (2 new)",
+   "NVD": "ok (29)",
+   "GitHub Advisory": "ok (31)",
+   "GitHub": "ok (16)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (2)",
+   "Palo Alto PSIRT": "ok (2)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (1)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (12)",
+   "The Hacker News": "ok (10)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CVE-2026-109618 PHP remote code execution (KEV)",
+     "unsupported": [
+      "Listed in CISA KEV",
+      "No patch version disclosed"
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "CVE-2026-111497 Brotli decompression vulnerability (KEV)",
+     "unsupported": [
+      "Listed in CISA KEV",
+      "Active exploitation of a critical vulnerability"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "CVE-2026-138442 ServiceNow AI Platform unsafe reflection (KEV)",
+     "unsupported": [
+      "Active exploitation of unsafe reflection in ServiceNow AI Platform allowing unauthenticated code execution"
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "CVE-2026-145459 iOS/iPadOS SQLite backup code execution (KEV)",
+     "unsupported": [
+      "Active exploitation"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 20.0,
+   "llm_s": 9.6,
+   "total_s": 29.5,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 2.6,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}

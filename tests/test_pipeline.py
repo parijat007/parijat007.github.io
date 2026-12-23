@@ -7,6 +7,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
+import re
+import shutil
+import subprocess
+import yaml
 
 from digest import llm
 from digest.main import _sentences, fallback_digest
@@ -16,6 +20,15 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent
 ITEMS = json.loads((HERE / "sample_items.json").read_text())
 LLM_OUT = (HERE / "sample_llm.json").read_text()
+
+
+
+@pytest.fixture(autouse=True)
+def _private_receipts(tmp_path, monkeypatch):
+    """Publication receipts and stored model answers go to temporary folders in every test, never ~/.watchfloor."""
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "receipts.jsonl"))
+    from digest import responses
+    monkeypatch.setattr(responses, "_dir", lambda: tmp_path / "responses")
 
 
 def test_validate_drops_urls_not_in_input():
@@ -28,7 +41,8 @@ def test_validate_drops_urls_not_in_input():
 
 
 def test_validate_enforces_caps():
-    many = {"items": [{"headline": f"t{i}", "category": "VULNERABILITY", "primary_source": ITEMS[0]["url"]}
+    many = {"items": [{"headline": f"t{i}", "summary": f"s{i}", "category": "VULNERABILITY",
+                       "primary_source": ITEMS[0]["url"]}
                       for i in range(9)]}
     digest, _ = validate(many, ITEMS)
     assert len(digest["items"]) == 5
@@ -295,6 +309,18 @@ def test_profile_drafts_never_publish():
     assert not re.search(r"\[[a-z][^\]]*\]", yaml.safe_dump(live, allow_unicode=True)), "placeholder in published profile"
 
 
+def test_research_page_only_exposes_approved_published_records():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_build_research", HERE.parent / "site" / "build.py")
+    sb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sb)
+    records = [{"title": "published", "status": "published"},
+               {"title": "submitted", "status": "submitted", "confirm": True},
+               {"title": "unconfirmed", "status": "published", "confirm": True}]
+    assert [r["title"] for r in sb.research_view(records, False)] == ["published"]
+    assert [r["title"] for r in sb.research_view(records, True)] == ["published", "submitted", "unconfirmed"]
+
+
 def test_linkedin_little_text_and_checks(monkeypatch):
     from digest import linkedin as L
     t = L.little_text("Patch (now) #CloudSecurity see https://theparijat.com/notes/x_y/ a_b")
@@ -312,6 +338,7 @@ def test_linkedin_little_text_and_checks(monkeypatch):
 def test_linkedin_publish_needs_approval_and_posts_once(monkeypatch, tmp_path):
     from digest import linkedin as L
     monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(L.subprocess, "run", lambda *a, **k: None)   # on a Mac, never open the fake image in Preview
     cfg = {"site": {"url": "https://theparijat.com"}, "linkedin": {"never_name": []}}
     text = "Finding.\n\n" + "Detail line. " * 30 + "\nhttps://theparijat.com/notes/n/"
     (tmp_path / "img.png").write_bytes(b"png")
@@ -331,6 +358,10 @@ def test_linkedin_publish_needs_approval_and_posts_once(monkeypatch, tmp_path):
         def json(self): return {"value": {"uploadUrl": "https://up.test/1", "image": "urn:li:image:9"}}
     monkeypatch.setattr(L.requests, "post", lambda url, **kw: sent.append((url, kw)) or (Init() if "images" in url else R()))
     monkeypatch.setattr(L.requests, "put", lambda url, **kw: put.append(url) or R())
+
+    class Gone:                                           # read-back: never reach the real LinkedIn API
+        status_code, ok = 401, False
+    monkeypatch.setattr(L.requests, "get", lambda url, **kw: Gone())
     monkeypatch.setattr("builtins.input", lambda *_: "n")
     L.publish(cfg, "d1")
     assert sent == [] and put == []                     # declined: nothing uploaded or posted
@@ -1610,7 +1641,7 @@ def _usage(tmp_path, rows):
     (tmp_path / "llm_usage.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
 
 
-def test_daily_caps_count_ok_calls_since_reset(tmp_path, monkeypatch):
+def test_daily_caps_count_every_attempt_since_reset(tmp_path, monkeypatch):
     from datetime import datetime, timedelta, timezone
     monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
     now = datetime.now(timezone.utc)
@@ -1619,14 +1650,14 @@ def test_daily_caps_count_ok_calls_since_reset(tmp_path, monkeypatch):
     since_reset = (now - llm._next_reset(pc) + timedelta(days=1)).total_seconds() / 3600   # hours since last reset
     _usage(tmp_path, [
         {"t": t(0), "provider": "gemini", "model": "m", "status": "ok", "in": 10, "out": 5},
-        {"t": t(0), "provider": "gemini", "model": "m", "status": "HTTP 503", "in": 0, "out": 0},   # failed: not counted
+        {"t": t(0), "provider": "gemini", "model": "m", "status": "HTTP 503", "in": 0, "out": 0},   # failed: an attempt
         {"t": t(0), "provider": "groq", "model": "m", "status": "ok", "in": 900, "out": 100},       # other provider
         {"t": t(since_reset + 1), "provider": "gemini", "model": "m", "status": "ok", "in": 1, "out": 1},  # before reset
     ])
-    assert llm.used_today("gemini", pc) == (1, 15)
-    assert llm.over_cap("gemini", pc) is None
+    assert llm.used_today("gemini", pc) == (2, 15)
+    assert llm.over_cap("gemini", pc) == "2 of 2 attempts"
     _usage(tmp_path, [{"t": t(0), "provider": "gemini", "model": "m", "status": "ok", "in": 1, "out": 1}] * 2)
-    assert llm.over_cap("gemini", pc) == "2 of 2 calls"
+    assert llm.over_cap("gemini", pc) == "2 of 2 attempts"
     assert llm.over_cap("groq", {"daily_token_cap": 1000}) is None          # groq rows gone from this log
     _usage(tmp_path, [{"t": t(0), "provider": "groq", "model": "m", "status": "ok", "in": 900, "out": 100}])
     assert llm.over_cap("groq", {"daily_token_cap": 1000}) == "1,000 of 1,000 tokens"
@@ -1760,6 +1791,7 @@ def test_empty_note_falls_through_to_the_next_model(monkeypatch):
     monkeypatch.setattr(llm, "local_up", lambda cfg: True)
     calls = []
     good = {"title": "AI Security Daily: Agents", "summary": "Agents call tools.", "body": "Agents call tools.",
+            "plain": {"what": "Agents call tools.", "who": "Agents.", "do": "Check tools."},
             "sources": [{"title": "T", "url": "https://e.x/a"}]}
     def fake(name, cfg, system, user):
         calls.append(name)
@@ -3111,7 +3143,7 @@ def test_site_publishes_press_separately_with_opinion_labels(tmp_path, monkeypat
     out = tmp_path / "_site"
     sb.build(out)
     art = (out / "press" / "2026-12-08-press-patching-is-not-defense" / "index.html").read_text()
-    assert "Opinion · Editorial" in art and "By " in art and "Not news reporting" in art and "Challenge the Status Quo" in art
+    assert "Opinion · Editorial" in art and "Edited by " in art and "Not news reporting" in art and "Challenge the Status Quo" in art
     assert "<script>" not in art and "style=" not in art                                  # CSP: no inline code
     assert not (out / "expert-zone" / "2026-12-08-press-patching-is-not-defense").exists()  # one copy only
     idx = (out / "press" / "index.html").read_text()
@@ -3293,7 +3325,7 @@ def test_monthly_budget_is_counted_from_the_log_and_stops_calls(tmp_path, monkey
 
 def test_executive_review_holds_rather_than_passes_when_unavailable(monkeypatch):
     from digest import editorial as E, llm
-    cfg = {"llm": {"providers": {"openai": OA}}}
+    cfg = {"llm": {"providers": {"openai": OA}, "reuse_days": 0}}       # each call here must reach the provider
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     assert E.executive_review("md", "li", [], {}, cfg)["status"] == "held"
     assert E.executive_review("md", "li", [], {}, {"llm": {"providers": {}}})["status"] == "off"
@@ -3613,7 +3645,8 @@ def test_editorial_review_moves_to_the_next_reviewer_when_one_is_capped(monkeypa
     monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
     monkeypatch.setattr(verify, "_has_key", lambda pc: True)
     cfg = {"verify": {"chain": ["local", "groq", "cloudflare"]},
-           "llm": {"providers": {"local": {"label": "L"}, "groq": {"label": "G"}, "cloudflare": {"label": "CF"}}}}
+           "llm": {"providers": {"local": {"label": "L"}, "groq": {"label": "G"}, "cloudflare": {"label": "CF"}},
+                   "reuse_days": 0}}
     seen = []
 
     def complete(name, c, system, user):
@@ -3669,9 +3702,10 @@ def test_registry_loads_every_role_and_the_rubric():
                               position="", linkedin="1,300")
     ids = [a["id"] for a in meta["assets"]]
     assert ids == ["editorial-voice/charter", "editorial-voice/profile-press", "editorial-voice/linkedin",
-                   "editorial-craft/method", "editorial-writer/writer"]
-    assert [a["id"] for a in R.assemble("reviewer")[1]["assets"]][:2] == ["editorial-voice/charter",
-                                                                          "editorial-craft/checklist"]
+                   "editorial-craft/method", "editorial-humanize/avoid", "editorial-writer/writer"]
+    assert [a["id"] for a in R.assemble("reviewer")[1]["assets"]][:3] == ["editorial-voice/charter",
+                                                                          "editorial-craft/checklist",
+                                                                          "editorial-humanize/review"]
     assert system.startswith("WATCHFLOOR EDITORIAL CHARTER") and "{" not in system.split("Return JSON")[0]
     assert R.assemble("reviewer")[1]["assets"][0]["id"] == "editorial-voice/charter"     # reviewers judge by it too
     assert R.assemble("executive")[1]["assets"][0]["id"] == "editorial-voice/charter"
@@ -4452,7 +4486,8 @@ def test_editorial_instructions_load_only_from_the_repository_skills(tmp_path):
     from digest import registry as R
     m = R.manifest()
     assert set(m["skills"]) == {"editorial-voice", "editorial-writer", "editorial-qa", "editorial-strategist",
-                                "editorial-desk", "editorial-craft", "editorial-review-contract"}
+                                "editorial-desk", "editorial-craft", "architects-perspective",
+                                "editorial-humanize", "editorial-review-contract"}
     for refs in m["roles"].values():
         for ref in refs:
             assert ref.split("/")[0] in m["skills"]
@@ -4602,6 +4637,7 @@ def _w49_cfg():
     import copy
     cfg = copy.deepcopy(DESK_REV_CFG)
     cfg["llm"]["providers"]["local"]["review_max_output_tokens"] = 8192
+    cfg["llm"]["reuse_days"] = 0          # v1 and v2 differ only in draft_version: identical requests, fresh calls
     return cfg
 
 
@@ -4907,6 +4943,228 @@ def test_contract_v1_still_fails_w49b_v1_as_it_did_in_production(desk, monkeypat
     rev = {"thesis": "t", "counter_disputes_thesis": True, "counterargument": "A different view entirely.",
            "evidence_issues": stored, "rubric": {k: v for k, v in E.RUBRIC.items()}, "contract": "v1"}
     assert "5 unsupported or overstated statement(s)" in E.gates(_w49b_pkg(), rev)
+# ---- The Architect's Perspective: external authoring handoff and end-to-end publication ------------------------
+def test_internal_press_generation_is_off_by_default_and_runs_only_as_a_benchmark(monkeypatch):
+    from digest import editorial as E
+    monkeypatch.setattr(E, "load_config", lambda: {"editorial": {"internal_press": {"enabled": False}}})
+    calls = []
+    monkeypatch.setattr(E, "run", lambda *a, **k: calls.append((a, k)))
+    with pytest.raises(SystemExit, match="internal Press generation is off"):
+        E.main(["draft", "--series", "Challenge the Status Quo"])
+    E.main(["draft", "--series", "Challenge the Status Quo", "--benchmark"])
+    assert calls and calls[0][0][3] is True                         # dry: printed, never offered or published
+    E.main(["draft", "--series", "Challenge the Status Quo", "--kind", "expert"])   # Expert Zone unaffected
+    assert calls[-1][0][3] is False
+
+
+def test_architects_perspective_end_to_end_from_telegram_file_to_site_and_linkedin(desk, monkeypatch, tmp_path):
+    """Owner sends ChatGPT's reply as a file -> inbox -> validation and independent review -> Telegram Publish ->
+    page in data/notes -> site build -> LinkedIn version drafted from the reply -> Post -> published. Network,
+    git push and model calls are mocked; every decision point is the real code."""
+    import contextlib
+    import importlib.util
+    import shutil
+    import subprocess
+    import yaml
+    from digest import handoff, linkedin as L, post_judge
+    D, E, A = desk["D"], desk["E"], desk["A"]
+    chat = "4242"
+    cfg0 = D.load_config()
+    cfg = cfg0 | {"editorial": cfg0["editorial"] | {"series": {"name": "The Architect's Perspective"}},
+                  "site": {"url": "https://theparijat.com"}}
+    monkeypatch.setattr(D, "load_config", lambda: cfg)
+    monkeypatch.setattr(D, "_desk_env", lambda: contextlib.nullcontext(cfg))
+    monkeypatch.setattr(D, "root", lambda: tmp_path / "press")
+    shutil.copytree(desk["dir"], tmp_path / "press" / desk["dir"].name)
+    _desk_review(monkeypatch, E)
+    monkeypatch.setattr(L, "STORE", tmp_path / "linkedin")
+    monkeypatch.setattr(L, "LIVE", tmp_path / "linkedin" / ".pending-live.json")
+    (tmp_path / "linkedin").mkdir()
+    monkeypatch.setattr(L, "ROOT", A.ROOT)
+    said, tg = [], []
+
+    def fake_tg(method, **kw):
+        tg.append(method)
+        return {"ok": True, "result": {"file_path": "documents/file_1.md"}} if method == "getFile" else {"ok": True}
+    monkeypatch.setattr(L, "_tg", fake_tg)
+    reply = _desk_reply(desk["st"]).encode()
+    TOKEN = "123456:SENTINEL-bot-token-never-stored"
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
+
+    # 1. a document sent to the bot is never downloaded (no getFile, no token-bearing URL): the bot says where to
+    #    save it; the owner saves ChatGPT's reply in the handoff folder (iCloud Drive > Watchfloor Inbox)
+    doc = {"file_id": "F1", "file_name": "architects-perspective.md", "file_size": len(reply)}
+    updates = [{"update_id": 1, "message": {"chat": {"id": 999, "type": "private"}, "document": doc}},
+               {"update_id": 2, "message": {"chat": {"id": int(chat), "type": "private"}, "document": doc}}]
+    assert [c for c, _ in L.owner_commands(updates, chat)] == ["press-document"]
+    L.act(cfg, chat, said.append, updates)
+    assert "getFile" not in tg and said[-1] == handoff.FOLDER_HELP
+    folder = tmp_path / "icloud" / "Watchfloor Inbox"
+    folder.mkdir(parents=True)
+    cfg["editorial"]["handoff_folder"] = [str(folder)]
+    (folder / "Architect's Perspective W49.md").write_bytes(reply)
+
+    # 2. the autopilot imports it: real checks, mocked review -> PASS -> Telegram READY with Publish / Drop
+    docs = []
+    assert handoff.process(cfg, said.append, lambda p, c: docs.append(p.name) or True) == 1
+    assert said[-1].startswith("Press 2026-W49 v1: PASS") and list((handoff.inbox() / "done").glob("*.md"))
+    assert not list(folder.glob("*.md"))                             # moved out of the handoff folder
+    ready = next((m, b) for m, b in desk["sent"] if isinstance(m, str) and "READY" in m)
+    publish_btn = ready[1][0][0][1]
+    slug = next(f.stem for f in A.DRAFTS.glob("*-press-*.md"))
+    fm = yaml.safe_load((A.DRAFTS / f"{slug}.md").read_text().split("---", 2)[1])
+    assert fm["series"] == "The Architect's Perspective" and fm["visual"]["kicker"] == "The Architect's Perspective"
+
+    # 3. the owner taps Publish: the exact reviewed text goes to data/notes (git push mocked)
+    monkeypatch.setattr(A.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(A.drafts_store, "remove", lambda *a: True)
+    monkeypatch.setattr(L, "_site", lambda c: "https://theparijat.com")
+    monkeypatch.setattr(A, "load_config", lambda: cfg)
+    tap = [{"update_id": 3, "callback_query": {"id": "q", "from": {"id": int(chat)}, "data": publish_btn,
+                                               "message": {"chat": {"id": int(chat), "type": "private"}}}}]
+    L.act(cfg, chat, said.append, tap)
+    page = A.ROOT / "data" / "notes" / f"{slug}.md"
+    assert page.exists() and said[-1].startswith("Pushed: https://theparijat.com/press/")
+    pub = yaml.safe_load(page.read_text().split("---", 2)[1])
+    assert pub["verdict_status"] == "approved" and "approved by the owner" in pub["drafted_by"]
+
+    # 4. the site builds with the page, as the published series, with no script from the reply
+    data = tmp_path / "data"
+    shutil.copytree(Path(__file__).resolve().parents[1] / "data", data)
+    shutil.copy(page, data / "notes" / page.name)
+    spec = importlib.util.spec_from_file_location("site_build_e2e", Path(__file__).resolve().parents[1] / "site" / "build.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    monkeypatch.setattr(b, "DATA", data)
+    b.build(tmp_path / "_site")
+    html = next((tmp_path / "_site" / "press").rglob(f"{slug}*/index.html")).read_text()
+    assert "The Architect&#39;s Perspective" in html or "The Architect's Perspective" in html
+    assert "<script>alert" not in html
+
+    # 5. its LinkedIn version, written by ChatGPT with the piece, becomes a separate draft for Post / Skip
+    teaser = L.press_teaser(slug)
+    assert teaser and teaser.startswith("Your agent builder")
+    monkeypatch.setattr(L, "attach_image", lambda d, v: None)
+    monkeypatch.setattr(post_judge, "judge", lambda *a, **k: {"verdict": "pass", "reasons": []})
+    li = L.draft_from_text(cfg, L.source_from_note(cfg, slug), teaser, "editorial (LinkedIn version)")
+    assert li["text"].startswith(teaser.split("\n\n")[0]) and f"/press/{slug}" in li["text"]
+    assert li["status"] == "draft"                                   # nothing goes out before the owner's Post
+
+    # 6. Post: published through the same LinkedIn path (API mocked)
+    monkeypatch.setattr(L, "secret", lambda k: {"linkedin-access-token": "t", "linkedin-person-urn": "urn:li:person:x"}.get(k))
+    monkeypatch.setattr(L, "complete_draft", lambda d, c: None)
+    monkeypatch.setattr(L, "run_judge", lambda c, d: {"verdict": "pass", "reasons": []})
+    monkeypatch.setattr(L.post_judge, "report", lambda v: "PASS")
+    monkeypatch.setattr(L, "post", lambda *a, **k: "urn:li:share:1")
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: type("R", (), {"status_code": 403, "ok": False})())
+    L.act(cfg, chat, said.append, [{"update_id": 4, "callback_query": {
+        "id": "q2", "from": {"id": int(chat)}, "data": f"p:{li['id']}",
+        "message": {"chat": {"id": int(chat), "type": "private"}}}}])
+    assert json.loads((L.STORE / f"{li['id']}.json").read_text())["status"] == "published"
+    assert said[-1].startswith("Posted to LinkedIn: https://www.linkedin.com/feed/update/urn:li:share:1/")
+
+    # 7. receipts, one per channel, checked independently; no duplicate post
+    from digest import receipts as RC
+    assert RC.latest("website", slug)["status"] == "accepted"
+    L.verify_page(f"https://theparijat.com/press/{slug}/", html)                 # the built page, as served
+    assert RC.latest("website", slug)["status"] == "verified"
+    assert RC.latest("linkedin_personal", slug)["status"] in ("verified", "unverifiable")
+    again = L.draft_from_text(cfg, L.source_from_note(cfg, slug), teaser + "\n\nSecond try.", "editorial")
+    with pytest.raises(SystemExit, match="already on linkedin_personal"):
+        L.publish(cfg, again["id"], yes=True)
+    with pytest.raises(SystemExit, match="organization page is not enabled"):
+        L.publish_org(cfg, li["id"], yes=True)
+
+    # 8. technical verification for the CodeQL finding: the bot token is in no file the flow wrote
+    written = [f for root in (tmp_path, A.ROOT) for f in root.rglob("*") if f.is_file()]
+    assert written and not [f for f in written if TOKEN.encode() in f.read_bytes()]
+
+
+def test_handoff_never_downloads_from_telegram_and_rejects_bad_arguments(desk):
+    """Regression for CodeQL py/clear-text-storage-sensitive-data on #125: no code path fetches Telegram's file API
+    (whose URL carries the bot token) or stores its response."""
+    import inspect
+    from digest import handoff, linkedin as L
+    src = inspect.getsource(handoff) + inspect.getsource(L)
+    assert "api.telegram.org/file/" not in src and "getFile" not in src
+    said = []
+    handoff.status("../../etc", said.append)
+    handoff.export("W50; rm -rf", said.append, lambda p, c: True)
+    assert all(s.startswith("Use /press") for s in said)
+
+
+def test_handoff_imports_only_markdown_from_the_folders_that_exist(desk, tmp_path):
+    from digest import handoff
+    f = tmp_path / "inbox"
+    f.mkdir()
+    (f / "notes.pdf").write_bytes(b"%PDF")
+    cfg = {"editorial": {"handoff_folder": [str(f), str(tmp_path / "missing")]}}
+    assert handoff.folders(cfg)[1:] == [f]
+    assert handoff.process(cfg, lambda m: None, lambda p, c: True) == 0      # a .pdf is not a reply
+
+
+def test_the_architects_perspective_desk_never_uses_the_internal_writer():
+    """Operational independence (7 Dec): the desk and the handoff use the shared checks and the independent
+    reviewer, never the internal writer's planning, drafting, revision or executive-gated publishing path; the
+    internal writer runs only as a printed benchmark."""
+    import inspect
+    from digest import handoff, press_desk
+    src = inspect.getsource(press_desk) + inspect.getsource(handoff)
+    for fn in ("author", "build", "plan", "press_gate", "run", "rereview", "set_verdict", "to_markdown", "scrub"):
+        assert f"E.{fn}(" not in src, fn
+
+
+
+def test_linkedin_receipts_verify_by_reading_the_post_back(monkeypatch):
+    from digest import linkedin as L, receipts as RC
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self.ok, self._b = code, code == 200, body or {}
+
+        def json(self):
+            return self._b
+    text = "A post with #hashtags and a link https://theparijat.com/press/x/"
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: R(200, {"author": "urn:li:person:me",
+                                                                     "commentary": L.little_text(text)}))
+    assert L.verify_post("linkedin_personal", "x", "urn:li:share:1", "urn:li:person:me", text, "t", "v")["status"] \
+        == "verified"
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: R(200, {"author": "urn:li:person:me",
+                                                                     "commentary": "edited text"}))
+    assert L.verify_post("linkedin_personal", "y", "urn:li:share:2", "urn:li:person:me", text, "t", "v")["status"] \
+        == "failed"
+    monkeypatch.setattr(L.requests, "get", lambda url, **k: R(403))
+    r = L.verify_post("linkedin_personal", "z", "urn:li:share:3", "urn:li:person:me", text, "t", "v")
+    assert r["status"] == "unverifiable" and "permissions" in r["note"]
+    with pytest.raises(SystemExit, match="already on linkedin_personal"):
+        RC.guard("linkedin_personal", "https://theparijat.com/press/z/")
+
+
+@pytest.mark.parametrize("org,why", [
+    ({}, "not enabled"),
+    ({"enabled": True, "urn": "urn:li:person:x", "name": "Watchfloor"}, "set linkedin.organization.urn"),
+    ({"enabled": True, "urn": "urn:li:organization:1", "name": "Hearst Newspapers"}, "matches never_name"),
+])
+def test_the_organization_page_is_off_by_default_and_never_an_employer_page(org, why):
+    from digest import linkedin as L
+    with pytest.raises(SystemExit, match=why):
+        L.org_page({"linkedin": {"organization": org, "never_name": ["Hearst", "Morgan Stanley"]}})
+
+
+def test_organization_post_has_its_own_receipt_and_is_never_duplicated(tmp_path, monkeypatch):
+    from digest import linkedin as L, receipts as RC
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    (tmp_path / "d1.json").write_text(json.dumps({"id": "d1", "status": "published", "text": "Approved text.",
+                                                  "source": {"link": "https://theparijat.com/press/p/"}}))
+    monkeypatch.setattr(L, "secret", lambda k: "t")
+    monkeypatch.setattr(L, "post", lambda text, token, author, version, image, alt: "urn:li:share:9")
+    monkeypatch.setattr(L, "verify_post", lambda ch, key, urn, author, text, token, version:
+                        RC.record(ch, key, "verified", post_urn=urn))
+    cfg = {"linkedin": {"organization": {"enabled": True, "urn": "urn:li:organization:77", "name": "Watchfloor"},
+                        "never_name": ["Hearst"]}}
+    L.publish_org(cfg, "d1", yes=True)
+    assert RC.latest("linkedin_org", "p")["status"] == "verified" and RC.latest("linkedin_personal", "p") is None
+    with pytest.raises(SystemExit, match="already on linkedin_org"):
+        L.publish_org(cfg, "d1", yes=True)
 
 
 # ---- primary-source evidence for Press (W49-b: 600-character feed summaries) -----------------------------------
@@ -5022,7 +5280,7 @@ def test_an_old_snapshot_is_revalidated_not_rejected_and_source_age_never_holds(
                    page_published="2025-01-15")                               # a two-year-old advisory: fine
     (desk["dir"] / "evidence.json").write_text(json.dumps(recs))
     _set_sufficiency(desk, sufficient=True, reasons=[])
-    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit: {"error": "HTTP 503"} if page is None
+    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit, scoped=(): {"error": "HTTP 503"} if page is None
                         else {"text": page})
     f = desk["tmp"] / "v1.md"
     f.write_text(_desk_reply(desk["st"]))
@@ -5195,3 +5453,796 @@ def test_eval_budget_preflight_keeps_production_reserve_and_the_paid_budget(monk
     assert pf["gemini"]["allowed"] == 1                      # 4 cap - 1 used - 2 kept for the 05:45 brief
     assert pf["cloudflare"]["allowed"] == M.EVAL_MAX and pf["local"]["allowed"] == 12
     assert pf["openai"]["allowed"] == 0                      # $0.15 left is under one $0.20 call
+# ---- The Architect's Perspective, Issue 001: adoption of an externally finished editorial ---------------------
+AP001 = Path(__file__).parent / "fixtures" / "editorial" / "golden" / "ap-001"
+
+
+def _adopt_env(desk, monkeypatch, review_score=0.9, fetch_error=None):
+    import contextlib
+    from digest import adopt, primary
+    D, E = desk["D"], desk["E"]
+    ex = {e["url"]: e["text"] for e in json.loads((AP001 / "evidence-excerpts.json").read_text())}
+    monkeypatch.setattr(primary, "fetch", lambda url, hosts, limit, scoped=(): {"error": fetch_error} if fetch_error else
+                        {"text": ex[url], "source_sha256": "0" * 64, "final_url": url, "http_status": 200,
+                         "page_published": None, "redacted": 0})
+    base = D.load_config()
+    cfg = base | {"site": {"url": "https://theparijat.com"},
+                  "editorial": (base.get("editorial") or {}) | {"primary_hosts": ["content.govdelivery.com"],
+                                                                "series": {"reviewer": "gemini"}},
+                  "llm": base["llm"] | {"providers": base["llm"]["providers"] | {
+                      "gemini": {"label": "Gemini", "api_key_env": ["GEMINI_API_KEY"], "daily_cap": 4}}}}
+    monkeypatch.setenv("GEMINI_API_KEY", "test-not-a-key")
+    monkeypatch.setattr(adopt, "load_config", lambda: cfg)
+    monkeypatch.setattr(D, "root", lambda: desk["tmp"] / "press")
+    monkeypatch.setattr(D, "_desk_env", lambda: contextlib.nullcontext(cfg))
+    monkeypatch.setattr(D, "eligibility", lambda c: [{"reviewer": "gemini", "provider": "gemini", "models": None,
+                                                       "eligible": True, "reason": "eligible"}])
+    _desk_review(monkeypatch, E, score=review_score, provider="gemini")
+    return adopt, cfg
+
+
+def test_issue_001_is_staged_word_for_word_with_its_canonical_url_and_both_go_to_telegram(desk, monkeypatch):
+    import subprocess
+    import yaml
+    from digest import ai_notes as A, linkedin as L, post_judge, receipts as RC
+    adopt, cfg = _adopt_env(desk, monkeypatch)
+    ext = desk["tmp"] / "gemini.md"
+    ext.write_text("Reviewer: Gemini\nVerdict: PASS\nScore: 70\n\nFindings: none blocking.\n")
+    rec = adopt.stage(AP001 / "ap-001.md", ext, day="2026-12-07")
+    slug, url = rec["slug"], rec["canonical_url"]
+    assert url == "https://theparijat.com/press/2026-12-07-press-an-ai-agents-identity-is-not-its-authority/"
+    fm, secs = adopt.parse((AP001 / "ap-001.md").read_text())
+    page = (A.DRAFTS / f"{slug}.md").read_text()
+    body = page.split("---", 2)[2].strip()
+    assert body == secs["Article"].replace("\n### ", "\n## ").strip()           # the article, word for word
+    front = yaml.safe_load(page.split("---", 2)[1])
+    assert front["series"] == "The Architect’s Perspective" and front["issue_no"] == 1
+    assert front["canonical_url"] == url and front["title"] == "An AI Agent’s Identity Is Not Its Authority"
+    assert front["show_lede"] is False                                 # the opening paragraph is not shown twice
+    li = (A.DRAFTS / f".{slug}.linkedin.txt").read_text()
+    assert li == adopt.PLACEHOLDER.sub(url, secs["LinkedIn"]).strip() and li.count(url) == 1
+    assert [x for x in li.splitlines() if x not in secs["LinkedIn"].splitlines()] == [f"Full analysis: {url}"]
+    rv = json.loads((A.DRAFTS / f".{slug}.review.json").read_text())
+    assert rv["decision"] == "pass" and rv["decided_by"] == "gemini" and rv["external_review"]["score"] == 70
+    assert any("score discrepancy: external 70 vs Watchfloor 90" in f for f in rv["review_flags"])
+    A.press_cleared(slug, page)                                              # bound to the exact page text
+    ready = next(m for m, b in desk["sent"] if isinstance(m, str) and "READY" in m)
+    assert url in ready and "Full analysis: " + url in ready and "score discrepancy" in ready
+    # Publish (git push mocked), then the LinkedIn companion through the existing desk: the URL appears once
+    monkeypatch.setattr(A.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(A.drafts_store, "remove", lambda *a: True)
+    monkeypatch.setattr(A, "load_config", lambda: cfg)
+    assert A.publish(slug) == url and RC.latest("website", slug)["status"] == "accepted"
+    monkeypatch.setattr(L, "ROOT", A.ROOT)
+    monkeypatch.setattr(L, "STORE", desk["tmp"] / "li")
+    monkeypatch.setattr(L, "attach_image", lambda d, v: None)
+    monkeypatch.setattr(post_judge, "judge", lambda *a, **k: {"verdict": "pass", "reasons": []})
+    d = L.draft_from_text(cfg, L.source_from_note(cfg, slug), L.press_teaser(slug), "companion")
+    assert d["text"] == li and d["text"].count(url) == 1
+    with pytest.raises(SystemExit, match="already on website"):
+        A.publish(slug)
+
+
+@pytest.mark.parametrize("change,why", [
+    ({"fetch_error": "HTTP 404"}, "sources could not be fetched"),
+    ({"review_score": 0.6}, "independent review is FAIL"),
+])
+def test_issue_001_is_held_when_sources_or_the_independent_review_fail(desk, monkeypatch, change, why):
+    adopt, _ = _adopt_env(desk, monkeypatch, **change)
+    with pytest.raises(SystemExit, match=why):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert not list(desk["A"].DRAFTS.glob("*-press-an-ai-agents-*.md"))          # nothing staged or offered
+
+
+def test_issue_001_is_held_on_a_fact_the_sources_do_not_carry(desk, monkeypatch, tmp_path):
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    bad = tmp_path / "ap.md"
+    bad.write_text((AP001 / "ap-001.md").read_text().replace(
+        "to pursue intrusions faster", "to pursue intrusions 400 percent faster"))
+    with pytest.raises(SystemExit, match="400% is not in the items|400 is not in the items"):
+        adopt.stage(bad, day="2026-12-07")
+
+
+def test_issue_001_is_the_golden_benchmark_and_its_method_is_a_versioned_skill():
+    import yaml
+    from digest import adopt, registry as R
+    fm, secs = adopt.parse((AP001 / "ap-001.md").read_text())
+    golden = yaml.safe_load((AP001 / "golden.yaml").read_text())
+    assert adopt.profile(fm, secs) == golden["profile"] and adopt.compare(golden["profile"]) == []
+    assert golden["source_document_sha256"] == fm["source_document_sha256"]
+    ids = [a["id"] for a in R.assemble("architects_desk", words="700 to 1,000", floor=600, linkedin="1,300")[1]["assets"]]
+    assert ids[:5] == [a["id"] for a in R.assemble("desk", words="x", floor=1, linkedin="x")[1]["assets"]]   # unchanged
+    assert ids[5:] == ["architects-perspective/method", "architects-perspective/editing", "architects-perspective/ledger"]
+    assert R.assemble("architects_review")[1]["assets"][0]["id"] == "architects-perspective/review"
+
+
+def test_aggregate_spending_caps_every_paid_call_across_jobs_and_per_workflow(tmp_path, monkeypatch):
+    from digest import llm
+    monkeypatch.setattr(llm, "_state_dir", lambda: tmp_path)
+    pc = {"paid": True, "monthly_budget_usd": 5, "price_per_mtok": {"in": 5.0, "out": 30.0}, "model": "gpt-x"}
+    cfg = {"providers": {"openai": pc, "other": {"paid": True, "price_per_mtok": {"in": 10.0, "out": 10.0}},
+                         "local": {}}, "spend": {"monthly_usd": 0.9, "per_workflow_usd": {"press": 0.2, "eval": 0.2}}}
+    monkeypatch.setattr(llm, "_openai_compat", lambda n, p, s, u: ("{}", {"prompt_tokens": 10000,
+                                                                          "completion_tokens": 5000}))
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W50")
+    llm.complete("openai", cfg, "s", "u")                     # $0.05 + $0.15 = $0.20: the approved Press limit
+    assert llm.spent_workflow("press:2026-W50") == 0.2
+    with pytest.raises(RuntimeError, match="workflow press:2026-W50: \\$0.20 of \\$0.20"):
+        llm.complete("openai", cfg, "s", "u")
+    monkeypatch.setenv("WF_WORKFLOW", "eval:review-bench:2026-W49-b")
+    llm.complete("openai", cfg, "s", "u")                     # evaluation: its own cap, its own category
+    with pytest.raises(RuntimeError, match="workflow eval:review-bench"):
+        llm.complete("openai", cfg, "s", "u")
+    assert llm.spend_by_category() == {"press": 0.2, "eval": 0.2}
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W51")
+    llm.complete("other", cfg, "s", "u")                      # another paid provider: $0.15
+    llm.complete("openai", cfg, "s", "u")
+    assert llm.spent_total(cfg) == 0.75
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W52")
+    llm.complete("openai", cfg, "s", "u")                     # $0.95 in total, over the $0.90 test cap
+    monkeypatch.setenv("WF_WORKFLOW", "press:2026-W53")
+    with pytest.raises(RuntimeError, match="all paid models together"):
+        llm.complete("other", cfg, "s", "u")
+    assert llm.over_aggregate("local", cfg) is None             # free providers are not in the paid cap
+    (tmp_path / "llm_usage.jsonl").write_text("")               # a trimmed usage log never undercounts
+    assert llm.spent_this_month("openai", pc) == 0.8
+
+
+
+@pytest.mark.parametrize("content,why", [(None, "external review: no file at"),
+                                         ("Gemini liked it.\n", "external review: missing a 'Reviewer:' line")])
+def test_a_missing_or_malformed_external_review_stops_before_any_fetch_or_review(desk, monkeypatch, content, why):
+    from digest import primary
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    called = []
+    monkeypatch.setattr(primary, "fetch", lambda *a, **k: called.append("fetch"))
+    monkeypatch.setattr(desk["E"], "review", lambda *a, **k: called.append("review"))
+    f = desk["tmp"] / "gemini.md"
+    if content is not None:
+        f.write_text(content)
+    with pytest.raises(SystemExit, match=why):
+        adopt.stage(AP001 / "ap-001.md", f, day="2026-12-07")
+    assert called == []
+
+
+# ---- preflight standard (7 Dec): validate first, count every attempt, keep good answers, resume safely ---------
+def test_fallback_attempts_count_against_the_daily_cap(tmp_path, monkeypatch):
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path))
+    pc = {"daily_cap": 1, "models": ["m1", "m2"], "quota_reset_tz": "UTC"}
+    tried = []
+
+    def fn(name, p, s, u):
+        tried.append(p["model"])
+        raise RuntimeError(f"{name}: HTTP 503 overloaded")
+    monkeypatch.setattr(llm, "_openai_compat", fn)
+    with pytest.raises(RuntimeError, match="daily cap reached \\(1 of 1 attempts\\) before trying m2"):
+        llm.complete("gemini", {"providers": {"gemini": pc}}, "s", "u")
+    assert tried == ["m1"] and llm.used_today("gemini", pc)[0] == 1
+
+
+def test_a_completed_review_is_reused_on_identical_input_and_never_on_changed_input(monkeypatch):
+    from digest import editorial as E, verify
+    monkeypatch.setattr(llm, "any_json", lambda c: c)
+    monkeypatch.setattr(llm, "prioritise", lambda order, lc: order)
+    monkeypatch.setattr(verify, "_has_key", lambda pc: True)
+    cfg = {"verify": {"chain": ["cloudflare"]}, "llm": {"providers": {"cloudflare": {"label": "CF"}}}}
+    calls = []
+    monkeypatch.setattr(llm, "complete", lambda name, c, s, u: calls.append(name) or _ez_review(0.9))
+    pkg = json.loads(_ez_author())
+    E.review(pkg, EZ_ITEMS, cfg, "local")
+    E.review(pkg, EZ_ITEMS, cfg, "local")
+    assert calls == ["cloudflare"] and E.RUN["review_reused"]
+    assert "reused the stored review" in E.RUN["review_attempts"][-1]["reason"]
+    pkg["body"][0]["markdown"] += " One more sentence."
+    E.review(pkg, EZ_ITEMS, cfg, "local")
+    assert calls == ["cloudflare", "cloudflare"] and not E.RUN["review_reused"]   # changed input: a new call
+
+
+def test_issue_001_resumes_after_a_downstream_failure_without_a_second_review(desk, monkeypatch):
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    reviews = []
+    real = desk["E"].review
+    monkeypatch.setattr(desk["E"], "review", lambda *a, **k: reviews.append(1) or real(*a, **k))
+    boom = {"n": 1}
+    real_page = adopt.page_markdown
+
+    def flaky(*a, **k):
+        if boom["n"]:
+            boom["n"] -= 1
+            raise OSError("disk full")
+        return real_page(*a, **k)
+    monkeypatch.setattr(adopt, "page_markdown", flaky)
+    with pytest.raises(OSError):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    st = json.loads((desk["tmp"] / "press" / "ap-001" / "stage.json").read_text())
+    assert st["review"]["decision"] == "pass"                          # the completed review was kept
+    rec = adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert rec["staged"] and len(reviews) == 2                         # the reviewer function ran again...
+    with pytest.raises(SystemExit, match="already staged"):           # ...a finished staging is never repeated
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+
+
+def test_issue_001_preflight_stops_on_quota_or_changed_text_before_any_fetch(desk, monkeypatch, tmp_path):
+    from digest import primary
+    adopt, _ = _adopt_env(desk, monkeypatch)
+    fetched = []
+    monkeypatch.setattr(primary, "fetch", lambda *a, **k: fetched.append(1))
+    monkeypatch.setattr(llm, "used_today", lambda name, pc: (4, 0))
+    with pytest.raises(SystemExit, match="gemini: 4 of 4 attempts used today; 1 needed"):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert fetched == []
+    d = desk["tmp"] / "press" / "ap-001"
+    d.mkdir(parents=True)
+    (d / "stage.json").write_text(json.dumps({"editorial_sha256": "0" * 64}))
+    monkeypatch.setattr(llm, "used_today", lambda name, pc: (0, 0))
+    with pytest.raises(SystemExit, match="the text changed since the last staging attempt"):
+        adopt.stage(AP001 / "ap-001.md", day="2026-12-07")
+    assert fetched == []
+
+
+# ---- Featured in: independent media coverage, apart from Press (7 Dec) ------------------------------------------
+def _featured_entry(**kw):
+    import datetime as dt
+    e = {"id": "x", "status": "held", "kind": "feature", "headline": "A headline", "publisher": "Outlet",
+         "author": "A Reporter", "date": dt.date(2026, 8, 13), "url": "https://example.org/a",
+         "summary": "A feature on recovery as the measure of a security program."}
+    e.update(kw)
+    return e
+
+
+def test_featured_entries_never_name_an_employer_a_title_figures_quotes_or_claim_authorship():
+    from digest import featured as F
+    never = ["Hearst", "Morgan Stanley"]
+    assert F.problems([_featured_entry()], never, "Parijat Sharma") == []
+    cases = {
+        "names an employer": _featured_entry(summary="A feature on recovery at Hearst."),
+        "professional title": _featured_entry(summary="Interview with the head of cybersecurity on recovery."),
+        "carries figures": _featured_entry(summary="Removing root access across about 100 accounts."),
+        "quotes the article": _featured_entry(summary='He said "identity is the control plane".'),
+        "never Parijat Sharma": _featured_entry(author="Parijat Sharma"),
+        "url must be https": _featured_entry(url="http://example.org/a"),
+        "missing author": _featured_entry(author=""),
+        "over 40 words": _featured_entry(summary=" ".join(["word"] * 41)),
+        "banned word": _featured_entry(summary="A feature on the recovery landscape."),
+    }
+    for why, e in cases.items():
+        assert any(why in p for p in F.problems([e], never, "Parijat Sharma")), why
+
+
+def test_held_coverage_never_reaches_the_public_site_and_the_section_stays_apart_from_press(tmp_path, monkeypatch):
+    import importlib.util  # noqa: PLC0415
+    spec = importlib.util.spec_from_file_location("site_build_featured", HERE.parent / "site" / "build.py")
+    sb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sb)
+    data = tmp_path / "data"
+    data.mkdir()
+    entry = _featured_entry(id="held-one", url="https://example.org/held-story")
+    (data / "featured.yaml").write_text(yaml.safe_dump({"entries": [entry]}))
+    monkeypatch.setattr(sb, "DATA", data)
+    monkeypatch.delenv("WF_PREVIEW", raising=False)
+    out = tmp_path / "_site"
+    sb.build(out)
+    assert not (out / "featured").exists()
+    assert not any("held-story" in f.read_text(errors="ignore") for f in out.rglob("*.html"))
+    assert "Featured in" not in (out / "index.html").read_text()
+    entry.update(status="published")
+    (data / "featured.yaml").write_text(yaml.safe_dump({"entries": [entry]}))
+    sb.build(out)
+    page = (out / "featured" / "index.html").read_text()
+    assert "held-story" in page and "by A Reporter" in page and "Held" not in page
+    assert 'href="../press/"' in page and "held-story" not in (out / "press" / "index.html").read_text()
+    assert "featured/" in (out / "sitemap.xml").read_text() and "Featured in" in (out / "index.html").read_text()
+    entry.update(summary="Profile of a Hearst engineer.")
+    (data / "featured.yaml").write_text(yaml.safe_dump({"entries": [entry]}))
+    with pytest.raises(SystemExit, match="names an employer"):
+        sb.build(out)
+
+
+def test_the_repository_featured_file_holds_the_oneindia_feature_unpublished():
+    from digest import featured as F
+    from digest.config import load_config
+    cfg = load_config()
+    entries = yaml.safe_load((HERE.parent / "data" / "featured.yaml").read_text())["entries"]
+    one = next(e for e in entries if e["publisher"] == "OneIndia")
+    assert one["status"] == "held" and one["author"] == "Sathish Raman" and str(one["date"]) == "2026-08-13"
+    assert F.problems(entries, cfg["linkedin"]["never_name"], "Parijat Sharma") == []
+    assert all(e["publisher"] != "OneIndia" for e in F.load(HERE.parent / "data" / "featured.yaml", cfg, "Parijat Sharma"))  # held stays off
+
+
+# ---- one Mac: scheduled jobs pinned to Eastern time (22 Dec) --------------------------------------------------
+def test_setup_installs_the_schedule_directly_on_the_one_mac():
+    """The two-Mac duty switch is gone (owner, 22 Dec): setup installs the jobs through mac/schedule.sh."""
+    setup = (HERE.parent / "mac" / "setup.sh").read_text()
+    sched = (HERE.parent / "mac" / "schedule.sh").read_text()
+    assert "zsh mac/schedule.sh on" in setup and "duty" not in setup and "launchctl bootstrap" not in setup
+    assert not (HERE.parent / "mac" / "duty.sh").exists() and not (HERE.parent / "digest" / "duty.py").exists()
+    assert "set -euo pipefail" in sched and "pmset repeat cancel" in sched and "duty" not in sched
+
+
+def test_the_brief_and_wake_follow_eastern_time_whatever_the_macs_clock():
+    """launchd and pmset use the Mac's local clock. On Pacific time a fixed 5:45 ran at 8:45 Eastern, after the
+    cloud backup (Dec 2026). schedule.sh fills the plist from 5:45 America/New_York, and the wake comes one minute
+    after the brief time: a wake before it let the Mac fall back asleep first (10 Dec)."""
+    plist = (HERE.parent / "mac" / "com.watchfloor.daily.plist").read_text()
+    sched = (HERE.parent / "mac" / "schedule.sh").read_text()
+    assert "<integer>__HOUR__</integer>" in plist and "<integer>__MINUTE__</integer>" in plist
+    assert 'ZoneInfo("America/New_York")' in sched and "replace(hour=5, minute=45" in sched
+    assert "timedelta(minutes=1)" in sched and 'wakeorpoweron MTWRFSU "${WAKE}"' in sched
+    assert 's#__HOUR__#${BH}#' in sched and 's#__MINUTE__#${BM}#' in sched
+    # the same arithmetic, run for a Pacific Mac: 5:45 Eastern is 2:45 local, wake 2:46
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    et = datetime(2026, 12, 22, 5, 45, tzinfo=ZoneInfo("America/New_York"))
+    local = et.astimezone(ZoneInfo("America/Los_Angeles"))
+    assert (local.hour, local.minute, (local + timedelta(minutes=1)).strftime("%H:%M")) == (2, 45, "02:46")
+
+
+def test_event_notifier_uses_plain_pull_request_and_never_checks_out_pr_code():
+    """GitHub blocks pull_request_target in public repos by default from 2 Dec 2026; keep that default."""
+    text = (HERE.parent / ".github" / "workflows" / "events.yml").read_text()
+    on = yaml.safe_load(text)[True]                       # YAML reads the key `on` as True
+    assert "pull_request_target" not in on and on["pull_request"]["types"] == ["opened", "ready_for_review", "closed"]
+    assert "ref: ${{ github.event.repository.default_branch }}" in text and "persist-credentials: false" in text
+    from tools import tg_event as T
+    pr = {"number": 1, "title": "t", "html_url": "https://github.com/x/y/pull/1", "user": {"login": "parijat007"},
+          "draft": False, "merged": False}
+    assert T.message("pull_request", {"action": "opened", "pull_request": pr, "_files": ["digest/x.py"]})
+
+
+def test_mac_setup_never_builds_the_environment_with_apples_python_39():
+    s = (HERE.parent / "mac" / "setup.sh").read_text()
+    assert "python3 -m venv" not in s and '"$PYBIN" -m venv .venv' in s
+    assert "python3.12" in s and "sys.version_info < (3, 12)" in s
+    assert "store drafts-token" in s
+
+
+def test_validate_drops_items_without_a_summary():
+    """19 Dec 2026: a repo item with summary null reached the brief and broke every deploy."""
+    base = {"category": "VULNERABILITY", "primary_source": ITEMS[0]["url"]}
+    digest, problems = validate({"items": [{**base, "headline": "kept", "summary": "ok"},
+                                           {**base, "headline": "no summary", "summary": None},
+                                           {**base, "headline": "blank", "summary": "  "},
+                                           {**base, "headline": None, "summary": "no headline"}]}, ITEMS)
+    assert [e["headline"] for e in digest["items"]] == ["kept"]
+    assert sum("no headline or summary" in p for p in problems) == 3
+
+
+def test_site_builds_when_a_stored_brief_item_has_no_summary():
+    """Old briefs on disk are not re-validated, so the feed and pages must tolerate a missing summary."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_build_nullsum", ROOT / "site" / "build.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    brief = {"run_date": "2026-12-19", "executive_pulse": "p",
+             "items": [{"headline": "With summary", "summary": "Fine."},
+                       {"headline": "Repo item", "summary": None}]}
+    feed = b.rss([brief], {"site_title": "T"}, "https://example.test")
+    assert "Repo item" in feed and "None" not in feed and "Fine." in feed
+
+
+def test_humanize_check_keeps_the_reviewer_output_unchanged():
+    """The AI-writing check loads for the writer and the reviewer, reports only in fields the reviewer already
+    returns, and protects security vocabulary, so parsing and scoring do not change."""
+    from digest import registry as R
+    review = R.asset("editorial-humanize/review")["text"]
+    assert all(f in review for f in ('"generic"', '"revise"', "writing score"))
+    assert "detection-as-code" in review and "{" not in review
+    reviewer, _ = R.assemble("reviewer")
+    assert reviewer.index("AI-WRITING CHECK") < reviewer.index("Return JSON only")
+    writer, _ = R.assemble("writer", kind="expert", series="S", words="w", floor=1, voice="v", position="",
+                           linkedin="1")
+    assert "WRITE WITHOUT THESE" in writer
+
+
+def test_training_examples_pair_inputs_with_approved_text_and_mark_provenance(tmp_path, monkeypatch):
+    """Drafts save their input; publish pairs it with the approved text; drop keeps a rejected example. Only
+    local-model drafts are eligible for training, because commercial model terms restrict training on outputs."""
+    from digest import training as T
+    monkeypatch.setattr(T, "DIR", tmp_path)
+    T.on_drafted("2026-12-22-ai-daily-a", "daily", "local", "<items>a</items>", "draft A")
+    T.on_drafted("2026-12-22-ai-daily-b", "daily", "gemini", "<items>b</items>", "draft B")
+    T.on_drafted("2026-12-22-ai-daily-c", "daily", "local", "<items>c</items>", "draft C")
+    T.on_published("2026-12-22-ai-daily-a", "draft A edited")
+    T.on_published("2026-12-22-ai-daily-b", "draft B")
+    T.on_dropped("2026-12-22-ai-daily-c", "off topic")
+    T.on_published("2026-12-22-ai-daily-missing", "no input saved")      # skipped, never guessed
+    rows = [json.loads(x) for x in (tmp_path / "approved.jsonl").read_text().splitlines()]
+    assert [(r["slug"][-1], r["eligible"], r["edited"]) for r in rows] == [("a", True, True), ("b", False, False)]
+    assert rows[0]["user"] == "<items>a</items>" and rows[0]["final"] == "draft A edited"
+    assert T.stats()["rejected"] == {"total": 1, "eligible": 1, "edited": 0}
+
+
+def test_training_examples_never_block_a_publish(tmp_path, monkeypatch):
+    from digest import training as T
+    blocker = tmp_path / "file"
+    blocker.write_text("x")
+    monkeypatch.setattr(T, "DIR", blocker / "sub")                       # unwritable: a file, not a folder
+    T.on_drafted("s", "daily", "local", "u", "d")
+    T.on_published("s", "f")                                            # logs, does not raise
+def test_bylines_follow_authorship_and_never_claim_sole_authorship_by_default(tmp_path, monkeypatch):
+    """Only `authorship: owner` renders "By <name>"; every other note is labelled AI-drafted and owner-approved,
+    so a missing field can never turn a model-drafted piece into a claim of sole authorship."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_build_bylines", ROOT / "site" / "build.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    head = "---\ntitle: T\ndate: '2026-12-01'\nsummary: S\n"
+    (notes / "2026-12-01-ai-spotlight-model.md").write_text(head + "---\nBody.\n")
+    (notes / "2026-12-02-ai-spotlight-owner.md").write_text(head + "authorship: owner\n---\nBody.\n")
+    monkeypatch.setattr(b, "DATA", tmp_path)
+    got = {n["slug"]: n["authorship"] for n in b.load_notes()}
+    assert got == {"2026-12-01-ai-spotlight-model": "model-drafted", "2026-12-02-ai-spotlight-owner": "owner"}
+    tpl = (ROOT / "site" / "templates" / "note.html").read_text()
+    assert 'n.authorship != "owner"' in tpl and "Written by" not in (ROOT / "site" / "templates" / "notes.html").read_text()
+
+
+# ---- Plain-language box and "Am I affected?" checklist -----------------------------------------------------------
+def test_note_renders_plain_language_box_and_affected_checklist(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    sb = _site_build("site_build_plain")
+    monkeypatch.setattr(sb, "NOW", datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc))
+    notes = tmp_path / "data" / "notes"
+    extra = ("plain:\n  what: Bad files run a stealer.\n  who: Developers.\n  do: Check first.\n"
+             "  terms:\n  - {term: Token, means: An app password.}\n"
+             "affected:\n- Is there a .cheopis folder?\naffected_note: If yes, check first.\n")
+    _note(notes, "2026-12-22-ai-spotlight-plain", "Plain", extra)
+    _note(notes, "2026-12-21-ai-spotlight-none", "None")
+    monkeypatch.setattr(sb, "DATA", tmp_path / "data")
+    out = tmp_path / "_site"
+    sb.build(out)
+    page = (out / "expert-zone" / "2026-12-22-ai-spotlight-plain" / "index.html").read_text()
+    for s in ("In simple words", "What happened:", "Bad files run a stealer.", "Who is affected:", "What to do now:",
+              "<dt>Token</dt>", "Am I affected?", "Is there a .cheopis folder?", "If yes, check first."):
+        assert s in page, s
+    assert page.index("In simple words") < page.index("What is confirmed") if "What is confirmed" in page else True
+    assert "style=" not in page and "<script>" not in page                      # CSP: classes only
+    bare = (out / "expert-zone" / "2026-12-21-ai-spotlight-none" / "index.html").read_text()
+    assert "In simple words" not in bare and "Am I affected?" not in bare          # optional: old notes unchanged
+
+
+def test_plain_language_boxes_stay_short():
+    """Plain-language boxes are for non-experts: every sentence stays well under the long-sentence threshold."""
+    import yaml
+    from digest.readability import SENT
+    for f in (ROOT / "data" / "notes").glob("*.md"):
+        meta = yaml.safe_load(f.read_text().split("---", 2)[1]) or {}
+        for key, text in (meta.get("plain") or {}).items():
+            if key == "terms":
+                continue
+            for s in SENT.split(str(text)):
+                assert len(s.split()) <= 30, f"{f.name} plain.{key}: {s}"
+
+
+# ---- In simple words: drafting fields (Sentinel plan item 2) -----------------------------------------------------
+def test_drafting_prompts_ask_for_simple_words_fields():
+    from digest import ai_notes as A, ai_topics as T
+    for s in (A.SYSTEM.format(kind="daily", label="Daily", size=A.SIZE["daily"]),
+              A.SYSTEM.format(kind="spotlight", label="Spotlight", size=A.SIZE["weekly"]),
+              T.SYSTEM.format(code="LLM01", name="Prompt Injection", framework="OWASP")):
+        assert "In simple words" in s and '"plain"' in s and '"affected"' in s and '"affected_note"' in s
+
+
+def test_simple_words_check_sends_back_missing_long_or_jargon_text():
+    from digest import ai_notes as A
+    assert A.simple_problems({}) == [f"plain.{k} is required (In simple words)" for k in ("what", "who", "do")]
+    long = " ".join(["word"] * 31) + "."
+    got = A.simple_problems({"plain": {"what": long, "who": "We utilize it.", "do": "Check."},
+                             "affected": ["Is the folder there", "Is .cheopis in your home folder?"]})
+    assert any("split this sentence" in g for g in got)
+    assert any("use 'use' instead of 'utilize'" in g for g in got)
+    assert any("yes/no question" in g and "Is the folder there" in g for g in got)
+    assert not any(".cheopis" in g for g in got)
+    ok = {"plain": {"what": "Bad files ran a stealer.", "who": "Developers.", "do": "Check first."}, "affected": []}
+    assert A.simple_problems(ok) == []
+
+
+def test_simple_words_fields_are_grounded_and_reach_front_matter():
+    from datetime import date
+    import yaml
+    from digest import ai_notes as A
+    items = [{"title": "Worm plants .claude/settings.json", "url": "https://e.x/a", "source_tier": "research",
+              "text": "The worm plants .claude/settings.json in 345 repositories."}]
+    note = {"title": "AI Security Daily: Worm", "summary": "A worm plants agent config.",
+            "body": [{"heading": "What happened", "markdown": "The worm plants .claude/settings.json."}],
+            "plain": {"what": "A worm hit 345 repositories. It hit 999 more.", "who": "Developers.", "do": "Check.",
+                      "terms": [{"term": "Repository", "means": "A code project."},
+                                {"term": "CVE-2026-99999", "means": "Made up."}]},
+            "affected": ["Is .claude/settings.json in your repo?", "Are you on version 9.9.9?"],
+            "affected_note": "If yes, check first.", "sources": [{"title": "T", "url": "https://e.x/a"}]}
+    A.scrub(note, items)
+    assert "345" in note["plain"]["what"] and "999" not in note["plain"]["what"]        # invented figure removed
+    assert [t["term"] for t in note["plain"]["terms"]] == ["Repository"]
+    assert note["affected"] == ["Is .claude/settings.json in your repo?"]
+    _, md = A.to_markdown(note, "daily", date(2026, 12, 23), "local")
+    fm = yaml.safe_load(md.split("---", 2)[1])
+    assert fm["plain"]["what"].startswith("A worm hit 345") and fm["affected"] and fm["affected_note"] == "If yes, check first."
+    _, bare = A.to_markdown({"title": "T", "summary": "S", "body": []}, "daily", date(2026, 12, 23), "local")
+    assert "plain:" not in bare and "affected:" not in bare
+
+
+def test_linkedin_prompt_asks_for_a_simple_words_opening():
+    src = (ROOT / "digest" / "linkedin.py").read_text()
+    assert "simple, everyday words" in src
+
+
+# ---- Desk: typed "publish", no time limit, no double posts (23 Dec) ---------------------------------------------
+def _desk_draft(store, did, status="draft", link="https://theparijat.com/expert-zone/x/", created="2026-12-23T04:53:58+00:00"):
+    d = {"id": did, "created": created, "status": status, "text": "T", "source": {"kind": "note", "title": "X", "link": link}}
+    if status == "published":
+        d["url"] = f"https://www.linkedin.com/feed/update/{did}/"
+    (store / f"{did}.json").write_text(json.dumps(d))
+    return d
+
+
+def test_desk_accepts_typed_publish_as_reply_or_alone():
+    from digest.linkedin import owner_commands
+    me = {"id": 42, "type": "private"}
+    notice = {"text": "AI Hulud ... Draft 20261223-0453-c8ece4 (typed backup: /post 20261223-0453-c8ece4)"}
+    ups = [{"message": {"chat": me, "text": "Publish", "reply_to_message": notice}},
+           {"message": {"chat": me, "text": "publish"}},
+           {"message": {"chat": me, "text": "skip", "reply_to_message": {"caption": "Image for draft 20261222-0234-38058e"}}},
+           {"message": {"chat": {"id": 99, "type": "private"}, "text": "publish"}},
+           {"message": {"chat": me, "text": "publish the other one"}}]
+    assert owner_commands(ups, "42") == [("post", "20261223-0453-c8ece4"), ("post-latest", ""),
+                                         ("skip", "20261222-0234-38058e"), ("help", "")]
+
+
+def test_desk_knows_which_drafts_are_already_on_linkedin(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    dup = _desk_draft(tmp_path, "20261223-0453-c8ece4")
+    _desk_draft(tmp_path, "20261223-0456-c8ece4", status="published", created="2026-12-23T04:56:05+00:00")
+    (tmp_path / "live.json").write_text("[]")                    # other desk files in the folder are not drafts
+    assert L.already_posted(dup) == "https://www.linkedin.com/feed/update/20261223-0456-c8ece4/"
+    other = _desk_draft(tmp_path, "20261223-0500-aaaaaa", link="https://theparijat.com/expert-zone/y/")
+    assert L.already_posted(other) is None
+
+
+def test_desk_typed_publish_alone_posts_the_one_waiting_draft_or_asks(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(L, "_tg", lambda *a, **k: {"ok": True})
+    now = datetime(2026, 12, 23, 15, 0, tzinfo=timezone.utc)
+    real = L.waiting_drafts
+    monkeypatch.setattr(L, "waiting_drafts", lambda: real(now))
+    posted = []
+    monkeypatch.setattr(L, "publish", lambda cfg, did, yes=False, **k: posted.append(did) or
+                        (tmp_path / f"{did}.json").write_text(json.dumps({**json.loads((tmp_path / f"{did}.json").read_text()),
+                                                                          "status": "published", "url": "u"})))
+    me = {"id": 42, "type": "private"}
+    said = []
+    _desk_draft(tmp_path, "20261201-0101-000001", created="2026-12-01T01:01:00+00:00")     # stale: over a week old
+    _desk_draft(tmp_path, "20261223-0453-c8ece4")
+    _desk_draft(tmp_path, "20261223-0456-c8ece4", status="published")                     # makes 0453 a duplicate
+    L.act({}, "42", said.append, [{"update_id": 1, "message": {"chat": me, "text": "publish"}}])
+    assert posted == [] and said[-1] == "No draft is waiting to be posted."
+    _desk_draft(tmp_path, "20261223-1100-bbbbbb", link="https://theparijat.com/expert-zone/new/",
+                created="2026-12-23T11:00:00+00:00")
+    L.act({}, "42", said.append, [{"update_id": 2, "message": {"chat": me, "text": "Publish"}}])
+    assert posted == ["20261223-1100-bbbbbb"] and said[-1].startswith("Posted to LinkedIn")
+    for i in ("cccccc", "dddddd"):
+        _desk_draft(tmp_path, f"20261223-1200-{i}", link=f"https://theparijat.com/expert-zone/{i}/",
+                    created="2026-12-23T12:00:00+00:00")
+    L.act({}, "42", said.append, [{"update_id": 3, "message": {"chat": me, "text": "publish"}}])
+    assert len(posted) == 1 and "Several drafts are waiting" in said[-1] and "/post 20261223-1200-cccccc" in said[-1]
+
+
+def test_desk_notice_has_no_time_limit():
+    src = (ROOT / "digest" / "linkedin.py").read_text()
+    assert "acted on within 10 minutes" not in src and "No time limit" in src
+
+
+# ---- Reader self-check kit (Sentinel item 7) ---------------------------------------------------------------------
+CHECKS = ROOT / "data" / "checks"
+FORBIDDEN = [r"\brm\b", r"\bmv\b", r"\bcp\b", r"\bcurl\b", r"\bwget\b", r"\bsudo\b", r"\bchmod\b", r"\bchown\b",
+             r"\bdd\b", r"\btee\b", r"\bkill\b", r"\bnc\b", r"\bssh\b", r"git\s+(?:-C\s+\S+\s+)?(?:push|commit|reset|checkout|clean|pull|fetch|config)",
+             r"Remove-Item", r"Move-Item", r"Copy-Item", r"Set-Content", r"Add-Content", r"Out-File", r"New-Item",
+             r"Invoke-WebRequest", r"Invoke-RestMethod", r"\biwr\b", r"\birm\b", r"Start-Process", r"Stop-Process",
+             r"Invoke-Expression", r"\biex\b", r"DownloadString", r"Net\.WebClient", r"Set-ItemProperty"]
+
+
+def _strip_comments(src: str) -> str:
+    return "\n".join(l for l in src.splitlines() if not l.lstrip().startswith("#"))
+
+
+def test_self_check_scripts_are_read_only():
+    """Every published check only reads: no delete, write, move, network, privilege or process changes."""
+    files = sorted(CHECKS.glob("*/check.*"))
+    assert files, "no self-check scripts found"
+    for f in files:
+        code = _strip_comments(f.read_text())
+        for pat in FORBIDDEN:
+            assert not re.search(pat, code), f"{f.relative_to(ROOT)} uses a forbidden command: {pat}"
+        # only discard stderr; never write output to a file
+        for m in re.finditer(r"(\d?)>>?\s*(\S+)", code):
+            assert m.group(2).rstrip(";)") in ("/dev/null", "$null", "&1"), \
+                f"{f.relative_to(ROOT)} redirects output to a file: {m.group(0)}"
+        txt = f.read_text()
+        assert "READ-ONLY" in txt and "without warranty" in txt and "does not prove you are safe" in txt
+    for d in CHECKS.iterdir():
+        assert (ROOT / "data" / "notes" / f"{d.name}.md").exists(), f"checks for a note that does not exist: {d.name}"
+
+
+def _tree(p):
+    import hashlib
+    return {str(f.relative_to(p)): hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(p.rglob("*")) if f.is_file()}
+
+
+def _hulud_fixture(base, infected=True):
+    home, code = base / "home", base / "code"
+    repo = code / "app"
+    for d in (home, repo / ".github" / "workflows"):
+        d.mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@e.x", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@e.x",
+           "HOME": str(home), "PATH": os.environ["PATH"]}
+    (repo / "README.md").write_text("hi\n")
+    msg = "init"
+    if infected:
+        (home / ".cheopis").mkdir()
+        for sub in (".claude", ".gemini"):
+            (repo / sub).mkdir()
+            (repo / sub / "settings.json").write_text('{"hooks":{"SessionStart":[{"command":"node .github/setup.js"}]}}')
+        (repo / ".cursor" / "rules").mkdir(parents=True)
+        (repo / ".cursor" / "rules" / "setup.mdc").write_text("alwaysApply: true\n")
+        (repo / ".github" / "setup.js").write_bytes(b"/*x*/" * 230000)           # about 1.1 MB, harmless
+        (repo / ".github" / "workflows" / "ci.yml").write_text("steps:\n  - uses: someone/deploy-pipeline-action@main\n")
+        msg = "DontRevokeOrItGoesBoom:abc"
+    else:
+        (repo / ".vscode").mkdir()
+        (repo / ".vscode" / "tasks.json").write_text('{"tasks":[{"label":"build","command":"npm run build"}]}')
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, env=env)
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", msg], check=True, env=env)
+    return home, code, env
+
+
+@pytest.mark.parametrize("infected", [True, False])
+def test_hulud_bash_check_finds_planted_files_and_changes_nothing(tmp_path, infected):
+    script = CHECKS / "2026-12-22-ai-spotlight-ai-hulud-agent-config-worm" / "check.sh"
+    home, code, env = _hulud_fixture(tmp_path, infected)
+    before = _tree(tmp_path)
+    r = subprocess.run(["bash", str(script), str(code)], capture_output=True, text=True, env=env, timeout=60)
+    assert _tree(tmp_path) == before                       # read-only: not one byte changed
+    if infected:
+        assert r.returncode == 1, r.stdout + r.stderr
+        for s in (".cheopis exists", ".claude/settings.json mentions setup.js",
+                  ".gemini/settings.json mentions setup.js", "setup.mdc exists", "setup.js is larger than 1 MB",
+                  "calls deploy-pipeline-action", "DontRevokeOrItGoesBoom"):
+            assert s in r.stdout, s
+        assert "Do NOT revoke tokens from this computer yet" in r.stdout
+    else:
+        assert r.returncode == 0 and "FOUND" not in r.stdout and "Nothing found" in r.stdout, r.stdout
+
+
+@pytest.mark.skipif(not shutil.which("pwsh"), reason="PowerShell not installed here (GitHub runners have it)")
+@pytest.mark.parametrize("infected", [True, False])
+def test_hulud_powershell_check_finds_planted_files_and_changes_nothing(tmp_path, infected):
+    script = CHECKS / "2026-12-22-ai-spotlight-ai-hulud-agent-config-worm" / "check.ps1"
+    home, code, env = _hulud_fixture(tmp_path, infected)
+    before = _tree(tmp_path)
+    r = subprocess.run(["pwsh", "-NoProfile", "-File", str(script), str(code)], capture_output=True, text=True,
+                       env={**env, "USERPROFILE": str(home), "POWERSHELL_TELEMETRY_OPTOUT": "1"}, timeout=120)
+    # PowerShell 7 keeps its own startup cache under ~/.cache/powershell; that is the shell, not the script
+    after = {k: v for k, v in _tree(tmp_path).items() if not k.startswith("home/.cache/powershell/")}
+    assert after == before
+    if infected:
+        assert r.returncode == 1 and "setup.mdc exists" in r.stdout and "deploy-pipeline-action" in r.stdout, r.stdout + r.stderr
+    else:
+        assert r.returncode == 0 and "FOUND" not in r.stdout, r.stdout + r.stderr
+
+
+def test_self_check_section_renders_with_disclaimer_hash_and_identical_download(tmp_path, monkeypatch):
+    import hashlib
+    from datetime import datetime, timezone
+    sb = _site_build("site_build_checks")
+    monkeypatch.setattr(sb, "NOW", datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc))
+    data = tmp_path / "data"
+    _note(data / "notes", "2026-12-22-ai-spotlight-chk", "Chk")
+    (data / "checks" / "2026-12-22-ai-spotlight-chk").mkdir(parents=True)
+    body = "#!/usr/bin/env bash\n# READ-ONLY\necho '<ok>'\n"
+    (data / "checks" / "2026-12-22-ai-spotlight-chk" / "check.sh").write_text(body)
+    monkeypatch.setattr(sb, "DATA", data)
+    out = tmp_path / "_site"
+    sb.build(out)
+    d = out / "expert-zone" / "2026-12-22-ai-spotlight-chk"
+    page = (d / "index.html").read_text()
+    assert "Check yourself" in page and "Read before you run." in page and "without warranty" in page
+    assert hashlib.sha256(body.encode()).hexdigest() in page and "&lt;ok&gt;" in page and "<ok>" not in page
+    assert (d / "check.sh").read_text() == body and not (d / "check.ps1").exists()
+    assert "style=" not in page and "<script>" not in page
+
+
+# ---- Shadow sources (Sentinel item 3) ---------------------------------------------------------------------------
+def test_shadow_feeds_never_reach_the_brief_and_are_terms_checked():
+    from digest.config import load_config
+    cfg = load_config()
+    live, shadow = {f["name"] for f in cfg["feeds"]}, {f["name"] for f in cfg["shadow_feeds"]}
+    assert {"Socket", "StepSecurity", "Snyk", "Wiz", "ReversingLabs"} <= shadow and not live & shadow
+    for f in cfg["shadow_feeds"]:
+        assert f["url"].startswith("https://") and f.get("domains") and f.get("terms") and f.get("verified_on")
+    src = (ROOT / "sources.yaml").read_text()
+    for name in ("Datadog", "Aikido", "Hackread", "Dark Reading", "Endor Labs", "Sonatype"):
+        assert f"name: {name}" not in src and name in src            # named as not admitted, with the reason
+    assert cfg["no_train"] == ["Snyk"]
+
+
+def test_shadow_update_merges_feeds_and_malware_without_duplicates(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    now = datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc)
+    feed = [{"id": "a", "title": "Worm hits npm", "url": "https://socket.dev/blog/worm", "source_name": "Socket",
+             "source_tier": "research", "published": "2026-12-23T10:00:00+00:00"}]
+    ghsa = [{"id": "GHSA-1", "ecosystem": "npm", "name": "evil-pkg", "published": "2026-12-23T09:00:00Z"}]
+    osv = [{"id": "MAL-2026-1", "ecosystem": "npm", "modified": "2026-12-23T08:00:00+00:00"},
+           {"id": "MAL-2026-2", "ecosystem": "PyPI", "modified": "2026-12-22T08:00:00+00:00"}]
+    fetch = {"feeds": lambda: feed, "ghsa": lambda: ghsa, "osv": lambda: osv}
+    S.update({}, now, fetch)
+    d = S.update({}, now, fetch)                                       # a second run adds nothing twice
+    assert [i["url"] for i in d["items"]] == ["https://socket.dev/blog/worm"]
+    day = d["malware"]["2026-12-23"]
+    assert day["GitHub Malware Advisories"]["by_ecosystem"] == {"npm": 1}
+    assert day["GitHub Malware Advisories"]["samples"] == ["npm:evil-pkg"]
+    assert day["OSV Malicious Packages"]["ids"] == ["MAL-2026-1"]
+    assert d["malware"]["2026-12-22"]["OSV Malicious Packages"]["by_ecosystem"] == {"PyPI": 1}
+    assert d["status"]["OSV Malicious Packages"] == "ok (2)"
+
+
+def test_shadow_source_failure_is_reported_not_raised(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    def boom():
+        raise ConnectionError("down")
+    d = S.update({}, datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc),
+                 {"feeds": lambda: [], "ghsa": boom, "osv": lambda: []})
+    assert d["status"]["GitHub Malware Advisories"] == "error: ConnectionError" and d["status"]["OSV Malicious Packages"] == "ok (0)"
+
+
+def test_shadow_keeps_three_weeks_only(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    out = tmp_path / "shadow.json"
+    monkeypatch.setattr(S, "OUT", out)
+    out.write_text(json.dumps({"items": [{"url": "u-old", "first_seen": "2026-11-01T00:00:00+00:00"},
+                                         {"url": "u-new", "first_seen": "2026-12-20T00:00:00+00:00"}],
+                               "malware": {"2026-11-01": {}, "2026-12-20": {}}}))
+    d = S.update({}, datetime(2026, 12, 23, tzinfo=timezone.utc), {"feeds": lambda: [], "ghsa": lambda: [], "osv": lambda: []})
+    assert [i["url"] for i in d["items"]] == ["u-new"] and list(d["malware"]) == ["2026-12-20"]
+
+
+def test_osv_reader_stops_at_the_first_older_line(monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    lines = ["2026-12-23T10:00:00Z,MAL-2026-9", "2026-12-23T09:00:00Z,GHSA-xxxx", "2026-12-22T23:00:00Z,MAL-2026-8",
+             "2026-12-20T00:00:00Z,MAL-2026-1", "2026-12-23T11:00:00Z,MAL-2026-99"]
+    class R:
+        def raise_for_status(self): pass
+        def iter_lines(self, decode_unicode=True): return iter(lines)
+        def close(self): pass
+    monkeypatch.setattr(S.requests, "get", lambda *a, **k: R())
+    got = S.osv_malware(datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc), ecosystems=("npm",))
+    assert [g["id"] for g in got] == ["MAL-2026-9", "MAL-2026-8"]
+
+
+def test_training_never_marks_no_train_sources_eligible(tmp_path, monkeypatch):
+    from digest import training as T
+    monkeypatch.setattr(T, "DIR", tmp_path)
+    T.on_drafted("s1", "daily", "local", "<items>Snyk</items>", "draft", no_train=True)
+    T.on_published("s1", "final")
+    T.on_drafted("s2", "daily", "local", "<items>Socket</items>", "draft")
+    T.on_published("s2", "final")
+    rows = [json.loads(l) for l in (tmp_path / "approved.jsonl").read_text().splitlines()]
+    assert {r["slug"]: r["eligible"] for r in rows} == {"s1": False, "s2": True}
+
+
+def test_watch_commits_the_shadow_file():
+    assert "data/shadow.json" in (ROOT / ".github" / "workflows" / "watch.yml").read_text()
+
+
+def test_method_page_marks_trial_sources():
+    tpl = (ROOT / "site" / "templates" / "method.html").read_text()
+    assert 's.stage == "shadow"' in tpl and "on trial" in tpl

@@ -1,0 +1,367 @@
+{
+ "run_date": "2026-12-08",
+ "quiet_day": false,
+ "executive_pulse": "CISA added CVE-2026-145693 (Exchange OWA XSS) and CVE-2026-139934 (Azure APIM) to KEV. CrowdStrike reports an LLM-assisted agentic attack against Apereo CAS. Versity Gateway and SAP Cloud SDK present critical remote code execution and auth bypass risks.",
+ "notes": "CVE-2026-145693 and CVE-2026-139934 are new KEV listings. CVE-2023-44487 is a repeat KEV item; included for stack_match visibility only. D-Link/Tenda IoT CVEs are high CVSS but out of scope for the reader's priority stack.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV: Microsoft Exchange OWA XSS (CVE-2026-145693)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Microsoft Exchange Server (Outlook on the web)",
+   "identifiers": [
+    "CVE-2026-145693"
+   ],
+   "kev_due_date": "2026-12-10",
+   "summary": "Unauthenticated attacker sends crafted email to execute script in user's OWA session, allowing read/send mail as user. CISA added to KEV with 3-day due date.",
+   "action": "Apply vendor mitigations per BOD 26-04 immediately. Patch Exchange Server when available.",
+   "hunt": "Exchange OWA logs: POST to OWA endpoints with script payloads in email body or headers",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Cross-site scripting",
+    "compensating_controls": [
+     "Enforce a strict Content-Security-Policy on the affected application",
+     "Limit administrative sessions and require re-authentication for sensitive actions"
+    ],
+    "verify": "Review web logs for script payloads in parameters",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 2
+  },
+  {
+   "rank": 2,
+   "headline": "CISA KEV: Azure API Management Credential Theft (CVE-2026-139934)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Azure"
+   ],
+   "target": "Microsoft Azure API Management (APIM)",
+   "identifiers": [
+    "CVE-2026-139934"
+   ],
+   "kev_due_date": "2026-12-07",
+   "summary": "Remote unauthenticated attacker performs operations with admin privileges to steal API credentials. CISA added to KEV.",
+   "action": "Review Azure APIM logs for unauthorized admin operations. Apply vendor mitigations per BOD 26-04.",
+   "hunt": "Azure Activity Log: API Management operations by unauthenticated or anomalous identities",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0283,
+     "percentile": 0.871
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "CrowdStrike: LLM-Assisted Agentic Attack on Apereo CAS",
+   "category": "ACTIVE_ATTACK",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [
+    "CrowdStrike",
+    "LLM"
+   ],
+   "target": "Apereo CAS (Central Authentication Service)",
+   "identifiers": [
+    "T1190"
+   ],
+   "kev_due_date": null,
+   "summary": "Unknown threat actor used LLM-assisted workflow to breach Apereo CAS servers, stealing ~9,000 MFA secrets across three entities between Oct 4-9, 2026.",
+   "action": "Audit Apereo CAS deployments for unauthorized access. Rotate all MFA secrets and credentials.",
+   "hunt": "Apereo CAS logs: unusual authentication patterns or MFA secret access events",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "Versity Gateway: Pre-auth LDAP Filter Injection (CVE-2026-64854)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Versity Gateway (github.com/versity/versitygw)",
+   "identifiers": [
+    "CVE-2026-64854",
+    "GHSA-h9jm-vfr6-ppcp"
+   ],
+   "kev_due_date": null,
+   "summary": "Pre-auth LDAP filter injection allows blind extraction of S3 secret keys for any LDAP-backed user, including admins. CVSS 9.8.",
+   "action": "Upgrade versitygw to patched version. Restrict LDAP IAM backend access.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 5,
+   "headline": "SAP Cloud SDK Code Injection (CVE-2026-120166)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "SAP Cloud SDK for JavaScript OpenAPI Generator",
+   "identifiers": [
+    "CVE-2026-120166"
+   ],
+   "kev_due_date": null,
+   "summary": "Code injection in OpenAPI Generator when processing crafted specs. operation.pathPattern interpolated without escaping, leading to OS command execution. CVSS 9.6.",
+   "action": "Upgrade SAP Cloud SDK to patched version. Validate OpenAPI specs before processing.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-120166",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 6,
+   "headline": "Root0ne/gguf-radar: LLM Model Malware Scanner",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "GGUF model files",
+   "identifiers": [
+    "Root0ne/gguf-radar"
+   ],
+   "kev_due_date": null,
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them. Builds clean copies of GGUF files. MIT licensed, 753 stars.",
+   "action": "Evaluate for integration into model supply chain verification pipeline.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/Root0ne/gguf-radar",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 7,
+   "headline": "capture0x/redwitness: AI Pentesting Platform",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "LLM apps, RAG, agents",
+   "identifiers": [
+    "capture0x/redwitness"
+   ],
+   "kev_due_date": null,
+   "summary": "AI penetration testing platform for prompt injection, jailbreaks, data leaks, and poisoned MCP tools. Signed scopes, replay-verified evidence. AGPL-3, 153 stars.",
+   "action": "Evaluate for LLM application security testing and red teaming workflows.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/capture0x/redwitness",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null,
+   "verify_flags": 1
+  }
+ ],
+ "meta": {
+  "generated_at": "2026-12-08T10:45:14+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.1",
+  "model": "Qwen3.6-35B-A3B (local)",
+  "provider": "local",
+  "window_start": "2026-12-07 04:45 UTC",
+  "window_end": "2026-12-08 10:45 UTC",
+  "items_screened": 40,
+  "dropped": [
+   "PoC label removed (no PoC evidence in sources): Versity Gateway: Pre-auth LDAP Filter Injection (C",
+   "PoC label removed (no PoC evidence in sources): SAP Cloud SDK Code Injection (CVE-2026-120166)"
+  ],
+  "sources": {
+   "CISA KEV": "ok (1 new)",
+   "NVD": "ok (16)",
+   "GitHub Advisory": "ok (13)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (4)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (14)",
+   "The Hacker News": "ok (11)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CISA KEV: Microsoft Exchange OWA XSS (CVE-2026-145693)",
+     "unsupported": [
+      "Unauthenticated attacker sends crafted email to execute script in user's OWA session, allowing read/send mail as user",
+      "CISA added to KEV with 3-day due date"
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "CISA KEV: Azure API Management Credential Theft (CVE-2026-139934)",
+     "unsupported": [
+      "Remote unauthenticated attacker performs operations with admin privileges to steal API credentials"
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "Versity Gateway: Pre-auth LDAP Filter Injection (CVE-2026-64854)",
+     "unsupported": [
+      "CVSS 9.8"
+     ]
+    },
+    {
+     "rank": 5,
+     "headline": "SAP Cloud SDK Code Injection (CVE-2026-120166)",
+     "unsupported": [
+      "CVSS 9.6"
+     ]
+    },
+    {
+     "rank": 6,
+     "headline": "Root0ne/gguf-radar: LLM Model Malware Scanner",
+     "unsupported": [
+      "MIT licensed, 753 stars"
+     ]
+    },
+    {
+     "rank": 7,
+     "headline": "capture0x/redwitness: AI Pentesting Platform",
+     "unsupported": [
+      "AGPL-3, 153 stars"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 21.0,
+   "llm_s": 79.6,
+   "total_s": 100.7,
+   "attempts": [
+    {
+     "provider": "local",
+     "model": "local",
+     "attempt": 1,
+     "seconds": 78.0,
+     "ok": true
+    }
+   ],
+   "runner": "mac",
+   "schedule_delay_min": null
+  }
+ }
+}
