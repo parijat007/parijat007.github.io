@@ -273,6 +273,15 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .claim.reported .state { background: rgba(255, 176, 32, .14); color: var(--deadline); }
 .claim.refuted .state { background: var(--panel-2); color: var(--muted); }
 .claim .muted { font-size: .9rem; }
+.plain { margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); max-width: 72ch; }
+.plain h2, .affected h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
+.plain p { margin: .45rem 0; overflow-wrap: anywhere; }
+.plain .terms { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .3rem 1rem; margin: .8rem 0 0; font-size: .92rem; }
+.plain .terms dt { font-weight: 600; }
+.plain .terms dd { margin: 0; color: var(--muted); }
+.affected { margin: 1.5rem 0 2rem; max-width: 72ch; }
+.affected ul { margin: 0 0 .5rem; padding-left: 1.2rem; }
+.affected li { margin: .35rem 0; overflow-wrap: anywhere; }
 .note-body { max-width: 72ch; }
 .note-body h2 { font-variation-settings: var(--wide); font-size: 1.3rem; margin: 2.25rem 0 .6rem; }
 .note-body table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0 1.25rem; }

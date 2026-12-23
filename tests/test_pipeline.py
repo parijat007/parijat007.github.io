@@ -5595,3 +5595,40 @@ def test_bylines_follow_authorship_and_never_claim_sole_authorship_by_default(tm
     assert got == {"2026-12-01-ai-spotlight-model": "model-drafted", "2026-12-02-ai-spotlight-owner": "owner"}
     tpl = (ROOT / "site" / "templates" / "note.html").read_text()
     assert 'n.authorship != "owner"' in tpl and "Written by" not in (ROOT / "site" / "templates" / "notes.html").read_text()
+
+
+# ---- Plain-language box and "Am I affected?" checklist -----------------------------------------------------------
+def test_note_renders_plain_language_box_and_affected_checklist(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    sb = _site_build("site_build_plain")
+    monkeypatch.setattr(sb, "NOW", datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc))
+    notes = tmp_path / "data" / "notes"
+    extra = ("plain:\n  what: Bad files run a stealer.\n  who: Developers.\n  do: Check first.\n"
+             "  terms:\n  - {term: Token, means: An app password.}\n"
+             "affected:\n- Is there a .cheopis folder?\naffected_note: If yes, check first.\n")
+    _note(notes, "2026-12-22-ai-spotlight-plain", "Plain", extra)
+    _note(notes, "2026-12-21-ai-spotlight-none", "None")
+    monkeypatch.setattr(sb, "DATA", tmp_path / "data")
+    out = tmp_path / "_site"
+    sb.build(out)
+    page = (out / "expert-zone" / "2026-12-22-ai-spotlight-plain" / "index.html").read_text()
+    for s in ("In plain words", "What happened:", "Bad files run a stealer.", "Who is affected:", "What to do now:",
+              "<dt>Token</dt>", "Am I affected?", "Is there a .cheopis folder?", "If yes, check first."):
+        assert s in page, s
+    assert page.index("In plain words") < page.index("What is confirmed") if "What is confirmed" in page else True
+    assert "style=" not in page and "<script>" not in page                      # CSP: classes only
+    bare = (out / "expert-zone" / "2026-12-21-ai-spotlight-none" / "index.html").read_text()
+    assert "In plain words" not in bare and "Am I affected?" not in bare          # optional: old notes unchanged
+
+
+def test_plain_language_boxes_stay_short():
+    """Plain-language boxes are for non-experts: every sentence stays well under the long-sentence threshold."""
+    import yaml
+    from digest.readability import SENT
+    for f in (ROOT / "data" / "notes").glob("*.md"):
+        meta = yaml.safe_load(f.read_text().split("---", 2)[1]) or {}
+        for key, text in (meta.get("plain") or {}).items():
+            if key == "terms":
+                continue
+            for s in SENT.split(str(text)):
+                assert len(s.split()) <= 30, f"{f.name} plain.{key}: {s}"

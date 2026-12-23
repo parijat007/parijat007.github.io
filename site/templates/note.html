@@ -20,10 +20,26 @@
     {% if n.tags %}<ul class="tags">{% for t in n.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}
   </header>
   {{ share(p, n.section ~ '/' ~ n.slug ~ '/', n.title) }}
+  {% if n.plain %}
+  <section class="plain" aria-labelledby="plain-h">
+    <h2 id="plain-h">In plain words</h2>
+    {% if n.plain.what %}<p><b>What happened:</b> {{ n.plain.what }}</p>{% endif %}
+    {% if n.plain.who %}<p><b>Who is affected:</b> {{ n.plain.who }}</p>{% endif %}
+    {% if n.plain.do %}<p><b>What to do now:</b> {{ n.plain.do }}</p>{% endif %}
+    {% if n.plain.terms %}<dl class="terms">{% for t in n.plain.terms %}<dt>{{ t.term }}</dt><dd>{{ t.means }}</dd>{% endfor %}</dl>{% endif %}
+  </section>
+  {% endif %}
   {% if n.status %}
   <section class="claims" aria-labelledby="claims-h">
     <h2 id="claims-h">What is confirmed</h2>
     <ul>{% for s in n.status %}<li class="claim {{ s.state }}"><span class="state">{{ {"confirmed": "Confirmed", "reported": "Reported", "refuted": "Not supported"}[s.state] }}</span><b>{{ s.claim }}</b><span class="muted">{{ s.note }}</span></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if n.affected %}
+  <section class="affected" aria-labelledby="aff-h">
+    <h2 id="aff-h">Am I affected?</h2>
+    <ul>{% for q in n.affected %}<li>{{ q }}</li>{% endfor %}</ul>
+    {% if n.affected_note %}<p class="muted">{{ n.affected_note }}</p>{% endif %}
   </section>
   {% endif %}
   <div class="prose note-body">{{ n.html }}</div>
