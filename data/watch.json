@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:20:32+00:00",
+ "updated": "2026-12-23T23:20:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,85 @@
   "AWS Security Bulletins": "ok (1)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-142748",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+   "summary": "Microsoft has corrected an issue that prevented the December 2026 security updates from being offered to Hyper-V systems by updating the update offering metadata. Customers who have already installed the December 2026 security updates do not need to take any further action. Custo",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+   "published": "2026-12-23T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.9984,
+    "percentile": 1.0
+   },
+   "poc": 284,
+   "kev_due": "2026-12-12",
+   "ransomware": "Known",
+   "stack_match": [],
+   "first_seen": "2026-12-23T23:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "product": "Microsoft .NET Framework"
+    }
+   ]
+  },
+  {
+   "id": "ADV260003",
+   "kind": "ADVISORY",
+   "title": "ADV260003 SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)",
+   "summary": "Microsoft is aware of [CVE-2026-126983](https://www.cve.org/CVERecord?id=CVE-2026-126983), a nonce reuse weakness in SMB 3.1.1 that impacts many SMB implementations including Windows. An attacker who can intercept a victim's SMB traffic, on a session that negotiated the AES-GMAC ",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+   "published": "2026-12-23T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-126983"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0113,
+    "percentile": 0.682
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-23T23:20:27+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
   {
    "id": "/node/26007",
    "kind": "ADVISORY",

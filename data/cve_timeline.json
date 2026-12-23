@@ -26218,8 +26218,34 @@
    "briefs": [],
    "detections": [],
    "title": "Six Apart Movable Type Observable Discrepancy Vulnerability"
+  },
+  "CVE-2026-126983": {
+   "cve": "CVE-2026-126983",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-23"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-23",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+    },
+    "published": {
+     "date": "2026-12-11",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126983"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-23",
+     "score": 0.0113
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "ADV260003 SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)"
   }
  },
  "detections_checked": "2026-12-23",
- "updated": "2026-12-23T22:20:32+00:00"
+ "updated": "2026-12-23T23:20:27+00:00"
 }
