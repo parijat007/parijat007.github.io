@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-22",
- "generated_at": "2026-12-22T14:36:13+00:00",
+ "through": "2026-12-23",
+ "generated_at": "2026-12-23T14:19:18+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 51,
+ "total": 53,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -25,6 +25,10 @@
    3
   ],
   [
+   "Apple",
+   3
+  ],
+  [
    "Liferay",
    3
   ],
@@ -34,10 +38,6 @@
   ],
   [
    "Fortinet",
-   2
-  ],
-  [
-   "Apple",
    2
   ]
  ],
@@ -90,9 +90,9 @@
    3
   ],
   [
-   "CWE-95",
-   "",
-   2
+   "CWE-89",
+   "SQL injection",
+   3
   ]
  ],
  "categories": [
@@ -132,9 +132,9 @@
    3
   ],
   [
-   "security",
-   "Security software",
-   2
+   "mobile",
+   "Mobile & chipsets",
+   3
   ]
  ],
  "ransomware_known": 1,
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "3 of this month's entries reach their federal due date within a week (first: CVE-2026-144435, F5 AI Guardrails and Red Team, due 2026-12-23)."
+   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2026-144435, F5 AI Guardrails and Red Team, due 2026-12-23)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Mitel first: 8 of 51 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 53 entries this month."
   },
   {
    "verb": "Inventory",
@@ -827,6 +827,32 @@
     "CWE-426"
    ],
    "category": "email"
+  },
+  {
+   "cve": "CVE-2026-138442",
+   "vendor": "ServiceNow",
+   "product": "ServiceNow AI Platform",
+   "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+   "added": "2026-12-22",
+   "due": "2026-12-25",
+   "ransomware": false,
+   "cwes": [
+    "CWE-470"
+   ],
+   "category": "cloud"
+  },
+  {
+   "cve": "CVE-2026-145459",
+   "vendor": "Apple",
+   "product": "iOS and iPadOS",
+   "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+   "added": "2026-12-22",
+   "due": "2026-12-25",
+   "ransomware": false,
+   "cwes": [
+    "CWE-89"
+   ],
+   "category": "mobile"
   }
  ]
 }
