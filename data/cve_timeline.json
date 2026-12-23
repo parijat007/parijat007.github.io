@@ -3019,7 +3019,8 @@
     }
    ],
    "briefs": [
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-23"
    ],
    "detections": [
     {
@@ -24466,7 +24467,9 @@
      "score": 0.1767
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-23"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -25688,7 +25691,9 @@
      "score": 0.0158
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-23"
+   ],
    "detections": [],
    "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability"
   },
@@ -25729,7 +25734,9 @@
      "score": 0.0036
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-23"
+   ],
    "detections": [],
    "title": "Apple iOS and iPadOS SQL Injection Vulnerability"
   },
@@ -26014,7 +26021,9 @@
      "score": 1.0
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-23"
+   ],
    "detections": [],
    "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)"
   },
@@ -26051,11 +26060,13 @@
      "score": 1.0
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-23"
+   ],
    "detections": [],
    "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)"
   }
  },
  "detections_checked": "2026-12-23",
- "updated": "2026-12-23T11:20:34+00:00"
+ "updated": "2026-12-23T12:20:32+00:00"
 }
