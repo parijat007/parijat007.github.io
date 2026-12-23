@@ -42,6 +42,21 @@
     {% if n.affected_note %}<p class="muted">{{ n.affected_note }}</p>{% endif %}
   </section>
   {% endif %}
+  {% if n.checks %}
+  <section class="selfcheck" aria-labelledby="chk-h">
+    <h2 id="chk-h">Check yourself</h2>
+    <p>A short script you can run on your own computer. It looks for the signs listed on this page and prints what it finds.</p>
+    <p class="disclaimer"><b>Read before you run.</b> This script only reads files on your computer and prints what it finds. It does not change, delete or send anything, and needs no admin rights. Read it before you run it. A clean result does not prove you are safe; it can miss things. Provided as is, without warranty; use at your own risk. If it finds something, follow the steps on this page or contact your security team.</p>
+    {% for c in n.checks %}
+    <div class="check">
+      <h3>{{ c.label }}</h3>
+      <p>Download <a href="{{ c.name }}" download>{{ c.name }}</a>, then run: <code>{{ c.run }}</code> (the folder that holds your code projects).</p>
+      <p class="muted sha">SHA-256: <code>{{ c.sha256 }}</code></p>
+      <details><summary>Show the script</summary><pre tabindex="0"><code>{{ c.body }}</code></pre></details>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
   <div class="prose note-body">{{ n.html }}</div>
   {% if n.kind == "press" and n.recommendations %}
   <section class="takeaways" aria-labelledby="take-h">
