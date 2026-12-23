@@ -43,7 +43,7 @@ jobs:
       - run: pip install --require-hashes -r requirements.lock
       # Model quota memory and usage log (~/.watchfloor) carried between runs, so a model that is out for the day
       # is not asked again and the daily caps in config.yaml count every cloud run. No prompts, answers or keys.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.watchfloor
           key: llm-state-${{ github.run_id }}
