@@ -5875,3 +5875,96 @@ def test_self_check_section_renders_with_disclaimer_hash_and_identical_download(
     assert hashlib.sha256(body.encode()).hexdigest() in page and "&lt;ok&gt;" in page and "<ok>" not in page
     assert (d / "check.sh").read_text() == body and not (d / "check.ps1").exists()
     assert "style=" not in page and "<script>" not in page
+
+
+# ---- Shadow sources (Sentinel item 3) ---------------------------------------------------------------------------
+def test_shadow_feeds_never_reach_the_brief_and_are_terms_checked():
+    from digest.config import load_config
+    cfg = load_config()
+    live, shadow = {f["name"] for f in cfg["feeds"]}, {f["name"] for f in cfg["shadow_feeds"]}
+    assert {"Socket", "StepSecurity", "Snyk", "Wiz", "ReversingLabs"} <= shadow and not live & shadow
+    for f in cfg["shadow_feeds"]:
+        assert f["url"].startswith("https://") and f.get("domains") and f.get("terms") and f.get("verified_on")
+    src = (ROOT / "sources.yaml").read_text()
+    for name in ("Datadog", "Aikido", "Hackread", "Dark Reading", "Endor Labs", "Sonatype"):
+        assert f"name: {name}" not in src and name in src            # named as not admitted, with the reason
+    assert cfg["no_train"] == ["Snyk"]
+
+
+def test_shadow_update_merges_feeds_and_malware_without_duplicates(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    now = datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc)
+    feed = [{"id": "a", "title": "Worm hits npm", "url": "https://socket.dev/blog/worm", "source_name": "Socket",
+             "source_tier": "research", "published": "2026-12-23T10:00:00+00:00"}]
+    ghsa = [{"id": "GHSA-1", "ecosystem": "npm", "name": "evil-pkg", "published": "2026-12-23T09:00:00Z"}]
+    osv = [{"id": "MAL-2026-1", "ecosystem": "npm", "modified": "2026-12-23T08:00:00+00:00"},
+           {"id": "MAL-2026-2", "ecosystem": "PyPI", "modified": "2026-12-22T08:00:00+00:00"}]
+    fetch = {"feeds": lambda: feed, "ghsa": lambda: ghsa, "osv": lambda: osv}
+    S.update({}, now, fetch)
+    d = S.update({}, now, fetch)                                       # a second run adds nothing twice
+    assert [i["url"] for i in d["items"]] == ["https://socket.dev/blog/worm"]
+    day = d["malware"]["2026-12-23"]
+    assert day["GitHub Malware Advisories"]["by_ecosystem"] == {"npm": 1}
+    assert day["GitHub Malware Advisories"]["samples"] == ["npm:evil-pkg"]
+    assert day["OSV Malicious Packages"]["ids"] == ["MAL-2026-1"]
+    assert d["malware"]["2026-12-22"]["OSV Malicious Packages"]["by_ecosystem"] == {"PyPI": 1}
+    assert d["status"]["OSV Malicious Packages"] == "ok (2)"
+
+
+def test_shadow_source_failure_is_reported_not_raised(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    def boom():
+        raise ConnectionError("down")
+    d = S.update({}, datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc),
+                 {"feeds": lambda: [], "ghsa": boom, "osv": lambda: []})
+    assert d["status"]["GitHub Malware Advisories"] == "error: ConnectionError" and d["status"]["OSV Malicious Packages"] == "ok (0)"
+
+
+def test_shadow_keeps_three_weeks_only(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    out = tmp_path / "shadow.json"
+    monkeypatch.setattr(S, "OUT", out)
+    out.write_text(json.dumps({"items": [{"url": "u-old", "first_seen": "2026-11-01T00:00:00+00:00"},
+                                         {"url": "u-new", "first_seen": "2026-12-20T00:00:00+00:00"}],
+                               "malware": {"2026-11-01": {}, "2026-12-20": {}}}))
+    d = S.update({}, datetime(2026, 12, 23, tzinfo=timezone.utc), {"feeds": lambda: [], "ghsa": lambda: [], "osv": lambda: []})
+    assert [i["url"] for i in d["items"]] == ["u-new"] and list(d["malware"]) == ["2026-12-20"]
+
+
+def test_osv_reader_stops_at_the_first_older_line(monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    lines = ["2026-12-23T10:00:00Z,MAL-2026-9", "2026-12-23T09:00:00Z,GHSA-xxxx", "2026-12-22T23:00:00Z,MAL-2026-8",
+             "2026-12-20T00:00:00Z,MAL-2026-1", "2026-12-23T11:00:00Z,MAL-2026-99"]
+    class R:
+        def raise_for_status(self): pass
+        def iter_lines(self, decode_unicode=True): return iter(lines)
+        def close(self): pass
+    monkeypatch.setattr(S.requests, "get", lambda *a, **k: R())
+    got = S.osv_malware(datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc), ecosystems=("npm",))
+    assert [g["id"] for g in got] == ["MAL-2026-9", "MAL-2026-8"]
+
+
+def test_training_never_marks_no_train_sources_eligible(tmp_path, monkeypatch):
+    from digest import training as T
+    monkeypatch.setattr(T, "DIR", tmp_path)
+    T.on_drafted("s1", "daily", "local", "<items>Snyk</items>", "draft", no_train=True)
+    T.on_published("s1", "final")
+    T.on_drafted("s2", "daily", "local", "<items>Socket</items>", "draft")
+    T.on_published("s2", "final")
+    rows = [json.loads(l) for l in (tmp_path / "approved.jsonl").read_text().splitlines()]
+    assert {r["slug"]: r["eligible"] for r in rows} == {"s1": False, "s2": True}
+
+
+def test_watch_commits_the_shadow_file():
+    assert "data/shadow.json" in (ROOT / ".github" / "workflows" / "watch.yml").read_text()
+
+
+def test_method_page_marks_trial_sources():
+    tpl = (ROOT / "site" / "templates" / "method.html").read_text()
+    assert 's.stage == "shadow"' in tpl and "on trial" in tpl
