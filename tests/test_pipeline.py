@@ -5685,3 +5685,71 @@ def test_simple_words_fields_are_grounded_and_reach_front_matter():
 def test_linkedin_prompt_asks_for_a_simple_words_opening():
     src = (ROOT / "digest" / "linkedin.py").read_text()
     assert "simple, everyday words" in src
+
+
+# ---- Desk: typed "publish", no time limit, no double posts (23 Dec) ---------------------------------------------
+def _desk_draft(store, did, status="draft", link="https://theparijat.com/expert-zone/x/", created="2026-12-23T04:53:58+00:00"):
+    d = {"id": did, "created": created, "status": status, "text": "T", "source": {"kind": "note", "title": "X", "link": link}}
+    if status == "published":
+        d["url"] = f"https://www.linkedin.com/feed/update/{did}/"
+    (store / f"{did}.json").write_text(json.dumps(d))
+    return d
+
+
+def test_desk_accepts_typed_publish_as_reply_or_alone():
+    from digest.linkedin import owner_commands
+    me = {"id": 42, "type": "private"}
+    notice = {"text": "AI Hulud ... Draft 20261223-0453-c8ece4 (typed backup: /post 20261223-0453-c8ece4)"}
+    ups = [{"message": {"chat": me, "text": "Publish", "reply_to_message": notice}},
+           {"message": {"chat": me, "text": "publish"}},
+           {"message": {"chat": me, "text": "skip", "reply_to_message": {"caption": "Image for draft 20261222-0234-38058e"}}},
+           {"message": {"chat": {"id": 99, "type": "private"}, "text": "publish"}},
+           {"message": {"chat": me, "text": "publish the other one"}}]
+    assert owner_commands(ups, "42") == [("post", "20261223-0453-c8ece4"), ("post-latest", ""),
+                                         ("skip", "20261222-0234-38058e"), ("help", "")]
+
+
+def test_desk_knows_which_drafts_are_already_on_linkedin(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    dup = _desk_draft(tmp_path, "20261223-0453-c8ece4")
+    _desk_draft(tmp_path, "20261223-0456-c8ece4", status="published", created="2026-12-23T04:56:05+00:00")
+    (tmp_path / "live.json").write_text("[]")                    # other desk files in the folder are not drafts
+    assert L.already_posted(dup) == "https://www.linkedin.com/feed/update/20261223-0456-c8ece4/"
+    other = _desk_draft(tmp_path, "20261223-0500-aaaaaa", link="https://theparijat.com/expert-zone/y/")
+    assert L.already_posted(other) is None
+
+
+def test_desk_typed_publish_alone_posts_the_one_waiting_draft_or_asks(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import linkedin as L
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    monkeypatch.setattr(L, "_tg", lambda *a, **k: {"ok": True})
+    now = datetime(2026, 12, 23, 15, 0, tzinfo=timezone.utc)
+    real = L.waiting_drafts
+    monkeypatch.setattr(L, "waiting_drafts", lambda: real(now))
+    posted = []
+    monkeypatch.setattr(L, "publish", lambda cfg, did, yes=False, **k: posted.append(did) or
+                        (tmp_path / f"{did}.json").write_text(json.dumps({**json.loads((tmp_path / f"{did}.json").read_text()),
+                                                                          "status": "published", "url": "u"})))
+    me = {"id": 42, "type": "private"}
+    said = []
+    _desk_draft(tmp_path, "20261201-0101-000001", created="2026-12-01T01:01:00+00:00")     # stale: over a week old
+    _desk_draft(tmp_path, "20261223-0453-c8ece4")
+    _desk_draft(tmp_path, "20261223-0456-c8ece4", status="published")                     # makes 0453 a duplicate
+    L.act({}, "42", said.append, [{"update_id": 1, "message": {"chat": me, "text": "publish"}}])
+    assert posted == [] and said[-1] == "No draft is waiting to be posted."
+    _desk_draft(tmp_path, "20261223-1100-bbbbbb", link="https://theparijat.com/expert-zone/new/",
+                created="2026-12-23T11:00:00+00:00")
+    L.act({}, "42", said.append, [{"update_id": 2, "message": {"chat": me, "text": "Publish"}}])
+    assert posted == ["20261223-1100-bbbbbb"] and said[-1].startswith("Posted to LinkedIn")
+    for i in ("cccccc", "dddddd"):
+        _desk_draft(tmp_path, f"20261223-1200-{i}", link=f"https://theparijat.com/expert-zone/{i}/",
+                    created="2026-12-23T12:00:00+00:00")
+    L.act({}, "42", said.append, [{"update_id": 3, "message": {"chat": me, "text": "publish"}}])
+    assert len(posted) == 1 and "Several drafts are waiting" in said[-1] and "/post 20261223-1200-cccccc" in said[-1]
+
+
+def test_desk_notice_has_no_time_limit():
+    src = (ROOT / "digest" / "linkedin.py").read_text()
+    assert "acted on within 10 minutes" not in src and "No time limit" in src
