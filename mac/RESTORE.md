@@ -31,15 +31,12 @@ For a GitHub artifact, download the zip, unzip it, check `sha256sum -c watchfloo
 3. Run **Cloud brief** and **Hourly watch** once by hand (Actions → workflow → Run workflow) and check the site.
 4. If the repository moved, update the three cron-job.org jobs' URLs and make a new fine-grained token for them.
 
-## Two Macs: which one is on duty
+## Scheduled jobs on the Mac
 
-Either Mac can be used for interactive work. Only the duty Mac runs the scheduled jobs (5:45 brief, hourly watch
-backstop, Telegram desk, 5:46 wake), so nothing runs twice. The record is `ops/duty.json` in the private store.
+Watchfloor runs on one Mac (the M1 Max). `mac/setup.sh` installs its scheduled jobs through `mac/schedule.sh on`: the
+5:45 AM Eastern brief, the hourly watch backstop, the Telegram desk and a daily wake one minute after the brief time.
 
-- See it: `zsh mac/duty.sh status`
-- Hand over: `zsh mac/duty.sh off` on the old Mac, then `zsh mac/duty.sh on` on the new one.
-- Old Mac lost or wiped: `zsh mac/duty.sh on --force` on the new one.
-
-`mac/setup.sh` only installs scheduled jobs through `duty.sh on`, so running it on a second Mac sets up the code and
-keys without starting a second desk. Paid and quota-limited model jobs (Press reviews) also belong on the duty Mac:
-each Mac keeps its own spend ledger and daily attempt counts until those move to the private store.
+- See them: `zsh mac/schedule.sh status`
+- Remove them: `zsh mac/schedule.sh off`
+- After travel or a time-zone change: `zsh mac/schedule.sh on` again. launchd and pmset use the Mac's clock, so the
+  script works out the local time of 5:45 AM Eastern each time it runs.

@@ -5,12 +5,12 @@
   <key>Label</key><string>com.watchfloor.daily</string>
   <key>ProgramArguments</key>
   <array><string>/bin/zsh</string><string>__REPO_DIR__/mac/run_brief.sh</string></array>
-  <!-- 5:45 AM local time: the local model writes the brief before the cloud backups (6:20 and 6:25 AM ET).
+  <!-- 5:45 AM Eastern (mac/schedule.sh fills in this Mac's local hour and minute): the local model writes the brief before the cloud backups (6:20 and 6:25 AM ET).
        If the Mac was asleep, launchd runs it at next wake. -->
   <!-- Also run at login/boot: catches up if the Mac was off at 5:45 (skips if today's brief exists). -->
   <key>RunAtLoad</key><true/>
   <key>StartCalendarInterval</key>
-  <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>45</integer></dict>
+  <dict><key>Hour</key><integer>__HOUR__</integer><key>Minute</key><integer>__MINUTE__</integer></dict>
   <key>StandardOutPath</key><string>/tmp/watchfloor.launchd.log</string>
   <key>StandardErrorPath</key><string>/tmp/watchfloor.launchd.log</string>
 </dict>

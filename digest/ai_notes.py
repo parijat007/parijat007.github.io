@@ -329,7 +329,7 @@ def run(kind: str, dry: bool = False, today: date | None = None) -> Path | None:
         return None
     f = DRAFTS / f"{slug}.md"
     f.write_text(md)
-    drafts_store.push(slug, md)            # private store: the other machine sees it too (v4.6-3)
+    drafts_store.push(slug, md)            # private store: the cloud desk sees it too (v4.6-3)
     from . import training  # noqa: PLC0415
     training.on_drafted(slug, kind, provider, _user(items), md)   # private, for a future fine-tune
     log.info("draft %s (%s); %d sentence(s) removed", f, provider, len(removed))
