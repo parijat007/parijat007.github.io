@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-24T09:20:37+00:00",
+ "updated": "2026-12-24T10:18:51+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (2)",
   "Microsoft MSRC": "ok (9)",
-  "Palo Alto PSIRT": "ok (2)",
+  "Palo Alto PSIRT": "ok (3)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
   "AWS Security Bulletins": "ok (1)"
@@ -2656,7 +2656,7 @@
    "summary": "",
    "source": "Palo Alto PSIRT",
    "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
-   "published": "2026-12-18T02:00:00+00:00",
+   "published": "2026-12-24T10:14:00+00:00",
    "cves": [],
    "cvss": null,
    "epss": null,
