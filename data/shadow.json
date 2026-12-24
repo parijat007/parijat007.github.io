@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:36:56+00:00",
+ "updated": "2026-12-24T03:20:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (3)",
@@ -8,7 +8,7 @@
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (734)"
+  "OSV Malicious Packages": "ok (744)"
  },
  "items": [
   {
@@ -145,10 +145,39 @@
   "2026-12-24": {
    "OSV Malicious Packages": {
     "ids": [
-     "MAL-2026-22305"
+     "MAL-2026-22305",
+     "MAL-2026-17400",
+     "MAL-2026-18529",
+     "MAL-2026-18837",
+     "MAL-2026-17440",
+     "MAL-2026-18629",
+     "MAL-2026-20712",
+     "MAL-2026-18687",
+     "MAL-2026-18911",
+     "MAL-2026-22177",
+     "MAL-2026-19155",
+     "MAL-2026-19981",
+     "MAL-2026-18988",
+     "MAL-2026-20362",
+     "MAL-2026-18902",
+     "MAL-2026-18885",
+     "MAL-2026-18880",
+     "MAL-2026-17368",
+     "MAL-2026-20779",
+     "MAL-2026-18904",
+     "MAL-2026-17444",
+     "MAL-2026-22227",
+     "MAL-2026-22311",
+     "MAL-2026-21581",
+     "MAL-2026-18411",
+     "MAL-2026-18908",
+     "MAL-2026-17375",
+     "MAL-2026-15946",
+     "MAL-2026-22310"
     ],
     "by_ecosystem": {
-     "PyPI": 1
+     "PyPI": 1,
+     "npm": 28
     },
     "samples": []
    }
