@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:20:27+00:00",
+ "updated": "2026-12-24T21:20:28+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -3306,83 +3306,6 @@
      "category": "web",
      "label": "Web & app server",
      "product": "Drupal Core"
-    }
-   ]
-  },
-  {
-   "id": "CVE-2026-133146",
-   "kind": "KEV",
-   "title": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
-   "summary": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when ",
-   "source": "CISA KEV",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
-   "published": "2026-12-17",
-   "cves": [
-    "CVE-2026-133146"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0239,
-    "percentile": 0.848
-   },
-   "poc": 0,
-   "kev_due": "2026-12-20",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-17T21:04:34+00:00",
-   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "identity",
-     "label": "Identity & access",
-     "product": "Ping Identity PingAM"
-    }
-   ]
-  },
-  {
-   "id": "b25446a1138ee4db1544cfbe6a4f2f383996918b",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-149929 - Unverified ownership of the default S3 bucket in the SageMaker Python SDK",
-   "summary": "Bulletin ID: 2026-228-AWS Publication Date: 12/17/2026 11:30 AM PST Description: We identified CVE-2026-149929, an issue in the training and AI Registry workflows of the SageMaker Python SDK. The SDK derived a predictable default Amazon S3 bucket name and used that bucket without",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-228-aws/",
-   "published": "2026-12-17T19:55:24+00:00",
-   "cves": [
-    "CVE-2026-149929"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0071,
-    "percentile": 0.553
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-17T21:04:34+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "dev",
-     "label": "Code & CI/CD"
     }
    ]
   }
