@@ -2069,6 +2069,22 @@ def test_brief_watchdog_alerts_once_after_the_deadline(tmp_path, monkeypatch):
     assert len(sent) == 1
 
 
+def test_brief_watchdog_is_silent_in_the_evening_before_the_brief_is_due(tmp_path, monkeypatch):
+    """23 Dec 2026: at 10:33 PM Eastern the UTC date was already the 24th, so it reported the 24 Dec brief missing
+    eight hours before it was due. A brief for UTC day D is due at 06:40 Eastern on D."""
+    from datetime import datetime, timezone
+    from digest import watchdog as W
+    monkeypatch.setattr(W, "ROOT", tmp_path)
+    monkeypatch.setenv("WF_STATE_DIR", str(tmp_path / "state"))
+    (tmp_path / "data" / "briefs").mkdir(parents=True)
+    (tmp_path / "data" / "briefs" / "2026-12-23.json").write_text("{}")
+    for h, m in ((0, 0), (3, 33), (11, 39)):                     # 7 PM and 10:33 PM on the 23rd, 06:39 on the 24th
+        assert W.check(datetime(2026, 12, 24, h, m, tzinfo=timezone.utc)) is None, (h, m)
+    assert "no brief for 2026-12-24" in W.check(datetime(2026, 12, 24, 11, 41, tzinfo=timezone.utc))
+    assert W.check(datetime(2026, 7, 3, 2, 0, tzinfo=timezone.utc)) is None      # 10 PM EDT on 2 Jul
+    assert W.check(datetime(2026, 7, 3, 10, 41, tzinfo=timezone.utc)) is not None  # 06:41 EDT on 3 Jul
+
+
 def test_brief_watchdog_runs_in_the_hourly_watch():
     wf = (ROOT / ".github/workflows/watch.yml").read_text()
     assert "python -m digest.watchdog" in wf and "watch-state-" in wf
