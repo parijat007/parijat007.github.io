@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:20:29+00:00",
+ "updated": "2026-12-24T02:36:56+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (3)",
@@ -142,6 +142,17 @@
   }
  ],
  "malware": {
+  "2026-12-24": {
+   "OSV Malicious Packages": {
+    "ids": [
+     "MAL-2026-22305"
+    ],
+    "by_ecosystem": {
+     "PyPI": 1
+    },
+    "samples": []
+   }
+  },
   "2026-12-23": {
    "GitHub Malware Advisories": {
     "ids": [
