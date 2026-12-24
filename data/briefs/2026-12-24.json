@@ -1,0 +1,295 @@
+{
+ "run_date": "2026-12-24",
+ "quiet_day": false,
+ "executive_pulse": "Four new CISA KEV vulnerabilities were added covering Movable Type and Quantum CatDV products; all are confirmed exploited. An InfraTrust report highlights AI‑driven attacks on network devices from major vendors.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Six Apart Movable Type OS Command Injection (CVE-2026-125615)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Six Apart Movable Type",
+   "identifiers": [
+    "CVE-2026-125615"
+   ],
+   "kev_due_date": "2026-12-26",
+   "summary": "Unauthenticated remote attacker can execute arbitrary OS commands via mt-wizard.cgi. Active exploitation confirmed and listed in CISA KEV.",
+   "action": "Apply vendor mitigations per Six Apart guidance and CISA BOD 26‑04 recommendations.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.2641,
+     "percentile": 0.981
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "Six Apart Movable Type Observable Discrepancy (CVE-2026-144980)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Six Apart Movable Type",
+   "identifiers": [
+    "CVE-2026-144980"
+   ],
+   "kev_due_date": "2026-12-26",
+   "summary": "Unauthenticated attacker can retrieve sensitive data via Data API list endpoints. Confirmed exploited, KEV listed.",
+   "action": "Apply vendor mitigations per Six Apart guidance and CISA BOD 26‑04 recommendations.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.2641,
+     "percentile": 0.981
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "Quantum CatDV Server Account Creation (CVE-2026-156441)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Quantum CatDV Server",
+   "identifiers": [
+    "CVE-2026-156441"
+   ],
+   "kev_due_date": "2026-12-26",
+   "summary": "Missing authentication allows unauthenticated remote attacker to create user accounts, including admin. Active exploitation confirmed, KEV listed.",
+   "action": "Apply vendor mitigations per Quantum guidance and CISA BOD 26‑04 recommendations.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.2641,
+     "percentile": 0.981
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "headline": "Quantum CatDV Server SQL Injection (CVE-2026-156442)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Quantum CatDV Server",
+   "identifiers": [
+    "CVE-2026-156442"
+   ],
+   "kev_due_date": "2026-12-26",
+   "summary": "Authenticated high‑privilege user can execute arbitrary SQL via improper input neutralization. Confirmed exploited, KEV listed.",
+   "action": "Apply vendor mitigations per Quantum guidance and CISA BOD 26‑04 recommendations.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "SQL injection",
+    "compensating_controls": [
+     "Apply WAF rules for SQL injection on the affected application paths",
+     "Use a least-privilege database account for the application"
+    ],
+    "verify": "Review web logs for SQL syntax in parameters and database logs for errors from the application account",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.2641,
+     "percentile": 0.981
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "AI‑driven attacks on network appliances",
+   "category": "AI_THREAT",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "Palo Alto",
+    "Fortinet",
+    "Cisco"
+   ],
+   "target": "network appliances (Fortinet, F5, Cisco, Palo Alto)",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "InfraTrust report warns threat actors are leveraging AI agents to exploit vulnerabilities in major network device platforms.",
+   "action": "Review and harden device configurations; monitor for anomalous AI‑generated traffic patterns.",
+   "hunt": "Network device logs: unexpected configuration changes or admin sessions originating from unknown IPs.",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-24T11:25:39+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.2",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-23 05:25 UTC",
+  "window_end": "2026-12-24 11:25 UTC",
+  "items_screened": 40,
+  "reserved_slot": {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "topics": [
+    "ai_agent"
+   ],
+   "kept": false
+  },
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (4 new)",
+   "NVD": "ok (23)",
+   "GitHub Advisory": "ok (1)",
+   "GitHub": "ok (10)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (2)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (1)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (11)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (7)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 5,
+   "flagged": []
+  },
+  "perf": {
+   "collect_s": 32.6,
+   "llm_s": 70.1,
+   "total_s": 102.7,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 3.6,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 2,
+     "seconds": 1.8,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
