@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-24T15:20:49+00:00",
+ "updated": "2026-12-24T16:20:42+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (1)",
-  "Microsoft MSRC": "ok (9)",
+  "Microsoft MSRC": "ok (2)",
   "Palo Alto PSIRT": "ok (3)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
@@ -292,8 +292,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.2641,
-    "percentile": 0.981
+    "score": 0.7463,
+    "percentile": 0.995
    },
    "poc": 1,
    "kev_due": "2026-12-26",
@@ -336,8 +336,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0046,
-    "percentile": 0.413
+    "score": 0.0087,
+    "percentile": 0.607
    },
    "poc": 0,
    "kev_due": "2026-12-26",
@@ -374,8 +374,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0082,
-    "percentile": 0.591
+    "score": 0.014,
+    "percentile": 0.742
    },
    "poc": 1,
    "kev_due": "2026-12-26",
@@ -413,8 +413,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.2641,
-    "percentile": 0.981
+    "score": 0.7463,
+    "percentile": 0.995
    },
    "poc": 1,
    "kev_due": "2026-12-26",
@@ -452,8 +452,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0076,
-    "percentile": 0.572
+    "score": 0.0117,
+    "percentile": 0.693
    },
    "poc": 0,
    "kev_due": "2026-12-26",
@@ -851,7 +851,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0084,
-    "percentile": 0.597
+    "percentile": 0.598
    },
    "poc": 0,
    "kev_due": null,
@@ -891,7 +891,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0284,
-    "percentile": 0.874
+    "percentile": 0.875
    },
    "poc": 0,
    "kev_due": "2026-12-25",
@@ -1010,7 +1010,7 @@
    "cvss": 10.0,
    "epss": {
     "score": 0.0052,
-    "percentile": 0.456
+    "percentile": 0.457
    },
    "poc": 0,
    "kev_due": null,
