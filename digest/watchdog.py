@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import logging
 import os
-from datetime import datetime, time, timezone
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -23,9 +23,12 @@ def _mark(day: str) -> Path:
 def check(now: datetime | None = None) -> str | None:
     """The alert text when today's brief is late, else None (also None once already alerted today)."""
     now = now or datetime.now(timezone.utc)
-    if now.astimezone(ET).time() < DEADLINE:
-        return None
     day = now.date().isoformat()                       # briefs are keyed by the UTC date
+    # The brief for UTC day D is due at 06:40 US Eastern on D. From 00:00 UTC (7-8 PM Eastern the evening before),
+    # the UTC date is already D while the Eastern clock reads past 06:40, so compare full instants, not clock times
+    # (23 Dec 2026: false "no brief for 2026-12-24" alert at 10 PM Eastern on the 23rd).
+    if now < datetime.combine(date.fromisoformat(day), DEADLINE, tzinfo=ET):
+        return None
     if (ROOT / "data" / "briefs" / f"{day}.json").exists():
         return None
     if _mark(day).exists():
