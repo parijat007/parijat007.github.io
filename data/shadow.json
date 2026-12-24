@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-24T03:20:27+00:00",
+ "updated": "2026-12-24T04:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (3)",
   "StepSecurity": "ok (2)",
-  "Snyk": "ok (2)",
+  "Snyk": "ok (1)",
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (744)"
+  "OSV Malicious Packages": "ok (742)"
  },
  "items": [
   {
@@ -180,6 +180,19 @@
      "npm": 28
     },
     "samples": []
+   },
+   "GitHub Malware Advisories": {
+    "ids": [
+     "GHSA-pqpg-737m-7q87",
+     "GHSA-gw7q-q6vp-4mpx"
+    ],
+    "by_ecosystem": {
+     "npm": 2
+    },
+    "samples": [
+     "npm:mzazibaileys",
+     "npm:@invulnerabile/baileys"
+    ]
    }
   },
   "2026-12-23": {
