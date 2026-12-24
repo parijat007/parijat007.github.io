@@ -100,3 +100,22 @@ def test_shadow_items_carry_the_score_but_stay_out_of_the_brief(tmp_path, monkey
                                     "ghsa": lambda: [], "osv": lambda: []})
     it = data["items"][0]
     assert it["score"] > 0 and "worm" in it["topics"] and it["covered"] is False
+
+
+def test_reserved_slot_needs_a_strong_item_so_quiet_days_stay_quiet():
+    """Owner review of #170: a passing mention (a vendor post saying "CI/CD", a press item about one CVE in an npm
+    package) must not take a threat slot; a strong CVE-less research report still does."""
+    weak_press = {"id": "p", "source_type": "rss", "source_name": "SecurityWeek", "source_tier": "press",
+                  "title": "Ten tips for faster CI/CD pipelines", "text": "", "url": "https://e.x/p", "cves": []}
+    one_cve_npm = {"id": "n", "source_type": "rss", "source_name": "Snyk", "source_tier": "research",
+                   "title": "CVE-2026-5555 in an npm logging library", "text": "", "url": "https://e.x/n",
+                   "cves": ["CVE-2026-5555"]}                         # one topic with a CVE: 15, below the floor
+    press_two = {"id": "t", "source_type": "rss", "source_name": "The Record", "source_tier": "press",
+                 "title": "Worm spreads through npm packages", "text": "", "url": "https://e.x/t", "cves": []}
+    for quiet in ([weak_press], [one_cve_npm], [weak_press, one_cve_npm]):
+        got = N.rank([dict(i) for i in quiet] + [_cve(1)], lambda it: 0, EMPTY, cap=40, slot_by=12)
+        assert not any(i.get("reserved_slot") for i in got), [i["id"] for i in quiet]
+    got = N.rank([dict(press_two), _cve(1)], lambda it: 0, EMPTY, cap=40, slot_by=12)
+    assert [i["id"] for i in got if i.get("reserved_slot")] == ["t"]                 # press with two topics
+    got = N.rank([dict(WORM), dict(weak_press), _cve(1)], lambda it: 0, EMPTY, cap=40, slot_by=12)
+    assert [i["id"] for i in got if i.get("reserved_slot")] == ["w"]
