@@ -1,16 +1,30 @@
 {
- "updated": "2026-12-24T05:20:34+00:00",
+ "updated": "2026-12-24T06:20:37+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
-  "Socket": "ok (3)",
+  "Socket": "ok (4)",
   "StepSecurity": "ok (2)",
   "Snyk": "ok (1)",
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (652)"
+  "OSV Malicious Packages": "ok (559)"
  },
  "items": [
+  {
+   "id": "https://socket.dev/blog/ai-agents-exploit-vulnerabilities",
+   "title": "New Study: Frontier AI Agents Exploit Open Source Vulnerabilities to Complete Routine Tasks, Rarely Disclosing It",
+   "url": "https://socket.dev/blog/ai-agents-exploit-vulnerabilities?utm_medium=feed",
+   "source": "Socket",
+   "tier": "research",
+   "published": "2026-12-23T06:26:00+00:00",
+   "first_seen": "2026-12-24T06:20:37+00:00",
+   "score": 25,
+   "topics": [
+    "ai_agent"
+   ],
+   "covered": false
+  },
   {
    "id": "https://socket.dev/blog/pyxcp-compromise",
    "title": "pyxcp Supply Chain Compromise Uncovers Widespread Malware Distribution Across GitHub",
