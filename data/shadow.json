@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:20:32+00:00",
+ "updated": "2026-12-24T13:20:24+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (3)",
@@ -8,7 +8,7 @@
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (291)"
+  "OSV Malicious Packages": "ok (214)"
  },
  "items": [
   {
@@ -188,10 +188,19 @@
      "MAL-2026-17375",
      "MAL-2026-15946",
      "MAL-2026-22310",
-     "MAL-2026-22214"
+     "MAL-2026-22214",
+     "MAL-2026-22323",
+     "MAL-2026-22319",
+     "MAL-2026-22322",
+     "MAL-2026-22317",
+     "MAL-2026-22321",
+     "MAL-2026-22318",
+     "MAL-2026-22316",
+     "MAL-2026-22320",
+     "MAL-2026-22315"
     ],
     "by_ecosystem": {
-     "PyPI": 1,
+     "PyPI": 10,
      "npm": 29
     },
     "samples": []
@@ -199,14 +208,36 @@
    "GitHub Malware Advisories": {
     "ids": [
      "GHSA-pqpg-737m-7q87",
-     "GHSA-gw7q-q6vp-4mpx"
+     "GHSA-gw7q-q6vp-4mpx",
+     "GHSA-gv39-x2v4-573g",
+     "GHSA-fc2g-9w8f-h7q4",
+     "GHSA-jx4h-jr5x-5736",
+     "GHSA-25gh-53hj-wwfq",
+     "GHSA-g7ph-x62r-933q",
+     "GHSA-gh3w-mjpc-wwq6",
+     "GHSA-6xmm-65cm-hg96",
+     "GHSA-hv2w-wq73-9fm4",
+     "GHSA-frp7-3g4r-794h",
+     "GHSA-g94c-hjqm-xf2q",
+     "GHSA-qf95-46mw-m9xh",
+     "GHSA-27qj-h554-qcc8"
     ],
     "by_ecosystem": {
-     "npm": 2
+     "npm": 2,
+     "rubygems": 3,
+     "pip": 9
     },
     "samples": [
      "npm:mzazibaileys",
-     "npm:@invulnerabile/baileys"
+     "npm:@invulnerabile/baileys",
+     "rubygems:newrelic_nsq_plugin",
+     "pip:tg-flash-cloud-97",
+     "rubygems:awsma_rails",
+     "pip:tg-flash-cloud-99",
+     "rubygems:chemtrails",
+     "pip:tg-flash-cloud-94",
+     "pip:tg-flash-cloud-96",
+     "pip:tg-flash-cloud-100"
     ]
    }
   },
