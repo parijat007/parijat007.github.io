@@ -1,16 +1,30 @@
 {
- "updated": "2026-12-24T17:20:45+00:00",
+ "updated": "2026-12-24T17:42:59+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (3)",
-  "StepSecurity": "ok (1)",
+  "StepSecurity": "ok (2)",
   "Snyk": "ok (1)",
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (158)"
+  "OSV Malicious Packages": "ok (160)"
  },
  "items": [
+  {
+   "id": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin",
+   "title": "Adoptium CI Incident: Two Bot Accounts Exposed Release Secrets, Reached Azure, and Re-Signed a Temurin Marketplace Listing",
+   "url": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin",
+   "source": "StepSecurity",
+   "tier": "research",
+   "published": "2026-12-24T17:33:41+00:00",
+   "first_seen": "2026-12-24T17:42:59+00:00",
+   "score": 25,
+   "topics": [
+    "github_actions"
+   ],
+   "covered": false
+  },
   {
    "id": "https://socket.dev/blog/ai-agents-exploit-vulnerabilities",
    "title": "New Study: Frontier AI Agents Exploit Open Source Vulnerabilities to Complete Routine Tasks, Rarely Disclosing It",
@@ -207,11 +221,13 @@
      "MAL-2026-22329",
      "MAL-2026-22331",
      "MAL-2026-22332",
-     "MAL-2026-22333"
+     "MAL-2026-22333",
+     "MAL-2026-22335",
+     "MAL-2026-22334"
     ],
     "by_ecosystem": {
      "PyPI": 13,
-     "npm": 36
+     "npm": 38
     },
     "samples": []
    },
@@ -240,10 +256,11 @@
      "GHSA-35qh-fxfp-6gxp",
      "GHSA-g8f9-chgx-mx2h",
      "GHSA-h5mm-c65m-7jjg",
-     "GHSA-qhhp-j634-xjq4"
+     "GHSA-qhhp-j634-xjq4",
+     "GHSA-6cvj-q4mm-j86v"
     ],
     "by_ecosystem": {
-     "npm": 11,
+     "npm": 12,
      "rubygems": 3,
      "pip": 10
     },
