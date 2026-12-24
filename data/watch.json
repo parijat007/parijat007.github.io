@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:20:29+00:00",
+ "updated": "2026-12-24T20:20:27+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,7 +8,7 @@
   "Palo Alto PSIRT": "ok (3)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
-  "AWS Security Bulletins": "ok (1)"
+  "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
   {
@@ -3383,50 +3383,6 @@
     {
      "category": "dev",
      "label": "Code & CI/CD"
-    }
-   ]
-  },
-  {
-   "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
-   "kind": "ADVISORY",
-   "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories",
-   "summary": "On December 16, 2026, the Cisco Product Security Incident Response Team (PSIRT) published the following advisories: Cisco Security Advisory CVE ID Security Impact Rating CVSS Base Score Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software ",
-   "source": "Cisco PSIRT",
-   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
-   "published": "2026-12-16T16:00:53+00:00",
-   "cves": [
-    "CVE-2026-131524",
-    "CVE-2026-131525",
-    "CVE-2026-131526",
-    "CVE-2026-131527"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0985,
-    "percentile": 0.958
-   },
-   "poc": 3,
-   "kev_due": "2026-12-19",
-   "ransomware": "Unknown",
-   "stack_match": [
-    "Cisco"
-   ],
-   "first_seen": "2026-12-17T19:44:29+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "network",
-     "label": "Network device",
-     "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
     }
    ]
   }
