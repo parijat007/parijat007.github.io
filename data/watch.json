@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:20:28+00:00",
+ "updated": "2026-12-24T22:20:32+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -3255,57 +3255,6 @@
     {
      "category": "cloud",
      "label": "Cloud & SaaS"
-    }
-   ]
-  },
-  {
-   "id": "/node/25986",
-   "kind": "ADVISORY",
-   "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-   "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Security Gateway OS Co",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-   "published": "2026-12-17T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-133146",
-    "CVE-2026-151754",
-    "CVE-2026-154269"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.023,
-    "percentile": 0.842
-   },
-   "poc": 2,
-   "kev_due": "2026-12-20",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-17T21:20:53+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Command or code injection",
-    "compensating_controls": [
-     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
-     "Remove internet exposure of the affected interface until patched",
-     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
-    ],
-    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
-   },
-   "affected": [
-    {
-     "category": "identity",
-     "label": "Identity & access",
-     "product": "Ping Identity PingAM"
-    },
-    {
-     "category": "security",
-     "label": "Security software",
-     "product": "Barracuda Networks Email Security Gateway (ESG)"
-    },
-    {
-     "category": "web",
-     "label": "Web & app server",
-     "product": "Drupal Core"
     }
    ]
   }
