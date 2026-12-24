@@ -26926,7 +26926,9 @@
      "score": 0.0046
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-24"
+   ],
    "detections": [],
    "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability"
   },
@@ -26967,7 +26969,9 @@
      "score": 0.0082
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-24"
+   ],
    "detections": [],
    "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability"
   },
@@ -27012,7 +27016,9 @@
      "score": 0.2641
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-24"
+   ],
    "detections": [
     {
      "kind": "Nuclei",
@@ -27059,7 +27065,9 @@
      "score": 0.0076
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-24"
+   ],
    "detections": [],
    "title": "Six Apart Movable Type Observable Discrepancy Vulnerability"
   },
@@ -27225,5 +27233,5 @@
   }
  },
  "detections_checked": "2026-12-24",
- "updated": "2026-12-24T11:20:27+00:00"
+ "updated": "2026-12-24T12:20:32+00:00"
 }
