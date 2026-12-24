@@ -28,6 +28,8 @@ _TOPIC_RE = {k: re.compile(v, re.IGNORECASE) for k, v in TOPICS.items()}
 PER_TOPIC = 15          # one topic lifts a press item (5) above a research item with no signal (15)
 NO_CVE = 10             # a CVE item already scores on KEV, EPSS and CVSS
 MAX_SCORE = 55
+SLOT_MIN = 25           # the reserved slot needs a strong item: no CVE plus one topic, or two topics
+SLOT_TIERS = ("authority", "vendor", "research")   # press only with two topics: a passing mention is not a story
 WORD = re.compile(r"[a-z0-9][a-z0-9-]{3,}")
 # Words too common in security headlines to tell two stories apart.
 GENERIC = set("""that this with from were have been their which about into over after more what when your will
@@ -84,13 +86,21 @@ def score(it: dict, cov: dict) -> dict:
     return {"score": min(s, MAX_SCORE), "topics": t, "covered": False}
 
 
+def slot_worthy(it: dict) -> bool:
+    """Only a strong item takes the reserved slot; on a day with none, no slot is reserved (quiet days stay quiet)."""
+    n = it.get("_novelty") or {}
+    if it.get("kev") or n.get("covered") or n.get("score", 0) < SLOT_MIN:
+        return False
+    return it.get("source_tier") in SLOT_TIERS or len(n.get("topics") or []) >= 2
+
+
 def rank(items: list[dict], base, cov: dict, cap: int, slot_by: int) -> list[dict]:
     """Sort by base pre-rank plus the novelty score, cut to `cap`, and reserve one slot: the best novel item sits
     within the first `slot_by` places (what the smallest model input sees) and is marked reserved_slot."""
     for it in items:
         it["_novelty"] = score(it, cov)
     items = sorted(items, key=lambda it: base(it) + it["_novelty"]["score"], reverse=True)[:cap]
-    best = max((it for it in items if it["_novelty"]["score"] > 0 and not it.get("kev")),
+    best = max((it for it in items if slot_worthy(it)),
                key=lambda it: base(it) + it["_novelty"]["score"], default=None)
     if best is not None:
         best["reserved_slot"] = True
