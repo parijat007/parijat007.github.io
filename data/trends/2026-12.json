@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-23",
- "generated_at": "2026-12-23T14:19:18+00:00",
+ "through": "2026-12-24",
+ "generated_at": "2026-12-24T14:20:01+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 53,
+ "total": 57,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -67,7 +67,7 @@
   [
    "CWE-78",
    "OS command injection",
-   5
+   6
   ],
   [
    "CWE-79",
@@ -80,6 +80,11 @@
    4
   ],
   [
+   "CWE-89",
+   "SQL injection",
+   4
+  ],
+  [
    "CWE-863",
    "Incorrect authorization",
    3
@@ -88,23 +93,18 @@
    "CWE-787",
    "Out-of-bounds write",
    3
-  ],
-  [
-   "CWE-89",
-   "SQL injection",
-   3
   ]
  ],
  "categories": [
   [
+   "network",
+   "Network device",
+   10
+  ],
+  [
    "email",
    "Email & collaboration",
    9
-  ],
-  [
-   "network",
-   "Network device",
-   8
   ],
   [
    "web",
@@ -112,13 +112,13 @@
    8
   ],
   [
-   "itops",
-   "IT management & backup",
-   5
-  ],
-  [
    "other",
    "Other",
+   7
+  ],
+  [
+   "itops",
+   "IT management & backup",
    5
   ],
   [
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2026-144435, F5 AI Guardrails and Red Team, due 2026-12-23)."
+   "text": "11 of this month's entries reach their federal due date within a week (first: CVE-2026-0342, Palo Alto Networks PAN-OS, due 2026-12-24)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Mitel first: 8 of 53 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 57 entries this month."
   },
   {
    "verb": "Inventory",
@@ -853,6 +853,58 @@
     "CWE-89"
    ],
    "category": "mobile"
+  },
+  {
+   "cve": "CVE-2026-125615",
+   "vendor": "Six Apart",
+   "product": "Movable Type",
+   "name": "Six Apart Movable Type OS Command Injection Vulnerability",
+   "added": "2026-12-23",
+   "due": "2026-12-26",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-144980",
+   "vendor": "Six Apart",
+   "product": "Movable Type",
+   "name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+   "added": "2026-12-23",
+   "due": "2026-12-26",
+   "ransomware": false,
+   "cwes": [
+    "CWE-203"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-156441",
+   "vendor": "Quantum",
+   "product": "CatDV",
+   "name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+   "added": "2026-12-23",
+   "due": "2026-12-26",
+   "ransomware": false,
+   "cwes": [
+    "CWE-306"
+   ],
+   "category": "network"
+  },
+  {
+   "cve": "CVE-2026-156442",
+   "vendor": "Quantum",
+   "product": "CatDV",
+   "name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+   "added": "2026-12-23",
+   "due": "2026-12-26",
+   "ransomware": false,
+   "cwes": [
+    "CWE-89"
+   ],
+   "category": "network"
   }
  ]
 }
