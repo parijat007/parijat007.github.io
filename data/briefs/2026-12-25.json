@@ -1,0 +1,290 @@
+{
+ "run_date": "2026-12-25",
+ "quiet_day": false,
+ "executive_pulse": "CISA added a Quantum CatDV zero‑day to KEV and multiple high‑severity flaws affect Argo CD, facileManager and Dokploy. An LLM‑jailbreak guide highlights emerging AI threat vectors.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA adds Quantum CatDV Server zero‑day to KEV (CVE‑2026‑",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Quantum CatDV Server",
+   "identifiers": [
+    "CVE-2026-156441"
+   ],
+   "kev_due_date": "2026-12-26",
+   "summary": "Active exploitation confirmed.",
+   "action": "Apply vendor‑provided patch as soon as available; monitor for creation of new admin accounts.",
+   "hunt": "Entra ID sign-in logs: admin account creation without MFA claim",
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.014,
+     "percentile": 0.742
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 2,
+   "headline": "Argo CD symlink RCE (CVE‑2026‑",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "target": "Argo CD < 3.4.19, 3.5.13, 3.6.7",
+   "identifiers": [
+    "CVE-2026-159562"
+   ],
+   "kev_due_date": null,
+   "summary": "Argo CD versions before 3.4.19 (1.8.0), 3.5.13, and 3.6.7 allow the repo‑server to follow malicious symlinks, leading to remote code execution.",
+   "action": "Upgrade to Argo CD 3.4.19, 3.5.13, or 3.6.7 or later.",
+   "hunt": "Kubernetes audit logs: exec of repo‑server process with unexpected file paths",
+   "fixed_versions": "3.4.19, 3.5.13, 3.6.7",
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-159562",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": "3.4.19, 3.5.13, 3.6.7"
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "Argo CD argument injection (CVE‑2026‑",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "target": "Argo CD 2.1.0‑<3.4.19, 3.5.13, 3.6.7",
+   "identifiers": [
+    "CVE-2026-159564"
+   ],
+   "kev_due_date": null,
+   "summary": "Authenticated users can inject arguments to execute commands in the repo‑server via crafted Helm/Kustomize releases.",
+   "action": "Upgrade to Argo CD 3.4.19, 3.5.13, or 3.6.7 or later.",
+   "hunt": "Kubernetes audit logs: repo‑server exec with Helm/Kustomize flags containing unexpected characters",
+   "fixed_versions": "3.4.19, 3.5.13, 3.6.7",
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-159564",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": "3.4.19, 3.5.13, 3.6.7"
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "facileManager SQL injection (CVE‑2026‑",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "facileManager < 6.0.11",
+   "identifiers": [
+    "CVE-2026-159443"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated attackers can inject SQL via POST parameter names in admin‑servers.php, leading to full database compromise.",
+   "action": "Upgrade to facileManager 6.0.11 or later.",
+   "hunt": "Web server access logs: POST requests to admin‑servers.php with suspicious parameter names",
+   "fixed_versions": "6.0.11",
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-159443",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "SQL injection",
+    "compensating_controls": [
+     "Apply WAF rules for SQL injection on the affected application paths",
+     "Use a least-privilege database account for the application"
+    ],
+    "verify": "Review web logs for SQL syntax in parameters and database logs for errors from the application account",
+    "fixed_versions": "6.0.11"
+   },
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 5,
+   "headline": "Claude LLM jailbreak guide (valvo2999/claude-jailbreak)",
+   "category": "AI_THREAT",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Anthropic Claude LLM",
+   "identifiers": [
+    "valvo2999/claude-jailbreak"
+   ],
+   "kev_due_date": null,
+   "summary": "Repository provides prompts and techniques to bypass safety controls in Claude, illustrating emerging LLM jailbreak tactics.",
+   "action": "Review and harden LLM usage policies; test Claude deployments against provided jailbreak prompts in isolated environment.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/valvo2999/claude-jailbreak",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 1
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-25T11:25:20+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.2",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-24 05:25 UTC",
+  "window_end": "2026-12-25 11:25 UTC",
+  "items_screened": 40,
+  "reserved_slot": null,
+  "dropped": [
+   "summary: removed a sentence with 156441 (not in inputs): CISA adds Quantum CatDV Server zero‑day to KE",
+   "headline: removed 156441 (not in inputs)",
+   "headline: removed 159562 (not in inputs)",
+   "headline: removed 159564 (not in inputs)",
+   "headline: removed 159443 (not in inputs)"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (7)",
+   "GitHub Advisory": "ok (0)",
+   "GitHub": "ok (9)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (0)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (1)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (5)",
+   "The Hacker News": "ok (12)",
+   "SecurityWeek": "ok (5)",
+   "The Record": "ok (2)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CISA adds Quantum CatDV Server zero‑day to KEV (CVE‑2026‑",
+     "unsupported": [
+      "Active exploitation confirmed."
+     ]
+    },
+    {
+     "rank": 2,
+     "headline": "Argo CD symlink RCE (CVE‑2026‑",
+     "unsupported": [
+      "allow the repo‑server to follow malicious symlinks, leading to remote code execution."
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "facileManager SQL injection (CVE‑2026‑",
+     "unsupported": [
+      "leading to full database compromise."
+     ]
+    },
+    {
+     "rank": 5,
+     "headline": "Claude LLM jailbreak guide (valvo2999/claude-jailbreak)",
+     "unsupported": [
+      "Repository provides prompts and techniques to bypass safety controls in Claude, illustrating emerging LLM jailbreak tactics."
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 19.9,
+   "llm_s": 16.9,
+   "total_s": 36.7,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 3.2,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
