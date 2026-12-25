@@ -353,10 +353,12 @@ def notify(slug: str, md: str, problems: list[str]) -> bool:
     msg = (f"Draft note: {fm['title']}\n\n{fm['summary']}\n\nSources: {len(fm['sources'])}. "
            + (f"Removed before you see it: {len(problems)} sentence(s) with figures not in the sources.\n" if problems else "")
            + (f"\nDrafted in the cloud: the Mac missed this morning's run. The Mac publishes it when you approve "
-              f"and it is next online (kept in your private drafts store).\n\nTap Publish or Drop below "
+              f"and it is next online (kept in your private drafts store). If it stays off more than a day, "
+              f"tap again once it is back.\n\n"
               if os.environ.get("WF_DRAFT_ORIGIN") == "cloud" else
-              f"\nFull draft on the Mac: ~/.watchfloor/notes/{slug}.md\n\nTap Publish or Drop below ")
-           + f"(acted on within 10 minutes). Typed backup: /note ok {slug}")
+              f"\nFull draft on the Mac: ~/.watchfloor/notes/{slug}.md\n\n")
+           + f"No time limit: tap Publish or Drop whenever you are ready, or reply \"publish\" to this message. "
+           + f"Typed backup: /note ok {slug}")
     k = key(slug)
     return telegram(msg, [[("Publish", f"no:{k}"), ("Drop", f"nd:{k}")]])
 

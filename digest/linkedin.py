@@ -761,7 +761,8 @@ BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
 PRESS_CMD = re.compile(r"^/press\s+(export|status)(?:\s+(\S+))?\s*$")
 APPROVE = re.compile(r"^(?:publish|post|yes|approve|approved|go|go ahead|ok)(?:\s+(?:it|now|it now))?\s*[.!]*$", re.I)
 DROP = re.compile(r"^(?:skip|drop|no)\s*[.!]*$", re.I)
-NOTE_CMD = re.compile(r"^/note\s+(ok|drop)\s+([0-9]{4}-[0-9]{2}-[0-9]{2}-(?:ai-(?:daily|spotlight|topic)|ez|press)-[a-z0-9-]{1,60})\s*$")
+NOTE_SLUG = r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:ai-(?:daily|spotlight|topic)|ez|press)-[a-z0-9-]{1,60}"
+NOTE_CMD = re.compile(rf"^/note\s+(ok|drop)\s+({NOTE_SLUG})\s*$")
 
 
 def _tg(method: str, **kw) -> dict:
@@ -833,10 +834,15 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
             # "publish" typed as a reply to a draft notice acts on that draft; typed on its own it acts on the one
             # draft waiting (act() asks which, if several). No time limit: the notice can be answered any time.
             rep = m.get("reply_to_message") or {}
-            ids = re.findall(DRAFT_ID, f"{rep.get('text') or ''} {rep.get('caption') or ''}")
+            rtext = f"{rep.get('text') or ''} {rep.get('caption') or ''}"
+            ids = re.findall(DRAFT_ID, rtext)
+            note = re.findall(rf"/note ok ({NOTE_SLUG})", rtext)   # a note notice ends with "/note ok <slug>"
             post = bool(APPROVE.match(text))
-            log.info("update %d: typed %s accepted%s", uid, "approval" if post else "skip", " (reply)" if ids else "")
-            if ids:
+            log.info("update %d: typed %s accepted%s", uid, "approval" if post else "skip",
+                     " (reply)" if ids or note else "")
+            if note and not ids:
+                out.append(("note-ok" if post else "note-drop", note[-1]))
+            elif ids:
                 out.append(("post" if post else "skip", ids[-1]))
             else:
                 out.append(("post-latest" if post else "skip-latest", ""))
