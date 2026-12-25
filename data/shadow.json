@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T07:20:46+00:00",
+ "updated": "2026-12-25T08:20:45+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (2)",
@@ -230,11 +230,12 @@
      "MAL-2026-22350",
      "MAL-2026-22351",
      "MAL-2026-22348",
-     "MAL-2026-22352"
+     "MAL-2026-22352",
+     "MAL-2026-22353"
     ],
     "by_ecosystem": {
      "PyPI": 9,
-     "npm": 2
+     "npm": 3
     },
     "samples": []
    }
