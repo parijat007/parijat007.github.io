@@ -296,3 +296,25 @@ def test_header_never_covers_the_page_title(browser, base_url, width):
             assert h1 >= bar, (path, width, h1, bar)
     finally:
         page.close()
+
+
+@pytest.mark.live
+@pytest.mark.parametrize("width", [1288, 1000, 375])
+def test_brief_hero_and_header_layout(browser, base_url, width):
+    """25 Dec 2026: the note box class .plain also styled every a.plain link and the home card class .live also
+    styled the hero rail, so the brief headline sat in overlapping boxes behind a 46px rail; the nav wrapped."""
+    ctx = browser.new_context(viewport={"width": width, "height": 900})
+    page = ctx.new_page()
+    page.goto(base_url + "/today/", wait_until="load")
+    if page.locator(".hero").count():
+        rail = page.eval_on_selector(".hero .rail", "e => e.getBoundingClientRect().width")
+        link = page.eval_on_selector("#top-h a", "e => [getComputedStyle(e).paddingLeft, getComputedStyle(e).backgroundColor]")
+        assert rail <= 8 and link == ["0px", "rgba(0, 0, 0, 0)"], (rail, link)
+    nav = page.eval_on_selector_all(".nav a", "as => as.map(a => Math.round(a.getBoundingClientRect().top))")
+    assert len(set(nav)) == 1, f"nav links on {len(set(nav))} rows at {width}px"
+    first = page.eval_on_selector(".nav a", "a => a.getBoundingClientRect().left")
+    assert first >= 0, "first nav link scrolled out of reach"
+    page.goto(base_url + "/", wait_until="load")
+    bg = page.eval_on_selector_all("a.plain", "as => as.map(a => getComputedStyle(a).backgroundColor)")
+    assert set(bg) <= {"rgba(0, 0, 0, 0)"}, "a.plain links styled as boxes on the home page"
+    ctx.close()
