@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:52:18+00:00",
+ "updated": "2026-12-25T23:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "error: AttributeError",
   "OSV Malicious Packages": "error: TypeError"
  },
@@ -1666,6 +1666,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51054896",
+   "title": "Show HN: Xrpc.sh – Zero-KYC multi-chain RPC with MCP (21 tools), L402, and x402",
+   "hn_url": "https://news.ycombinator.com/item?id=51054896",
+   "url": "https://xrpc.sh/",
+   "created": "2026-12-25T23:06:17Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-25T23:20:29+00:00"
+  },
+  {
    "hn_id": "51053047",
    "title": "Dune: The Worm Turns (1981)",
    "hn_url": "https://news.ycombinator.com/item?id=51053047",
@@ -1702,5 +1714,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798239138
+ "hn_last": 1798240829
 }
