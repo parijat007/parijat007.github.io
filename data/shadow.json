@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-25T06:20:44+00:00",
+ "updated": "2026-12-25T07:20:46+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
-  "Socket": "ok (3)",
+  "Socket": "ok (2)",
   "StepSecurity": "ok (2)",
   "Snyk": "ok (0)",
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (1)",
-  "GitHub Malware Advisories": "ok (74)",
+  "GitHub Malware Advisories": "ok (78)",
   "OSV Malicious Packages": "ok (231)"
  },
  "items": [
@@ -195,11 +195,15 @@
      "GHSA-xqr4-x5vq-w8ph",
      "GHSA-rj92-q3fg-83hh",
      "GHSA-c78v-2mw2-9f9j",
-     "GHSA-88v9-859v-8453"
+     "GHSA-88v9-859v-8453",
+     "GHSA-m72c-vwr4-86vf",
+     "GHSA-q5mp-qqvh-6877",
+     "GHSA-3m7w-2497-pfq6",
+     "GHSA-g3r2-r2wc-6cgx"
     ],
     "by_ecosystem": {
-     "pip": 8,
-     "npm": 1
+     "pip": 10,
+     "npm": 3
     },
     "samples": [
      "pip:adalflow",
@@ -210,7 +214,8 @@
      "pip:acme-internal",
      "npm:@gcss/win32-x64",
      "pip:bitget-wallet-skill",
-     "pip:bitget-wallet-cli"
+     "pip:bitget-wallet-cli",
+     "npm:@tfnb666/taffy-ver"
     ]
    },
    "OSV Malicious Packages": {
