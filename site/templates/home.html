@@ -105,7 +105,7 @@
       <p class="pub-meta"><span class="pub-status s-{{ w.status | replace(' ', '-') }}">{{ w.status | capitalize }}</span> {{ w.venue }}, {{ w.year }}</p>{{ chip(w) }}
     </li>{% endfor %}
   </ul>
-  <p><a href="{{ root }}research/">Research publication gate and full list</a></p>
+  <p><a href="{{ root }}research/">Research publication gate and full list</a>{% if has_featured %} · <a href="{{ root }}featured/">Featured in</a>{% endif %}</p>
 </section>
 {% endif %}
 

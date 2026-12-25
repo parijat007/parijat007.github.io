@@ -318,3 +318,18 @@ def test_brief_hero_and_header_layout(browser, base_url, width):
     bg = page.eval_on_selector_all("a.plain", "as => as.map(a => getComputedStyle(a).backgroundColor)")
     assert set(bg) <= {"rgba(0, 0, 0, 0)"}, "a.plain links styled as boxes on the home page"
     ctx.close()
+
+
+@pytest.mark.live
+def test_header_has_seven_links_and_moved_pages_stay_reachable(base_url, page_with_checks):
+    """25 Dec 2026: Research and Featured in moved under Profile, KEV trends under Archive; all in the footer."""
+    page = page_with_checks
+    page.goto(base_url + "/trends/", wait_until="load")
+    assert page.locator(".nav a").count() == 7
+    assert page.locator(".nav a[aria-current='page']").inner_text() == "Archive"
+    footer = page.eval_on_selector_all("footer a", "as => as.map(a => a.getAttribute('href'))")
+    assert any(h.endswith("research/") for h in footer) and any(h.endswith("trends/") for h in footer)
+    page.goto(base_url + "/research/", wait_until="load")
+    assert page.locator(".nav a[aria-current='page']").inner_text() == "Profile"
+    page.goto(base_url + "/archive/", wait_until="load")
+    assert page.locator("main a[href$='trends/']").count() >= 1
