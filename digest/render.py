@@ -151,6 +151,20 @@ def ground_facts(e: dict, known: set[str]) -> list[str]:
     return notes
 
 
+# Hyphen look-alikes a model may write (U+2010 hyphen, U+2011 non-breaking hyphen, U+2012 figure dash, U+2212
+# minus). 25 Dec 2026: "CVE\u20112026\u2011156441" was not read as a CVE, so the fact check cut "156441" as an
+# invented number and every headline ended "(CVE-2026-". En and em dashes are left alone.
+HYPHENS = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2212"})
+
+
+def _plain_hyphens(v):
+    if isinstance(v, str):
+        return v.translate(HYPHENS)
+    if isinstance(v, list):
+        return [_plain_hyphens(x) for x in v]
+    return v
+
+
 def validate(digest: dict, items: list[dict], tiers: dict | None = None) -> tuple[dict, list[str]]:
     """Drop any entry whose URL was not collected; enforce caps; cap claims to what the sources can prove."""
     tiers = tiers or {}
@@ -166,6 +180,8 @@ def validate(digest: dict, items: list[dict], tiers: dict | None = None) -> tupl
     from .post_judge import tokens  # noqa: PLC0415
     known = tokens(json.dumps(items, ensure_ascii=False))
     for e in digest.get("items", []):
+        for f, v in list(e.items()):
+            e[f] = _plain_hyphens(v)
         for f in ("hunt", "fixed_versions", "action", "target", "kev_due_date"):
             e[f] = _nullish(e.get(f))
         if e.get("category") == "GITHUB_REPO" and e.get("hunt"):   # tooling has no hunt query (prompt rule)

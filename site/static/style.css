@@ -46,8 +46,9 @@ a:hover { text-decoration-color: var(--breach); }
 .brand img { width: 30px; height: 30px; }
 .brand b { font-weight: 700; font-variation-settings: var(--wide); letter-spacing: .01em; font-size: 1.02rem; }
 .brand span { color: var(--muted); font-size: .9rem; }
-.nav { margin-left: auto; display: flex; gap: 1.25rem; flex-wrap: wrap; }
-.nav a { text-decoration: none; color: var(--muted); font-size: .95rem; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.brand b, .brand span { white-space: nowrap; }
+.nav { margin-left: auto; display: flex; gap: 1.1rem; flex-wrap: wrap; justify-content: flex-end; }
+.nav a { text-decoration: none; color: var(--muted); font-size: .9rem; white-space: nowrap; padding: .25rem 0; border-bottom: 2px solid transparent; }
 .nav a[aria-current="page"], .nav a:hover { color: var(--text); border-bottom-color: var(--breach); }
 
 /* Hero */
@@ -179,19 +180,22 @@ footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 footer a { color: var(--muted); }
 .empty { padding: 2rem; border: 1px dashed var(--rule); border-radius: var(--radius-m); color: var(--muted); }
 
+/* Header: one scrolling row under the name until all links fit beside it */
+@media (max-width: 1200px) {
+  .bar .wrap { flex-wrap: wrap; padding: .6rem 0 0; gap: .25rem; }
+  .nav { margin-left: 0; width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 1.1rem; padding-bottom: .35rem; scrollbar-width: none; }
+  .nav a { white-space: nowrap; }
+}
 @media (max-width: 900px) {
   .hero, .profile { grid-template-columns: 1fr; }
   .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
   .detail { grid-template-columns: 1fr; gap: .15rem; }
   .detail dd { margin-bottom: .6rem; }
   .archive li { grid-template-columns: 1fr; gap: .2rem; }
-  .bar .wrap { flex-wrap: wrap; padding: .6rem 0 0; gap: .25rem; }
-  .nav { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; padding-bottom: .35rem; scrollbar-width: none; }
-  .nav a { white-space: nowrap; }
   .cells { gap: 2px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rail.EXPLOITED_CONFIRMED.live { animation: beat 2.4s ease-in-out 3; }
+  .rail.EXPLOITED_CONFIRMED.beat { animation: beat 2.4s ease-in-out 3; }
   @keyframes beat { 50% { box-shadow: 0 0 4px rgba(240, 40, 60, .2); } }
 }
 
@@ -273,12 +277,12 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .claim.reported .state { background: rgba(255, 176, 32, .14); color: var(--deadline); }
 .claim.refuted .state { background: var(--panel-2); color: var(--muted); }
 .claim .muted { font-size: .9rem; }
-.plain { margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); max-width: 72ch; }
-.plain h2, .affected h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
-.plain p { margin: .45rem 0; overflow-wrap: anywhere; }
-.plain .terms { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .3rem 1rem; margin: .8rem 0 0; font-size: .92rem; }
-.plain .terms dt { font-weight: 600; }
-.plain .terms dd { margin: 0; color: var(--muted); }
+.simple { margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); max-width: 72ch; }
+.simple h2, .affected h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
+.simple p { margin: .45rem 0; overflow-wrap: anywhere; }
+.simple .terms { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .3rem 1rem; margin: .8rem 0 0; font-size: .92rem; }
+.simple .terms dt { font-weight: 600; }
+.simple .terms dd { margin: 0; color: var(--muted); }
 .affected { margin: 1.5rem 0 2rem; max-width: 72ch; }
 .affected ul { margin: 0 0 .5rem; padding-left: 1.2rem; }
 .affected li { margin: .35rem 0; overflow-wrap: anywhere; }
@@ -507,6 +511,7 @@ table.watch td .tag.ransom { display: inline-block; margin-top: .3rem; }
 .bottomline b.p-act { color: var(--breach-text); }
 .bottomline b.p-attend { color: var(--deadline); }
 .bottomline .note { margin: .6rem 0 0; }
+.bottomline .hunts { display: grid; gap: .3rem; }
 .mystack { border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--panel); padding: .6rem 1rem; margin: 0 0 1rem; }
 .mystack summary { cursor: pointer; font-weight: 600; }
 .mystack fieldset { border: 0; padding: 0; margin: .5rem 0; }

@@ -216,6 +216,21 @@ def test_validate_strips_invented_version_and_adds_controls():
     assert any("management interface" in c for c in rm["compensating_controls"])   # edge device control
 
 
+def test_validate_keeps_a_cve_written_with_non_breaking_hyphens():
+    # 25 Dec 2026 brief: the model wrote U+2011 hyphens, the CVE was not recognised, the fact check cut its number
+    # as invented and the headline ended "(CVE-2026-".
+    items = [{"id": "CVE-2026-156441", "source_name": "CISA KEV", "url": "https://www.cisa.gov/kev#CVE-2026-156441",
+              "title": "Quantum CatDV Server", "text": "CVE-2026-156441 is exploited.", "cves": ["CVE-2026-156441"]}]
+    nb = "\u2011"
+    d = {"items": [{"headline": f"CISA adds Quantum CatDV Server zero{nb}day to KEV (CVE{nb}2026{nb}156441)",
+                    "summary": f"CVE{nb}2026{nb}156441 is exploited.", "category": "VULNERABILITY",
+                    "identifiers": [f"CVE{nb}2026{nb}156441"], "primary_source": items[0]["url"]}]}
+    out, problems = validate(d, items, {"CISA KEV": "authority"})
+    e = out["items"][0]
+    assert e["headline"] == "CISA adds Quantum CatDV Server zero-day to KEV (CVE-2026-156441)", problems
+    assert e["identifiers"] == ["CVE-2026-156441"] and "156441" in e["summary"]
+
+
 def test_playbook_classifies_by_cwe_then_keywords():
     from digest.playbook import classify
     assert classify(["CWE-502"], "") == "deserialization"
