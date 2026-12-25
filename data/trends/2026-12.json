@@ -1,8 +1,8 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-24",
- "generated_at": "2026-12-24T14:20:01+00:00",
+ "through": "2026-12-25",
+ "generated_at": "2026-12-25T14:16:46+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 57,
  "previous_month": 44,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "11 of this month's entries reach their federal due date within a week (first: CVE-2026-0342, Palo Alto Networks PAN-OS, due 2026-12-24)."
+   "text": "12 of this month's entries reach their federal due date within a week (first: CVE-2026-138442, ServiceNow ServiceNow AI Platform, due 2026-12-25)."
   },
   {
    "verb": "Inventory",
