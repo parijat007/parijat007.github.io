@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T09:20:33+00:00",
+ "updated": "2026-12-25T10:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (2)",
@@ -7,8 +7,8 @@
   "Snyk": "ok (0)",
   "Wiz": "ok (2)",
   "ReversingLabs": "ok (1)",
-  "GitHub Malware Advisories": "ok (78)",
-  "OSV Malicious Packages": "ok (231)"
+  "GitHub Malware Advisories": "ok (79)",
+  "OSV Malicious Packages": "ok (232)"
  },
  "items": [
   {
@@ -199,10 +199,11 @@
      "GHSA-m72c-vwr4-86vf",
      "GHSA-q5mp-qqvh-6877",
      "GHSA-3m7w-2497-pfq6",
-     "GHSA-g3r2-r2wc-6cgx"
+     "GHSA-g3r2-r2wc-6cgx",
+     "GHSA-h5w8-x64p-fffx"
     ],
     "by_ecosystem": {
-     "pip": 10,
+     "pip": 11,
      "npm": 3
     },
     "samples": [
@@ -231,10 +232,11 @@
      "MAL-2026-22351",
      "MAL-2026-22348",
      "MAL-2026-22352",
-     "MAL-2026-22353"
+     "MAL-2026-22353",
+     "MAL-2026-22354"
     ],
     "by_ecosystem": {
-     "PyPI": 9,
+     "PyPI": 10,
      "npm": 3
     },
     "samples": []
