@@ -11,12 +11,17 @@
 </details>
 {%- endmacro %}
 
+{# UX plan item 2: how a brief was made, said under its title, from the brief's own record. #}
+{% macro madeby(b, href) -%}{% set m = b.meta or {} %}{% set v = m.verification or {} %}
+<p class="madeby">{% if m.mode == "fallback" %}Automated fallback: confirmed items listed without model commentary.{% else %}Automated and AI-assisted{% if v.status == "checked" %}, checked against its sources by a second model{% endif %}.{% endif %} No person reviews it before it publishes. <a href="{{ href }}">How it was made</a></p>
+{%- endmacro %}
+
 {% macro bottomline(items, run_date, root) -%}{% set bl = bottom_line(items) %}
 <section class="bottomline" aria-labelledby="bl-h"><h2 id="bl-h">Bottom line</h2>
 <ul>
   <li><b class="p-act">Act</b><span>{% if bl.act %}{{ bl.act | length }} item{{ '' if bl.act | length == 1 else 's' }}: {% for e in bl.act %}<a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }} {{ e.headline }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.{% if bl.due %} Earliest CISA deadline {{ bl.due | longdate }}.{% endif %}{% if bl.ransomware %} {{ bl.ransomware | length }} with known ransomware use.{% endif %}{% else %}Nothing in today's brief is confirmed exploited.{% endif %}</span></li>
   <li><b class="p-attend">Attend</b><span>{% if bl.attend %}{% for e in bl.attend %}<a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }} {{ e.headline }}</a>{% if not loop.last %}; {% endif %}{% endfor %}: likely to be exploited soon.{% else %}No item is flagged as likely to be exploited soon.{% endif %}</span></li>
-  <li><b>Hunt</b><span>{% if bl.hunt %}<span class="hunts">{% for e in bl.hunt %}<span><a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }}</a> {{ e.hunt }}</span>{% endfor %}</span>{% else %}No specific hunt today; check the Verify step on each item.{% endif %}</span></li>
+  <li><b>Hunt</b><span>{% if bl.hunt %}<details class="hunt-leads"><summary>{{ bl.hunt | length }} lead{{ '' if bl.hunt | length == 1 else 's' }}, one per item</summary><span class="hunts">{% for e in bl.hunt %}<span><a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }}</a> {{ e.hunt }}</span>{% endfor %}</span></details>{% else %}No specific hunt today; check the Verify step on each item.{% endif %}</span></li>
 </ul>
 <p class="note">Act, Attend and Track come from public data only: CISA KEV, CISA SSVC, EPSS and public exploit code. <a href="{{ root }}method/#priority">How it is worked out</a>.</p>
 </section>
