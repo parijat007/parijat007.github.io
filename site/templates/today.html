@@ -45,4 +45,4 @@
 </section>
 {% endif %}
 {% endblock %}
-{% block scripts %}<script src="{{ root }}static/mystack.js" defer></script><script src="{{ root }}static/copy.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}static/mystack.js?v={{ asset_v["mystack.js"] }}" defer></script><script src="{{ root }}static/copy.js?v={{ asset_v["copy.js"] }}" defer></script>{% endblock %}

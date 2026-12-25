@@ -370,6 +370,10 @@ def build(out: Path) -> None:
     E = env()
     tl = json.loads((DATA / "cve_timeline.json").read_text()) if (DATA / "cve_timeline.json").exists() else {"cves": {}}
     E.globals["cfg_comments"] = cfg.get("comments")
+    # Stylesheets and scripts carry a fingerprint of their content (25 Dec 2026): GitHub Pages lets browsers keep
+    # them for 10 minutes, so new HTML met the old style.css and the brief headline rendered as overlapping boxes.
+    E.globals["asset_v"] = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+                            for f in (SITE / "static").iterdir() if f.suffix in (".css", ".js")}
     from digest import featured as _feat  # noqa: PLC0415
     E.globals["has_featured"] = bool(_feat.load(DATA / "featured.yaml", cfg, p.get("name", ""), preview))
     E.globals["cve_pages"] = set(tl["cves"])          # identifiers that link to a timeline page
