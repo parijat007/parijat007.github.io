@@ -86,6 +86,20 @@ feeds:
      domains: [reversinglabs.com], stage: shadow, basis: "Named malware and software supply chain research team",
      terms: "robots.txt allows; no website clause against reading found", verified_on: "2026-12-23"}
 
+# Watched pages (Sentinel plan item 5, 25 Dec 2026): labs without a feed, read through their sitemap once an hour and
+# only when robots.txt allows it then (digest/shadow.py). New post URLs go to data/shadow.json, like the shadow feeds.
+# kind: trigger = Hacker News search hits; a hit starts a check and is never cited as a source.
+watched:
+  - {name: AIR Research Lab, tier: research, operator: "AIR Research Lab (air.security)", url: "https://www.air.security/sitemap.xml",
+     paths: ["/blog-posts/"], domains: [air.security], stage: shadow, basis: "Research lab without a feed; first report of AI Hulud (10 Dec 2026)",
+     terms: "robots.txt has no rules (sitemap only); no website terms found", verified_on: "2026-12-25"}
+  - {name: HiddenLayer, tier: research, operator: "HiddenLayer", url: "https://www.hiddenlayer.com/sitemap.xml",
+     paths: ["/research/", "/insight/"], domains: [hiddenlayer.com], stage: shadow, basis: "AI security research team without a feed",
+     terms: "robots.txt allows all agents but Brightbot; terms page lists product contracts only", verified_on: "2026-12-25"}
+  - {name: Hacker News, tier: data, operator: "Algolia HN Search API", url: "https://hn.algolia.com/api/v1/search_by_date",
+     kind: trigger, domains: [news.ycombinator.com], stage: shadow, basis: "Trigger only: a story starts a check and is never cited",
+     terms: "free, no key; stated limit 10,000 requests per hour per IP", verified_on: "2026-12-25"}
+
 # Not admitted (23 Dec 2026): Datadog Security Labs (acceptable-use policy bans robots and scraping), Aikido (terms
 # ban robots and data mining), Hackread (robots.txt blocks feeds), Dark Reading (blocks named AI crawlers),
 # Endor Labs and Sonatype (website terms forbid copying any part of the site).

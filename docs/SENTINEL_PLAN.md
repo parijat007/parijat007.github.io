@@ -42,7 +42,7 @@ Status: Done, In review (PR open), Not started. Depends lists item numbers that 
 | 2 | 1 | Simple-words fields required in AI-note drafting; LinkedIn opening in simple words | 1 | Done | #165 |
 | 3 | 1 | Research feeds (Socket, StepSecurity, Snyk, Wiz, ReversingLabs) and GitHub/OSV malicious-package data, in shadow | - | Done | #168 |
 | 4 | 1 | Ranking without a CVE: novelty and relevance score for AI-agent, MCP, worm, npm/PyPI, GitHub Actions and token-theft items; skip covered topics; one reserved brief slot for AI_THREAT or SUPPLY_CHAIN (shadow items scored but not yet in the brief) | 3 | Done | #170, #172 |
-| 5 | 1 | Watched pages for labs without feeds (AIR, HiddenLayer) where robots.txt allows, hourly; Hacker News search as a trigger only | 3 | Not started | |
+| 5 | 1 | Watched pages for labs without feeds (AIR, HiddenLayer) where robots.txt allows, hourly; Hacker News search as a trigger only | 3 | In review | #184 |
 | 6 | 1 | Weekly missed-topics check: shadow items Watchfloor did not cover, sent to Telegram | 3 | Done | #175, #176 |
 | 7 | 1 | Reader self-check kit (read-only scripts, tested) | 1 | Done | #167 |
 | 8 | 2 | Sentinel research agent: Researcher, Writer and Checker; drafts go to Telegram in shadow for a week, then held PRs | 4, 5, 7 | Not started | |
