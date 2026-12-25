@@ -20,4 +20,7 @@
   const ps = document.querySelector(".filters select[data-prio]");
   if (ps) ps.addEventListener("change", () => { prio = ps.value; apply(); });
   document.addEventListener("mystack", apply);
+  // UX plan item 3: on a phone the filters start folded; open by default elsewhere and without script.
+  const fold = document.querySelector("[data-fold]");
+  if (fold && window.matchMedia("(max-width: 640px)").matches) fold.open = false;
 })();

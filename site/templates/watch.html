@@ -11,6 +11,7 @@
     <span class="stale-note">The watch has not reported for over two hours, so it may be delayed.</span>
   </p>{% endif %}
 </section>
+<details class="filter-box" open data-fold><summary>Filter</summary>
 <div class="filters" role="group" aria-label="Filter by type">
   <button type="button" data-f="all" aria-pressed="true">All</button>
   <button type="button" data-f="KEV" aria-pressed="false">KEV</button>
@@ -23,8 +24,9 @@
   <label class="aff-filter">Affects <select data-cat aria-label="Filter by what is affected"><option value="">Everything</option>{% for k, v in aff_labels.items() if k in present %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
 </div>
 {% include "mystack_panel.html" %}
+</details>
 {% if watch.entries %}
-<div class="table-scroll"><table class="watch">
+<div class="table-scroll"><table class="watch cards">
 <thead><tr><th scope="col">Priority</th><th scope="col">Type</th><th scope="col">Item</th><th scope="col">CVSS</th><th scope="col">EPSS</th><th scope="col">Public PoC</th><th scope="col">KEV due</th><th scope="col">Seen</th></tr></thead>
 <tbody>
 {% for e in watch.entries %}
@@ -32,7 +34,7 @@
 <tr class="{{ 'kev' if e.kind == 'KEV' }}" data-kind="{{ e.kind }}" data-prio="{{ v.level }}" data-text="{{ (e.title ~ ' ' ~ (aff | map(attribute='product') | select | join(' '))) | lower }}" data-stack="{{ 'yes' if e.stack_match else 'no' }}" data-cats="{{ aff | map(attribute='category') | unique | join(' ') }}">
   <td>{{ prio(v) }}{{ ransom(v) }}</td>
   <td><span class="kind {{ e.kind }}">{{ e.kind | kindlabel }}</span></td>
-  <td><a href="{{ e.url | safe_url }}" rel="noopener nofollow">{{ e.title }}</a>
+  <td class="item"><a href="{{ e.url | safe_url }}" rel="noopener nofollow">{{ e.title }}</a>
     {% if e.cves %}<div class="ids">{% for c in e.cves %}{% if c | upper in cve_pages %}<a class="id" href="{{ root }}cve/{{ c | upper }}/" title="Exploit timeline">{{ c }}</a>{% else %}<span class="id">{{ c }}</span>{% endif %}{% endfor %}</div>{% endif %}
     {{ affected(aff, root) }}
     {% if e.stack_match %}<ul class="tags mt-s">{% for s in e.stack_match %}<li class="tag stack" title="On my watchlist">{{ s }}</li>{% endfor %}</ul>{% endif %}
@@ -42,11 +44,11 @@
       <ul class="fixlist">{% for c in e.fix.compensating_controls %}<li>{{ c }}</li>{% endfor %}</ul>
       <p class="muted">Verify: {{ e.fix.verify }}</p>
     </details>{% endif %}</td>
-  <td class="num">{{ e.cvss if e.cvss is not none else "–" }}</td>
-  <td class="num">{{ "%.0f%%" | format(e.epss.score * 100) if e.epss else "–" }}</td>
-  <td class="num">{{ e.poc if e.poc else "–" }}</td>
-  <td class="num">{{ e.kev_due | nicedate if e.kev_due else "–" }}</td>
-  <td class="num"><time datetime="{{ e.first_seen }}" data-ago>{{ e.first_seen | ago }}</time></td>
+  <td class="num{{ " none" if e.cvss is none }}" data-label="CVSS">{{ e.cvss if e.cvss is not none else "–" }}</td>
+  <td class="num{{ " none" if not e.epss }}" data-label="EPSS">{{ "%.0f%%" | format(e.epss.score * 100) if e.epss else "–" }}</td>
+  <td class="num{{ " none" if not e.poc }}" data-label="Public PoC">{{ e.poc if e.poc else "–" }}</td>
+  <td class="num{{ " none" if not e.kev_due }}" data-label="KEV due">{{ e.kev_due | nicedate if e.kev_due else "–" }}</td>
+  <td class="num" data-label="Seen"><time datetime="{{ e.first_seen }}" data-ago>{{ e.first_seen | ago }}</time></td>
 </tr>
 {% endfor %}
 </tbody></table></div>

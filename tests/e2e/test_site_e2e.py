@@ -372,3 +372,38 @@ def test_today_on_a_phone_puts_the_ranked_list_first_and_every_brief_says_how_it
     assert made.count() == 1 and "No person reviews it" in made.inner_text()
     assert page.locator(made.locator("a").get_attribute("href")).count() == 1      # #run exists
     page.close()
+
+
+@pytest.mark.live
+def test_watch_on_a_phone_folds_filters_and_clips_nothing(browser, base_url):
+    """UX plan item 3: the filters filled the first screen and the Item column cut text mid-word."""
+    ctx = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True)
+    page = ctx.new_page()
+    page.goto(base_url + "/watch/", wait_until="load")
+    box = page.locator("details.filter-box")
+    assert box.get_attribute("open") is None and box.bounding_box()["height"] < 200
+    page.click("details.filter-box > summary")
+    page.click(".filters button[data-f='KEV']")
+    kinds = page.eval_on_selector_all("table.watch tbody tr:not([hidden])", "rs => rs.map(r => r.dataset.kind)")
+    assert set(kinds) <= {"KEV"}
+    clipped = page.eval_on_selector_all("table.cards td", "ts => ts.filter(t => t.offsetParent && t.scrollWidth > t.clientWidth + 1).length")
+    assert clipped == 0, f"{clipped} watch cells clip their text at 375px"
+    ctx.close()
+
+
+@pytest.mark.live
+@pytest.mark.parametrize("path", ["/", "/today/", "/watch/", "/cve/", "/method/"])
+def test_tap_targets_and_text_size_on_a_phone(browser, base_url, path):
+    """UX plan items 4 and 5: nav links were about 22px tall; text went down to 11-12px."""
+    ctx = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True)
+    page = ctx.new_page()
+    page.goto(base_url + path, wait_until="load")
+    page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+    short = page.eval_on_selector_all(".nav a, .filters button, .share-btn, .filter-box > summary",
+                                      "es => es.filter(e => e.offsetParent && e.getBoundingClientRect().height < 24).map(e => e.textContent.trim())")
+    assert not short, f"tap targets under 24px on {path}: {short[:5]}"
+    small = page.evaluate("""() => [...document.querySelectorAll('main *')].filter(e =>
+        [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length
+        && parseFloat(getComputedStyle(e).fontSize) < 12.9).map(e => e.tagName + '.' + e.className).slice(0, 5)""")
+    assert not small, f"text under 13px on {path}: {small}"
+    ctx.close()

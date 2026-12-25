@@ -30,18 +30,18 @@ in the PR that does the work, as in docs/SENTINEL_PLAN.md.
 ## Done (25 Dec 2026)
 - Brief hero and home card rendered as overlapping boxes: class collisions fixed (#177).
 - Header cut to seven links on one row (#178).
-- Stylesheet and scripts fingerprinted so new HTML never meets an old cached copy (#179, in review).
+- Stylesheet and scripts fingerprinted so new HTML never meets an old cached copy (#179).
 
 ## Items
 Status: Done, In review (PR open), Not started, Needs owner (a decision before code).
 
 | # | Pri | Reader | Item | Check that proves it | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | P0 | SOC | /today/ on a phone: compact top item, then the bottom line and the ranked list; stats, pulse and 24 h strip move below the list (desktop layout unchanged) | first ranked item starts within 900px at 375px | In review | |
-| 2 | P0 | Exec | One line under every brief title: automated, AI-assisted, checked by a second model, not reviewed by a person, with a link to how it is made | the line appears above the first item on /today/ and each brief | In review | |
-| 3 | P0 | SOC | /watch/ on a phone: rows as cards with nothing clipped; filters folded into one "Filter" control | no cell clips text at 375px; filters under 200px tall when closed | Not started | |
-| 4 | P0 | Both | Tap targets of at least 24px for nav, tags, share and filter buttons | no nav, share or filter control under 24px tall at 375px | Not started | |
-| 5 | P0 | Both | Smallest text 13px | no visible text under 13px on the key pages | Not started | |
+| 1 | P0 | SOC | /today/ on a phone: compact top item, then the bottom line and the ranked list; stats, pulse and 24 h strip move below the list (desktop layout unchanged) | first ranked item starts within 900px at 375px | Done | #181 |
+| 2 | P0 | Exec | One line under every brief title: automated, AI-assisted, checked by a second model, not reviewed by a person, with a link to how it is made | the line appears above the first item on /today/ and each brief | Done | #181 |
+| 3 | P0 | SOC | /watch/ on a phone: rows as cards with nothing clipped; filters folded into one "Filter" control | no cell clips text at 375px; filters under 200px tall when closed | In review | |
+| 4 | P0 | Both | Tap targets of at least 24px for nav, tags, share and filter buttons | no nav, share or filter control under 24px tall at 375px | In review | |
+| 5 | P0 | Both | Smallest text 13px | no visible text under 13px on the key pages | In review | |
 | 6 | P1 | Exec | Note pages: "In simple words" directly under the title, share buttons at the end, table of contents for notes with five or more sections (built at build time, no script) | AI Hulud note has a contents list and the simple-words box within the first screen at 375px | Not started | |
 | 7 | P1 | SOC | Briefs: jump links (Act, Attend, Hunt) and a copy button on each Hunt line | jump links reach their sections; copy puts the Hunt line on the clipboard | Not started | |
 | 8 | P1 | SOC | CVE index: recent and tracked CVEs by default, with a filter for the rest | /cve/ under 6,000px tall at 1288px; filter finds an older CVE | Not started | |
