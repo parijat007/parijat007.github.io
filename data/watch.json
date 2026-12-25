@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:20:25+00:00",
+ "updated": "2026-12-25T03:04:41+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,39 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
+   "kind": "ADVISORY",
+   "title": "PAN-SA-2026-0006 Informational Bulletin: Impact assessment of OSS CVEs in PAN-OS (Severity: INFORMATIONAL)",
+   "summary": "",
+   "source": "Palo Alto PSIRT",
+   "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
+   "published": "2026-12-24T10:14:00+00:00",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-25T03:04:41+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "network",
+     "label": "Network device"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-141751",
    "kind": "ADVISORY",
