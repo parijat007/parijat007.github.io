@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:20:29+00:00",
+ "updated": "2026-12-25T22:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -7,9 +7,9 @@
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
-  "AIR Research Lab": "baseline (34)",
-  "HiddenLayer": "baseline (144)",
-  "Hacker News": "ok (3)",
+  "AIR Research Lab": "ok (34, 0 new)",
+  "HiddenLayer": "ok (144, 0 new)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "error: AttributeError",
   "OSV Malicious Packages": "error: TypeError"
  },
@@ -1702,5 +1702,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798233629
+ "hn_last": 1798237230
 }
