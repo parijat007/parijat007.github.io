@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-24T21:36:02+00:00",
+ "updated": "2026-12-25T21:38:28+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
    "scores": {
-    "performance": 0.92,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 949,
+   "lcp_ms": 958,
    "cls": 0,
-   "tbt_ms": 352,
-   "bytes": 165893
+   "tbt_ms": 10,
+   "bytes": 166481
   },
   "today": {
    "url": "https://theparijat.com/today/",
@@ -22,60 +22,60 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 846,
+   "lcp_ms": 914,
    "cls": 0,
    "tbt_ms": 0,
-   "bytes": 109386
+   "bytes": 110394
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
    "scores": {
-    "performance": 0.91,
+    "performance": 0.97,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 947,
-   "cls": 0,
-   "tbt_ms": 366,
-   "bytes": 159504
+   "lcp_ms": 906,
+   "cls": 0.108,
+   "tbt_ms": 0,
+   "bytes": 156412
   }
  },
  "pipeline": {
   "brief": {
    "runs": 41,
    "success_rate": 0.951,
-   "p50_s": 26,
+   "p50_s": 28,
    "max_s": 733,
    "scheduled_runs": 24,
-   "schedule_delay_p50_min": 279,
+   "schedule_delay_p50_min": 286,
    "schedule_delay_max_min": 502
   },
   "watch": {
    "runs": 100,
    "success_rate": 0.95,
-   "p50_s": 272,
+   "p50_s": 267,
    "max_s": 1280,
-   "scheduled_runs": 11,
-   "schedule_delay_p50_min": 27,
-   "schedule_delay_max_min": 43
+   "scheduled_runs": 13,
+   "schedule_delay_p50_min": 28,
+   "schedule_delay_max_min": 49
   },
   "health": {
    "runs": 100,
    "success_rate": 1.0,
    "p50_s": 29,
    "max_s": 211,
-   "scheduled_runs": 12,
-   "schedule_delay_p50_min": 26,
+   "scheduled_runs": 13,
+   "schedule_delay_p50_min": 20,
    "schedule_delay_max_min": 50
   }
  },
  "models": {
   "briefs": 31,
   "written_by": {
-   "gemini": 5,
+   "gemini": 4,
    "local": 17,
-   "groq": 9
+   "groq": 10
   },
   "analyst_rate": 1.0,
   "llm_s_p50": 78,
