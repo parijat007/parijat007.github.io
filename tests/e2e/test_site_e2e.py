@@ -348,3 +348,27 @@ def test_styles_and_scripts_carry_a_content_fingerprint(site_dir):
             if v != want:
                 bad.append(f"{page.relative_to(site_dir)}: {name} v={v or 'none'}")
     assert not bad, bad
+
+
+@pytest.mark.live
+def test_today_on_a_phone_puts_the_ranked_list_first_and_every_brief_says_how_it_was_made(browser, base_url):
+    """UX plan items 1 and 2 (25 Dec 2026): on a phone the first ranked item sat 2,150px down, under the stats and the
+    24-hour strip; how a brief was made was only in Run details at the bottom."""
+    ctx = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True)
+    page = ctx.new_page()
+    page.goto(base_url + "/today/", wait_until="load")
+    if page.locator("ol.entries > li").count():
+        top = lambda sel: page.eval_on_selector(sel, "e => e.getBoundingClientRect().top + scrollY")  # noqa: E731
+        first = top("ol.entries > li")
+        assert first < top(".today > .side") and first < top(".strip"), "ranked list is not before stats and strip"
+        assert first <= 812 * 1.25, f"first ranked item {first:.0f}px down on a phone"
+        assert top(".hero .madeby") < first
+    ctx.close()
+    page = browser.new_page()
+    for path in ("/today/", "/archive/"):
+        page.goto(base_url + path, wait_until="load")
+    page.goto(urljoin(base_url + "/archive/", page.locator("ul.archive a").first.get_attribute("href")), wait_until="load")
+    made = page.locator(".page-head .madeby")
+    assert made.count() == 1 and "No person reviews it" in made.inner_text()
+    assert page.locator(made.locator("a").get_attribute("href")).count() == 1      # #run exists
+    page.close()

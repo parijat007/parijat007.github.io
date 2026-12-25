@@ -1,7 +1,8 @@
-{% extends "base.html" %}{% from "macros.html" import entry, tags, bottomline %}
+{% extends "base.html" %}{% from "macros.html" import entry, tags, bottomline, madeby %}
 {% block title %}Today's brief — {{ p.brand }}{% endblock %}
 {% block desc %}{% if brief %}{{ brief.executive_pulse }}{% else %}Today's source-checked threat brief from Watchfloor.{% endif %}{% endblock %}
 {% block main %}
+<div class="today">
 {% if brief and brief["items"] %}{% set top = brief["items"][0] %}
 <section class="hero" aria-labelledby="top-h">
   <div class="hero-item">
@@ -12,17 +13,18 @@
       {% if top.summary %}<p class="summary">{{ top.summary }}</p>{% endif %}
       {{ tags(top) }}
       {% if top.kev_due_date %}<p class="mt"><span class="deadline">{% set d = top.kev_due_date | days_left %}<strong>{{ d }}</strong> {{ "day" if d == 1 else "days" }} left to patch under CISA KEV</span></p>{% endif %}
+      {{ madeby(brief, root ~ "brief/" ~ brief.run_date ~ "/#run") }}
     </div>
   </div>
-  <aside class="side" aria-label="Today in brief">
+</section>
+<aside class="side" aria-label="Today in brief">
     <p class="pulse-text">{{ brief.executive_pulse }}</p>
     <dl class="stats">
       <div class="hot"><dt>Exploited, confirmed</dt><dd>{{ brief["items"] | selectattr("exploitation", "equalto", "EXPLOITED_CONFIRMED") | list | length }}</dd></div>
       <div><dt>KEV due within 14 days</dt><dd>{{ watch_due_soon }}</dd></div>
       <div><dt>Items screened</dt><dd>{{ brief.meta.items_screened if brief.meta else "–" }}</dd></div>
     </dl>
-  </aside>
-</section>
+</aside>
 {% else %}
 <section class="page-head"><h1>No brief published yet today</h1><p class="lede">The daily brief publishes around 7 AM Eastern. The hourly watch below is live.</p></section>
 {% endif %}
@@ -44,5 +46,6 @@
   <ol class="entries">{% for e in brief["items"] %}{{ entry(e, p, brief.run_date) }}{% endfor %}</ol>
 </section>
 {% endif %}
+</div>
 {% endblock %}
 {% block scripts %}<script src="{{ root }}static/mystack.js?v={{ asset_v["mystack.js"] }}" defer></script><script src="{{ root }}static/copy.js?v={{ asset_v["copy.js"] }}" defer></script>{% endblock %}

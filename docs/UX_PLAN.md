@@ -37,8 +37,8 @@ Status: Done, In review (PR open), Not started, Needs owner (a decision before c
 
 | # | Pri | Reader | Item | Check that proves it | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | P0 | SOC | /today/ on a phone: compact top item, then the bottom line and the ranked list; stats, pulse and 24 h strip move below the list (desktop layout unchanged) | first ranked item starts within 900px at 375px | Not started | |
-| 2 | P0 | Exec | One line under every brief title: automated, AI-assisted, checked by a second model, not reviewed by a person, with a link to how it is made | the line appears above the first item on /today/ and each brief | Not started | |
+| 1 | P0 | SOC | /today/ on a phone: compact top item, then the bottom line and the ranked list; stats, pulse and 24 h strip move below the list (desktop layout unchanged) | first ranked item starts within 900px at 375px | In review | |
+| 2 | P0 | Exec | One line under every brief title: automated, AI-assisted, checked by a second model, not reviewed by a person, with a link to how it is made | the line appears above the first item on /today/ and each brief | In review | |
 | 3 | P0 | SOC | /watch/ on a phone: rows as cards with nothing clipped; filters folded into one "Filter" control | no cell clips text at 375px; filters under 200px tall when closed | Not started | |
 | 4 | P0 | Both | Tap targets of at least 24px for nav, tags, share and filter buttons | no nav, share or filter control under 24px tall at 375px | Not started | |
 | 5 | P0 | Both | Smallest text 13px | no visible text under 13px on the key pages | Not started | |
