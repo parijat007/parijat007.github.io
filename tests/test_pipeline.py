@@ -5773,6 +5773,31 @@ def test_desk_notice_has_no_time_limit():
     assert "acted on within 10 minutes" not in src and "No time limit" in src
 
 
+def test_note_notice_has_no_time_limit_and_reply_publish_acts_on_that_note(monkeypatch):
+    # Owner report (25 Dec): the note notice still said "acted on within 10 minutes" (the polling interval, never an
+    # expiry), and "publish" typed as a reply to it fell through to the LinkedIn desk's waiting draft.
+    from digest import ai_notes as A
+    from digest.linkedin import owner_commands
+    slug = "2026-12-25-ai-topic-craft-adversarial-data"
+    md = f"---\ntitle: Craft Adversarial Data\nsummary: Inputs altered to mislead models.\nsources: [{{url: x}}]\n---\nBody"
+    sent = []
+    monkeypatch.setattr(A, "telegram", lambda msg, buttons=None: sent.append(msg) or True)
+    for origin in ("cloud", ""):
+        monkeypatch.setenv("WF_DRAFT_ORIGIN", origin)
+        A.notify(slug, md, [])
+    assert len(sent) == 2
+    for msg in sent:
+        assert "10 minutes" not in msg and "No time limit" in msg and msg.endswith(f"/note ok {slug}")
+    assert "more than a day" in sent[0] and "more than a day" not in sent[1]
+    me = {"id": 42, "type": "private"}
+    ups = [{"message": {"chat": me, "text": "Publish", "reply_to_message": {"text": sent[0]}}},
+           {"message": {"chat": me, "text": "drop", "reply_to_message": {"text": sent[1]}}},
+           # a LinkedIn draft notice that links a note page still acts on the LinkedIn draft
+           {"message": {"chat": me, "text": "post", "reply_to_message": {
+               "text": f"Draft 20261225-0500-abcdef for /note ok {slug} (typed backup: /post 20261225-0500-abcdef)"}}}]
+    assert owner_commands(ups, "42") == [("note-ok", slug), ("note-drop", slug), ("post", "20261225-0500-abcdef")]
+
+
 # ---- Reader self-check kit (Sentinel item 7) ---------------------------------------------------------------------
 CHECKS = ROOT / "data" / "checks"
 FORBIDDEN = [r"\brm\b", r"\bmv\b", r"\bcp\b", r"\bcurl\b", r"\bwget\b", r"\bsudo\b", r"\bchmod\b", r"\bchown\b",
