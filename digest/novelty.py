@@ -15,6 +15,8 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import yaml
+
 TOPICS = {
     "ai_agent": r"\b(?:ai|coding|llm)[- ]agents?\b|\bagentic\b|\bprompt injection\b",
     "mcp": r"\bmcp\b|\bmodel context protocol\b",
@@ -38,6 +40,28 @@ vulnerability vulnerabilities flaw flaws exploit exploited exploits update updat
 high issue issues campaign hackers hacker threat threats data code remote execution users user""".split())
 
 
+NAME = re.compile(r"\bCVE-\d{4}-\d{4,}\b|\b[A-Za-z][A-Za-z0-9-]{4,}\b")
+CVE = re.compile(r"CVE-\d{4}-\d{4,}")
+# Platforms named in many unrelated stories: never enough on their own.
+PLATFORMS = set("github gitlab openai chatgpt javascript typescript powershell linkedin youtube wordpress "
+                "microsoft devops macos iphone ipados".split())
+
+
+def _names(text: str) -> set[str]:
+    """Distinctive names that alone identify a story: CVE IDs, mixed-case names with two or more capitals
+    (NemesIIS, HealthOmics) and all-caps words of five letters or more (ARTEX). Topic words (Shai-Hulud, MCP) are
+    left out: a new wave of a known family is a new story."""
+    out = set()
+    for w in NAME.findall(text or ""):
+        caps = sum(c.isupper() for c in w)
+        if not (CVE.fullmatch(w) or caps >= 2):
+            continue
+        if w.lower() in GENERIC | PLATFORMS or any(rx.search(w) for rx in _TOPIC_RE.values()):
+            continue
+        out.add(w.lower())
+    return out
+
+
 def topics(it: dict) -> list[str]:
     text = f"{it.get('title') or ''} {it.get('text') or ''}"
     return [k for k, rx in _TOPIC_RE.items() if rx.search(text)]
@@ -52,6 +76,7 @@ def covered(root: Path, today: datetime, days: int, seen: dict | None = None) ->
     cut = (today - timedelta(days=days)).date().isoformat()
     urls = {k for k, v in (seen or {}).items() if k.startswith("http") and v >= cut}
     heads: list[set[str]] = []
+    names: set[str] = set()
     for f in sorted((root / "data" / "briefs").glob("*.json")):
         if f.stem < cut:
             continue
@@ -62,14 +87,25 @@ def covered(root: Path, today: datetime, days: int, seen: dict | None = None) ->
         for e in d.get("items") or []:
             urls |= {u for u in [e.get("primary_source"), *(e.get("corroborating_sources") or [])] if u}
             heads.append(_words(f"{e.get('headline') or ''} {' '.join(e.get('identifiers') or [])}"))
+            names |= {c.lower() for c in e.get("identifiers") or [] if CVE.fullmatch(c)}
     for f in sorted((root / "data" / "notes").glob("*.md")):
-        if f.name[:10] >= cut:   # notes are named YYYY-MM-DD-kind-slug.md
-            heads.append(_words(f.stem[11:].replace("-", " ")))
-    return {"urls": urls, "heads": [h for h in heads if h]}
+        if f.name[:10] < cut:    # notes are named YYYY-MM-DD-kind-slug.md
+            continue
+        heads.append(_words(f.stem[11:].replace("-", " ")))
+        try:                     # the note's own title, names and sources (25 Dec: NemesIIS listed as missed)
+            fm = yaml.safe_load(f.read_text().split("---", 2)[1]) or {}
+        except (OSError, IndexError, yaml.YAMLError):
+            continue
+        heads.append(_words(str(fm.get("title") or "")))
+        names |= _names(str(fm.get("title") or "")) | {c.lower() for c in CVE.findall(str(fm.get("summary") or ""))}
+        urls |= {s["url"] for s in fm.get("sources") or [] if isinstance(s, dict) and s.get("url")}
+    return {"urls": urls, "heads": [h for h in heads if h], "names": names}
 
 
 def is_covered(it: dict, cov: dict) -> bool:
     if it.get("url") in cov["urls"]:
+        return True
+    if _names(it.get("title") or "") & cov.get("names", set()):
         return True
     w = _words(it.get("title") or "")
     return any(len(w & h) >= 2 and len(w & h) >= 0.4 * min(len(w), len(h)) for h in cov["heads"] if w)

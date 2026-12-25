@@ -72,6 +72,28 @@ def test_note_slugs_count_as_covered(tmp_path):
     assert N.is_covered({"url": "https://a.example", "title": "AI Hulud agent config worm hits PyPI"}, cov)
 
 
+def test_a_note_covers_its_named_story_and_its_sources(tmp_path):
+    # 25 Dec replay: Snyk's NemesIIS post was listed as missed although the 21 Dec Spotlight covered NemesIIS.
+    notes = tmp_path / "data" / "notes"
+    notes.mkdir(parents=True)
+    (notes / "2026-12-21-ai-spotlight-artex-nemesiis-mitigation.md").write_text(
+        "---\ntitle: 'ARTEX and NemesIIS: Patching Ends the Exposure, Not the Access'\n"
+        "summary: ARTEX in many NemesIIS (CVE-2026-142748) attacks, searching GitHub for keys.\n"
+        "sources:\n- title: Microsoft\n  url: https://ms.example/artex\n---\nBody")
+    (notes / "2026-12-20-ai-daily-shai-hulud-wave.md").write_text(
+        "---\ntitle: Shai-Hulud returns on GitHub\nsources: []\n---\nBody")
+    cov = N.covered(tmp_path, NOW, 14)
+    snyk = {"url": "https://snyk.example/nemesiis",
+            "title": "NemesIIS Changed the Patch-to-Worm Clock - Snyk API & Web Detects It Today"}
+    assert N.is_covered(snyk, cov)                                                  # the name alone is enough
+    assert N.is_covered({"url": "https://ms.example/artex", "title": "Agentic framework report"}, cov)  # a source
+    assert N.is_covered({"url": "https://x.example/c", "title": "Patch CVE-2026-142748 now"}, cov)  # summary CVE
+    # a new wave of a known family and a story that only shares a platform are new stories
+    assert not N.is_covered({"url": "https://x.example/w", "title": "New Shai-Hulud wave hits PyPI"}, cov)
+    assert not N.is_covered({"url": "https://x.example/g", "title": "GitHub Copilot leaks repository secrets"}, cov)
+    assert N.score(snyk, cov)["covered"] and N.score(snyk, N.covered(tmp_path, NOW, 1))["score"] > 0  # window holds
+
+
 def test_payload_marks_the_reserved_item_and_hides_the_scores(monkeypatch):
     from digest import llm, main
     seen = {}
