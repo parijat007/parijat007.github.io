@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:20:30+00:00",
+ "updated": "2026-12-25T20:20:34+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (1)",
@@ -8,7 +8,7 @@
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "GitHub Malware Advisories": "ok (81)",
-  "OSV Malicious Packages": "ok (221)"
+  "OSV Malicious Packages": "ok (220)"
  },
  "items": [
   {
