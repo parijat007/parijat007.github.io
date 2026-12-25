@@ -6006,6 +6006,108 @@ def test_osv_reader_stops_at_the_first_older_line(monkeypatch):
     assert [g["id"] for g in got] == ["MAL-2026-9", "MAL-2026-8"]
 
 
+# ---- Watched pages (Sentinel item 5) ----------------------------------------------------------------------------
+AIR = "https://www.air.security"
+AIR_SRC = {"name": "AIR Research Lab", "tier": "research", "url": f"{AIR}/sitemap.xml", "paths": ["/blog-posts/"]}
+HN_SRC = {"name": "Hacker News", "kind": "trigger", "url": "https://hn.algolia.com/api/v1/search_by_date"}
+
+
+def _sitemap(*paths):
+    return "<urlset>" + "".join(f"<url><loc>{AIR}{p}</loc><lastmod>2026-12-15</lastmod></url>" for p in paths) + "</urlset>"
+
+
+def _web(pages, robots="Sitemap: https://www.air.security/sitemap.xml", calls=None, hn=None):
+    def get(url, params=None):
+        if calls is not None:
+            calls.append((url, params))
+        if url.endswith("/robots.txt"):
+            return (200, robots) if isinstance(robots, str) else robots
+        if "algolia" in url:
+            return 200, json.dumps({"hits": (hn or {}).get(params["query"], [])})
+        return 200, pages
+    return get
+
+
+def test_watched_sources_are_shadow_and_terms_checked():
+    from digest.config import load_config
+    w = {s["name"]: s for s in load_config()["watched"]}
+    assert set(w) == {"AIR Research Lab", "HiddenLayer", "Hacker News"} and w["Hacker News"]["kind"] == "trigger"
+    for s in w.values():
+        assert s["stage"] == "shadow" and s["url"].startswith("https://") and s["terms"] and s["verified_on"]
+    assert all(s.get("paths") for s in w.values() if s.get("kind") != "trigger")
+
+
+def test_watched_page_baseline_then_first_seen_items(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    monkeypatch.setattr(S.novelty, "covered", lambda *a, **k: {"urls": set(), "heads": [], "names": set()})
+    cfg = {"watched": [AIR_SRC]}
+    now = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)
+    old = _sitemap("/blog-posts", "/blog-posts/ai-hulud", "/about")
+    d = S.update(cfg, now, {"feeds": lambda: [], "ghsa": lambda: [], "osv": lambda: [], "http": _web(old)})
+    assert d["items"] == [] and d["status"]["AIR Research Lab"] == "baseline (1)"   # first run: no backlog flood
+    assert d["watched"]["AIR Research Lab"] == [f"{AIR}/blog-posts/ai-hulud"]
+    new = _sitemap("/blog-posts/ai-hulud", "/blog-posts/new-npm-worm-steals-tokens", "/blog-posts/new-npm-worm-steals-tokens")
+    d = S.update(cfg, now.replace(hour=13), {"feeds": lambda: [], "ghsa": lambda: [], "osv": lambda: [], "http": _web(new)})
+    assert [i["url"] for i in d["items"]] == [f"{AIR}/blog-posts/new-npm-worm-steals-tokens"]
+    it = d["items"][0]
+    assert it["title"] == "new npm worm steals tokens" and it["source"] == "AIR Research Lab"
+    assert it["first_seen"] == "2026-12-25T13:00:00+00:00" and it["published"] is None   # first seen, not lastmod
+    assert {"worm", "npm_pypi", "token_theft"} <= set(it["topics"]) and d["status"]["AIR Research Lab"] == "ok (2, 1 new)"
+
+
+def test_watched_page_obeys_robots_txt_at_fetch_time(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    monkeypatch.setattr(S.novelty, "covered", lambda *a, **k: {"urls": set(), "heads": [], "names": set()})
+    now = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)
+    for robots in ("User-agent: *\nDisallow: /", "User-agent: threat-digest\nDisallow: /sitemap.xml", (403, ""), (503, "")):
+        calls = []
+        d = S.update({"watched": [AIR_SRC]}, now, {"feeds": lambda: [], "ghsa": lambda: [], "osv": lambda: [],
+                                                   "http": _web(_sitemap("/blog-posts/x"), robots, calls)})
+        assert d["status"]["AIR Research Lab"] == "skipped: robots.txt", robots
+        assert [c[0] for c in calls] == [f"{AIR}/robots.txt"]                         # the sitemap is never fetched
+    assert S.robots_allow(f"{AIR}/sitemap.xml", _web("", (404, ""))) is True          # no robots.txt: allowed
+
+
+def test_hn_hits_are_triggers_never_shadow_items(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    now = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)
+    hits = {"worm": [{"objectID": "42", "title": "New npm worm spreads", "url": "https://example.org/worm",
+                      "created_at": "2026-12-25T11:00:00Z"},
+                     {"objectID": "43", "title": "Show HN: my garden planner", "url": "https://example.org/g"}],
+            "npm": [{"objectID": "42", "title": "New npm worm spreads", "url": "https://example.org/worm"},
+                    {"objectID": "44", "title": "Malicious packages on PyPI", "url": "javascript:alert(1)"}]}
+    calls = []
+    fetch = {"feeds": lambda: [], "ghsa": lambda: [], "osv": lambda: [], "http": _web("", calls=calls, hn=hits)}
+    d = S.update({"watched": [HN_SRC]}, now, fetch)
+    assert d["items"] == [] and sorted(t["hn_id"] for t in d["triggers"]) == ["42", "44"]
+    t44 = next(t for t in d["triggers"] if t["hn_id"] == "44")
+    assert t44["url"] == t44["hn_url"] == "https://news.ycombinator.com/item?id=44"      # unsafe link not kept
+    assert calls[0][1]["numericFilters"] == f"created_at_i>{int(now.timestamp()) - 7200}"
+    assert d["hn_last"] == int(now.timestamp()) and d["status"]["Hacker News"] == "ok (2)"
+    calls.clear()
+    d = S.update({"watched": [HN_SRC]}, now.replace(hour=13), fetch)
+    assert calls[0][1]["numericFilters"] == f"created_at_i>{int(now.timestamp())}" and len(d["triggers"]) == 2
+
+
+def test_watched_source_failure_is_reported_not_raised(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from digest import shadow as S
+    monkeypatch.setattr(S, "OUT", tmp_path / "shadow.json")
+    monkeypatch.setattr(S.novelty, "covered", lambda *a, **k: {"urls": set(), "heads": [], "names": set()})
+    def boom(url, params=None):
+        raise ConnectionError("down")
+    d = S.update({"watched": [AIR_SRC, HN_SRC]}, datetime(2026, 12, 25, tzinfo=timezone.utc),
+                 {"feeds": lambda: [], "ghsa": lambda: [], "osv": lambda: [], "http": boom})
+    assert d["status"]["AIR Research Lab"] == d["status"]["Hacker News"] == "error: ConnectionError"
+    assert d["hn_last"] is None                                                       # retried from the same point
+
+
 def test_training_never_marks_no_train_sources_eligible(tmp_path, monkeypatch):
     from digest import training as T
     monkeypatch.setattr(T, "DIR", tmp_path)

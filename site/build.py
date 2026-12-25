@@ -490,7 +490,7 @@ def build(out: Path) -> None:
     page("archive.html", "archive/", "archive/", briefs=briefs)
     page("watch.html", "watch/", "watch/", watch=watch, retain_days=cfg.get("watch", {}).get("retain_days", 7))
     health = json.loads((DATA / "sources.json").read_text()) if (DATA / "sources.json").exists() else {}
-    page("method.html", "method/", "method/", sources=cfg["sources"]["apis"] + cfg["sources"]["feeds"],
+    page("method.html", "method/", "method/", sources=cfg["sources"]["apis"] + cfg["sources"]["feeds"] + cfg["watched"],
          health={k: v.get("status", "–") if isinstance(v, dict) else v for k, v in health.get("status", {}).items()})
     allnotes = load_notes()
     notes = [n for n in allnotes if n["kind"] == "expert"]
