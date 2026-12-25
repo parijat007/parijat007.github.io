@@ -1,16 +1,28 @@
 {
- "updated": "2026-12-25T16:20:28+00:00",
+ "updated": "2026-12-25T17:19:00+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (2)",
-  "StepSecurity": "ok (2)",
+  "StepSecurity": "ok (3)",
   "Snyk": "ok (0)",
-  "Wiz": "ok (1)",
-  "ReversingLabs": "ok (1)",
+  "Wiz": "ok (0)",
+  "ReversingLabs": "ok (0)",
   "GitHub Malware Advisories": "ok (81)",
-  "OSV Malicious Packages": "ok (230)"
+  "OSV Malicious Packages": "ok (227)"
  },
  "items": [
+  {
+   "id": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+   "title": "Proxmox VE CVE-2026-157312: Console Flaw Lets Container Users Run Commands as Root on the Host",
+   "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+   "source": "StepSecurity",
+   "tier": "research",
+   "published": "2026-12-25T16:21:04+00:00",
+   "first_seen": "2026-12-25T17:19:00+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
   {
    "id": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
    "title": "AdalFlow PyPI Package Compromised in Supply Chain Attack Targeting Developer Credentials",
