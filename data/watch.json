@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T14:20:34+00:00",
+ "updated": "2026-12-25T15:20:47+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -282,8 +282,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0113,
-    "percentile": 0.682
+    "score": 0.0124,
+    "percentile": 0.71
    },
    "poc": 0,
    "kev_due": null,
@@ -369,8 +369,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0087,
-    "percentile": 0.607
+    "score": 0.0114,
+    "percentile": 0.685
    },
    "poc": 0,
    "kev_due": "2026-12-26",
@@ -407,10 +407,10 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.014,
-    "percentile": 0.742
+    "score": 0.0162,
+    "percentile": 0.776
    },
-   "poc": 0,
+   "poc": 1,
    "kev_due": "2026-12-26",
    "ransomware": "Unknown",
    "stack_match": [],
@@ -446,8 +446,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.7463,
-    "percentile": 0.995
+    "score": 0.8246,
+    "percentile": 0.997
    },
    "poc": 1,
    "kev_due": "2026-12-26",
@@ -485,8 +485,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0117,
-    "percentile": 0.693
+    "score": 0.013,
+    "percentile": 0.721
    },
    "poc": 0,
    "kev_due": "2026-12-26",

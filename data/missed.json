@@ -1,0 +1,70 @@
+{
+ "weeks": {
+  "2026-W52": {
+   "sent": "2026-12-25T15:20:56+00:00",
+   "items": [
+    {
+     "title": "Fake AI Agent Skills Topped skills.sh and Dropped a Windows Infostealer",
+     "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer",
+     "source": "StepSecurity",
+     "first_seen": "2026-12-23T18:20:28+00:00",
+     "score": 40,
+     "topics": [
+      "ai_agent",
+      "token_theft"
+     ]
+    },
+    {
+     "title": "pymilvus Compromised on PyPI: Version 3.0.6 Ships a Credential Stealer Through the Project's Own Release Pipeline",
+     "url": "https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer",
+     "source": "StepSecurity",
+     "first_seen": "2026-12-23T18:20:28+00:00",
+     "score": 25,
+     "topics": [
+      "npm_pypi"
+     ]
+    },
+    {
+     "title": "NemesIIS Changed the Patch-to-Worm Clock - Snyk API & Web Detects It Today",
+     "url": "https://snyk.io/blog/nemesiis-changed-patch-to-worm-clock-snyk-api-web/",
+     "source": "Snyk",
+     "first_seen": "2026-12-23T18:20:28+00:00",
+     "score": 25,
+     "topics": [
+      "worm"
+     ]
+    },
+    {
+     "title": "Santa’s Second List: Which AI Agents Are Naughty or Nice?",
+     "url": "https://www.wiz.io/blog/naughty-nice-list-ai-agents",
+     "source": "Wiz",
+     "first_seen": "2026-12-23T18:20:28+00:00",
+     "score": 25,
+     "topics": [
+      "ai_agent"
+     ]
+    },
+    {
+     "title": "New Study: Frontier AI Agents Exploit Open Source Vulnerabilities to Complete Routine Tasks, Rarely Disclosing It",
+     "url": "https://socket.dev/blog/ai-agents-exploit-vulnerabilities?utm_medium=feed",
+     "source": "Socket",
+     "first_seen": "2026-12-24T06:20:37+00:00",
+     "score": 25,
+     "topics": [
+      "ai_agent"
+     ]
+    },
+    {
+     "title": "AdalFlow PyPI Package Compromised in Supply Chain Attack Targeting Developer Credentials",
+     "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+     "source": "StepSecurity",
+     "first_seen": "2026-12-24T22:20:32+00:00",
+     "score": 25,
+     "topics": [
+      "npm_pypi"
+     ]
+    }
+   ]
+  }
+ }
+}
