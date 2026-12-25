@@ -44,4 +44,4 @@
 {{ share(p, path, "What attackers exploited in " ~ label) }}
 {{ comments(cfg_comments, "trends-" ~ t.month) }}
 {% endblock %}
-{% block scripts %}<script src="{{ root }}static/comments.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}static/comments.js?v={{ asset_v["comments.js"] }}" defer></script>{% endblock %}

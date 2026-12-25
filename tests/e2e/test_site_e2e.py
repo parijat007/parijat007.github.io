@@ -333,3 +333,18 @@ def test_header_has_seven_links_and_moved_pages_stay_reachable(base_url, page_wi
     assert page.locator(".nav a[aria-current='page']").inner_text() == "Profile"
     page.goto(base_url + "/archive/", wait_until="load")
     assert page.locator("main a[href$='trends/']").count() >= 1
+
+
+def test_styles_and_scripts_carry_a_content_fingerprint(site_dir):
+    """25 Dec 2026: browsers kept the old style.css (GitHub Pages caches 10 minutes) under new HTML, so the brief
+    headline still rendered as overlapping boxes after the fix deployed. Every link must name its file's content."""
+    if not site_dir:
+        pytest.skip("needs E2E_SITE_DIR")
+    import hashlib
+    bad = []
+    for page in [site_dir / "index.html", site_dir / "today" / "index.html", site_dir / "watch" / "index.html"]:
+        for name, v in re.findall(r'static/([a-z_]+\.(?:css|js))(?:\?v=([0-9a-f]+))?"', page.read_text()):
+            want = hashlib.sha256((site_dir / "static" / name).read_bytes()).hexdigest()[:10]
+            if v != want:
+                bad.append(f"{page.relative_to(site_dir)}: {name} v={v or 'none'}")
+    assert not bad, bad

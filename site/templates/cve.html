@@ -54,4 +54,4 @@
 </section>
 {{ ticket(ticket_cve(rec), "Ticket text for " ~ rec.cve) }}
 {% endblock %}
-{% block scripts %}<script src="{{ root }}static/copy.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}static/copy.js?v={{ asset_v["copy.js"] }}" defer></script>{% endblock %}

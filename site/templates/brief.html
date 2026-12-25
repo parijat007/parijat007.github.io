@@ -21,4 +21,4 @@
 </section>{% endif %}
 {{ comments(cfg_comments, "brief-" ~ brief.run_date) }}
 {% endblock %}
-{% block scripts %}<script src="{{ root }}static/comments.js" defer></script><script src="{{ root }}static/share.js" defer></script><script src="{{ root }}static/mystack.js" defer></script><script src="{{ root }}static/copy.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}static/comments.js?v={{ asset_v["comments.js"] }}" defer></script><script src="{{ root }}static/share.js?v={{ asset_v["share.js"] }}" defer></script><script src="{{ root }}static/mystack.js?v={{ asset_v["mystack.js"] }}" defer></script><script src="{{ root }}static/copy.js?v={{ asset_v["copy.js"] }}" defer></script>{% endblock %}
