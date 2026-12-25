@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-25T18:20:29+00:00",
+ "updated": "2026-12-25T19:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
-  "Socket": "ok (2)",
+  "Socket": "ok (1)",
   "StepSecurity": "ok (3)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "GitHub Malware Advisories": "ok (81)",
-  "OSV Malicious Packages": "ok (222)"
+  "OSV Malicious Packages": "ok (221)"
  },
  "items": [
   {
