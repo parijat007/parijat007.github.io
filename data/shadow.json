@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:20:47+00:00",
+ "updated": "2026-12-25T16:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (2)",
@@ -7,8 +7,8 @@
   "Snyk": "ok (0)",
   "Wiz": "ok (1)",
   "ReversingLabs": "ok (1)",
-  "GitHub Malware Advisories": "ok (79)",
-  "OSV Malicious Packages": "ok (229)"
+  "GitHub Malware Advisories": "ok (81)",
+  "OSV Malicious Packages": "ok (230)"
  },
  "items": [
   {
@@ -200,11 +200,13 @@
      "GHSA-q5mp-qqvh-6877",
      "GHSA-3m7w-2497-pfq6",
      "GHSA-g3r2-r2wc-6cgx",
-     "GHSA-h5w8-x64p-fffx"
+     "GHSA-h5w8-x64p-fffx",
+     "GHSA-wxf5-8phr-vj53",
+     "GHSA-jp4g-3w4m-px43"
     ],
     "by_ecosystem": {
-     "pip": 11,
-     "npm": 3
+     "pip": 12,
+     "npm": 4
     },
     "samples": [
      "pip:adalflow",
@@ -234,11 +236,12 @@
      "MAL-2026-22352",
      "MAL-2026-22353",
      "MAL-2026-22354",
-     "MAL-2026-22355"
+     "MAL-2026-22355",
+     "MAL-2026-22356"
     ],
     "by_ecosystem": {
      "PyPI": 11,
-     "npm": 3
+     "npm": 4
     },
     "samples": []
    }
