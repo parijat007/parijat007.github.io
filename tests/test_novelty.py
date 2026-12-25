@@ -119,3 +119,19 @@ def test_reserved_slot_needs_a_strong_item_so_quiet_days_stay_quiet():
     assert [i["id"] for i in got if i.get("reserved_slot")] == ["t"]                 # press with two topics
     got = N.rank([dict(WORM), dict(weak_press), _cve(1)], lambda it: 0, EMPTY, cap=40, slot_by=12)
     assert [i["id"] for i in got if i.get("reserved_slot")] == ["w"]
+
+
+def test_expert_zone_notes_count_as_coverage_by_title_and_sources(tmp_path):
+    """25 Dec: the missed-topics dry run listed NemesIIS although the 21 Dec note covered it, because only the
+    note's file name was compared. The note's title and cited sources count too."""
+    notes = tmp_path / "data" / "notes"
+    notes.mkdir(parents=True)
+    (tmp_path / "data" / "briefs").mkdir(parents=True)
+    (notes / "2026-12-21-ai-spotlight-artex-mitigation.md").write_text(
+        "---\ntitle: 'ARTEX and NemesIIS: Patching Ends the Exposure, Not the Access'\n"
+        "sources:\n- {title: R, url: 'https://e.x/nemesiis-report'}\n---\nBody\n")
+    cov = N.covered(tmp_path, NOW, 14)
+    by_title = {"title": "NemesIIS backdoor keeps access after IIS patching", "url": "https://other.example/a"}
+    by_url = {"title": "Unrelated words here entirely", "url": "https://e.x/nemesiis-report"}
+    assert N.is_covered(by_title, cov) and N.is_covered(by_url, cov)
+    assert not N.is_covered({"title": "Worm spreads through PyPI packages", "url": "https://e.x/w"}, cov)

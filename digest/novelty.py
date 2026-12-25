@@ -15,6 +15,8 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import yaml
+
 TOPICS = {
     "ai_agent": r"\b(?:ai|coding|llm)[- ]agents?\b|\bagentic\b|\bprompt injection\b",
     "mcp": r"\bmcp\b|\bmodel context protocol\b",
@@ -63,9 +65,23 @@ def covered(root: Path, today: datetime, days: int, seen: dict | None = None) ->
             urls |= {u for u in [e.get("primary_source"), *(e.get("corroborating_sources") or [])] if u}
             heads.append(_words(f"{e.get('headline') or ''} {' '.join(e.get('identifiers') or [])}"))
     for f in sorted((root / "data" / "notes").glob("*.md")):
-        if f.name[:10] >= cut:   # notes are named YYYY-MM-DD-kind-slug.md
-            heads.append(_words(f.stem[11:].replace("-", " ")))
+        if f.name[:10] < cut:    # notes are named YYYY-MM-DD-kind-slug.md
+            continue
+        heads.append(_words(f.stem[11:].replace("-", " ")))
+        meta = _front_matter(f)  # the title and the cited sources say more than the slug (NemesIIS, 25 Dec)
+        if meta.get("title"):
+            heads.append(_words(str(meta["title"])))
+        urls |= {s["url"] for s in meta.get("sources") or [] if isinstance(s, dict) and s.get("url")}
     return {"urls": urls, "heads": [h for h in heads if h]}
+
+
+def _front_matter(f: Path) -> dict:
+    try:
+        parts = f.read_text().split("---", 2)
+        meta = yaml.safe_load(parts[1]) if len(parts) == 3 else {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return meta if isinstance(meta, dict) else {}
 
 
 def is_covered(it: dict, cov: dict) -> bool:
