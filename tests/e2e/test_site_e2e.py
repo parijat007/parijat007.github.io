@@ -450,3 +450,18 @@ def test_no_box_covers_text(browser, base_url, path, width):
     covered = page.evaluate(COVERED_JS)
     ctx.close()
     assert not covered, f"text covered on {path} at {width}px: {covered[:5]}"
+
+
+def test_no_page_shows_a_cut_cve_id(site_dir):
+    """25 Dec 2026: every CVE headline in the brief ended "(CVE-2026-" and all layout tests passed. A page that
+    shows a CVE ID without its number now stops the deploy."""
+    if not site_dir:
+        pytest.skip("needs E2E_SITE_DIR")
+    cut = re.compile(r"CVE[-\u2010\u2011]\d{4}[-\u2010\u2011](?![\dX])")
+    bad = []
+    pages = [site_dir / "index.html", site_dir / "today" / "index.html", site_dir / "archive" / "index.html",
+             *site_dir.glob("brief/*/index.html")]
+    for page in pages:
+        text = re.sub(r"<[^>]+>", " ", page.read_text(errors="replace"))
+        bad += [f"{page.relative_to(site_dir)}: ...{text[max(0, m.start() - 40):m.end() + 5]!r}" for m in cut.finditer(text)]
+    assert not bad, "CVE ids without their number:\n" + "\n".join(bad[:10])

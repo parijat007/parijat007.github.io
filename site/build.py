@@ -79,6 +79,22 @@ def days_left(s: str) -> int:
     return max((date.fromisoformat(s[:10]) - NOW.date()).days, 0)
 
 
+CUT_CVE = re.compile(r"CVE[-\u2010\u2011](\d{4})[-\u2010\u2011](?!\d)")
+
+
+def complete_cves(text: str, identifiers: list) -> str:
+    """Put back a CVE number the fact check cut (22 and 25 Dec 2026: "(CVE-2026-" after the model wrote U+2011
+    hyphens; fixed in render.validate for new briefs). Only when the item's own identifiers hold exactly one CVE of
+    that year, so nothing is guessed."""
+    def fill(m):
+        ids = {i for i in identifiers if re.fullmatch(rf"CVE-{m.group(1)}-\d{{4,}}", str(i))}
+        return ids.pop() if len(ids) == 1 else m.group(0)
+    out = CUT_CVE.sub(fill, text)
+    if out != text and out.count("(") > out.count(")") and re.search(r"\(CVE-\d{4}-\d+$", out):
+        out += ")"                         # the cut also took the closing bracket
+    return out
+
+
 def safe_url(u: str | None) -> str:
     """Only http(s) links reach the page; javascript:, data: etc. become inert."""
     u = (u or "").strip()
@@ -360,6 +376,11 @@ def build(out: Path) -> None:
     p["site_url"] = base
     briefs = sorted((json.loads(f.read_text()) for f in (DATA / "briefs").glob("*.json")),
                     key=lambda b: b["run_date"], reverse=True) if (DATA / "briefs").exists() else []
+    for b in briefs:                       # shown pages only; the stored brief (and its ledger hash) is unchanged
+        for e in b.get("items") or []:
+            for f in ("headline", "summary", "action"):
+                if isinstance(e.get(f), str):
+                    e[f] = complete_cves(e[f], e.get("identifiers") or [])
     watch = json.loads((DATA / "watch.json").read_text()) if (DATA / "watch.json").exists() else {"entries": []}
     due_soon = sum(1 for e in watch["entries"] if e.get("kev_due") and 0 <= days_left(e["kev_due"]) <= 14)
 
@@ -369,6 +390,9 @@ def build(out: Path) -> None:
     shutil.copyfile(SITE / "static" / "favicon.ico", out / "favicon.ico")   # browsers ask for /favicon.ico
     E = env()
     tl = json.loads((DATA / "cve_timeline.json").read_text()) if (DATA / "cve_timeline.json").exists() else {"cves": {}}
+    for cid, rec in tl["cves"].items():    # titles copied from a cut brief headline (22 and 25 Dec 2026)
+        if isinstance(rec.get("title"), str):
+            rec["title"] = complete_cves(rec["title"], [cid])
     E.globals["cfg_comments"] = cfg.get("comments")
     # Stylesheets and scripts carry a fingerprint of their content (25 Dec 2026): GitHub Pages lets browsers keep
     # them for 10 minutes, so new HTML met the old style.css and the brief headline rendered as overlapping boxes.
