@@ -27650,7 +27650,8 @@
     }
    ],
    "briefs": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
    "detections": [],
    "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability"
@@ -27942,8 +27943,62 @@
    "briefs": [],
    "detections": [],
    "title": "Chromium CVE-2026-141908: Use after free in FedCM in Google Chrome"
+  },
+  "CVE-2026-159562": {
+   "cve": "CVE-2026-159562",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-25"
+    },
+    "published": {
+     "date": "2026-12-24",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159562"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-25"
+   ],
+   "detections": [],
+   "title": "Argo CD symlink RCE (CVE‑2026‑"
+  },
+  "CVE-2026-159564": {
+   "cve": "CVE-2026-159564",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-25"
+    },
+    "published": {
+     "date": "2026-12-24",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159564"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-25"
+   ],
+   "detections": [],
+   "title": "Argo CD argument injection (CVE‑2026‑"
+  },
+  "CVE-2026-159443": {
+   "cve": "CVE-2026-159443",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-25"
+    },
+    "published": {
+     "date": "2026-12-24",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159443"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-25"
+   ],
+   "detections": [],
+   "title": "facileManager SQL injection (CVE‑2026‑"
   }
  },
  "detections_checked": "2026-12-25",
- "updated": "2026-12-25T11:20:26+00:00"
+ "updated": "2026-12-25T12:20:33+00:00"
 }

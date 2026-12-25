@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T11:20:26+00:00",
+ "updated": "2026-12-25T12:20:33+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (1)",
+  "CISA Advisories": "ok (0)",
   "Microsoft MSRC": "ok (2)",
   "Palo Alto PSIRT": "ok (1)",
   "Fortinet PSIRT": "ok (0)",
@@ -246,7 +246,7 @@
     "score": 0.9984,
     "percentile": 1.0
    },
-   "poc": 284,
+   "poc": 0,
    "kev_due": "2026-12-12",
    "ransomware": "Known",
    "stack_match": [],
