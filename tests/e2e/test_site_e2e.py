@@ -407,3 +407,46 @@ def test_tap_targets_and_text_size_on_a_phone(browser, base_url, path):
         && parseFloat(getComputedStyle(e).fontSize) < 12.9).map(e => e.tagName + '.' + e.className).slice(0, 5)""")
     assert not small, f"text under 13px on {path}: {small}"
     ctx.close()
+
+
+COVERED_JS = """() => {
+  // Painted boxes that overlap text they should not: (1) a background with no text of its own (a rail, a bar) over
+  // text, (2) a line of an inline element with a background (a padded link) over another line's text.
+  const H = innerHeight * 3, out = [];
+  const shown = el => el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true, opacityProperty: true });
+  const lines = [];
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.textContent.trim() || !shown(n.parentElement)) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    for (const b of r.getClientRects()) if (b.width > 4 && b.top < H) lines.push({ n, b });
+  }
+  const painted = el => { const c = getComputedStyle(el).backgroundColor; const m = c.match(/[\d.]+/g);
+    return m && (m.length < 4 || +m[3] > 0.05); };
+  for (const el of document.querySelectorAll('main *')) {
+    if (out.length > 4 || !shown(el) || !painted(el)) continue;
+    const inline = getComputedStyle(el).display === 'inline';
+    if (!inline && el.textContent.trim()) continue;            // a panel behind its own text is normal
+    const frags = inline ? [...el.getClientRects()] : [el.getBoundingClientRect()];
+    for (const f of frags) for (const { n, b } of lines) {
+      const own = el.contains(n);
+      if (own && (!inline || f.top <= b.top + 1)) continue;     // own text, or own earlier line under a later one
+      const h = Math.min(f.bottom, b.bottom) - Math.max(f.top, b.top), w = Math.min(f.right, b.right) - Math.max(f.left, b.left);
+      if (h > b.height * 0.25 && w > 4) { out.push(`"${n.textContent.trim().slice(0, 30)}" under ${el.tagName.toLowerCase()}.${el.className}`); break; }
+    }
+  }
+  return out;
+}"""
+
+
+@pytest.mark.live
+@pytest.mark.parametrize("width", [375, 1000, 1288])
+@pytest.mark.parametrize("path", ["/", "/today/", "/watch/", "/expert-zone/", "/archive/"])
+def test_no_box_covers_text(browser, base_url, path, width):
+    """UX plan item 9: a box painted over text fails here (25 Dec 2026: a 46px rail covered the hero text)."""
+    ctx = browser.new_context(viewport={"width": width, "height": 900})
+    page = ctx.new_page()
+    page.goto(base_url + path, wait_until="load")
+    covered = page.evaluate(COVERED_JS)
+    ctx.close()
+    assert not covered, f"text covered on {path} at {width}px: {covered[:5]}"

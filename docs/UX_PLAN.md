@@ -39,13 +39,13 @@ Status: Done, In review (PR open), Not started, Needs owner (a decision before c
 |---|---|---|---|---|---|---|
 | 1 | P0 | SOC | /today/ on a phone: compact top item, then the bottom line and the ranked list; stats, pulse and 24 h strip move below the list (desktop layout unchanged) | first ranked item starts within 900px at 375px | Done | #181 |
 | 2 | P0 | Exec | One line under every brief title: automated, AI-assisted, checked by a second model, not reviewed by a person, with a link to how it is made | the line appears above the first item on /today/ and each brief | Done | #181 |
-| 3 | P0 | SOC | /watch/ on a phone: rows as cards with nothing clipped; filters folded into one "Filter" control | no cell clips text at 375px; filters under 200px tall when closed | In review | |
-| 4 | P0 | Both | Tap targets of at least 24px for nav, tags, share and filter buttons | no nav, share or filter control under 24px tall at 375px | In review | |
-| 5 | P0 | Both | Smallest text 13px | no visible text under 13px on the key pages | In review | |
+| 3 | P0 | SOC | /watch/ on a phone: rows as cards with nothing clipped; filters folded into one "Filter" control | no cell clips text at 375px; filters under 200px tall when closed | Done | #182 |
+| 4 | P0 | Both | Tap targets of at least 24px for nav, tags, share and filter buttons | no nav, share or filter control under 24px tall at 375px | Done | #182 |
+| 5 | P0 | Both | Smallest text 13px | no visible text under 13px on the key pages | Done | #182 |
 | 6 | P1 | Exec | Note pages: "In simple words" directly under the title, share buttons at the end, table of contents for notes with five or more sections (built at build time, no script) | AI Hulud note has a contents list and the simple-words box within the first screen at 375px | Not started | |
 | 7 | P1 | SOC | Briefs: jump links (Act, Attend, Hunt) and a copy button on each Hunt line | jump links reach their sections; copy puts the Hunt line on the clipboard | Not started | |
 | 8 | P1 | SOC | CVE index: recent and tracked CVEs by default, with a filter for the rest | /cve/ under 6,000px tall at 1288px; filter finds an older CVE | Not started | |
-| 9 | P1 | Both | Visual regression guard: screenshot tests of key pages at three widths, compared with stored images | a deliberate CSS collision fails the test | Not started | |
+| 9 | P1 | Both | Layout guard: a static check that no box-painting class is used on both block and inline elements, and a browser check at three widths that no painted box overlaps text (not stored screenshots: the data changes hourly and Chromium versions differ, so image diffs would fail for no reason) | both checks fail on the 25 Dec broken build and pass on main | In review | |
 | 10 | P1 | Exec | Top-item summary: show the item's own summary sentence, not the generic "Active exploitation confirmed." that repeats the tag | no hero summary equals a tag text | Not started | |
 | 11 | P2 | Both | Search over titles, dates, CVE IDs and tags: a build-time JSON index and a small script (no Pagefind: it needs a WebAssembly CSP permission) | CSP tests pass unchanged; index listed in build.json; search finds a CVE by ID | Not started | |
 | 12 | P2 | Exec | Home on a phone: what comes first (profile or today's top item) | owner decision | Needs owner | |
