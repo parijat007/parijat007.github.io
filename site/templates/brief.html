@@ -11,8 +11,8 @@
   {{ madeby(brief, "#run") }}
 </section>
 {{ share(p, 'brief/' ~ brief.run_date ~ '/', 'Threat brief, ' ~ (brief.run_date | longdate)) }}
-{% if brief["items"] %}{{ bottomline(brief["items"], brief.run_date, root) }}
-<h2 class="vh">Ranked items</h2><ol class="entries">{% for e in brief["items"] %}{{ entry(e, p, brief.run_date) }}{% endfor %}</ol>
+{% if brief["items"] %}{{ bottomline(brief["items"], brief.run_date, root, jump=true) }}
+<h2 class="vh" id="items">Ranked items</h2><ol class="entries">{% for e in brief["items"] %}{{ entry(e, p, brief.run_date) }}{% endfor %}</ol>
 {% else %}<p class="empty">Quiet day: nothing met the bar for exploitation or exposure.</p>{% endif %}
 {% if brief.meta %}
 <section class="block prose" id="run"><h2>Run details</h2>

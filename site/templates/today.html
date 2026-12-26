@@ -29,7 +29,7 @@
 <section class="page-head"><h1>No brief published yet today</h1><p class="lede">The daily brief publishes around 7 AM Eastern. The hourly watch below is live.</p></section>
 {% endif %}
 
-{% if brief and brief["items"] %}{{ bottomline(brief["items"], brief.run_date, root) }}{% endif %}
+{% if brief and brief["items"] %}{{ bottomline(brief["items"], brief.run_date, root, jump=brief["items"]|length > 1) }}{% endif %}
 
 <section class="strip" aria-labelledby="strip-h">
   <div class="strip-head"><h2 id="strip-h">Last 24 hours of the watch</h2><p>Updated <time datetime="{{ watch.updated }}" data-ago>{{ watch.updated | ago }}</time>. Each cell is one hour; a dot marks a new KEV listing.</p></div>
@@ -40,7 +40,7 @@
 </section>
 
 {% if brief and brief["items"]|length > 1 %}
-<section class="block" aria-labelledby="brief-h">
+<section class="block" id="items" aria-labelledby="brief-h">
   <h2 id="brief-h">Today's brief</h2>
   <p class="lede">Ranked by confirmed exploitation first, then exposure of widely deployed edge, identity and cloud systems. Open an item for the action and hunting focus.</p>
   <ol class="entries">{% for e in brief["items"] %}{{ entry(e, p, brief.run_date) }}{% endfor %}</ol>
