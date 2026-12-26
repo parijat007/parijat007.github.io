@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:20:30+00:00",
+ "updated": "2026-12-26T19:20:45+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (49)",
-  "OSV Malicious Packages": "ok (162)"
+  "Hacker News": "ok (3)",
+  "GitHub Malware Advisories": "ok (50)",
+  "OSV Malicious Packages": "ok (161)"
  },
  "items": [
   {
@@ -203,24 +203,27 @@
    "GitHub Malware Advisories": {
     "ids": [
      "GHSA-4jfx-7h3v-m2v4",
-     "GHSA-v5mq-w32q-3jmg"
+     "GHSA-v5mq-w32q-3jmg",
+     "GHSA-h7vp-6jqg-xxgm"
     ],
     "by_ecosystem": {
-     "npm": 1,
+     "npm": 2,
      "pip": 1
     },
     "samples": [
      "npm:oh-my-gigabytes-win32-x64",
-     "pip:httpfetch"
+     "pip:httpfetch",
+     "npm:epismo"
     ]
    },
    "OSV Malicious Packages": {
     "ids": [
      "MAL-2026-22357",
-     "MAL-2026-22358"
+     "MAL-2026-22358",
+     "MAL-2026-22353"
     ],
     "by_ecosystem": {
-     "npm": 1,
+     "npm": 2,
      "PyPI": 1
     },
     "samples": []
@@ -1693,6 +1696,42 @@
  },
  "triggers": [
   {
+   "hn_id": "51065374",
+   "title": "Show HN: Control an OBSBOT Tiny 2 webcam from Python or an AI agent",
+   "hn_url": "https://news.ycombinator.com/item?id=51065374",
+   "url": "https://github.com/dougcalobrisi/obsbot-tiny2",
+   "created": "2026-12-26T19:19:30Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T19:20:45+00:00"
+  },
+  {
+   "hn_id": "51065320",
+   "title": "PixelDrawer: Giving AI agents pixel-level control over sprite animations",
+   "hn_url": "https://news.ycombinator.com/item?id=51065320",
+   "url": "https://llazzaro.itch.io/pixeldrawer/devlog/1915891/how-to-keep-pixel-art-stable-with-an-ai-agent-in-pixeldrawer",
+   "created": "2026-12-26T19:16:10Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T19:20:45+00:00"
+  },
+  {
+   "hn_id": "51065054",
+   "title": "Kray: An open-source K8s CLI for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51065054",
+   "url": "https://www.groundcover.com/blog/introducing-kray-a-k8s-cli-for-ai-agents",
+   "created": "2026-12-26T18:57:25Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T19:20:45+00:00"
+  },
+  {
    "hn_id": "51063956",
    "title": "Why Aside Stops Clicking: Inside Aside's CLI, MCP Server, and Sandboxed REPL",
    "hn_url": "https://news.ycombinator.com/item?id=51063956",
@@ -1970,5 +2009,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798309230
+ "hn_last": 1798312845
 }
