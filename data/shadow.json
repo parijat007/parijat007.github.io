@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:20:29+00:00",
+ "updated": "2026-12-26T02:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "error: AttributeError",
   "OSV Malicious Packages": "error: TypeError"
  },
@@ -1666,6 +1666,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51056364",
+   "title": "Show HN: FilingPulse – Brier-calibrated SEC 8-K/FINRA MCP server in Rust",
+   "hn_url": "https://news.ycombinator.com/item?id=51056364",
+   "url": "https://filingpulse.neuramance.com/",
+   "created": "2026-12-26T01:57:42Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-26T02:20:28+00:00"
+  },
+  {
    "hn_id": "51055909",
    "title": "Benchmarking 6 GUI Frameworks for AI Coding Agents",
    "hn_url": "https://news.ycombinator.com/item?id=51055909",
@@ -1738,5 +1750,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798248029
+ "hn_last": 1798251628
 }
