@@ -1,4 +1,5 @@
-"""Sentinel Researcher (plan item 8a): research strong new shadow items and send each result to Telegram, in shadow.
+"""Sentinel Researcher and Writer (plan items 8a, 8b): research strong new shadow items, draft a story page from each
+result, and send both to Telegram, in shadow.
 
 For each shadow item (data/shadow.json) first seen in the last `sentinel.window_hours`, with a novelty score of at
 least `sentinel.min_score`, not covered and not researched before, at most `sentinel.max_per_run` a run:
@@ -10,8 +11,12 @@ least `sentinel.min_score`, not covered and not researched before, at most `sent
 3. Ask the Researcher (skills/sentinel-research, job `sentinel`: local model first, free cloud fallback) for claims
    with exact quotes and indicators. Code keeps only the claims whose quote and the indicators whose value appear
    in the report text.
-4. Send a research card to Telegram and keep the record privately (~/.watchfloor/sentinel/). Nothing is published,
-   committed or sent to LinkedIn. The Writer and Checker (items 8b, 8c) build on these records.
+4. The Writer (item 8b, same job) drafts a story page from the grounded record and the report: summary, body,
+   actions, an In simple words box, an Am I affected checklist and a LinkedIn opening. The AI notes' checks apply
+   (sources only from the inputs, research sources stay "reported", no figure the report lacks, plain words); one
+   revision, then whatever still fails is removed.
+5. Send a research card and a draft card to Telegram and keep the record and the page draft privately
+   (~/.watchfloor/sentinel/). Nothing is published, committed or sent to LinkedIn. The Checker (item 8c) follows.
 
   python -m digest.run sentinel             # on the Mac, after the brief (mac/run_brief.sh)
   python -m digest.sentinel research [--dry-run]
@@ -109,38 +114,144 @@ def ground(res: dict, text: str) -> tuple[dict, int]:
     return out, dropped
 
 
-def research(text: str, cfg: dict, run_id: str) -> tuple[dict, str, int]:
-    """The Researcher's grounded result, the provider that wrote it, and the entries dropped. Raises when no
-    provider gives a result with at least one grounded claim."""
+def _chain(role: str, user: str, cfg: dict, run_id: str, accept):
+    """Try the job's providers in order with the role's registry prompt. `accept(ask)` gets `ask(extra="")`, which
+    sends the user message (plus any editor's note) and returns the text; it returns a result, or raises to move to
+    the next provider. Every call writes one private trace row (IDs, hashes, sizes, tokens; never text)."""
     lc = llm.any_json(cfg["llm"])
-    system, meta = R.assemble("researcher")
-    user = f"<report>\n{text}\n</report>"
+    system, meta = R.assemble(role)
     last = None
     for name in llm.chain(lc):
         if name == "local" and not llm.local_up(lc):
             continue
         pc = lc["providers"].get(name) or {}
-        ok, need, limit = R.fits(pc, system, user)
-        row = {"run": run_id, "job": "sentinel", "role": "researcher", "provider": name, "assets": meta["assets"],
-               "system_sha": meta["system_sha"], "system_chars": meta["system_chars"], "user_chars": len(user),
-               "est_tokens": need, "context_limit": limit}
-        if not ok:
-            R.trace(row | {"outcome": "skipped", "reason": "context"})
-            continue
+        row = {"run": run_id, "job": "sentinel", "role": role, "provider": name, "assets": meta["assets"],
+               "system_sha": meta["system_sha"], "system_chars": meta["system_chars"]}
+
+        def ask(extra: str = "", name=name, pc=pc, row=row) -> str:
+            u = user + extra
+            ok, need, limit = R.fits(pc, system, u)
+            r = row | {"user_chars": len(u), "est_tokens": need, "context_limit": limit}
+            if not ok:
+                R.trace(r | {"outcome": "skipped", "reason": "context"})
+                raise RuntimeError("request does not fit the model's context")
+            try:
+                out = llm.complete(name, lc, system, u)
+            except Exception as e:
+                R.trace(r | {"outcome": "error", "reason": type(e).__name__})
+                raise
+            got = pc.get("_last_usage") or {}
+            R.trace(r | {"model": pc.get("_used_model"), "outcome": "ok", "tokens_in": got.get("prompt_tokens"),
+                         "tokens_out": got.get("completion_tokens")})
+            return out
+
         try:
-            res, dropped = ground(parse_json(llm.complete(name, lc, system, user)), text)
+            return accept(ask), name
         except Exception as e:  # noqa: BLE001  try the next provider
-            R.trace(row | {"outcome": "error", "reason": type(e).__name__})
             last = e
-            log.warning("researcher %s failed: %s", name, type(e).__name__)
-            continue
-        u = pc.get("_last_usage") or {}
-        R.trace(row | {"model": pc.get("_used_model"), "outcome": "ok" if res["claims"] else "empty",
-                       "tokens_in": u.get("prompt_tokens"), "tokens_out": u.get("completion_tokens")})
-        if res["claims"]:
-            return res, name, dropped
-        last = RuntimeError("no claim with an exact quote")
-    raise RuntimeError(f"no provider gave a grounded result ({type(last).__name__ if last else 'none tried'})")
+            log.warning("%s %s failed: %s", role, name, type(e).__name__)
+    raise RuntimeError(f"no provider gave a usable result ({type(last).__name__ if last else 'none tried'})")
+
+
+def research(text: str, cfg: dict, run_id: str) -> tuple[dict, str, int]:
+    """The Researcher's grounded result, the provider that wrote it, and the entries dropped. Raises when no
+    provider gives a result with at least one grounded claim."""
+    def accept(ask):
+        res, dropped = ground(parse_json(ask()), text)
+        if not res["claims"]:
+            raise ValueError("no claim with an exact quote")
+        return res, dropped
+    (res, dropped), name = _chain("researcher", f"<report>\n{text}\n</report>", cfg, run_id, accept)
+    return res, name, dropped
+
+
+OPENING_MAX = 200
+
+
+def _items(rec: dict, text: str) -> list[dict]:
+    """The Writer's inputs in the AI notes' item shape, so ai_notes.check and ai_notes.scrub apply unchanged."""
+    out = [{"title": rec["title"], "url": rec["url"], "source_name": rec.get("source"),
+            "source_tier": rec.get("tier"), "text": text}]
+    if (s := rec.get("second_source")):
+        out.append({"title": s["title"], "url": s["url"], "source_name": s.get("source"), "source_tier": "research",
+                    "text": s["title"]})
+    return out
+
+
+def _opening_problems(op: str, known: set[str]) -> list[str]:
+    from .ai_notes import BANNED  # noqa: PLC0415
+    from .post_judge import tokens  # noqa: PLC0415
+    out = [] if op.strip() else ["linkedin_opening is required"]
+    if len(op) > OPENING_MAX:
+        out.append(f"linkedin_opening is {len(op)} characters; keep it under {OPENING_MAX}")
+    out += [f"linkedin_opening: {t} is not in the report" for t in sorted(tokens(op) - known)]
+    if (m := BANNED.search(op)):
+        out.append(f"linkedin_opening: banned word {m[0]}")
+    return out
+
+
+def write(rec: dict, text: str, cfg: dict, run_id: str) -> tuple[dict, str, list[str]]:
+    """The Writer's page draft from a grounded research record and its report: (draft, provider, what the final
+    clean-up removed). One revision with the editor's list, then ai_notes.scrub removes what still fails; a draft
+    without a title, summary, body or a complete In simple words box is a failure, never a card."""
+    from . import ai_notes as A  # noqa: PLC0415
+    from .post_judge import tokens  # noqa: PLC0415
+    items = _items(rec, text)
+    known = tokens(json.dumps(items, ensure_ascii=False))
+    research_in = {k: rec.get(k) for k in ("title", "url", "source", "tier", "page_published", "second_source")}
+    research_in |= rec.get("research") or {}
+    user = ("<research>\n" + json.dumps(research_in, ensure_ascii=False, indent=1).replace("</", "<\\/") +
+            "\n</research>\n<report>\n" + text + "\n</report>")
+
+    def accept(ask):
+        note = parse_json(ask())
+        problems = A.check(note, items) + _opening_problems(str(note.get("linkedin_opening") or ""), known)
+        if problems:
+            note = parse_json(ask("\n\nAn editor sent your draft back. Fix every point and return the whole JSON "
+                                  "again:\n- " + "\n- ".join(problems) + "\n\n<previous>\n" +
+                                  json.dumps(note, ensure_ascii=False) + "\n</previous>"))
+        removed = A.scrub(note, items)
+        if _opening_problems(str(note.get("linkedin_opening") or ""), known):
+            removed.append("LinkedIn opening removed (failed the checks)")
+            note["linkedin_opening"] = None
+        A.require_content(note)
+        if A.simple_problems(note):
+            raise ValueError("In simple words box incomplete after the checks")
+        return note, removed
+    (note, removed), name = _chain("sentinel_writer", user, cfg, run_id, accept)
+    return note, name, removed
+
+
+def draft_markdown(rec: dict, note: dict, provider: str, day: str) -> str:
+    """The page draft, kept privately on the Mac. Shadow: marked not for publication."""
+    import yaml  # noqa: PLC0415
+    from . import ai_notes as A  # noqa: PLC0415
+    fm = {"title": note["title"], "date": day, "summary": note["summary"], "tlp": "CLEAR", "tags": ["Sentinel"],
+          **A._simple_fields(note), "status": note.get("status") or [], "sources": note.get("sources") or [],
+          "linkedin_opening": note.get("linkedin_opening"),
+          "drafted_by": f"{provider} (model), Sentinel shadow draft: not for publication"}
+    body = [f"## {sec.get('heading', 'What happened')}\n\n{sec['markdown'].strip()}\n"
+            for sec in note.get("body") or [] if str(sec.get("markdown") or "").strip()]
+    acts = [ln for a in note.get("actions") or [] if (ln := A._action_line(a))]
+    if acts:
+        body += ["## What to do\n", *acts, ""]
+    return "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=110) + "---\n\n" + "\n".join(body)
+
+
+def draft_card(rec: dict) -> str:
+    d, pl = rec["draft"], rec["draft"].get("plain") or {}
+    lines = ["Sentinel draft (shadow: nothing published)", d["title"], rec["url"], "", d["summary"], "",
+             "In simple words", f"What happened: {pl.get('what', '')}", f"Who is affected: {pl.get('who', '')}",
+             f"What to do: {pl.get('do', '')}"]
+    if d.get("affected"):
+        lines += ["", "Am I affected?", *[f"- {q}" for q in d["affected"]]]
+        if d.get("affected_note"):
+            lines.append(d["affected_note"])
+    if d.get("linkedin_opening"):
+        lines += ["", f"LinkedIn opening: {d['linkedin_opening']}"]
+    lines.append(f"\nWriter: {rec['writer']}. Removed by the checks: {len(rec.get('draft_removed') or [])}. "
+                 "Full page draft kept on the Mac.")
+    return "\n".join(lines)
 
 
 def card(rec: dict) -> str:
@@ -161,6 +272,8 @@ def card(rec: dict) -> str:
         lines.append("Report's actions: " + "; ".join(r["actions"]))
     lines.append(f"\nModel: {rec['provider']}. Dropped (not in the report): {rec['dropped']}. "
                  f"Instruction-like sentences removed: {rec.get('redacted', 0)}.")
+    if rec.get("draft_error"):
+        lines.append(f"No page draft: {rec['draft_error']}")
     return "\n".join(lines)
 
 
@@ -201,13 +314,23 @@ def run(cfg: dict | None = None, now: datetime | None = None, dry: bool = False,
                 rec["research"], rec["provider"], rec["dropped"] = research(got["text"], cfg, run_id)
             except Exception as e:  # noqa: BLE001  one item failing never stops the others
                 rec["error"] = str(e)[:200]
+            if "research" in rec:
+                try:                                       # Writer (item 8b): a failure keeps the research card
+                    rec["draft"], rec["writer"], rec["draft_removed"] = write(rec, got["text"], cfg, run_id)
+                except Exception as e:  # noqa: BLE001
+                    rec["draft_error"] = str(e)[:200]
         out.append(rec)
+        msgs = [card(rec)] + ([draft_card(rec)] if rec.get("draft") else [])
         if dry:
-            print(card(rec), "\n")
+            print("\n\n".join(msgs), "\n")
             continue
         store().mkdir(parents=True, exist_ok=True)
-        (store() / f"{now:%Y-%m-%d}-{_slug(rec['title'] or '')}.json").write_text(json.dumps(rec, indent=1))
-        send(card(rec))
+        base = store() / f"{now:%Y-%m-%d}-{_slug(rec['title'] or '')}"
+        base.with_suffix(".json").write_text(json.dumps(rec, indent=1))
+        if rec.get("draft"):
+            base.with_suffix(".md").write_text(draft_markdown(rec, rec["draft"], rec["writer"], f"{now:%Y-%m-%d}"))
+        for m in msgs:
+            send(m)
         done[it["url"]] = rec["researched_at"]        # one attempt per item: a failure is reported, not retried daily
         done_f.write_text(json.dumps(done, indent=1))
     log.info("sentinel: %d item(s) researched", len(out))
