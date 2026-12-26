@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:20:28+00:00",
+ "updated": "2026-12-26T22:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (50)",
-  "OSV Malicious Packages": "ok (19)"
+  "OSV Malicious Packages": "ok (18)"
  },
  "items": [
   {
@@ -1697,6 +1697,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51067065",
+   "title": "Show HN: Kite – Single-binary Zig Kafka CLI for shell pipelines and AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51067065",
+   "url": "https://github.com/addisonhuddy/kite",
+   "created": "2026-12-26T21:42:43Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T22:20:31+00:00"
+  },
+  {
    "hn_id": "51066282",
    "title": "Does your AI agent need a memory product? I checked 124 agents",
    "hn_url": "https://news.ycombinator.com/item?id=51066282",
@@ -2034,5 +2046,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798320028
+ "hn_last": 1798323631
 }
