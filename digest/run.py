@@ -7,6 +7,7 @@
     python -m digest.run linkedin-mcp                            # LinkedIn MCP server (stdio; logs go to stderr)
     python -m digest.run doctor [--notify]                       # pre-flight checks (digest/doctor.py)
     python -m digest.run model up|down                           # the local model (digest/localmodel.py)
+    python -m digest.run sentinel                                # Sentinel Researcher, shadow (plan item 8a)
     python -m digest.run fence                                   # before publishing: is today's brief still ours to publish?
 
 It reads mac/brief.env (without overriding what is already set), loads from the Keychain only the keys the job's
@@ -36,6 +37,8 @@ JOBS = {
     "note": {"module": "digest.ai_notes", "wf_job": "notes", "model": True, "args": ["auto"]},
     "topic": {"module": "digest.ai_topics", "wf_job": "notes", "model": True, "args": []},
     "editorial": {"module": "digest.editorial", "wf_job": "editorial", "model": True, "args": []},
+    "sentinel": {"module": "digest.sentinel", "wf_job": "sentinel", "model": True, "args": ["research"],
+                 "background": True},
     "linkedin": {"module": "digest.linkedin", "wf_job": "linkedin", "model": False, "args": [], "background": True},
     "linkedin-mcp": {"module": "digest.linkedin_mcp", "wf_job": "linkedin", "model": False, "args": [],
                      "background": True},

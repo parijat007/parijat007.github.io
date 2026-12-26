@@ -4509,7 +4509,7 @@ def test_editorial_instructions_load_only_from_the_repository_skills(tmp_path):
     m = R.manifest()
     assert set(m["skills"]) == {"editorial-voice", "editorial-writer", "editorial-qa", "editorial-strategist",
                                 "editorial-desk", "editorial-craft", "architects-perspective",
-                                "editorial-humanize"}
+                                "editorial-humanize", "sentinel-research"}
     for refs in m["roles"].values():
         for ref in refs:
             assert ref.split("/")[0] in m["skills"]
