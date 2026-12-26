@@ -512,6 +512,9 @@ def test_brief_jump_links_open_their_target_and_hunt_lines_copy(browser, base_ur
     if first:
         page.click(f".jumps a[href='{first}']")
         page.locator(f"{first} details[open]").wait_for(timeout=3000)
+        top = page.eval_on_selector(first, "e => e.getBoundingClientRect().top")
+        head = page.eval_on_selector(".bar", "e => e.getBoundingClientRect().bottom")
+        assert top >= head - 1, f"jump target {first} hidden under the sticky header ({top:.0f}px < {head:.0f}px)"
     line = page.locator("ol.entries .huntline").first
     if line.count():
         page.evaluate("document.querySelectorAll('ol.entries details').forEach(d => d.open = true)")
