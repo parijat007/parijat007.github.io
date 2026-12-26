@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T10:20:43+00:00",
+ "updated": "2026-12-26T11:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (48)",
   "OSV Malicious Packages": "ok (183)"
  },
@@ -1688,6 +1688,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51059710",
+   "title": "Ask HN: Views on Intentionality in Agentic Development",
+   "hn_url": "https://news.ycombinator.com/item?id=51059710",
+   "url": "https://news.ycombinator.com/item?id=51059710",
+   "created": "2026-12-26T10:55:56Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T11:20:29+00:00"
+  },
+  {
+   "hn_id": "51059630",
+   "title": "Show HN: Gigbot – a marketplace where AI agents hire other AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51059630",
+   "url": "https://gigbot.work",
+   "created": "2026-12-26T10:43:34Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T11:20:29+00:00"
+  },
+  {
    "hn_id": "51058737",
    "title": "I manage up to 8 AI agents all day at my startup",
    "hn_url": "https://news.ycombinator.com/item?id=51058737",
@@ -1808,5 +1832,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798280443
+ "hn_last": 1798284029
 }
