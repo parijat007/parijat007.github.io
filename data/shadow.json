@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:20:28+00:00",
+ "updated": "2026-12-26T16:25:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (4)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (49)",
   "OSV Malicious Packages": "ok (166)"
  },
@@ -1946,5 +1946,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798302028
+ "hn_last": 1798302332
 }
