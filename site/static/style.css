@@ -596,3 +596,11 @@ table.watch tbody tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--info)
 /* Featured in: media coverage (kept apart from Press) */
 .featured .featured-by { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
 .featured .featured-sum { display: block; margin-top: .3rem; overflow-wrap: anywhere; }
+/* UX plan item 8: CVE index */
+.cve-find { margin: 0 0 1rem; }
+.cve-find input { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-s);
+  padding: .45rem .7rem; min-width: min(22rem, 100%); margin-left: .5rem; }
+.cve-group { font-size: 1.05rem; font-weight: 600; margin: 1.5rem 0 .5rem; }
+.cve-older { margin: 1.25rem 0; }
+.cve-older > summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+table.watch tr[hidden] { display: none; }

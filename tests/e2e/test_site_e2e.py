@@ -523,3 +523,20 @@ def test_brief_jump_links_open_their_target_and_hunt_lines_copy(browser, base_ur
         assert page.evaluate("navigator.clipboard.readText()") == want
         assert line.locator(".copied").inner_text() == "Copied."
     ctx.close()
+
+
+@pytest.mark.live
+def test_cve_index_is_short_and_finds_older_cves(browser, base_url):
+    """UX plan item 8: /cve/ was 21,000px tall with every tracked CVE in one table."""
+    page = browser.new_page(viewport={"width": 1288, "height": 900})
+    page.goto(base_url + "/cve/", wait_until="load")
+    height = page.evaluate("document.documentElement.scrollHeight")
+    assert height < 6000, f"/cve/ is {height}px tall"
+    older = page.locator("details.cve-older tbody tr a.id")
+    if older.count():
+        cve = older.first.text_content().strip()      # inner_text is empty inside a closed <details>
+        page.fill("[data-cve-q]", cve.lower())
+        assert page.eval_on_selector("details.cve-older", "d => d.open")
+        visible = page.eval_on_selector_all("table.cards tbody tr:not([hidden]) a.id", "as => as.map(a => a.textContent.trim())")
+        assert cve in visible and page.locator("[data-cve-count]").inner_text().endswith(("match", "matches"))
+    page.close()
