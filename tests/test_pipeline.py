@@ -1209,7 +1209,67 @@ def test_linkedin_craft_checks():
     assert craft("short", {**src, "no_craft": True}) == []
     live = (Path(__file__).parent / "linkedin_live_draft.txt").read_text()     # selftest draft, 26 Nov
     probs = craft(live, src)
-    assert any("2,200" in p for p in probs) and sum("under 280" in p for p in probs) == 2
+    assert any("2,200" in p for p in probs) and sum("under 220" in p for p in probs) == 5    # 26 Dec: 220, not 280
+
+
+# ---- LinkedIn format review (26 Dec): one ceiling, short lines, specific tags, no closing question, fallback ----
+def test_linkedin_style_flags_generic_tags_and_a_closing_question_only():
+    from digest.linkedin import style_problems, closing_question
+    good = (HERE.parent / "digest" / "linkedin_example.txt").read_text()
+    assert style_problems(good) == []
+    probs = style_problems(good.replace("#CloudSecurity", "#CyberSecurity #Tech"))
+    assert [p.split(":")[0] for p in probs] == ["#CyberSecurity", "#Tech"]
+    asked = "Opening line.\n\nShould one token allow all three?\n\nRead the full editorial: https://x.test/p/\n\n#AISecurity #MCP #IAM"
+    assert closing_question(asked) and any("ends on a question" in p for p in style_problems(asked))
+    mid = "Opening line.\n\nShould one token allow all three?\n\nTest what the task restricts.\n\n#AISecurity #MCP #IAM"
+    assert not closing_question(mid)                       # a question inside the post is fine; only the ending counts
+
+
+def test_linkedin_prompt_and_check_agree_on_length_and_line_limits():
+    from digest import linkedin as L
+    assert L.POST_MAX == 2200 and L.LINE_MAX == 220
+    assert "1,400 to 2,200 characters" in L.SYSTEM and "under 220 characters" in L.SYSTEM
+    assert "No closing question" in L.SYSTEM
+
+
+def test_linkedin_draft_check_applies_style_but_a_hand_edit_is_never_blocked():
+    from digest.linkedin import check
+    src = {"kind": "press", "link": "https://theparijat.com/press/p/", "urls": []}
+    text = "x " * 150 + "\n\nWhat would you change?\n\nRead the full editorial: https://theparijat.com/press/p/\n\n#a #b #Security"
+    assert any("ends on a question" in p for p in check(text, src, {}))
+    assert any("#Security: too generic" in p for p in check(text, src, {}))
+    assert not any("question" in p or "generic" in p for p in check(text, {**src, "no_craft": True}, {}))
+
+
+def test_press_linkedin_version_may_not_end_on_a_question():
+    from digest import editorial as E
+    from digest import registry as R
+    li = "Tokens name the caller.\n\nWould your audit trail tell them apart?\n\n#AISecurity #IAM #AgenticAI"
+    assert any("ends on a question" in p for p in E.linkedin_problems(li, "Tokens name the caller. audit trail"))
+    for ref in ("editorial-voice/linkedin", "editorial-craft/method", "editorial-desk/author",
+                "architects-perspective/ledger"):
+        assert "no closing question" in R.asset(ref)["text"].lower().replace("\n   ", " "), ref
+    assert "discussion question" not in R.asset("editorial-voice/linkedin")["text"]
+
+
+def test_fallback_post_reuses_the_notes_actions_and_tags_and_is_labelled(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    raw = ("---\ntitle: T\ntags:\n- AI Security Spotlight\n- AI security\n- Supply chain\n---\n\n## What happened\n\nx\n\n"
+           "## What to do\n\n**Respond in this order**\n\n- **Patch:** upgrade `pkg` to 1.2.3, then rotate tokens.\n"
+           "- **Hunt:** look for new outbound hosts.\n\n## Sources\n\n- a\n")
+    src = {"kind": "note", "title": "Worm in npm", "summary": "A worm spreads.", "text": "A worm spreads.",
+           "raw": raw, "link": "https://theparijat.com/expert-zone/x/", "urls": []}
+    post = L.fallback_post(src)
+    assert "What to do:\n- Patch: upgrade pkg to 1.2.3, then rotate tokens.\n- Hunt: look for new outbound hosts." in post
+    assert post.rstrip().endswith("#AISecuritySpotlight #AISecurity #SupplyChain") and "**" not in post
+    bare = L.fallback_post({**src, "raw": "no front matter"})
+    assert "What to do" not in bare and bare.rstrip().endswith(" ".join(L.FALLBACK_TAGS))
+    sent = []
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    monkeypatch.setattr(L.requests, "post", lambda url, **kw: sent.append(kw.get("json")) or type("R", (), {"ok": True})())
+    L.notify_draft({"id": "d1", "text": post, "provider": "fallback", "problems": []})
+    assert sent[0]["text"].startswith("FALLBACK: no model answered")
 
 
 def test_linkedin_draft_goes_back_to_the_writer_until_the_judge_passes(tmp_path, monkeypatch):
@@ -2850,7 +2910,7 @@ def _ez_author(**over):
            "references": [{"title": "CISA KEV", "url": "https://cisa.test/kev"},
                           {"title": "Survey", "url": "https://press.test/survey"}],
            "linkedin": "Your patch dashboard is not a defense strategy.\n\nMeasure exposure reduced.\n\n"
-                       "What do you measure today?\n\n#Cybersecurity #SecurityArchitecture #VulnerabilityManagement"}
+                       "Measure what attackers can still reach.\n\n#ExposureManagement #SecurityArchitecture #VulnerabilityManagement"}
     pkg.update(over)
     return json.dumps(pkg)
 
@@ -3010,7 +3070,7 @@ def test_press_article_reads_as_an_essay_and_keeps_linkedin_private(monkeypatch)
     assert heads[:3] == [f"## {s['heading']}" for s in EZ_BODY]                    # the model's own subheads
     assert heads[3:] == ["## The other side", "## Where this doesn't hold", "## What to do differently",
                          "## Architect's Verdict"]
-    assert "## Analysis" not in md and "What the evidence shows" not in md and "#Cybersecurity" not in md
+    assert "## Analysis" not in md and "What the evidence shows" not in md and "#ExposureManagement" not in md
     assert "*Where that view is right:*" in md and "**Your view:** What do you measure today?" in md
     slug2, _ = E.to_markdown(pkg, "Beyond Compliance", date(2026, 12, 8), rev, kind="expert")
     assert "-ez-" in slug2
@@ -3192,7 +3252,7 @@ def test_editorial_run_saves_the_linkedin_version_privately(tmp_path, monkeypatc
     f = E.run("Challenge the Status Quo", today=date(2026, 12, 8))
     md = f.read_text()
     li = (E.A.DRAFTS / f".{f.stem}.linkedin.txt").read_text()
-    assert li.startswith("Your patch dashboard") and li not in md and "#Cybersecurity" not in md   # never public
+    assert li.startswith("Your patch dashboard") and li not in md and "#ExposureManagement" not in md   # never public
     assert "Reviewer score:" in sent[0] and "LinkedIn version (approved separately" in sent[0]
     assert '"score": ' in (tmp_path / "editorial.jsonl").read_text()
     E.run("Challenge the Status Quo", dry=True, today=date(2026, 12, 8))
@@ -3208,7 +3268,7 @@ def test_press_linkedin_link_goes_before_the_hashtags():
     assert with_link("Thesis.\n\nBody.", "https://s/press/x/").endswith("Read the full editorial: https://s/press/x/")
 
 
-def _press_desk(tmp_path, monkeypatch, live, teaser="Your patch dashboard is not a defense strategy.\n\n" + "Exposure matters. " * 12 + "\n\n#Cybersecurity #SecurityArchitecture #VulnerabilityManagement"):
+def _press_desk(tmp_path, monkeypatch, live, teaser="Your patch dashboard is not a defense strategy.\n\n" + "Exposure matters. " * 12 + "\n\n#ExposureManagement #SecurityArchitecture #VulnerabilityManagement"):
     from datetime import datetime, timezone
     from digest import linkedin as L, ai_notes
     stem = datetime.now(timezone.utc).date().isoformat() + "-press-patching-is-not-defense"

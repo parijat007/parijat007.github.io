@@ -1,6 +1,6 @@
 ---
 name: editorial-desk
-version: 1
+version: 2
 description: "Instructions handed to the weekly Press author (ChatGPT, run by the owner) with each evidence package, and the exact return format Watchfloor imports."
 prompts: {author: prompts/chatgpt-author.md}
 ---

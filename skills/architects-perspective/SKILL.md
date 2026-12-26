@@ -1,6 +1,6 @@
 ---
 name: architects-perspective
-version: 1
+version: 2
 description: "The Architect's Perspective (weekly, ChatGPT-authored): the writing, editing and independent-review method that produced Issue 001, the golden benchmark. Added after the existing editorial skills, which it does not change."
 prompts: {method: prompts/method.md, editing: prompts/editing.md, ledger: prompts/ledger.md, review: prompts/review.md}
 ---

@@ -1,6 +1,6 @@
 ---
 id: editorial-desk/author
-version: 1
+version: 2
 fields: [words, floor, linkedin]
 description: "The weekly Press author's brief and the return format."
 ---
@@ -20,7 +20,8 @@ How to work:
 5. Never invent Parijat's experience, opinions, employer, interviews or authority. Only the approved positions in
    the package are his.
 6. Write a separate LinkedIn version under {linkedin} characters: a post, not a form (no "Thesis:" or
-   "Framework:" labels), nothing the article does not say, three to five hashtags, no links.
+   "Framework:" labels), nothing the article does not say, three to five hashtags, no links, and no closing
+   question (end on the practical choice).
 
 Return exactly one Markdown document in this shape (no commentary before or after it):
 

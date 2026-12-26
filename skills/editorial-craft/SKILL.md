@@ -1,6 +1,6 @@
 ---
 name: editorial-craft
-version: 1
+version: 2
 description: "Professional editorial method (Editorial Press Standard): investigative reporting, originality, fact and inference kept apart, architectural reasoning, honest counterarguments, LinkedIn thought leadership; and the matching reviewer checklist."
 prompts: {method: prompts/method.md, checklist: prompts/checklist.md}
 ---

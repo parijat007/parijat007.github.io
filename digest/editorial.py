@@ -306,6 +306,8 @@ def linkedin_problems(li: str, article: str) -> list[str]:
         out.append("LinkedIn version: list items run together on one line; put each on its own line")
     for t in sorted((tokens(li) - tokens(article)) | (dates(li) - dates(article))):
         out.append(f"LinkedIn version: {t} is not in the article; the LinkedIn version may only repeat the article")
+    from .linkedin import style_problems  # noqa: PLC0415  owner's LinkedIn rules (26 Dec): no closing question
+    out += [f"LinkedIn version: {p}" for p in style_problems(li)]
     return out
 
 

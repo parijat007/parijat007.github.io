@@ -87,7 +87,8 @@ Craft (how an expert post reads):
 5. One closing sentence: the principle a defender should keep.
 6. A line naming what the full write-up adds (framework mapping, sources, hunting guidance), then the
    link {link} on its own line, then three to five specific hashtags on the last line.
-- 1,400 to 2,200 characters. Plain text only: no markdown, no bullet symbols other than "-".
+- 1,400 to 2,200 characters; every "- " line under 220 characters (split a long step in two). Plain text only:
+  no markdown, no bullet symbols other than "-". No closing question: end on the principle, the link and the tags.
 
 <example> shows the structure and voice to match. It is about a different subject: never reuse its facts,
 numbers or wording.
@@ -285,6 +286,8 @@ def check(text: str, src: dict, cfg: dict) -> list[str]:
         problems.append(f"employment-sensitive wording: {m.group(0)!r} (no job-seeking, consulting or workplace references)")
     if len(re.findall(r"(?<!\w)#\w+", text)) > 5:
         problems.append("more than five hashtags")
+    if not src.get("no_craft"):
+        problems += style_problems(text)
     return problems + craft(text, src)
 
 
@@ -308,26 +311,91 @@ def craft(text: str, src: dict) -> list[str]:
                         "(Patch:, Inventory:, Contain:, Hunt:)")
     if re.search(r"(?mi)^#+\s*hunt|\*\*hunt", src.get("text", "")) and not re.search(r"(?m)^- Hunt\b", text):
         problems.append("the source gives hunting guidance: add a '- Hunt:' line naming its log source and events")
-    if len(text) > 2300:
-        problems.append(f"{len(text)} characters: cut to 2,200 or fewer by tightening, not by dropping a caveat "
-                        "or the second part of a fix step")
+    if len(text) > POST_MAX:
+        problems.append(f"{len(text)} characters: cut to {POST_MAX:,} or fewer by tightening, not by dropping a "
+                        "caveat or the second part of a fix step")
     for ln in text.splitlines():
-        if ln.startswith("- ") and len(ln) > 280:
-            problems.append(f"this line is {len(ln)} characters; keep each line under 280 (split or tighten): "
-                            f"{ln[:60]}...")
+        if ln.startswith("- ") and len(ln) > LINE_MAX:
+            problems.append(f"this line is {len(ln)} characters; keep each line under {LINE_MAX} (split or "
+                            f"tighten): {ln[:60]}...")
     tags = re.findall(r"(?<!\w)#\w+", text)
     if len(tags) < 3:
         problems.append("end with three to five specific hashtags")
     return problems
 
 
+POST_MAX = 2200                        # one ceiling for model drafts (prompt and check agree, 26 Dec)
+LINE_MAX = 220                         # a "- " line; about four lines on a phone (the published example tops at 218)
+# Tags too broad to reach the readers a post is for (26 Dec review). Specific ones (#AISecurity, #MCP) are fine.
+GENERIC_TAGS = {"cybersecurity", "cyber", "security", "infosec", "informationsecurity", "tech", "technology", "it",
+                "ai", "news", "hacking", "innovation", "digital"}
+
+
+def style_problems(text: str) -> list[str]:
+    """Owner's LinkedIn rules for every drafted post, Press included (not at publish: a hand edit is never
+    blocked on style): no generic hashtags, and no closing question unless the owner writes one himself."""
+    out = [f"#{t}: too generic; use a specific tag (e.g. #AISecurity, #SupplyChainSecurity)"
+           for t in dict.fromkeys(re.findall(r"(?<!\w)#(\w+)", text)) if t.lower() in GENERIC_TAGS]
+    if closing_question(text):
+        out.append("ends on a question: end on the principle or the practical choice instead (no closing question "
+                   "unless the owner asks for one)")
+    return out
+
+
+def closing_question(text: str) -> bool:
+    """True when the last paragraph before the link and hashtag lines ends with a question mark."""
+    paras = [p.strip() for p in text.strip().split("\n\n") if p.strip()]
+    while paras and (re.fullmatch(r"(?:#\w+\s*)+", paras[-1])
+                     or (URL_RE.search(paras[-1].splitlines()[-1]) and len(paras[-1]) < 200)):
+        paras.pop()
+    return bool(paras) and paras[-1].rstrip().endswith("?")
+
+
+FALLBACK_TAGS = ["#ThreatIntelligence", "#DetectionEngineering", "#CloudSecurity"]
+FALLBACK_LABEL = ("FALLBACK: no model answered, so this is a plain post built from the note's own words "
+                  "(its summary, its What to do steps and its tags). Read it before you tap Post.")
+
+
+def _note_actions(raw: str) -> list[str]:
+    """The note's own "What to do" bullets as plain "- " lines (bold markers and code ticks removed)."""
+    body = raw.split("---", 2)[-1] if raw.startswith("---") else raw
+    m = re.search(r"(?ms)^## What to do\s*$(.*?)(?=^## |\Z)", body)
+    if not m:
+        return []
+    out = []
+    for ln in m.group(1).splitlines():
+        if ln.startswith("- "):
+            out.append("- " + re.sub(r"\*\*|`", "", ln[2:]).strip())
+    return out[:5]
+
+
+def _note_tags(raw: str) -> list[str]:
+    """The note's front-matter tags as hashtags (CamelCase, letters and digits), generic ones left out."""
+    try:
+        meta = yaml.safe_load(raw.split("---", 2)[1]) if raw.startswith("---") else {}
+    except (yaml.YAMLError, IndexError):
+        meta = {}
+    out = []
+    for t in (meta or {}).get("tags") or []:
+        words = re.findall(r"[A-Za-z0-9]+", str(t))
+        tag = "".join(w if w.isupper() else w[:1].upper() + w[1:] for w in words)
+        if tag and tag.lower() not in GENERIC_TAGS and tag.lower() not in {x.lower() for x in out}:
+            out.append(tag)
+    return [f"#{t}" for t in out[:5]]
+
+
 def fallback_post(src: dict) -> str:
-    """No model available: a plain, factual post built from the source's own words."""
+    """No model available: a plain, factual post built from the source's own words: its summary, its own
+    "What to do" steps and its own tags when it has them. Labelled as a fallback in the Telegram card."""
     first = src.get("summary") or re.sub(r"(?m)^#+\s.*$", "", src["text"])
     first = re.sub(r"\s+", " ", first).strip()
     summary = first if len(first) <= 700 else first[:700].rsplit(". ", 1)[0] + "."
-    return f"{src['title']}\n\n{summary}\n\nFull write-up, sources and hunting guidance:\n{src['link']}\n\n" \
-           "#ThreatIntelligence #DetectionEngineering #CloudSecurity"
+    raw = src.get("raw") or ""
+    acts = _note_actions(raw)
+    tags = _note_tags(raw)
+    tags += [t for t in FALLBACK_TAGS if t.lower() not in {x.lower() for x in tags}][:max(0, 3 - len(tags))]
+    parts = [src["title"], summary] + (["What to do:\n" + "\n".join(acts)] if acts else [])
+    return "\n\n".join(parts) + f"\n\nFull write-up, sources and hunting guidance:\n{src['link']}\n\n" + " ".join(tags)
 
 
 def draft(cfg: dict, src: dict) -> dict:
@@ -446,6 +514,8 @@ def notify_draft(d: dict) -> None:
     if not (tok and chat):
         return
     head = f"LinkedIn draft {d['id']} ({len(d['text'])} chars, {d['provider']})"
+    if d.get("provider") == "fallback":
+        head = f"{FALLBACK_LABEL}\n{head}"
     if d["problems"]:
         head += "\nNeeds attention: " + "; ".join(d["problems"])
     if d.get("judge"):

@@ -9,7 +9,7 @@ profile:
   headed_sections: 4
   sources: 3
   article_links: 3
-  linkedin_chars: 956
+  linkedin_chars: 845   # 26 Dec: closing question removed (owner's LinkedIn rule)
   linkedin_hashtags: 4
   linkedin_has_url_placeholder: true
 method: skills/architects-perspective (version 1)
