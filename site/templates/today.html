@@ -10,7 +10,7 @@
     <div>
       <p class="hero-date">Top item for {{ brief.run_date | longdate }}</p>
       <h1 id="top-h"{% if top.headline|length > 60 %} class="long"{% endif %}><a href="{{ root }}brief/{{ brief.run_date }}/#item-1" class="plain">{{ top.headline }}</a></h1>
-      {% if top.summary %}<p class="summary">{{ top.summary }}</p>{% endif %}
+      {% if top.summary and not top.summary | thin %}<p class="summary">{{ top.summary }}</p>{% elif top.action %}<p class="summary"><b>Do this:</b> {{ top.action }}</p>{% endif %}
       {{ tags(top) }}
       {% if top.kev_due_date %}<p class="mt"><span class="deadline">{% set d = top.kev_due_date | days_left %}<strong>{{ d }}</strong> {{ "day" if d == 1 else "days" }} left to patch under CISA KEV</span></p>{% endif %}
       {{ madeby(brief, root ~ "brief/" ~ brief.run_date ~ "/#run") }}
