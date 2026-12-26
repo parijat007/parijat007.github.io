@@ -193,9 +193,10 @@ def update(cfg: dict, now: datetime | None = None, fetch=None) -> dict:
     triggers = {t["hn_id"]: t for t in old.get("triggers", [])}
     hn_last = old.get("hn_last")
     for src in (w for w in cfg.get("watched", []) if w.get("kind") == "trigger"):
-        since = max(int(hn_last or (now - timedelta(hours=2)).timestamp()), int((now - timedelta(hours=48)).timestamp()))
+        # its own name: `since` (a datetime) is still needed by the malware sources below (25 Dec 2026 regression)
+        hn_since = max(int(hn_last or (now - timedelta(hours=2)).timestamp()), int((now - timedelta(hours=48)).timestamp()))
         try:
-            got = hn_triggers(src, since, get)
+            got = hn_triggers(src, hn_since, get)
         except Exception as e:  # noqa: BLE001
             status[src["name"]] = f"error: {type(e).__name__}"
             log.warning("%s failed: %s", src["name"], type(e).__name__)
