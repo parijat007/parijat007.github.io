@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:20:31+00:00",
+ "updated": "2026-12-26T01:01:49+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -1666,6 +1666,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51055909",
+   "title": "Benchmarking 6 GUI Frameworks for AI Coding Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51055909",
+   "url": "https://judi.systems/shirei/blog/gui-agent-benchmark-2026-12-26/",
+   "created": "2026-12-26T00:59:14Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T01:01:49+00:00"
+  },
+  {
    "hn_id": "51055423",
    "title": "One weird trick to start services like Postgres faster on GitHub Actions",
    "hn_url": "https://news.ycombinator.com/item?id=51055423",
@@ -1726,5 +1738,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798244431
+ "hn_last": 1798246909
 }
