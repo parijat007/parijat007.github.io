@@ -25,7 +25,7 @@
     {% if n.plain.what %}<p><b>What happened:</b> {{ n.plain.what }}</p>{% endif %}
     {% if n.plain.who %}<p><b>Who is affected:</b> {{ n.plain.who }}</p>{% endif %}
     {% if n.plain.do %}<p><b>What to do now:</b> {{ n.plain.do }}</p>{% endif %}
-    {% if n.plain.terms %}<dl class="terms">{% for t in n.plain.terms %}<dt>{{ t.term }}</dt><dd>{{ t.means }}</dd>{% endfor %}</dl>{% endif %}
+    {% if n.plain.terms %}<dl class="terms">{% for t in n.plain.terms %}<dt>{% if t.term | slugify in glossary_slugs %}<a href="{{ root }}glossary/{{ t.term | slugify }}/">{{ t.term }}</a>{% else %}{{ t.term }}{% endif %}</dt><dd>{{ t.means }}</dd>{% endfor %}</dl>{% endif %}
   </section>
   {% endif %}
   {% set sections = (n.toc | length) + ([n.status, n.affected, n.checks, n.sources] | select | list | length) %}

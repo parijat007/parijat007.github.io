@@ -1212,6 +1212,40 @@ def test_linkedin_craft_checks():
     assert any("2,200" in p for p in probs) and sum("under 220" in p for p in probs) == 5    # 26 Dec: 220, not 280
 
 
+# ---- Glossary (Sentinel item 11) -------------------------------------------------------------------------------
+def _gloss_build():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("site_build_gloss", HERE.parent / "site" / "build.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_glossary_takes_terms_only_from_the_notes_boxes_newest_first():
+    B = _gloss_build()
+    new = {"slug": "n2", "plain": {"terms": [{"term": "Token", "means": "New meaning."}, {"term": "", "means": "x"}]}}
+    old = {"slug": "n1", "plain": {"terms": [{"term": "token", "means": "Old meaning."},
+                                             {"term": "Agent config", "means": "Settings files."}]}}
+    g = B.glossary([new, old])                                    # notes come newest first
+    assert list(g) == ["agent-config", "token"]
+    assert g["token"]["means"] == "New meaning." and g["token"]["source"] is new
+    assert B.glossary([{"slug": "x"}]) == {}                      # no box, no glossary (nothing is written here)
+
+
+def test_first_use_of_a_term_is_linked_outside_links_code_and_headings():
+    B = _gloss_build()
+    terms = {"token": {"term": "Token"}, "agent-config": {"term": "Agent config"}}
+    html = ('<h2>Token theft</h2><p>A <a href="x">token</a> and <code>token</code> here.</p>'
+            '<p>Rotate the TOKEN now, then every token and tokens. An agent config runs.</p>')
+    out, used = B.link_terms(html, terms, "../../glossary/")
+    assert used == {"token", "agent-config"}
+    assert out.count('class="gloss"') == 2                          # first use only, per term
+    assert '<h2>Token theft</h2>' in out and '<code>token</code>' in out and '<a href="x">token</a>' in out
+    assert 'Rotate the <a class="gloss" href="../../glossary/token/">TOKEN</a> now' in out
+    assert '<a class="gloss" href="../../glossary/agent-config/">agent config</a>' in out
+    assert B.link_terms("<p>tokens only</p>", terms, "")[1] == set()   # whole words: "tokens" is not "token"
+
+
 # ---- LinkedIn format review (26 Dec): one ceiling, short lines, specific tags, no closing question, fallback ----
 def test_linkedin_style_flags_generic_tags_and_a_closing_question_only():
     from digest.linkedin import style_problems, closing_question
@@ -5780,7 +5814,7 @@ def test_note_renders_plain_language_box_and_affected_checklist(tmp_path, monkey
     sb.build(out)
     page = (out / "expert-zone" / "2026-12-22-ai-spotlight-plain" / "index.html").read_text()
     for s in ("In simple words", "What happened:", "Bad files run a stealer.", "Who is affected:", "What to do now:",
-              "<dt>Token</dt>", "Am I affected?", "Is there a .cheopis folder?", "If yes, check first."):
+              "<dt><a href=\"../../glossary/token/\">Token</a></dt>", "Am I affected?", "Is there a .cheopis folder?", "If yes, check first."):
         assert s in page, s
     assert page.index("In simple words") < page.index("What is confirmed") if "What is confirmed" in page else True
     assert "style=" not in page and "<script>" not in page                      # CSP: classes only
