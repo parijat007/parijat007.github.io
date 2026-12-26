@@ -694,6 +694,60 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, re
                     text_sha256=receipts.text_sha(d["text"]))
     verify_post("linkedin_personal", d["source"]["link"], urn, author, d["text"], token, version)
     print(f"Published: {d['url'] or urn}")
+    page_reminder(cfg, d)
+
+
+# ---------- Company Page: repost reminder ----------
+# Posting as a page needs LinkedIn's Community Management API, which LinkedIn grants only to registered legal
+# organizations (26 Dec 2026: not available to the owner). So the desk reminds the owner to repost each published
+# profile post to the page by hand, and records what the owner reports. Nothing is posted as the page by code.
+
+def page_reminder(cfg: dict, d: dict) -> bool:
+    """After a profile post is published: a Telegram message with the post's link, the page's admin link and
+    Done / Skip buttons. Off unless linkedin.page_reminder.enabled. Never raises: the post is already live."""
+    pr = (cfg.get("linkedin") or {}).get("page_reminder") or {}
+    if not (pr.get("enabled") and d.get("url")):
+        return False
+    from . import receipts  # noqa: PLC0415
+    if receipts.latest("linkedin_org", d["source"]["link"]):
+        return False                                  # already on the page, or the owner already answered
+    chat = os.environ.get("TELEGRAM_CHAT_ID") or setting("telegram-chat-id")
+    if not chat:
+        return False
+    admin = str(pr.get("admin_url") or "")
+    text = ("Your post is live on your profile. To show it on your Company Page too: open the post, tap Repost "
+            f"and choose to repost as the page.\n\nPost: {d['url']}"
+            + (f"\nPage posts: {admin}" if admin.startswith("https://www.linkedin.com/company/") else "")
+            + "\n\nTap Done once you have reposted it, or Skip.")
+    try:
+        ok = bool(_tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True,
+                      reply_markup={"inline_keyboard": [[{"text": "Done", "callback_data": f"pd:{d['id']}"},
+                                                         {"text": "Skip", "callback_data": f"px:{d['id']}"}]]})
+                  .get("ok"))
+    except Exception as e:  # noqa: BLE001
+        log.warning("page reminder: %s", type(e).__name__)
+        ok = False
+    log.info("page reminder: %s", "sent" if ok else "NOT sent")
+    return ok
+
+
+def page_answer(did: str, done: bool) -> str:
+    """The owner's Done / Skip on a page reminder, kept as a linkedin_org receipt: "reported_by_owner" (a repost
+    made by hand, not read back: the page cannot be read with the permissions we hold) or "skipped"."""
+    from . import receipts  # noqa: PLC0415
+    f = STORE / f"{did}.json"
+    if not f.exists():
+        return f"No draft {did}."
+    d = json.loads(f.read_text())
+    if d.get("status") != "published":
+        return f"Draft {did} is not published on your profile, so there is nothing to repost."
+    key = d["source"]["link"]
+    if (r := receipts.latest("linkedin_org", key)):
+        return f"Already recorded for the Company Page: {r['status']} ({r['at']})."
+    receipts.record("linkedin_org", key, "reported_by_owner" if done else "skipped", draft=did, url=d.get("url"),
+                    via="repost by hand")
+    return ("Recorded: reposted to your Company Page by hand." if done
+            else "Recorded: not reposted to the Company Page.")
 
 
 # ---------- one-time sign-in ----------
@@ -758,6 +812,7 @@ def status() -> None:
 CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
 BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
+PAGE_BUTTON = re.compile(rf"^(pd|px):({DRAFT_ID})$")   # Company Page repost reminder: Done / Skip
 PRESS_CMD = re.compile(r"^/press\s+(export|status)(?:\s+(\S+))?\s*$")
 APPROVE = re.compile(r"^(?:publish|post|yes|approve|approved|go|go ahead|ok)(?:\s+(?:it|now|it now))?\s*[.!]*$", re.I)
 DROP = re.compile(r"^(?:skip|drop|no)\s*[.!]*$", re.I)
@@ -801,6 +856,10 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
             msg = q.get("message") or {}
             if str((q.get("from") or {}).get("id")) != str(chat) or not _from_owner(msg.get("chat") or {}, chat):
                 log.info("update %d: ignored a button tap that did not come from the owner's private chat", uid)
+                continue
+            if (pb := PAGE_BUTTON.match(q.get("data") or "")):
+                log.info("update %d: page reminder tap accepted", uid)
+                out.append(("page-done" if pb.group(1) == "pd" else "page-skip", pb.group(2)))
                 continue
             if not (b := BUTTON.match(q.get("data") or "")):
                 log.info("update %d: button tap with data the desk does not act on", uid)
@@ -1072,7 +1131,8 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
     labels = {"post": "post", "skip": "skip", "note-ok": "publish note", "note-drop": "drop note", "help": "help",
               "unknown": "unknown button", "press-document": "explain the handoff folder",
               "press-export": "export a Press package", "press-status": "Press status",
-              "post-latest": "post the waiting draft", "skip-latest": "skip the waiting draft"}
+              "post-latest": "post the waiting draft", "skip-latest": "skip the waiting draft",
+              "page-done": "page repost done", "page-skip": "page repost skipped"}
     for cmd, did in cmds:
         log.info("acting on a '%s' command", labels.get(cmd, "unknown"))
         if cmd == "help":
@@ -1080,6 +1140,9 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
             continue
         if cmd == "unknown":
             say(UNKNOWN_BUTTON)
+            continue
+        if cmd.startswith("page-"):
+            say(page_answer(did, cmd == "page-done"))
             continue
         if cmd.startswith("press-"):
             from . import handoff  # noqa: PLC0415

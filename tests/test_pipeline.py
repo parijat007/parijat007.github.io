@@ -4957,6 +4957,79 @@ def test_organization_post_has_its_own_receipt_and_is_never_duplicated(tmp_path,
         L.publish_org(cfg, "d1", yes=True)
 
 
+# ---- Company Page repost reminder (26 Dec: no Community Management API without a legal entity) -----------------
+PUBLISHED = {"id": "20261226-0900-abcdef", "status": "published", "text": "Approved text.",
+             "url": "https://www.linkedin.com/feed/update/urn:li:share:9/",
+             "source": {"link": "https://theparijat.com/expert-zone/2026-12-26-ai-daily-x/"}}
+PAGE_CFG = {"linkedin": {"page_reminder": {"enabled": True,
+                                           "admin_url": "https://www.linkedin.com/company/1/admin/page-posts/published/"}}}
+
+
+def test_page_reminder_after_a_profile_post_links_the_post_and_never_posts_as_the_page(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "r.jsonl"))
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    sent = []
+    monkeypatch.setattr(L, "_tg", lambda m, **kw: sent.append((m, kw)) or {"ok": True})
+    monkeypatch.setattr(L, "post", lambda *a, **k: (_ for _ in ()).throw(AssertionError("posted as the page")))
+    assert L.page_reminder(PAGE_CFG, PUBLISHED) is True
+    (m, kw), = sent
+    assert m == "sendMessage" and PUBLISHED["url"] in kw["text"] and "Repost" in kw["text"]
+    assert "https://www.linkedin.com/company/1/admin/page-posts/published/" in kw["text"]
+    assert kw["reply_markup"]["inline_keyboard"][0] == [{"text": "Done", "callback_data": "pd:20261226-0900-abcdef"},
+                                                        {"text": "Skip", "callback_data": "px:20261226-0900-abcdef"}]
+    assert L.page_reminder({"linkedin": {}}, PUBLISHED) is False                       # off unless enabled
+    assert L.page_reminder(PAGE_CFG, PUBLISHED | {"url": None}) is False               # no live post, no reminder
+
+
+def test_publish_sends_the_page_reminder(monkeypatch):
+    import inspect
+    from digest import linkedin as L
+    src = inspect.getsource(L.publish)
+    assert src.rstrip().endswith("page_reminder(cfg, d)")              # only after the profile post is recorded
+
+
+def test_page_buttons_are_owner_only_and_recorded_once(tmp_path, monkeypatch):
+    from digest import linkedin as L, receipts as RC
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "r.jsonl"))
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    (tmp_path / f"{PUBLISHED['id']}.json").write_text(json.dumps(PUBLISHED))
+    own = {"id": 42, "type": "private"}
+    ups = [{"callback_query": {"id": "1", "from": {"id": 42}, "message": {"chat": own}, "data": f"pd:{PUBLISHED['id']}"}},
+           {"callback_query": {"id": "2", "from": {"id": 7}, "message": {"chat": own}, "data": f"pd:{PUBLISHED['id']}"}},
+           {"callback_query": {"id": "3", "from": {"id": 42}, "message": {"chat": own}, "data": "pd:../../x"}}]
+    assert L.owner_commands(ups, "42") == [("page-done", PUBLISHED["id"]), ("unknown", "")]
+    said = []
+    monkeypatch.setattr(L, "_tg", lambda m, **kw: {"ok": True})
+    L.act({}, "42", said.append, ups[:1])
+    assert said == ["Recorded: reposted to your Company Page by hand."]
+    r = RC.latest("linkedin_org", PUBLISHED["source"]["link"])
+    assert r["status"] == "reported_by_owner" and r["via"] == "repost by hand"
+    assert L.page_answer(PUBLISHED["id"], False).startswith("Already recorded for the Company Page: reported_by_owner")
+    with pytest.raises(SystemExit, match="already on linkedin_org"):                  # never posted twice
+        RC.guard("linkedin_org", PUBLISHED["source"]["link"])
+    assert L.page_reminder(PAGE_CFG, PUBLISHED) is False                                # answered: no second reminder
+
+
+def test_page_skip_is_recorded_and_unpublished_drafts_are_refused(tmp_path, monkeypatch):
+    from digest import linkedin as L, receipts as RC
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "r.jsonl"))
+    monkeypatch.setattr(L, "STORE", tmp_path)
+    (tmp_path / f"{PUBLISHED['id']}.json").write_text(json.dumps(PUBLISHED | {"status": "draft"}))
+    assert "not published on your profile" in L.page_answer(PUBLISHED["id"], True)
+    (tmp_path / f"{PUBLISHED['id']}.json").write_text(json.dumps(PUBLISHED))
+    assert L.page_answer(PUBLISHED["id"], False) == "Recorded: not reposted to the Company Page."
+    assert RC.latest("linkedin_org", PUBLISHED["source"]["link"])["status"] == "skipped"
+
+
+def test_page_reminder_config_is_on_and_page_posting_stays_off():
+    from digest.config import load_config
+    cfg = load_config()["linkedin"]
+    pr = cfg["page_reminder"]
+    assert pr["enabled"] is True and pr["admin_url"].startswith("https://www.linkedin.com/company/")
+    assert cfg["organization"]["enabled"] is False                                     # no posting as the page
+
+
 # ---- primary-source evidence for Press (W49-b: 600-character feed summaries) -----------------------------------
 class _Resp:
     def __init__(self, status=200, body=b"", headers=None):

@@ -50,7 +50,7 @@ into 8a-8c by the owner (26 Dec 2026); a dependency on 8 means 8a, 8b and 8c all
 | 8b | 2 | Sentinel Writer: page draft, In simple words box, Am I affected checklist and LinkedIn opening from an 8a record; to Telegram in shadow | 8a | In review | #192 |
 | 8c | 2 | Sentinel Checker: a free cloud model other than the writer's, plus tests, checks each draft against its sources; after a week in shadow, drafts become held PRs | 8b | Not started | |
 | 9 | 2 | Confirmation follow-up: propose Reported to Confirmed with a dated update line when an independent source or registry action appears | 8 | Not started | |
-| 10 | 2 | Company Page reshare reminder, Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | |
+| 10 | 2 | Company Page reshare reminder (pulled forward by the owner, 26 Dec: no Community Management API without a legal entity), Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | #193 (reminder only) |
 | 11 | 3 | Glossary pages linked from first use of each term | 2 | Not started | |
 | 12 | 3 | Campaign pages kept current, starting with the Shai-Hulud family | 8 | Not started | |
 | 13 | 3 | Article structured data; Telegram channel alert for each new page | - | Not started | |
