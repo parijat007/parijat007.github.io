@@ -540,3 +540,17 @@ def test_cve_index_is_short_and_finds_older_cves(browser, base_url):
         visible = page.eval_on_selector_all("table.cards tbody tr:not([hidden]) a.id", "as => as.map(a => a.textContent.trim())")
         assert cve in visible and page.locator("[data-cve-count]").inner_text().endswith(("match", "matches"))
     page.close()
+
+
+@pytest.mark.live
+def test_top_item_summary_says_more_than_its_tags(base_url, page_with_checks):
+    """UX plan item 10: the hero showed "Active exploitation confirmed." next to the "Exploited, confirmed" tag."""
+    page = page_with_checks
+    page.goto(base_url + "/today/", wait_until="load")
+    if not page.locator(".hero .summary").count():
+        return
+    summary = page.locator(".hero .summary").inner_text().strip()
+    words = re.findall(r"[a-z0-9]+", summary.lower())
+    assert len(words) >= 6, f"hero summary too thin: {summary!r}"
+    tags = {t.strip().lower() for t in page.eval_on_selector_all(".hero .tags li", "ls => ls.map(l => l.textContent)")}
+    assert summary.lower().rstrip(".") not in tags

@@ -81,6 +81,14 @@ def days_left(s: str) -> int:
     return max((date.fromisoformat(s[:10]) - NOW.date()).days, 0)
 
 
+def thin(summary: str | None) -> bool:
+    """UX plan item 10: a summary too short to say anything, or one that only repeats the exploitation tag
+    ("Active exploitation confirmed.", 25 Dec 2026)."""
+    words = re.findall(r"[a-z0-9]+", (summary or "").lower())
+    tagish = set(words) <= {"active", "actively", "exploitation", "exploited", "confirmed", "reported", "in", "the", "wild"}
+    return len(words) < 6 or tagish
+
+
 CUT_CVE = re.compile(r"CVE[-\u2010\u2011](\d{4})[-\u2010\u2011](?!\d)")
 
 
@@ -120,7 +128,7 @@ def env() -> Environment:
         sev=lambda v: LABELS["sev"].get(v, v), xlabel=lambda v: LABELS["x"].get(v, v),
         cat=lambda v: LABELS["cat"].get(v, v), kindlabel=lambda v: LABELS["kind"].get(v, v),
         host=lambda u: urlparse(u).netloc.removeprefix("www.") or u, safe_url=safe_url,
-        ago=ago, longdate=longdate, nicedate=nicedate, days_left=days_left, riskline=_riskline,
+        ago=ago, longdate=longdate, nicedate=nicedate, days_left=days_left, thin=thin, riskline=_riskline,
     )
     return e
 
