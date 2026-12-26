@@ -50,6 +50,8 @@ Status: Done, In review (PR open), Not started, Needs owner (a decision before c
 | 11 | P2 | Both | Search over titles, dates, CVE IDs and tags: a build-time JSON index and a small script (no Pagefind: it needs a WebAssembly CSP permission) | CSP tests pass unchanged; index listed in build.json; search finds a CVE by ID | Not started | |
 | 12 | P2 | Exec | Home on a phone: what comes first (profile or today's top item) | owner decision | Needs owner | |
 | 13 | P2 | SOC | Hunt queries (KQL/SPL) only from approved templates, never written freely by a model | owner decision | Needs owner | |
+| 14 | P2 | SOC | Print stylesheet (`@media print`): briefs and notes print without the header, jump links, share and copy buttons, so a CVE or Hunt section can go into a ticket | a print-media render of a brief shows no nav, jump links or buttons and keeps every Hunt line | Not started | |
+| 15 | P2 | Both | 44px tap targets for the most used phone controls (Hunt copy buttons, filter pills, drawer toggles), up from the 24px floor where spacing allows | those controls measure at least 44px at 375px; no new sideways scroll | Not started | |
 
 ## Not planned
 - A second sticky triage bar: the header already sticks and takes two rows under 1200px; jump links (item 7) do
