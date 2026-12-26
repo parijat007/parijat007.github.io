@@ -46,7 +46,7 @@ into 8a-8c by the owner (26 Dec 2026); a dependency on 8 means 8a, 8b and 8c all
 | 5 | 1 | Watched pages for labs without feeds (AIR, HiddenLayer) where robots.txt allows, hourly; Hacker News search as a trigger only | 3 | Done | #184 (regression fix in review: #190) |
 | 6 | 1 | Weekly missed-topics check: shadow items Watchfloor did not cover, sent to Telegram | 3 | Done | #175, #176 |
 | 7 | 1 | Reader self-check kit (read-only scripts, tested) | 1 | Done | #167 |
-| 8a | 2 | Sentinel Researcher: strong new shadow items, primary report from terms-checked hosts (robots.txt checked), claims with exact quotes and indicators, second independent source found by code; research cards to Telegram in shadow | 4, 5, 7 | In review | |
+| 8a | 2 | Sentinel Researcher: strong new shadow items, primary report from terms-checked hosts (robots.txt checked), claims with exact quotes and indicators, second independent source found by code; research cards to Telegram in shadow | 4, 5, 7 | In review | #191 |
 | 8b | 2 | Sentinel Writer: page draft, In simple words box, Am I affected checklist and LinkedIn opening from an 8a record; to Telegram in shadow | 8a | Not started | |
 | 8c | 2 | Sentinel Checker: a free cloud model other than the writer's, plus tests, checks each draft against its sources; after a week in shadow, drafts become held PRs | 8b | Not started | |
 | 9 | 2 | Confirmation follow-up: propose Reported to Confirmed with a dated update line when an independent source or registry action appears | 8 | Not started | |
