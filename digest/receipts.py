@@ -10,6 +10,8 @@ what was attempted:
   unverifiable   accepted, but the channel cannot be read back with the permissions we hold (LinkedIn's personal
                  read permission r_member_social is restricted)
   failed         the check ran and did not match
+  reported_by_owner  the owner reposted it to the organization page by hand and tapped Done (not read back)
+  skipped        the owner chose not to repost it to the organization page
 
 A piece keyed by its slug is never posted twice to the same channel: guard() refuses when an accepted, verified or
 unverifiable receipt exists. Receipts are append-only in ~/.watchfloor/receipts.jsonl; nothing is ever edited.
@@ -23,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CHANNELS = ("website", "linkedin_personal", "linkedin_org")
-DONE = ("accepted", "verified", "unverifiable")
+DONE = ("accepted", "verified", "unverifiable", "reported_by_owner")
 
 
 def path() -> Path:
