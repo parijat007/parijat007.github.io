@@ -1,5 +1,5 @@
-"""Sentinel Researcher and Writer (plan items 8a, 8b): research strong new shadow items, draft a story page from each
-result, and send both to Telegram, in shadow.
+"""Sentinel Researcher, Writer and Checker (plan items 8a-8c): research strong new shadow items, draft a story page
+from each result, check the draft with a different model, and send the results to Telegram, in shadow.
 
 For each shadow item (data/shadow.json) first seen in the last `sentinel.window_hours`, with a novelty score of at
 least `sentinel.min_score`, not covered and not researched before, at most `sentinel.max_per_run` a run:
@@ -15,8 +15,10 @@ least `sentinel.min_score`, not covered and not researched before, at most `sent
    actions, an In simple words box, an Am I affected checklist and a LinkedIn opening. The AI notes' checks apply
    (sources only from the inputs, research sources stay "reported", no figure the report lacks, plain words); one
    revision, then whatever still fails is removed.
-5. Send a research card and a draft card to Telegram and keep the record and the page draft privately
-   (~/.watchfloor/sentinel/). Nothing is published, committed or sent to LinkedIn. The Checker (item 8c) follows.
+5. The Checker (item 8c) reads the report and the finished draft on a free cloud model from verify.chain other
+   than the writer's (never the local model) and lists the statements the report does not support.
+6. Send a research card and a draft card (with the Checker's verdict) to Telegram and keep the record and the page
+   draft privately (~/.watchfloor/sentinel/). Nothing is published, committed or sent to LinkedIn.
 
   python -m digest.run sentinel             # on the Mac, after the brief (mac/run_brief.sh)
   python -m digest.sentinel research [--dry-run]
@@ -114,14 +116,16 @@ def ground(res: dict, text: str) -> tuple[dict, int]:
     return out, dropped
 
 
-def _chain(role: str, user: str, cfg: dict, run_id: str, accept):
+def _chain(role: str, user: str, cfg: dict, run_id: str, accept, names: list[str] | None = None):
     """Try the job's providers in order with the role's registry prompt. `accept(ask)` gets `ask(extra="")`, which
     sends the user message (plus any editor's note) and returns the text; it returns a result, or raises to move to
     the next provider. Every call writes one private trace row (IDs, hashes, sizes, tokens; never text)."""
     lc = llm.any_json(cfg["llm"])
     system, meta = R.assemble(role)
     last = None
-    for name in llm.chain(lc):
+    for name in (names if names is not None else llm.chain(lc)):
+        if name not in lc["providers"]:
+            continue
         if name == "local" and not llm.local_up(lc):
             continue
         pc = lc["providers"].get(name) or {}
@@ -222,6 +226,40 @@ def write(rec: dict, text: str, cfg: dict, run_id: str) -> tuple[dict, str, list
     return note, name, removed
 
 
+def checker_chain(cfg: dict, writer: str) -> list[str]:
+    """The Checker's providers: verify.chain without the local model and without the writer's provider, so the
+    draft is always checked by a different, free cloud model."""
+    return [n for n in (cfg.get("verify") or {}).get("chain") or [] if n not in ("local", writer)]
+
+
+def check_draft(note: dict, text: str, writer: str, cfg: dict, run_id: str) -> dict:
+    """{"verdict": "pass" | "fail" | "unavailable", "provider", "unsupported", "ignored"}. A statement the Checker
+    names that is not in the draft is ignored (counted), so a confused checker cannot fail a draft on its own words.
+    Never raises: no checker means "unavailable", shown as such."""
+    draft = {k: note.get(k) for k in ("title", "summary", "body", "actions", "status", "plain", "affected",
+                                       "affected_note", "linkedin_opening")}
+    body = _norm(json.dumps(draft, ensure_ascii=False))
+    user = (f"<report>\n{text}\n</report>\n<draft>\n" +
+            json.dumps(draft, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</draft>")
+
+    def accept(ask):
+        got = parse_json(ask())
+        if not isinstance(got.get("unsupported"), list):
+            raise ValueError("no unsupported list")
+        return got["unsupported"]
+    try:
+        found, name = _chain("sentinel_checker", user, cfg, run_id, accept, names=checker_chain(cfg, writer))
+    except Exception as e:  # noqa: BLE001
+        return {"verdict": "unavailable", "provider": None, "unsupported": [], "ignored": 0,
+                "reason": str(e)[:160]}
+    real = [{"field": str(u.get("field") or "")[:40], "statement": str(u["statement"])[:300],
+             "why": str(u.get("why") or "")[:200]}
+            for u in found if isinstance(u, dict) and str(u.get("statement") or "").strip()
+            and _norm(u["statement"]).strip(" .") in body]
+    return {"verdict": "fail" if real else "pass", "provider": name, "unsupported": real[:10],
+            "ignored": len(found) - len(real)}
+
+
 def draft_markdown(rec: dict, note: dict, provider: str, day: str) -> str:
     """The page draft, kept privately on the Mac. Shadow: marked not for publication."""
     import yaml  # noqa: PLC0415
@@ -249,6 +287,14 @@ def draft_card(rec: dict) -> str:
             lines.append(d["affected_note"])
     if d.get("linkedin_opening"):
         lines += ["", f"LinkedIn opening: {d['linkedin_opening']}"]
+    ck = rec.get("check") or {}
+    if ck.get("verdict") == "pass":
+        lines.append(f"\nChecker ({ck['provider']}): every statement is supported by the report.")
+    elif ck.get("verdict") == "fail":
+        lines.append(f"\nChecker ({ck['provider']}): {len(ck['unsupported'])} statement(s) not supported by the report:")
+        lines += [f"- {u['field']}: \"{u['statement']}\" ({u['why']})" for u in ck["unsupported"]]
+    elif ck:
+        lines.append("\nChecker: unavailable (no other free cloud model answered); read it against the report.")
     lines.append(f"\nWriter: {rec['writer']}. Removed by the checks: {len(rec.get('draft_removed') or [])}. "
                  "Full page draft kept on the Mac.")
     return "\n".join(lines)
@@ -319,6 +365,8 @@ def run(cfg: dict | None = None, now: datetime | None = None, dry: bool = False,
                     rec["draft"], rec["writer"], rec["draft_removed"] = write(rec, got["text"], cfg, run_id)
                 except Exception as e:  # noqa: BLE001
                     rec["draft_error"] = str(e)[:200]
+            if "draft" in rec:                             # Checker (item 8c): a different free cloud model
+                rec["check"] = check_draft(rec["draft"], got["text"], rec["writer"], cfg, run_id)
         out.append(rec)
         msgs = [card(rec)] + ([draft_card(rec)] if rec.get("draft") else [])
         if dry:
