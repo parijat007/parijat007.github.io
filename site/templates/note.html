@@ -19,7 +19,6 @@
     <p class="muted opinion-note">Opinion: the author's own view, argued from the sources listed below. Not news reporting, and not the view of any employer.</p>{% endif %}
     {% if n.tags %}<ul class="tags">{% for t in n.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}
   </header>
-  {{ share(p, n.section ~ '/' ~ n.slug ~ '/', n.title) }}
   {% if n.plain %}
   <section class="simple" aria-labelledby="plain-h">
     <h2 id="plain-h">In simple words</h2>
@@ -28,6 +27,12 @@
     {% if n.plain.do %}<p><b>What to do now:</b> {{ n.plain.do }}</p>{% endif %}
     {% if n.plain.terms %}<dl class="terms">{% for t in n.plain.terms %}<dt>{{ t.term }}</dt><dd>{{ t.means }}</dd>{% endfor %}</dl>{% endif %}
   </section>
+  {% endif %}
+  {% set sections = (n.toc | length) + ([n.status, n.affected, n.checks, n.sources] | select | list | length) %}
+  {% if sections >= 5 %}
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2>
+    <ol>{% if n.status %}<li><a href="#claims-h">What is confirmed</a></li>{% endif %}{% if n.affected %}<li><a href="#aff-h">Am I affected?</a></li>{% endif %}{% if n.checks %}<li><a href="#chk-h">Check yourself</a></li>{% endif %}{% for hid, text in n.toc %}<li><a href="#{{ hid }}">{{ text }}</a></li>{% endfor %}{% if n.sources %}<li><a href="#src-h">Sources</a></li>{% endif %}</ol>
+  </nav>
   {% endif %}
   {% if n.status %}
   <section class="claims" aria-labelledby="claims-h">
@@ -71,6 +76,7 @@
     <ol>{% for s in n.sources %}<li><a href="{{ s.url | safe_url }}" rel="noopener nofollow">{{ s.title }}</a></li>{% endfor %}</ol>
   </section>
   {% endif %}
+  {{ share(p, n.section ~ '/' ~ n.slug ~ '/', n.title) }}
   <p class="report"><a href="{{ p.repo_url }}/issues/new?title={{ ('Correction: ' ~ n.slug) | urlencode }}&labels=correction">Report an error in this {{ "editorial" if n.kind == "press" else "note" }}</a></p>
 </article>
 {{ comments(cfg_comments, n.slug) }}

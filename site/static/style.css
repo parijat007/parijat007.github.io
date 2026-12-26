@@ -298,6 +298,10 @@ h3.sub + .creds + h3.sub { margin-top: 1.4rem; }
 .claim.refuted .state { background: var(--panel-2); color: var(--muted); }
 .claim .muted { font-size: .9rem; }
 .simple { margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); max-width: 72ch; }
+.toc { margin: 0 0 2rem; padding: .9rem 1.25rem; border-left: 2px solid var(--rule); max-width: 72ch; }
+.toc h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .5rem; }
+.toc ol { margin: 0; padding-left: 1.2rem; columns: 2 18rem; column-gap: 2rem; }
+.toc li { margin: .15rem 0; break-inside: avoid; }
 .simple h2, .affected h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .6rem; }
 .simple p { margin: .45rem 0; overflow-wrap: anywhere; }
 .simple .terms { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .3rem 1rem; margin: .8rem 0 0; font-size: .92rem; }

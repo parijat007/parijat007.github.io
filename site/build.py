@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import os
@@ -285,9 +286,19 @@ def load_notes() -> list[dict]:
                           f'aria-label="Table {next(n_tab)}"><table>', MD.render(body))
         rendered = rendered.replace("</table>", "</table></div>").replace("<pre>", '<pre tabindex="0">')
         # ^ keyboard users can scroll wide tables and code; each region gets a unique label
+        toc = []                              # UX plan item 6: ids on section headings for the contents list
+
+        def anchor(m):
+            text = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+            hid = "s-" + (slugify(text) or str(len(toc) + 1))
+            while any(hid == h for h, _ in toc):
+                hid += "-2"
+            toc.append((hid, html.unescape(text)))
+            return f'<h2 id="{hid}">{m.group(1)}</h2>'
+        rendered = re.sub(r"<h2>(.*?)</h2>", anchor, rendered)
         series = note_series(f.stem, meta)
         press = bool(PRESS_ID.match(f.stem))         # one copy per piece: the id decides the section
-        meta.update(slug=f.stem, html=Markup(rendered), tags=meta.get("tags", []), tlp=meta.get("tlp", "CLEAR"),
+        meta.update(slug=f.stem, html=Markup(rendered), toc=toc, tags=meta.get("tags", []), tlp=meta.get("tlp", "CLEAR"),
                     series=series, series_slug=slugify(series), kind="press" if press else "expert",
                     section=PRESS_DIR if press else NOTES_DIR,
                     # Bylines follow authorship, never the template: only `authorship: owner` claims
