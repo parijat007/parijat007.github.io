@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T07:20:44+00:00",
+ "updated": "2026-12-26T08:20:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (48)",
   "OSV Malicious Packages": "ok (183)"
  },
@@ -1688,6 +1688,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51058737",
+   "title": "I manage up to 8 AI agents all day at my startup",
+   "hn_url": "https://news.ycombinator.com/item?id=51058737",
+   "url": "https://www.businessinsider.com/i-manage-8-ai-agents-cant-switch-off-2026-12",
+   "created": "2026-12-26T08:13:05Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T08:20:27+00:00"
+  },
+  {
    "hn_id": "51057675",
    "title": "What does an AI agent save when the page says 1.570,04?",
    "hn_url": "https://news.ycombinator.com/item?id=51057675",
@@ -1796,5 +1808,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798269644
+ "hn_last": 1798273227
 }
