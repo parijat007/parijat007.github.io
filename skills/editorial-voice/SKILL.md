@@ -1,6 +1,6 @@
 ---
 name: editorial-voice
-version: 1
+version: 2
 description: "Watchfloor's editorial voice - the charter every editorial call carries, and the channel profiles (Press, Expert Zone, LinkedIn)."
 prompts: {charter: prompts/charter.md, profile-press: prompts/profile-press.md, profile-expert: prompts/profile-expert.md, linkedin: prompts/linkedin.md}
 ---

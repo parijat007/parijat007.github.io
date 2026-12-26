@@ -1,6 +1,6 @@
 ---
 id: editorial-craft/method
-version: 1
+version: 2
 fields: []
 description: "The writer's professional method."
 ---
@@ -32,4 +32,4 @@ Argue with the best objection.
 
 Write the LinkedIn version as thought leadership.
 - Lead with the insight a practitioner would repeat to a colleague, not the news. One idea, two or three short
-  paragraphs, a practical choice, a genuine question. No hype, no labels, nothing the article does not say.
+  paragraphs, a practical choice. No closing question, no hype, no labels, nothing the article does not say.
