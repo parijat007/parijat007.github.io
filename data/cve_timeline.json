@@ -28734,8 +28734,80 @@
    ],
    "detections": [],
    "title": "facileManager SQL injection (CVE‑2026‑"
+  },
+  "CVE-2026-160090": {
+   "cve": "CVE-2026-160090",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-26"
+    },
+    "published": {
+     "date": "2026-12-26",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160090"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-26"
+   ],
+   "detections": [],
+   "title": "OCO-Server <1.3.0 vulnerable to improper authorization in deployment rule APIs"
+  },
+  "CVE-2026-160086": {
+   "cve": "CVE-2026-160086",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-26"
+    },
+    "published": {
+     "date": "2026-12-26",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160086"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-26"
+   ],
+   "detections": [],
+   "title": "authentik proxy outpost bypasses session checks in versions <2026.5.9 and <2026.8.7"
+  },
+  "CVE-2026-160093": {
+   "cve": "CVE-2026-160093",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-26"
+    },
+    "published": {
+     "date": "2026-12-26",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160093"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-26"
+   ],
+   "detections": [],
+   "title": "OpenSign <3.3.1 allows forging of email OTP codes via missing authorization"
+  },
+  "CVE-2026-160131": {
+   "cve": "CVE-2026-160131",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-26"
+    },
+    "published": {
+     "date": "2026-12-26",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160131"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-26"
+   ],
+   "detections": [],
+   "title": "libreoffice-convert <1.0.6 suffers OS command injection via unquoted outputDir"
   }
  },
  "detections_checked": "2026-12-26",
- "updated": "2026-12-26T11:20:29+00:00"
+ "updated": "2026-12-26T12:20:42+00:00"
 }

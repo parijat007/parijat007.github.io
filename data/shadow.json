@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:20:29+00:00",
+ "updated": "2026-12-26T12:20:42+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (48)",
-  "OSV Malicious Packages": "ok (183)"
+  "OSV Malicious Packages": "ok (179)"
  },
  "items": [
   {
@@ -1688,6 +1688,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51059915",
+   "title": "Show HN: Fizland – Free zero-auth MCP (39 tools) for SEC 13F and Congress trades",
+   "hn_url": "https://news.ycombinator.com/item?id=51059915",
+   "url": "https://fizland.com/docs/ai",
+   "created": "2026-12-26T11:27:18Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-26T12:20:42+00:00"
+  },
+  {
+   "hn_id": "51059976",
+   "title": "Show HN: 402guard-SDK (MIT) – Guardrails before AI agents pay HTTP 402 APIs",
+   "hn_url": "https://news.ycombinator.com/item?id=51059976",
+   "url": "https://github.com/oliveiratc/402guard",
+   "created": "2026-12-26T11:35:51Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T12:20:42+00:00"
+  },
+  {
    "hn_id": "51059710",
    "title": "Ask HN: Views on Intentionality in Agentic Development",
    "hn_url": "https://news.ycombinator.com/item?id=51059710",
@@ -1832,5 +1856,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798284029
+ "hn_last": 1798287642
 }
