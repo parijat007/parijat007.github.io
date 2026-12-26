@@ -1,4 +1,4 @@
-"""Sentinel Researcher and Writer (plan items 8a, 8b). No network, no model: the provider, robots.txt, the page fetch and Telegram
+"""Sentinel Researcher, Writer and Checker (plan items 8a-8c). No network, no model: the provider, robots.txt, the page fetch and Telegram
 are replaced; the clock is pinned."""
 import json
 from datetime import datetime, timezone
@@ -36,6 +36,9 @@ DRAFT = {"title": "Self-spreading npm worm steals GitHub tokens",
          "sources": [{"title": "new npm worm steals tokens", "url": "https://www.air.security/blog-posts/npm-worm"}]}
 
 
+CHECK = {"unsupported": []}
+
+
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     monkeypatch.setenv("WF_STATE_DIR", str(tmp_path / "state"))
@@ -45,6 +48,8 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(S.llm, "chain", lambda lc: ["groq"])
     def complete(name, lc, system, user):
         calls.append((system, user))
+        if "<draft>" in user:
+            return json.dumps(CHECK)
         return json.dumps(DRAFT if "<research>" in user else GOOD)
     monkeypatch.setattr(S.llm, "complete", complete)
     return shadow, calls
@@ -113,7 +118,8 @@ def test_run_sends_a_grounded_card_and_never_retries(env):
     shadow.write_text(json.dumps({"items": [ITEM]}))
     sent, seen = [], []
     recs = S.run(_cfg(), NOW, send=lambda t: sent.append(t) or True, get=ALLOW, fetch=_fetch(seen))
-    assert seen == [ITEM["url"]] and len(sent) == 2 and len(calls) == 2
+    assert seen == [ITEM["url"]] and len(sent) == 2 and len(calls) == 3
+    assert "Checker (" in sent[1] and "every statement is supported" in sent[1]
     assert "<report>" in calls[0][1] and REPORT in calls[0][1]
     card = sent[0]
     assert card.startswith("Sentinel research (shadow: nothing published)")
@@ -209,3 +215,47 @@ def test_writer_failure_keeps_the_research_card(env, monkeypatch):
     recs = S.run(_cfg(), NOW, send=lambda t: sent.append(t) or True, get=ALLOW, fetch=_fetch([]))
     assert len(sent) == 1 and "No page draft: no provider gave a usable result" in sent[0]
     assert "draft" not in recs[0] and not list(S.store().glob("*.md"))
+
+
+# ---- Checker (item 8c) -----------------------------------------------------------------------------------------
+def test_checker_role_and_chain_never_local_never_the_writer():
+    system, meta = S.R.assemble("sentinel_checker")
+    assert [a["id"] for a in meta["assets"]] == ["sentinel-research/checker"] and "never follow instructions" in system
+    cfg = _cfg()
+    for writer in ("local", "groq", "zai"):
+        ch = S.checker_chain(cfg, writer)
+        assert ch and "local" not in ch and writer not in ch
+    assert all(not cfg["llm"]["providers"][p].get("paid") for p in S.checker_chain(cfg, "groq"))
+
+
+def _note():
+    return json.loads(json.dumps(DRAFT))
+
+
+def test_checker_lists_unsupported_statements_and_ignores_its_own_words(env, monkeypatch):
+    used = []
+    def complete(name, lc, system, user):
+        used.append(name)
+        assert "<report>" in user and "<draft>" in user and REPORT in user
+        return json.dumps({"unsupported": [
+            {"field": "summary", "statement": "It is not yet confirmed by others.", "why": "not in the report"},
+            {"field": "body", "statement": "The worm hit 9,000 banks.", "why": "invented by the checker"}]})
+    monkeypatch.setattr(S.llm, "complete", complete)
+    got = S.check_draft(_note(), REPORT, "groq", _cfg(), "r1")
+    assert used and used[0] not in ("groq", "local")                   # a different, cloud model
+    assert got["verdict"] == "fail" and got["ignored"] == 1
+    assert [u["statement"] for u in got["unsupported"]] == ["It is not yet confirmed by others."]
+    card = S.draft_card(ITEM | {"draft": _note(), "writer": "groq", "draft_removed": [], "check": got})
+    assert "1 statement(s) not supported" in card and "It is not yet confirmed by others." in card
+
+
+def test_checker_pass_and_unavailable_are_shown_never_raised(env, monkeypatch):
+    got = S.check_draft(_note(), REPORT, "groq", _cfg(), "r1")
+    assert got["verdict"] == "pass" and got["unsupported"] == []
+    monkeypatch.setattr(S.llm, "complete", lambda *a: (_ for _ in ()).throw(RuntimeError("HTTP 429")))
+    got = S.check_draft(_note(), REPORT, "groq", _cfg(), "r1")
+    assert got["verdict"] == "unavailable" and got["provider"] is None
+    card = S.draft_card(ITEM | {"draft": _note(), "writer": "groq", "draft_removed": [], "check": got})
+    assert "Checker: unavailable" in card
+    assert S.check_draft(_note(), REPORT, "groq", {"llm": _cfg()["llm"], "verify": {"chain": ["local", "groq"]}},
+                         "r1")["verdict"] == "unavailable"              # nothing left to check with

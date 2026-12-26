@@ -2,7 +2,7 @@
 # prompt from exactly these assets; a missing file, a version other than the one pinned here, or a placeholder that
 # does not match the asset's declared fields HOLDS the job. "{kind}" is press or expert.
 version: 1
-skills: {editorial-voice: 2, editorial-writer: 2, editorial-qa: 1, editorial-strategist: 1, editorial-desk: 2, editorial-craft: 2, architects-perspective: 2, editorial-humanize: 1, sentinel-research: 2}
+skills: {editorial-voice: 2, editorial-writer: 2, editorial-qa: 1, editorial-strategist: 1, editorial-desk: 2, editorial-craft: 2, architects-perspective: 2, editorial-humanize: 1, sentinel-research: 3}
 roles:
   strategist: [editorial-voice/charter, "editorial-voice/profile-{kind}", editorial-strategist/strategist]
   writer:    [editorial-voice/charter, "editorial-voice/profile-{kind}", editorial-voice/linkedin, editorial-craft/method, editorial-humanize/avoid, editorial-writer/writer]
@@ -14,3 +14,4 @@ roles:
   architects_review: [architects-perspective/review]   # the owner gives this to the independent reviewer (Gemini)
   researcher: [sentinel-research/researcher]   # Sentinel item 8a: no charter, it writes no prose for readers
   sentinel_writer: [sentinel-research/writer]   # Sentinel item 8b: story page draft from a research record
+  sentinel_checker: [sentinel-research/checker]   # Sentinel item 8c: a different free cloud model checks each draft
