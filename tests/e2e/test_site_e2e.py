@@ -465,3 +465,30 @@ def test_no_page_shows_a_cut_cve_id(site_dir):
         text = re.sub(r"<[^>]+>", " ", page.read_text(errors="replace"))
         bad += [f"{page.relative_to(site_dir)}: ...{text[max(0, m.start() - 40):m.end() + 5]!r}" for m in cut.finditer(text)]
     assert not bad, "CVE ids without their number:\n" + "\n".join(bad[:10])
+
+
+@pytest.mark.live
+def test_note_pages_put_simple_words_first_with_contents_and_share_at_the_end(browser, base_url):
+    """UX plan item 6: on a phone six share buttons came before "In simple words"; long notes had no contents."""
+    ctx = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True)
+    page = ctx.new_page()
+    page.goto(base_url + "/expert-zone/", wait_until="load")
+    hrefs = page.eval_on_selector_all("main a[href*='expert-zone/2']", "as => [...new Set(as.map(a => a.href))]")
+    checked = 0
+    for href in hrefs:
+        page.goto(href, wait_until="load")
+        if page.locator("section.simple").count():
+            top = page.eval_on_selector("section.simple", "e => e.getBoundingClientRect().top + scrollY")
+            assert top < 812, f"{href}: In simple words starts {top:.0f}px down"
+            checked += 1
+        share = page.locator(".share")
+        if share.count():
+            assert page.evaluate("""() => { const s = document.querySelector('.share'), h = document.querySelector('.note-body');
+                return !!(h.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING); }"""), f"{href}: share before the body"
+        if page.locator("nav.toc").count():
+            targets = page.eval_on_selector_all("nav.toc a", "as => as.map(a => a.getAttribute('href'))")
+            missing = [t for t in targets if not page.locator(t).count()]
+            assert len(targets) >= 5 and not missing, (href, missing)
+            checked += 1
+    assert checked, "no note with a simple-words box or a contents list was found"
+    ctx.close()
