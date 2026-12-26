@@ -536,6 +536,16 @@ table.watch td .tag.ransom { display: inline-block; margin-top: .3rem; }
 .bottomline b.p-attend { color: var(--deadline); }
 .bottomline .note { margin: .6rem 0 0; }
 .bottomline .hunts { display: grid; gap: .3rem; }
+/* jump targets stop below the sticky header (two rows under 1200px) */
+.entry, #bl-hunt, #items, .note h2[id], .toc ~ section[aria-labelledby] { scroll-margin-top: 6.5rem; }
+.jumps { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .8rem; }
+.jumps a { display: inline-block; padding: .3rem .7rem; min-height: 1.75rem; border: 1px solid var(--rule); border-radius: 999px;
+  text-decoration: none; font-size: .9rem; color: var(--text); }
+.jumps a.p-act { border-color: var(--breach); }
+.jumps a.p-attend { border-color: var(--deadline); }
+.copy-line { font: inherit; font-size: .8125rem; color: var(--muted); background: transparent; border: 1px solid var(--rule);
+  border-radius: var(--radius-s); padding: .1rem .5rem; min-height: 1.5rem; margin-left: .4rem; cursor: pointer; }
+.copy-line:hover { color: var(--text); border-color: var(--muted); }
 .mystack { border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--panel); padding: .6rem 1rem; margin: 0 0 1rem; }
 .mystack summary { cursor: pointer; font-weight: 600; }
 .mystack fieldset { border: 0; padding: 0; margin: .5rem 0; }

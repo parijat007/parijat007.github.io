@@ -16,12 +16,16 @@
 <p class="madeby">{% if m.mode == "fallback" %}Automated fallback: confirmed items listed without model commentary.{% else %}Automated and AI-assisted{% if v.status == "checked" %}, checked against its sources by a second model{% endif %}.{% endif %} No person reviews it before it publishes. <a href="{{ href }}">How it was made</a></p>
 {%- endmacro %}
 
-{% macro bottomline(items, run_date, root) -%}{% set bl = bottom_line(items) %}
+{# UX plan item 7: copy one Hunt line (copy.js shows the button only where the clipboard works) #}
+{% macro copybtn() -%}<button type="button" class="copy-line" data-copy-line hidden>Copy</button><span class="copied" role="status" aria-live="polite"></span>{%- endmacro %}
+
+{% macro bottomline(items, run_date, root, jump=false) -%}{% set bl = bottom_line(items) %}
 <section class="bottomline" aria-labelledby="bl-h"><h2 id="bl-h">Bottom line</h2>
+{% if jump %}<nav class="jumps" aria-label="Jump to">{% if bl.act %}<a href="#item-{{ bl.act[0].rank }}" class="p-act">Act ({{ bl.act | length }})</a>{% endif %}{% if bl.attend %}<a href="#item-{{ bl.attend[0].rank }}" class="p-attend">Attend ({{ bl.attend | length }})</a>{% endif %}{% if bl.hunt %}<a href="#bl-hunt">Hunt ({{ bl.hunt | length }})</a>{% endif %}<a href="#items">All items ({{ items | length }})</a></nav>{% endif %}
 <ul>
   <li><b class="p-act">Act</b><span>{% if bl.act %}{{ bl.act | length }} item{{ '' if bl.act | length == 1 else 's' }}: {% for e in bl.act %}<a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }} {{ e.headline }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.{% if bl.due %} Earliest CISA deadline {{ bl.due | longdate }}.{% endif %}{% if bl.ransomware %} {{ bl.ransomware | length }} with known ransomware use.{% endif %}{% else %}Nothing in today's brief is confirmed exploited.{% endif %}</span></li>
   <li><b class="p-attend">Attend</b><span>{% if bl.attend %}{% for e in bl.attend %}<a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }} {{ e.headline }}</a>{% if not loop.last %}; {% endif %}{% endfor %}: likely to be exploited soon.{% else %}No item is flagged as likely to be exploited soon.{% endif %}</span></li>
-  <li><b>Hunt</b><span>{% if bl.hunt %}<details class="hunt-leads"><summary>{{ bl.hunt | length }} lead{{ '' if bl.hunt | length == 1 else 's' }}, one per item</summary><span class="hunts">{% for e in bl.hunt %}<span><a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }}</a> {{ e.hunt }}</span>{% endfor %}</span></details>{% else %}No specific hunt today; check the Verify step on each item.{% endif %}</span></li>
+  <li id="bl-hunt"><b>Hunt</b><span>{% if bl.hunt %}<details class="hunt-leads"><summary>{{ bl.hunt | length }} lead{{ '' if bl.hunt | length == 1 else 's' }}, one per item</summary><span class="hunts">{% for e in bl.hunt %}<span class="huntline"><a href="{{ root }}brief/{{ run_date }}/#item-{{ e.rank }}">#{{ e.rank }}</a> <span class="hunt-text">{{ e.hunt }}</span>{{ copybtn() }}</span>{% endfor %}</span></details>{% else %}No specific hunt today; check the Verify step on each item.{% endif %}</span></li>
 </ul>
 <p class="note">Act, Attend and Track come from public data only: CISA KEV, CISA SSVC, EPSS and public exploit code. <a href="{{ root }}method/#priority">How it is worked out</a>.</p>
 </section>
@@ -63,7 +67,7 @@
       {% if e.risk %}<dt>Risk</dt><dd class="risk">{{ e.risk | riskline }}</dd>{% endif %}
       {% if e.identifiers %}<dt>Identifiers</dt><dd class="ids">{% for i in e.identifiers %}{% if i | upper in cve_pages %}<a class="id" href="/cve/{{ i | upper }}/" title="Exploit timeline">{{ i }}</a>{% else %}<span class="id">{{ i }}</span>{% endif %}{% endfor %}</dd>{% endif %}
       <dt>Do this</dt><dd>{{ e.action }}</dd>
-      {% if e.hunt %}<dt>Hunt for</dt><dd>{{ e.hunt }}</dd>{% endif %}
+      {% if e.hunt %}<dt>Hunt for</dt><dd class="huntline"><span class="hunt-text">{{ e.hunt }}</span>{{ copybtn() }}</dd>{% endif %}
       {% if e.remediation %}{{ fix(e.remediation, e.primary_source) }}{% endif %}
       <dt>Confidence</dt><dd>{{ e.confidence | title }}{% if e.verify_flags %} <span class="muted">(a second model found {{ e.verify_flags }} statement{{ '' if e.verify_flags == 1 else 's' }} not in the sources)</span>{% endif %}</dd>
       <dt>Sources</dt><dd><a href="{{ e.primary_source | safe_url }}" rel="noopener nofollow">{{ e.primary_source | host }}</a>{% for u in e.corroborating_sources %}, <a href="{{ u | safe_url }}" rel="noopener nofollow">{{ u | host }}</a>{% endfor %}</dd>

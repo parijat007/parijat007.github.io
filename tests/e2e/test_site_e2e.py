@@ -492,3 +492,34 @@ def test_note_pages_put_simple_words_first_with_contents_and_share_at_the_end(br
             checked += 1
     assert checked, "no note with a simple-words box or a contents list was found"
     ctx.close()
+
+
+@pytest.mark.live
+def test_brief_jump_links_open_their_target_and_hunt_lines_copy(browser, base_url):
+    """UX plan item 7: jump links to Act, Attend, Hunt and all items; a copy button on each Hunt line."""
+    ctx = browser.new_context(viewport={"width": 1288, "height": 900}, permissions=["clipboard-read", "clipboard-write"])
+    page = ctx.new_page()
+    page.goto(base_url + "/archive/", wait_until="load")
+    page.goto(urljoin(base_url + "/archive/", page.locator("ul.archive a").first.get_attribute("href")), wait_until="load")
+    if not page.locator("ol.entries > li").count():
+        pytest.skip("quiet day: no items")
+    jumps = page.eval_on_selector_all(".jumps a", "as => as.map(a => a.getAttribute('href'))")
+    assert "#items" in jumps and all(page.locator(h).count() == 1 for h in jumps), jumps
+    if "#bl-hunt" in jumps:
+        page.click(".jumps a[href='#bl-hunt']")
+        page.locator(".hunt-leads[open]").wait_for(timeout=3000)
+    first = next((h for h in jumps if h.startswith("#item-")), None)
+    if first:
+        page.click(f".jumps a[href='{first}']")
+        page.locator(f"{first} details[open]").wait_for(timeout=3000)
+        top = page.eval_on_selector(first, "e => e.getBoundingClientRect().top")
+        head = page.eval_on_selector(".bar", "e => e.getBoundingClientRect().bottom")
+        assert top >= head - 1, f"jump target {first} hidden under the sticky header ({top:.0f}px < {head:.0f}px)"
+    line = page.locator("ol.entries .huntline").first
+    if line.count():
+        page.evaluate("document.querySelectorAll('ol.entries details').forEach(d => d.open = true)")
+        line.locator("[data-copy-line]").click()
+        want = line.locator(".hunt-text").inner_text().strip()
+        assert page.evaluate("navigator.clipboard.readText()") == want
+        assert line.locator(".copied").inner_text() == "Copied."
+    ctx.close()
