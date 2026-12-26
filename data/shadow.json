@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T04:20:34+00:00",
+ "updated": "2026-12-26T05:20:39+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (48)",
   "OSV Malicious Packages": "ok (183)"
  },
@@ -1688,6 +1688,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51057675",
+   "title": "What does an AI agent save when the page says 1.570,04?",
+   "hn_url": "https://news.ycombinator.com/item?id=51057675",
+   "url": "https://robertvindgardos.com/research/lost-in-locale",
+   "created": "2026-12-26T05:15:12Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T05:20:39+00:00"
+  },
+  {
+   "hn_id": "51057616",
+   "title": "Vrakhir – open-source AI-agent-first Yoast alternative written in Blood",
+   "hn_url": "https://news.ycombinator.com/item?id=51057616",
+   "url": "https://github.com/sergiotapia/vrakhir",
+   "created": "2026-12-26T05:04:42Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T05:20:39+00:00"
+  },
+  {
    "hn_id": "51056364",
    "title": "Show HN: FilingPulse – Brier-calibrated SEC 8-K/FINRA MCP server in Rust",
    "hn_url": "https://news.ycombinator.com/item?id=51056364",
@@ -1772,5 +1796,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798258834
+ "hn_last": 1798262439
 }
