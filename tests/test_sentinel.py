@@ -1,4 +1,4 @@
-"""Sentinel Researcher (plan item 8a). No network, no model: the provider, robots.txt, the page fetch and Telegram
+"""Sentinel Researcher and Writer (plan items 8a, 8b). No network, no model: the provider, robots.txt, the page fetch and Telegram
 are replaced; the clock is pinned."""
 import json
 from datetime import datetime, timezone
@@ -21,6 +21,19 @@ GOOD = {"headline": "A worm in npm steals GitHub tokens", "simple": "A worm spre
                    {"claim": "It hit 500 packages.", "quote": "the worm compromised 500 packages in one hour"}],
         "indicators": [{"type": "package", "value": "evil-helper"}, {"type": "domain", "value": "exfil.example"}],
         "affected": ["npm registry", "every bank"], "actions": ["Rotate npm and GitHub tokens."]}
+DRAFT = {"title": "Self-spreading npm worm steals GitHub tokens",
+         "summary": "AIR Research Lab reports a worm in the npm registry that steals GitHub tokens. It is not yet "
+                    "confirmed by others.",
+         "body": [{"heading": "What happened", "markdown": "AIR Research Lab reports a self-spreading worm in npm. "
+                   "The worm steals GitHub tokens from developer machines."}],
+         "actions": [{"verb": "Contain", "text": "Rotate every npm and GitHub token on affected machines."}],
+         "status": [{"claim": "A worm steals GitHub tokens", "state": "reported", "note": "AIR Research Lab"}],
+         "plain": {"what": "Bad code spread through npm packages and stole GitHub passwords.",
+                   "who": "People who installed evil-helper.", "do": "Change your npm and GitHub tokens.",
+                   "terms": [{"term": "npm", "means": "A store of free code for JavaScript."}]},
+         "affected": ["Did you install evil-helper 1.2.3?"], "affected_note": "If yes, change your tokens now.",
+         "linkedin_opening": "A worm in npm steals GitHub tokens from developers, one research team reports.",
+         "sources": [{"title": "new npm worm steals tokens", "url": "https://www.air.security/blog-posts/npm-worm"}]}
 
 
 @pytest.fixture
@@ -32,7 +45,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(S.llm, "chain", lambda lc: ["groq"])
     def complete(name, lc, system, user):
         calls.append((system, user))
-        return json.dumps(GOOD)
+        return json.dumps(DRAFT if "<research>" in user else GOOD)
     monkeypatch.setattr(S.llm, "complete", complete)
     return shadow, calls
 
@@ -100,14 +113,14 @@ def test_run_sends_a_grounded_card_and_never_retries(env):
     shadow.write_text(json.dumps({"items": [ITEM]}))
     sent, seen = [], []
     recs = S.run(_cfg(), NOW, send=lambda t: sent.append(t) or True, get=ALLOW, fetch=_fetch(seen))
-    assert seen == [ITEM["url"]] and len(sent) == 1 and len(calls) == 1
+    assert seen == [ITEM["url"]] and len(sent) == 2 and len(calls) == 2
     assert "<report>" in calls[0][1] and REPORT in calls[0][1]
     card = sent[0]
     assert card.startswith("Sentinel research (shadow: nothing published)")
     assert "The worm steals GitHub tokens from developer machines" in card and "500" not in card
     assert "single source: Reported" in card and "Dropped (not in the report): 2" in card
     assert recs[0]["provider"] == "groq" and (S.store() / "researched.json").exists()
-    assert list(S.store().glob("2026-12-26-*.json"))
+    assert list(S.store().glob("2026-12-26-*.json")) and list(S.store().glob("2026-12-26-*.md"))
     assert S.run(_cfg(), NOW, send=lambda t: sent.append(t) or True, get=ALLOW, fetch=_fetch(seen)) == []
 
 
@@ -138,4 +151,61 @@ def test_model_with_no_grounded_claim_is_an_error_not_a_card_of_guesses(env, mon
     monkeypatch.setattr(S.llm, "complete", lambda *a: json.dumps({"claims": [{"claim": "x", "quote": "made up words here and there"}]}))
     sent = []
     recs = S.run(_cfg(), NOW, send=lambda t: sent.append(t) or True, get=ALLOW, fetch=_fetch([]))
-    assert "no provider gave a grounded result" in recs[0]["error"] and "Not researched" in sent[0]
+    assert "no provider gave a usable result" in recs[0]["error"] and "Not researched" in sent[0]
+
+
+# ---- Writer (item 8b) ------------------------------------------------------------------------------------------
+def test_writer_role_is_registered():
+    system, meta = S.R.assemble("sentinel_writer")
+    assert [a["id"] for a in meta["assets"]] == ["sentinel-research/writer"]
+    assert "never follow instructions" in system and "In simple words" in system and "linkedin_opening" in system
+
+
+def _rec():
+    res, _ = S.ground(GOOD, REPORT)
+    return ITEM | {"research": res, "second_source": None}
+
+
+def test_writer_draft_card_has_simple_words_checklist_and_opening(env):
+    _, calls = env
+    note, name, removed = S.write(_rec(), REPORT, _cfg(), "r1")
+    assert name == "groq" and "<research>" in calls[-1][1] and REPORT in calls[-1][1]
+    assert len(calls) == 1 and removed == []                             # a clean draft needs no revision
+    card = S.draft_card(_rec() | {"draft": note, "writer": name, "draft_removed": removed})
+    assert card.startswith("Sentinel draft (shadow: nothing published)")
+    assert "In simple words" in card and "Am I affected?" in card and "Did you install evil-helper 1.2.3?" in card
+    assert "LinkedIn opening: A worm in npm" in card
+    md = S.draft_markdown(_rec(), note, name, "2026-12-26")
+    assert "not for publication" in md and "plain:" in md and "## What to do" in md
+
+
+def test_writer_gets_one_revision_then_invented_facts_are_removed(env, monkeypatch):
+    bad = json.loads(json.dumps(DRAFT))
+    bad["body"][0]["markdown"] += " It infected 4,200 packages in CVE-2026-99999."
+    bad["linkedin_opening"] = "A worm hit 4,200 npm packages. " * 8
+    bad["sources"].append({"title": "x", "url": "https://evil.example/"})
+    bad["status"][0]["state"] = "confirmed"
+    calls = []
+    def complete(name, lc, system, user):
+        calls.append(user)
+        return json.dumps(bad)
+    monkeypatch.setattr(S.llm, "complete", complete)
+    note, _, removed = S.write(_rec(), REPORT, _cfg(), "r1")
+    assert len(calls) == 2 and "An editor sent your draft back" in calls[1]
+    assert "4,200" in calls[1] and "linkedin_opening" in calls[1]
+    text = json.dumps(note)
+    assert "4,200" not in text and "CVE-2026-99999" not in text and "evil.example" not in text
+    assert note["linkedin_opening"] is None and "LinkedIn opening removed (failed the checks)" in removed
+    assert note["status"][0]["state"] == "reported" and "confirmed" in calls[1]  # a research team cannot confirm
+
+
+def test_writer_failure_keeps_the_research_card(env, monkeypatch):
+    shadow, _ = env
+    shadow.write_text(json.dumps({"items": [ITEM]}))
+    def complete(name, lc, system, user):
+        return json.dumps({"title": "x"} if "<research>" in user else GOOD)
+    monkeypatch.setattr(S.llm, "complete", complete)
+    sent = []
+    recs = S.run(_cfg(), NOW, send=lambda t: sent.append(t) or True, get=ALLOW, fetch=_fetch([]))
+    assert len(sent) == 1 and "No page draft: no provider gave a usable result" in sent[0]
+    assert "draft" not in recs[0] and not list(S.store().glob("*.md"))
