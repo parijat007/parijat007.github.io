@@ -278,6 +278,49 @@ def redirect_html(to: str, canonical: str, title: str) -> str:
             "</body>\n</html>\n")
 
 
+GLOSS_SKIP = {"a", "code", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "button"}
+
+
+def glossary(notes: list[dict]) -> dict[str, dict]:
+    """Sentinel item 11: terms from the notes' In simple words boxes (owner-approved text; nothing is written here).
+    slug -> {"term", "means", "source" (the newest note defining it), "notes" (where it appears, newest first)}."""
+    out: dict[str, dict] = {}
+    for n in notes:                                   # newest first: the newest definition wins
+        for t in (n.get("plain") or {}).get("terms") or []:
+            term, means = str(t.get("term") or "").strip(), str(t.get("means") or "").strip()
+            slug = slugify(term)
+            if term and means and slug and slug not in out:
+                out[slug] = {"term": term, "means": means, "slug": slug, "source": n, "notes": []}
+    return dict(sorted(out.items(), key=lambda kv: kv[1]["term"].lower()))
+
+
+def link_terms(rendered: str, terms: dict[str, dict], prefix: str) -> tuple[str, set[str]]:
+    """Link the first use of each glossary term in a note's body to its page (outside links, code, headings and
+    buttons). Returns the HTML and the slugs it linked. Matching is whole-word and case-insensitive."""
+    pats = {slug: re.compile(r"(?<![\w-])(" + re.escape(html.escape(g["term"], quote=False)) + r")(?![\w-])", re.I)
+            for slug, g in terms.items()}
+    done: set[str] = set()
+    skip = 0
+    parts = re.split(r"(<[^>]+>)", rendered)
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m and m.group(2).lower() in GLOSS_SKIP and not part.endswith("/>"):
+                skip += -1 if m.group(1) else 1
+            continue
+        if skip > 0 or not part.strip():
+            continue
+        for slug, rx in pats.items():
+            if slug in done:
+                continue
+            new, k = rx.subn(lambda mm: f'<a class="gloss" href="{prefix}{slug}/">{mm.group(1)}</a>', part, count=1)
+            if k:
+                done.add(slug)
+                part = new
+        parts[i] = part
+    return "".join(parts), done
+
+
 def load_notes() -> list[dict]:
     """data/notes/*.md with YAML front matter -> dicts with rendered, escaped HTML."""
     notes = []
@@ -420,6 +463,8 @@ def build(out: Path) -> None:
                             for f in (SITE / "static").iterdir() if f.suffix in (".css", ".js")}
     from digest import featured as _feat  # noqa: PLC0415
     E.globals["has_featured"] = bool(_feat.load(DATA / "featured.yaml", cfg, p.get("name", ""), preview))
+    E.globals["glossary_slugs"] = set(glossary(load_notes()))   # Sentinel item 11: footer link and note boxes
+    E.filters["slugify"] = slugify
     E.globals["cve_pages"] = set(tl["cves"])          # identifiers that link to a timeline page
 
     def cvelinks(text: str, root: str) -> Markup:
@@ -537,6 +582,17 @@ def build(out: Path) -> None:
     page("method.html", "method/", "method/", sources=cfg["sources"]["apis"] + cfg["sources"]["feeds"] + cfg["watched"],
          health={k: v.get("status", "–") if isinstance(v, dict) else v for k, v in health.get("status", {}).items()})
     allnotes = load_notes()
+    terms = glossary(allnotes)                    # Sentinel item 11: glossary pages from the notes' own terms
+    for n in allnotes:                            # note pages sit two levels down (expert-zone/<slug>/, press/<slug>/)
+        linked, used = link_terms(str(n["html"]), terms, "../../glossary/")
+        n["html"] = Markup(linked)
+        defined = {slugify(str(t.get("term") or "")) for t in (n.get("plain") or {}).get("terms") or []}
+        for slug in sorted((used | defined) & terms.keys()):
+            terms[slug]["notes"].append(n)
+    if terms:
+        page("glossary.html", "glossary/", "glossary/", terms=terms)
+        for g in terms.values():
+            page("glossary.html", f"glossary/{g['slug']}/", "glossary/", terms=terms, g=g)
     notes = [n for n in allnotes if n["kind"] == "expert"]
     press = [n for n in allnotes if n["kind"] == "press"]
     page("press.html", f"{PRESS_DIR}/", f"{PRESS_DIR}/", pieces=press)

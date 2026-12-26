@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% if g %}{{ g.term }} — Glossary{% else %}Glossary{% endif %} — {{ p.brand }}{% endblock %}
+{% block desc %}{% if g %}{{ g.term }}: {{ g.means }}{% else %}Plain-language meanings of the technical words used on this site.{% endif %}{% endblock %}
+{% block main %}
+<article class="glossary">
+  <header class="page-head">
+    <p class="hero-date"><a href="{{ root }}glossary/">Glossary</a></p>
+    <h1>{% if g %}{{ g.term }}{% else %}Glossary{% endif %}</h1>
+    {% if not g %}<p class="lede">Technical words used on this site, in everyday language. Each meaning comes from the "In simple words" box of a published note.</p>{% endif %}
+  </header>
+  {% if g %}
+  <p class="lede">{{ g.means }}</p>
+  <p class="muted">From the "In simple words" box of <a href="{{ root }}{{ g.source.section }}/{{ g.source.slug }}/">{{ g.source.title }}</a> ({{ g.source.date | longdate }}).</p>
+  <section aria-labelledby="where-h">
+    <h2 id="where-h">Where this appears</h2>
+    <ul class="where">{% for n in g.notes %}<li><a href="{{ root }}{{ n.section }}/{{ n.slug }}/">{{ n.title }}</a> <span class="muted">{{ n.date | longdate }}</span></li>{% endfor %}</ul>
+  </section>
+  <p><a href="{{ root }}glossary/">All terms</a></p>
+  {% else %}
+  <dl class="gloss-list">{% for t in terms.values() %}<dt><a href="{{ root }}glossary/{{ t.slug }}/">{{ t.term }}</a></dt><dd>{{ t.means }}</dd>{% endfor %}</dl>
+  {% endif %}
+</article>
+{% endblock %}

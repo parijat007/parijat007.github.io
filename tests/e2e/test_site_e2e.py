@@ -59,6 +59,25 @@ def test_every_internal_link_resolves(site_dir):
     assert not broken, "broken internal links:\n" + "\n".join(sorted(set(broken))[:40])
 
 
+def test_glossary_links_match_where_this_appears(site_dir):
+    """Sentinel item 11, whatever the data: every term link in a note goes to a glossary page that lists that note,
+    and the glossary index lists every term page."""
+    if not site_dir:
+        pytest.skip("needs E2E_SITE_DIR")
+    g = site_dir / "glossary"
+    if not (g / "index.html").exists():
+        pytest.skip("no glossary terms in this build")
+    index = (g / "index.html").read_text()
+    for term in (d for d in g.iterdir() if d.is_dir()):
+        assert f'href="../glossary/{term.name}/"' in index, term.name
+    for page in list((site_dir / "expert-zone").glob("*/index.html")) + list((site_dir / "press").glob("*/index.html")):
+        slug = page.parent.name
+        for term in set(re.findall(r'class="gloss" href="\.\./\.\./glossary/([a-z0-9-]+)/"', page.read_text())):
+            tp = g / term / "index.html"
+            assert tp.exists(), f"{slug} -> {term}"
+            assert f"/{slug}/" in tp.read_text(), f"{term} page does not list {slug}"
+
+
 def test_sitemap_feeds_and_api_are_valid(site_dir):
     if not site_dir:
         pytest.skip("needs E2E_SITE_DIR")

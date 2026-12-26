@@ -54,7 +54,7 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 8d | 2 | After a week of Sentinel cards in shadow and the owner's go: drafts that pass every check become held PRs; Sentinel records carry a `schema_version` from this stage on | 8c | Waiting (owner's go after the soak) | |
 | 9 | 2 | Confirmation follow-up: propose Reported to Confirmed with a dated update line when an independent source or registry action appears | 8 | Not started | |
 | 10 | 2 | Company Page reshare reminder (pulled forward by the owner, 26 Dec: no Community Management API without a legal entity), Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | #193 (reminder only) |
-| 11 | 3 | Glossary pages linked from first use of each term, each with a static "Where this appears" list | 2 | Not started | |
+| 11 | 3 | Glossary pages linked from first use of each term, each with a static "Where this appears" list | 2 | In review | |
 | 12 | 3 | Campaign pages kept current, starting with the Shai-Hulud family | 8 | Not started | |
 | 13 | 3 | Article structured data; Telegram channel alert for each new page | - | Not started | |
 | 14 | 3 | Metrics: hours from primary report to our page (target 24), misses per week | 6, 8 | Not started | |
