@@ -4,11 +4,20 @@
 {% block main %}
 <section class="page-head"><h1>Anatomy of a bug</h1>
 <p class="lede">For every CVE Watchfloor tracks: how many days passed from publication to public exploit code, to CISA confirming exploitation, and to the first public detection rule. Medians across {{ tracked }} CVEs: proof of concept {{ med.poc if med.poc is not none else "–" }} days, CISA KEV {{ med.kev if med.kev is not none else "–" }} days, detection {{ med.detect if med.detect is not none else "–" }} days.</p></section>
-<div class="table-scroll"><table class="watch cards">
+{% macro cvetable(rows, label) -%}
+<div class="table-scroll"><table class="watch cards" aria-label="{{ label }}">
 <thead><tr><th scope="col">CVE</th><th scope="col">What</th><th scope="col">To PoC</th><th scope="col">To KEV</th><th scope="col">To detection</th></tr></thead>
-<tbody>{% for r in rows %}<tr>
+<tbody>{% for r in rows %}<tr data-text="{{ (r.cve ~ ' ' ~ r.title) | lower }}">
 <td class="num"><a class="id" href="{{ root }}cve/{{ r.cve }}/">{{ r.cve }}</a></td><td class="item">{{ r.title }}</td>
 {% for k, label in (("poc", "To PoC"), ("kev", "To KEV"), ("detect", "To detection")) %}<td class="num" data-label="{{ label }}">{{ (r.gaps[k] | string | replace("-", "−")) ~ " d" if k in r.gaps else "–" }}</td>{% endfor %}
 </tr>{% endfor %}</tbody></table></div>
+{%- endmacro %}
+<p class="cve-find" hidden data-cve-find><label>Find a CVE or product <input type="search" data-cve-q placeholder="CVE-2026-… or a product" autocomplete="off"></label> <span class="muted" data-cve-count role="status" aria-live="polite"></span></p>
+<h2 class="cve-group">The {{ latest | length }} CVEs Watchfloor saw most recently</h2>
+{{ cvetable(latest, "Most recently seen CVEs") }}
+{% if older %}<details class="cve-older"><summary>Older CVEs ({{ older | length }})</summary>
+{{ cvetable(older, "Older CVEs") }}
+</details>{% endif %}
 <p class="note">Days between dated events from NVD, PoC-in-GitHub, CISA KEV, SigmaHQ and nuclei-templates. A negative number means it happened before NVD published the CVE: exploit code or exploitation that came first, often a zero-day. "–" means the event has not happened, or Watchfloor has no date for it yet.</p>
 {% endblock %}
+{% block scripts %}<script src="{{ root }}static/cve_index.js?v={{ asset_v["cve_index.js"] }}" defer></script>{% endblock %}

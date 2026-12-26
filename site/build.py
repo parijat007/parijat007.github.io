@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DATA = ROOT / "data"
 NOW = datetime.now(timezone.utc)
+CVE_LATEST = 60                                  # rows shown before "Older CVEs" on /cve/
 
 LABELS = {
     "sev": {"CRITICAL": "Critical", "HIGH": "High", "MEDIUM": "Medium", "INFO": "Info"},
@@ -585,13 +586,18 @@ def build(out: Path) -> None:
     for cid, rec in tl["cves"].items():
         page("cve.html", f"cve/{cid}/", "watch/", rec=rec, events=ordered_events(rec), an=anatomy(rec, tl["cves"]),
              ax=axis(rec), tracked=tracked, lastmod=(rec.get("epss") or [{}])[-1].get("date"))
-    an_rows = sorted(({"cve": cid, "title": rec.get("title", ""), "gaps": gaps(rec)} for cid, rec in tl["cves"].items()),
+    an_rows = sorted(({"cve": cid, "title": rec.get("title", ""), "gaps": gaps(rec),
+                       "seen": ((rec.get("events") or {}).get("watchfloor_first") or {}).get("date", "")}
+                      for cid, rec in tl["cves"].items()),
                      key=lambda r: (r["gaps"].get("kev", 10**6), r["gaps"].get("poc", 10**6), r["cve"]))
+    # UX plan item 8: the most recently seen CVEs first; the rest folded under one control (no script needed)
+    latest = sorted(an_rows, key=lambda r: (r["seen"], r["cve"]), reverse=True)[:CVE_LATEST]
+    older = [r for r in an_rows if r not in latest]
 
     def _median(k):
         v = sorted(r["gaps"][k] for r in an_rows if k in r["gaps"])
         return v[len(v) // 2] if v else None
-    page("cve_index.html", "cve/", "watch/", rows=an_rows, tracked=tracked,
+    page("cve_index.html", "cve/", "watch/", rows=an_rows, latest=latest, older=older, tracked=tracked,
          med={k: _median(k) for k in ("poc", "kev", "detect")})
     page("404.html", "", "")
 
