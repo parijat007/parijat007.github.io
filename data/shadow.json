@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:20:33+00:00",
+ "updated": "2026-12-26T15:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (48)",
-  "OSV Malicious Packages": "ok (177)"
+  "OSV Malicious Packages": "ok (166)"
  },
  "items": [
   {
@@ -1688,6 +1688,42 @@
  },
  "triggers": [
   {
+   "hn_id": "51061758",
+   "title": "MCP is now stateless: What the latest revision changes",
+   "hn_url": "https://news.ycombinator.com/item?id=51061758",
+   "url": "https://fixbugs.ai/blog/mcp-went-stateless-2026-protocol",
+   "created": "2026-12-26T15:00:35Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-26T15:20:30+00:00"
+  },
+  {
+   "hn_id": "51061387",
+   "title": "Show HN: Zero-dependency MCP server and CLIs for cross-border legal ops",
+   "hn_url": "https://news.ycombinator.com/item?id=51061387",
+   "url": "https://github.com/orbidlegal/cross-border-legal-playbooks",
+   "created": "2026-12-26T14:26:22Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-26T15:20:30+00:00"
+  },
+  {
+   "hn_id": "51061547",
+   "title": "Show HN: ABS Core – deny AI agent actions before execution, signed receipts",
+   "hn_url": "https://news.ycombinator.com/item?id=51061547",
+   "url": "https://docs.abscore.app",
+   "created": "2026-12-26T14:41:23Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T15:20:30+00:00"
+  },
+  {
    "hn_id": "51059915",
    "title": "Show HN: Fizland – Free zero-auth MCP (39 tools) for SEC 13F and Congress trades",
    "hn_url": "https://news.ycombinator.com/item?id=51059915",
@@ -1856,5 +1892,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798294833
+ "hn_last": 1798298430
 }
