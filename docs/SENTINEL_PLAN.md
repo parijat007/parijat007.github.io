@@ -49,7 +49,7 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 7 | 1 | Reader self-check kit (read-only scripts, tested) | 1 | Done | #167 |
 | 8a | 2 | Sentinel Researcher: strong new shadow items, primary report from terms-checked hosts (robots.txt checked), claims with exact quotes and indicators, second independent source found by code; research cards to Telegram in shadow | 4, 5, 7 | Done | #191 |
 | 8b | 2 | Sentinel Writer: page draft, In simple words box, Am I affected checklist and LinkedIn opening from an 8a record; to Telegram in shadow | 8a | Done | #192 |
-| 8c | 2 | Sentinel Checker: a free cloud model other than the writer's (never the local model) checks each draft against its report; verdict on the draft card, in shadow | 8b | In review | |
+| 8c | 2 | Sentinel Checker: a free cloud model other than the writer's (never the local model) checks each draft against its report; verdict on the draft card, in shadow | 8b | In review | #195 |
 | 8d | 2 | After a week of Sentinel cards in shadow and the owner's go: drafts that pass every check become held PRs | 8c | Not started | |
 | 9 | 2 | Confirmation follow-up: propose Reported to Confirmed with a dated update line when an independent source or registry action appears | 8 | Not started | |
 | 10 | 2 | Company Page reshare reminder (pulled forward by the owner, 26 Dec: no Community Management API without a legal entity), Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | #193 (reminder only) |
