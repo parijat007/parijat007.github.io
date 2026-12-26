@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-26T17:20:30+00:00",
+ "updated": "2026-12-26T18:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (3)",
+  "StepSecurity": "ok (2)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (49)",
-  "OSV Malicious Packages": "ok (165)"
+  "OSV Malicious Packages": "ok (162)"
  },
  "items": [
   {
@@ -1693,6 +1693,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51063956",
+   "title": "Why Aside Stops Clicking: Inside Aside's CLI, MCP Server, and Sandboxed REPL",
+   "hn_url": "https://news.ycombinator.com/item?id=51063956",
+   "url": "https://gist.github.com/laudebugs/ddfd3f39500e035b9586268d4bca178a",
+   "created": "2026-12-26T17:35:34Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-26T18:20:30+00:00"
+  },
+  {
    "hn_id": "51063497",
    "title": "A simple MCP server in R: asking an AI assistant about NHANES data",
    "hn_url": "https://news.ycombinator.com/item?id=51063497",
@@ -1958,5 +1970,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798305630
+ "hn_last": 1798309230
 }
