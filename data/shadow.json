@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:20:30+00:00",
+ "updated": "2026-12-26T16:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,8 +9,8 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
-  "GitHub Malware Advisories": "ok (48)",
+  "Hacker News": "ok (4)",
+  "GitHub Malware Advisories": "ok (49)",
   "OSV Malicious Packages": "ok (166)"
  },
  "items": [
@@ -202,21 +202,26 @@
   "2026-12-26": {
    "GitHub Malware Advisories": {
     "ids": [
-     "GHSA-4jfx-7h3v-m2v4"
+     "GHSA-4jfx-7h3v-m2v4",
+     "GHSA-v5mq-w32q-3jmg"
     ],
     "by_ecosystem": {
-     "npm": 1
+     "npm": 1,
+     "pip": 1
     },
     "samples": [
-     "npm:oh-my-gigabytes-win32-x64"
+     "npm:oh-my-gigabytes-win32-x64",
+     "pip:httpfetch"
     ]
    },
    "OSV Malicious Packages": {
     "ids": [
-     "MAL-2026-22357"
+     "MAL-2026-22357",
+     "MAL-2026-22358"
     ],
     "by_ecosystem": {
-     "npm": 1
+     "npm": 1,
+     "PyPI": 1
     },
     "samples": []
    }
@@ -1688,6 +1693,55 @@
  },
  "triggers": [
   {
+   "hn_id": "51062844",
+   "title": "Show HN: SNMP Browser for Windows with a built-in MCP server",
+   "hn_url": "https://news.ycombinator.com/item?id=51062844",
+   "url": "https://apps.microsoft.com/detail/9nhbn8pj63ff?hl=en-US&gl=US",
+   "created": "2026-12-26T16:17:07Z",
+   "query": "worm",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-26T16:20:28+00:00"
+  },
+  {
+   "hn_id": "51062602",
+   "title": "The Wedding Where AI Agents Kissed, Danced and Got Back to Work",
+   "hn_url": "https://news.ycombinator.com/item?id=51062602",
+   "url": "https://www.wsj.com/tech/ai/the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-back-to-work-3e95ac6a",
+   "created": "2026-12-26T16:02:45Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T16:20:28+00:00"
+  },
+  {
+   "hn_id": "51062617",
+   "title": "Show HN: MCP Supply Chain Check for the top NPM servers",
+   "hn_url": "https://news.ycombinator.com/item?id=51062617",
+   "url": "https://factorium.network/mcp-check",
+   "created": "2026-12-26T16:03:37Z",
+   "query": "MCP",
+   "topics": [
+    "mcp",
+    "npm_pypi"
+   ],
+   "first_seen": "2026-12-26T16:20:28+00:00"
+  },
+  {
+   "hn_id": "51062090",
+   "title": "Shadowcortex: Replay your AI agents' runs as a living brain",
+   "hn_url": "https://news.ycombinator.com/item?id=51062090",
+   "url": "https://github.com/kamatvvineet-vk/shadowcortex",
+   "created": "2026-12-26T15:27:11Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-26T16:20:28+00:00"
+  },
+  {
    "hn_id": "51061758",
    "title": "MCP is now stateless: What the latest revision changes",
    "hn_url": "https://news.ycombinator.com/item?id=51061758",
@@ -1892,5 +1946,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798298430
+ "hn_last": 1798302028
 }
