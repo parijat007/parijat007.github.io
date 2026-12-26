@@ -19,7 +19,7 @@ This file is the plan the Builder agent works from. Status changes only in the P
 | Agent | Runs | Job | Status |
 |---|---|---|---|
 | Watcher | hourly, GitHub Actions | collect sources, rank without a CVE, flag new items | items 3-5 |
-| Researcher | Mac (local model, free cloud fallback) | read the primary report, extract claims and indicators, find a second independent source | item 8 |
+| Researcher | Mac (local model, free cloud fallback) | read the primary report, extract claims and indicators, find a second independent source | item 8a |
 | Writer | Mac | page, In simple words box, Am I affected checklist, read-only check script, LinkedIn post | items 2, 7, 8 |
 | Checker | separate model and tests | facts against sources, plain-language rules, script read-only tests | item 8 |
 | Publisher | after the owner's tap | held PR, deploy check, LinkedIn post, page-live receipt | item 10 |
@@ -34,7 +34,8 @@ This file is the plan the Builder agent works from. Status changes only in the P
 - Stage 3: LinkedIn stays one tap (the owner's name is on it).
 
 ## Items
-Status: Done, In review (PR open), Not started. Depends lists item numbers that must be Done first.
+Status: Done, In review (PR open), Not started. Depends lists item numbers that must be Done first. Item 8 was split
+into 8a-8c by the owner (26 Dec 2026); a dependency on 8 means 8a, 8b and 8c all Done.
 
 | # | Phase | Item | Depends | Status | PR |
 |---|---|---|---|---|---|
@@ -42,10 +43,12 @@ Status: Done, In review (PR open), Not started. Depends lists item numbers that 
 | 2 | 1 | Simple-words fields required in AI-note drafting; LinkedIn opening in simple words | 1 | Done | #165 |
 | 3 | 1 | Research feeds (Socket, StepSecurity, Snyk, Wiz, ReversingLabs) and GitHub/OSV malicious-package data, in shadow | - | Done | #168 |
 | 4 | 1 | Ranking without a CVE: novelty and relevance score for AI-agent, MCP, worm, npm/PyPI, GitHub Actions and token-theft items; skip covered topics; one reserved brief slot for AI_THREAT or SUPPLY_CHAIN (shadow items scored but not yet in the brief) | 3 | Done | #170, #172 |
-| 5 | 1 | Watched pages for labs without feeds (AIR, HiddenLayer) where robots.txt allows, hourly; Hacker News search as a trigger only | 3 | In review | #184 |
+| 5 | 1 | Watched pages for labs without feeds (AIR, HiddenLayer) where robots.txt allows, hourly; Hacker News search as a trigger only | 3 | Done | #184 (regression fix in review: #190) |
 | 6 | 1 | Weekly missed-topics check: shadow items Watchfloor did not cover, sent to Telegram | 3 | Done | #175, #176 |
 | 7 | 1 | Reader self-check kit (read-only scripts, tested) | 1 | Done | #167 |
-| 8 | 2 | Sentinel research agent: Researcher, Writer and Checker; drafts go to Telegram in shadow for a week, then held PRs | 4, 5, 7 | Not started | |
+| 8a | 2 | Sentinel Researcher: strong new shadow items, primary report from terms-checked hosts (robots.txt checked), claims with exact quotes and indicators, second independent source found by code; research cards to Telegram in shadow | 4, 5, 7 | In review | |
+| 8b | 2 | Sentinel Writer: page draft, In simple words box, Am I affected checklist and LinkedIn opening from an 8a record; to Telegram in shadow | 8a | Not started | |
+| 8c | 2 | Sentinel Checker: a free cloud model other than the writer's, plus tests, checks each draft against its sources; after a week in shadow, drafts become held PRs | 8b | Not started | |
 | 9 | 2 | Confirmation follow-up: propose Reported to Confirmed with a dated update line when an independent source or registry action appears | 8 | Not started | |
 | 10 | 2 | Company Page reshare reminder, Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | |
 | 11 | 3 | Glossary pages linked from first use of each term | 2 | Not started | |

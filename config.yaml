@@ -26,6 +26,7 @@ llm:
     linkedin: [local, zai, groq, openrouter]
     fixer: [groq, zai, openrouter]
     editorial: [groq, local]   # Press author trial (v4.9): Groq first, local model second; none -> held
+    sentinel: [local, zai, groq, openrouter]   # Sentinel Researcher (plan item 8a): local first, free cloud fallback
   providers:
     local:          # llama.cpp llama-server on the M1 Max. $0, nothing leaves the machine.
       context_tokens: 32768      # registry.fits: request plus answer must fit (v5.0 PR 1)
@@ -42,7 +43,7 @@ llm:
       # Calls took 19-99 s (Nov-Dec 2026). A slow or hung model must not eat the morning: each call waits at most
       # 10 minutes, each job spends at most its budget on the local model, then the chain moves on to the cloud.
       timeout_seconds: 600
-      budget_seconds: {brief: 1800, notes: 900, linkedin: 600, editorial: 900}
+      budget_seconds: {brief: 1800, notes: 900, linkedin: 600, editorial: 900, sentinel: 900}
     gemini:         # Google AI Studio free tier (no card). Key: aistudio.google.com/apikey
       base_url: https://generativelanguage.googleapis.com/v1beta/openai
       # First that answers wins. Busy or slow models are skipped (503/429/timeout), so keep a
@@ -170,6 +171,12 @@ llm:
       timeout_seconds: 180
 # Second-model checks (brief verification and the LinkedIn judge) use only these, first one with a key that is not
 # the writer. Z.ai is left out: in the 27 Nov self-test it failed a correct, revised draft (too strict to judge).
+sentinel:            # Sentinel Researcher (plan item 8a, digest/sentinel.py). Shadow: research cards to Telegram only.
+  min_score: 25      # novelty score a shadow item needs (novelty.SLOT_MIN: no CVE plus one topic, or two topics)
+  window_hours: 48   # shadow items first seen this recently
+  max_per_run: 3     # reports researched per run (local model time and free cloud quotas)
+  report_chars: 12000
+
 verify:
   chain: [local, groq, cloudflare, openrouter]   # Gemini left for the brief (29 Nov review)
 
