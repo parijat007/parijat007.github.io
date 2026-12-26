@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:20:31+00:00",
+ "updated": "2026-12-26T23:20:40+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (50)",
-  "OSV Malicious Packages": "ok (18)"
+  "OSV Malicious Packages": "ok (19)"
  },
  "items": [
   {
@@ -221,11 +221,12 @@
      "MAL-2026-22357",
      "MAL-2026-22358",
      "MAL-2026-22353",
-     "MAL-2026-22359"
+     "MAL-2026-22359",
+     "MAL-2026-22360"
     ],
     "by_ecosystem": {
      "npm": 3,
-     "PyPI": 1
+     "PyPI": 2
     },
     "samples": []
    }
@@ -1697,6 +1698,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51068010",
+   "title": "Show HN: Zero-PII OFAC sanctions MCP server with offline 2036 KMS verification",
+   "hn_url": "https://news.ycombinator.com/item?id=51068010",
+   "url": "https://ariadnenexus.com/safe-harbor",
+   "created": "2026-12-26T23:15:58Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-26T23:20:40+00:00"
+  },
+  {
    "hn_id": "51067065",
    "title": "Show HN: Kite – Single-binary Zig Kafka CLI for shell pipelines and AI agents",
    "hn_url": "https://news.ycombinator.com/item?id=51067065",
@@ -2046,5 +2059,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798323631
+ "hn_last": 1798327240
 }
