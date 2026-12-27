@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:20:30+00:00",
+ "updated": "2026-12-27T10:20:34+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,8 +9,8 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
-  "GitHub Malware Advisories": "ok (24)",
+  "Hacker News": "ok (0)",
+  "GitHub Malware Advisories": "ok (26)",
   "OSV Malicious Packages": "ok (14)"
  },
  "items": [
@@ -221,18 +221,22 @@
      "GHSA-9498-gm39-h39q",
      "GHSA-qf6r-r246-gfr3",
      "GHSA-fqff-3m83-4w6f",
-     "GHSA-wm36-fvp3-grhg"
+     "GHSA-wm36-fvp3-grhg",
+     "GHSA-g52w-j2q8-43v6",
+     "GHSA-44jh-3wpw-4rhh"
     ],
     "by_ecosystem": {
-     "pip": 1,
-     "npm": 4
+     "pip": 2,
+     "npm": 5
     },
     "samples": [
      "pip:pkgdiagpygl6ybc",
      "npm:supunfernando-bail",
      "npm:relax.7",
      "npm:fanza-baileys",
-     "npm:ati-scrolls-popups"
+     "npm:ati-scrolls-popups",
+     "npm:vega-player-demos",
+     "pip:centaur-sdk-py"
     ]
    },
    "OSV Malicious Packages": {
@@ -240,11 +244,12 @@
      "MAL-2026-22364",
      "MAL-2026-22365",
      "MAL-2026-22362",
-     "MAL-2026-22366"
+     "MAL-2026-22366",
+     "MAL-2026-22354"
     ],
     "by_ecosystem": {
      "npm": 3,
-     "PyPI": 1
+     "PyPI": 2
     },
     "samples": []
    }
@@ -2245,5 +2250,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798363230
+ "hn_last": 1798366834
 }
