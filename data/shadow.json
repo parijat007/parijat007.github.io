@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T08:20:32+00:00",
+ "updated": "2026-12-27T09:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (24)",
   "OSV Malicious Packages": "ok (14)"
  },
@@ -1752,6 +1752,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51071911",
+   "title": "Bloodwright: Low-RAM browser automation with diff-only ARIA CLI and MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51071911",
+   "url": "https://github.com/raihankhan-rk/bloodwright",
+   "created": "2026-12-27T09:00:12Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-27T09:20:30+00:00"
+  },
+  {
+   "hn_id": "51072020",
+   "title": "AI Coding Agent for Building Ambitious Software with No Limits",
+   "hn_url": "https://news.ycombinator.com/item?id=51072020",
+   "url": "https://joinandika.com",
+   "created": "2026-12-27T09:16:02Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T09:20:30+00:00"
+  },
+  {
    "hn_id": "51070732",
    "title": "Show HN: Coevon – Zero-LLM repo map and scope guard for AI coding agents",
    "hn_url": "https://news.ycombinator.com/item?id=51070732",
@@ -2221,5 +2245,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798359632
+ "hn_last": 1798363230
 }
