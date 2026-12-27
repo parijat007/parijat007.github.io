@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:20:30+00:00",
+ "updated": "2026-12-27T06:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (24)",
   "OSV Malicious Packages": "ok (12)"
  },
@@ -1739,6 +1739,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51070732",
+   "title": "Show HN: Coevon – Zero-LLM repo map and scope guard for AI coding agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51070732",
+   "url": "https://github.com/rockpunkgod/coevon",
+   "created": "2026-12-27T05:34:50Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T06:20:28+00:00"
+  },
+  {
+   "hn_id": "51070772",
+   "title": "OpenAI's AI Agents Got Married. Look at What the Human Said [video]",
+   "hn_url": "https://news.ycombinator.com/item?id=51070772",
+   "url": "https://www.youtube.com/watch?v=IGUfJeCfVQQ",
+   "created": "2026-12-27T05:41:12Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T06:20:28+00:00"
+  },
+  {
    "hn_id": "51070265",
    "title": "Ask HN: How would we know if AI agents are posting on HN disguised as humans?",
    "hn_url": "https://news.ycombinator.com/item?id=51070265",
@@ -2184,5 +2208,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798348830
+ "hn_last": 1798352428
 }
