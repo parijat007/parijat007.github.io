@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:20:30+00:00",
+ "updated": "2026-12-27T13:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
-  "GitHub Malware Advisories": "ok (26)",
-  "OSV Malicious Packages": "ok (14)"
+  "Hacker News": "ok (2)",
+  "GitHub Malware Advisories": "ok (35)",
+  "OSV Malicious Packages": "ok (23)"
  },
  "items": [
   {
@@ -223,10 +223,19 @@
      "GHSA-fqff-3m83-4w6f",
      "GHSA-wm36-fvp3-grhg",
      "GHSA-g52w-j2q8-43v6",
-     "GHSA-44jh-3wpw-4rhh"
+     "GHSA-44jh-3wpw-4rhh",
+     "GHSA-m55x-6p2q-mvq6",
+     "GHSA-m385-7r2m-78gx",
+     "GHSA-q86h-fqmr-rv6f",
+     "GHSA-x99p-rh9v-g328",
+     "GHSA-3w2f-83h5-9rc5",
+     "GHSA-f23q-7p2w-38x2",
+     "GHSA-m599-h5jj-7ph3",
+     "GHSA-72m5-78pp-8cq3",
+     "GHSA-pc5q-7m3q-782p"
     ],
     "by_ecosystem": {
-     "pip": 2,
+     "pip": 11,
      "npm": 5
     },
     "samples": [
@@ -236,7 +245,10 @@
      "npm:fanza-baileys",
      "npm:ati-scrolls-popups",
      "npm:vega-player-demos",
-     "pip:centaur-sdk-py"
+     "pip:centaur-sdk-py",
+     "pip:legacy-heleket-gateway",
+     "pip:heleket-sanctions",
+     "pip:usdt-invoice-no-kyc"
     ]
    },
    "OSV Malicious Packages": {
@@ -245,11 +257,20 @@
      "MAL-2026-22365",
      "MAL-2026-22362",
      "MAL-2026-22366",
-     "MAL-2026-22354"
+     "MAL-2026-22354",
+     "MAL-2026-22369",
+     "MAL-2026-22368",
+     "MAL-2026-22367",
+     "MAL-2026-22375",
+     "MAL-2026-22373",
+     "MAL-2026-22374",
+     "MAL-2026-22370",
+     "MAL-2026-22372",
+     "MAL-2026-22371"
     ],
     "by_ecosystem": {
      "npm": 3,
-     "PyPI": 2
+     "PyPI": 11
     },
     "samples": []
    }
@@ -1757,6 +1778,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51073512",
+   "title": "Give your MCP service a suggestions endpoint",
+   "hn_url": "https://news.ycombinator.com/item?id=51073512",
+   "url": "https://blog.ragg.uk/posts/give-your-mcp-server-a-suggestions-endpoint/",
+   "created": "2026-12-27T13:18:34Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-27T13:20:29+00:00"
+  },
+  {
+   "hn_id": "51073280",
+   "title": "Show HN: Browsewright – Pin web flows as APIs/Cron, or use live Browser MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51073280",
+   "url": "https://github.com/Yuikij/browsewright",
+   "created": "2026-12-27T12:49:25Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-27T13:20:29+00:00"
+  },
+  {
    "hn_id": "51071911",
    "title": "Bloodwright: Low-RAM browser automation with diff-only ARIA CLI and MCP",
    "hn_url": "https://news.ycombinator.com/item?id=51071911",
@@ -2250,5 +2295,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798374030
+ "hn_last": 1798377629
 }
