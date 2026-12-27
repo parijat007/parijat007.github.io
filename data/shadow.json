@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-27T00:20:33+00:00",
+ "updated": "2026-12-27T00:45:42+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (2)",
+  "StepSecurity": "ok (1)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (19)",
-  "OSV Malicious Packages": "ok (19)"
+  "GitHub Malware Advisories": "ok (24)",
+  "OSV Malicious Packages": "ok (21)"
  },
  "items": [
   {
@@ -199,6 +199,28 @@
   }
  ],
  "malware": {
+  "2026-12-27": {
+   "GitHub Malware Advisories": {
+    "ids": [
+     "GHSA-6mqq-4f2f-54hg",
+     "GHSA-9498-gm39-h39q",
+     "GHSA-qf6r-r246-gfr3",
+     "GHSA-fqff-3m83-4w6f",
+     "GHSA-wm36-fvp3-grhg"
+    ],
+    "by_ecosystem": {
+     "pip": 1,
+     "npm": 4
+    },
+    "samples": [
+     "pip:pkgdiagpygl6ybc",
+     "npm:supunfernando-bail",
+     "npm:relax.7",
+     "npm:fanza-baileys",
+     "npm:ati-scrolls-popups"
+    ]
+   }
+  },
   "2026-12-26": {
    "GitHub Malware Advisories": {
     "ids": [
@@ -222,10 +244,14 @@
      "MAL-2026-22358",
      "MAL-2026-22353",
      "MAL-2026-22359",
-     "MAL-2026-22360"
+     "MAL-2026-22360",
+     "MAL-2026-22362",
+     "MAL-2026-22363",
+     "MAL-2026-22361",
+     "MAL-2026-22364"
     ],
     "by_ecosystem": {
-     "npm": 3,
+     "npm": 7,
      "PyPI": 2
     },
     "samples": []
@@ -1698,6 +1724,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51068748",
+   "title": "Cyberbound.world –> an infinite 3D MMO via your own AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51068748",
+   "url": "https://cyberbound.world/",
+   "created": "2026-12-27T00:39:36Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T00:45:42+00:00"
+  },
+  {
    "hn_id": "51068292",
    "title": "Show HN: Cutter – GitHub Actions Workflows for Trunk-Based Development",
    "hn_url": "https://news.ycombinator.com/item?id=51068292",
@@ -2071,5 +2109,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798330833
+ "hn_last": 1798332342
 }
