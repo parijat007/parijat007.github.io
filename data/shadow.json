@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T23:20:40+00:00",
+ "updated": "2026-12-27T00:20:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -10,7 +10,7 @@
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (50)",
+  "GitHub Malware Advisories": "ok (19)",
   "OSV Malicious Packages": "ok (19)"
  },
  "items": [
@@ -1698,6 +1698,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51068292",
+   "title": "Show HN: Cutter – GitHub Actions Workflows for Trunk-Based Development",
+   "hn_url": "https://news.ycombinator.com/item?id=51068292",
+   "url": "https://kerrick.blog/articles/2026/cutter-github-actions-workflows-for-trunk-based-development/",
+   "created": "2026-12-26T23:45:27Z",
+   "query": "worm",
+   "topics": [
+    "github_actions"
+   ],
+   "first_seen": "2026-12-27T00:20:33+00:00"
+  },
+  {
    "hn_id": "51068010",
    "title": "Show HN: Zero-PII OFAC sanctions MCP server with offline 2036 KMS verification",
    "hn_url": "https://news.ycombinator.com/item?id=51068010",
@@ -2059,5 +2071,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798327240
+ "hn_last": 1798330833
 }
