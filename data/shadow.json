@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-27T17:20:30+00:00",
+ "updated": "2026-12-27T18:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (2)",
+  "StepSecurity": "ok (1)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
-  "GitHub Malware Advisories": "ok (35)",
+  "Hacker News": "ok (0)",
+  "GitHub Malware Advisories": "ok (36)",
   "OSV Malicious Packages": "ok (22)"
  },
  "items": [
@@ -232,11 +232,12 @@
      "GHSA-f23q-7p2w-38x2",
      "GHSA-m599-h5jj-7ph3",
      "GHSA-72m5-78pp-8cq3",
-     "GHSA-pc5q-7m3q-782p"
+     "GHSA-pc5q-7m3q-782p",
+     "GHSA-cqv2-v487-6x6m"
     ],
     "by_ecosystem": {
      "pip": 11,
-     "npm": 5
+     "npm": 6
     },
     "samples": [
      "pip:pkgdiagpygl6ybc",
@@ -2343,5 +2344,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798392030
+ "hn_last": 1798395632
 }
