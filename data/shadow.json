@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:20:32+00:00",
+ "updated": "2026-12-27T21:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (4)",
   "GitHub Malware Advisories": "ok (36)",
-  "OSV Malicious Packages": "ok (23)"
+  "OSV Malicious Packages": "ok (26)"
  },
  "items": [
   {
@@ -268,11 +268,15 @@
      "MAL-2026-22370",
      "MAL-2026-22372",
      "MAL-2026-22371",
-     "MAL-2026-22376"
+     "MAL-2026-22376",
+     "MAL-2026-22378",
+     "MAL-2026-22377",
+     "MAL-2026-22379",
+     "MAL-2026-22380"
     ],
     "by_ecosystem": {
-     "npm": 4,
-     "PyPI": 11
+     "npm": 7,
+     "PyPI": 12
     },
     "samples": []
    }
@@ -1780,6 +1784,54 @@
  },
  "triggers": [
   {
+   "hn_id": "51078304",
+   "title": "Finance MCP servers compared: trading permissions, remote vs. local, publisher",
+   "hn_url": "https://news.ycombinator.com/item?id=51078304",
+   "url": "https://tradingaihub.com/blog/finance-mcp-servers-compared-permissions-hosting/",
+   "created": "2026-12-27T21:18:38Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-27T21:20:30+00:00"
+  },
+  {
+   "hn_id": "51077954",
+   "title": "Show HN: OxMCP – MCP Servers as a Folder",
+   "hn_url": "https://news.ycombinator.com/item?id=51077954",
+   "url": "https://github.com/anatolykoptev/oxmcp",
+   "created": "2026-12-27T20:38:07Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-27T21:20:30+00:00"
+  },
+  {
+   "hn_id": "51077868",
+   "title": "AI agents struggle to adapt in conversation",
+   "hn_url": "https://news.ycombinator.com/item?id=51077868",
+   "url": "https://www.mpg.de/27161166/ai-agents-struggle-to-adapt-to-their-communication-partner-in-a-conversation",
+   "created": "2026-12-27T20:28:47Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T21:20:30+00:00"
+  },
+  {
+   "hn_id": "51077773",
+   "title": "Show HN: I gave two AI agents a computer, a budget, and NO TASK for a week",
+   "hn_url": "https://news.ycombinator.com/item?id=51077773",
+   "url": "https://github.com/denniscorsi/free-time",
+   "created": "2026-12-27T20:20:56Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T21:20:30+00:00"
+  },
+  {
    "hn_id": "51077499",
    "title": "Show HN: Pass decisions between AI agent sessions (Claude Code and Copilot)",
    "hn_url": "https://news.ycombinator.com/item?id=51077499",
@@ -2369,5 +2421,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798402832
+ "hn_last": 1798406430
 }
