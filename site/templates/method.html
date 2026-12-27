@@ -4,6 +4,16 @@
 {% block main %}
 <section class="page-head"><h1>Sources and method</h1><p class="lede">Facts come from fixed sources. A model only ranks and summarizes them, and its output is checked before anything is published.</p></section>
 <div class="prose">
+<h2 id="trust">Why you can trust it, and where it stops</h2>
+<ul>
+<li><b>Fixed sources.</b> {{ sources | length }} registered sources, each with a named operator and a stated reason ({{ sources | selectattr("tier", "equalto", "authority") | list | length }} government or standards bodies, {{ sources | selectattr("tier", "equalto", "vendor") | list | length }} vendors, the rest research, press and data). Only a government source, the vendor or a CISA KEV listing can mark exploitation confirmed.</li>
+<li><b>Every claim is cited.</b> Each published item links to a source that was actually collected, and a figure the sources do not contain is removed. Risk facts (KEV, EPSS, SSVC) come from the data, never from a model.</li>
+<li><b>A second check.</b> A different model reads briefs against their sources. The line under each brief title says whether this happened.</li>
+<li><b>Signed and checked.</b> Every build is signed in a public log and checked against the live site every hour: <a href="{{ root }}security/">Security of this site</a>.</li>
+<li><b>Mistakes are shown.</b> Corrections and replaced briefs are listed on <a href="{{ root }}corrections/">Corrections</a>.</li>
+<li><b>Where it stops.</b> Briefs are automated and no person reviews them before they publish. Expert Zone and Press pieces are approved by {{ p.name }} before they go live. Always confirm a fix with the vendor's own advisory.</li>
+</ul>
+<p>Content is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> with credit to "{{ p.brand }} by {{ p.name }}"; the code is MIT and <a href="{{ p.repo_url }}">public</a>.</p>
 <h2>Which sources, and why they are trusted</h2>
 <p>Facts come only from the sources below. Each has an identifiable operator, is read over HTTPS from the operator's own feed or API, and links that point outside the operator's domains are discarded. A source's tier limits what it can prove: only government or vendor sources (or a CISA KEV listing) can mark exploitation as confirmed. A claim backed only by press coverage is published as "Exploitation reported" with medium confidence at most.</p>
 </div>

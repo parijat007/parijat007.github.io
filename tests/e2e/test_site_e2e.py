@@ -78,6 +78,19 @@ def test_glossary_links_match_where_this_appears(site_dir):
             assert f"/{slug}/" in tp.read_text(), f"{term} page does not list {slug}"
 
 
+def test_method_page_opens_with_why_trust_it_and_its_limits(site_dir):
+    if not site_dir:
+        pytest.skip("needs E2E_SITE_DIR")
+    page = (site_dir / "method" / "index.html").read_text()
+    trust = page[page.index('id="trust"'):page.index("Which sources, and why they are trusted")]
+    assert 'href="../security/"' in trust and 'href="../corrections/"' in trust
+    assert "no person reviews them" in trust and "registered sources" in trust
+    assert "style=" not in trust and "<script" not in trust
+    briefs = sorted((site_dir / "brief").glob("*/index.html"))
+    if briefs:                                          # every brief's run details link to it
+        assert all('method/#trust"' in b.read_text() for b in briefs if 'id="run"' in b.read_text())
+
+
 def test_sitemap_feeds_and_api_are_valid(site_dir):
     if not site_dir:
         pytest.skip("needs E2E_SITE_DIR")

@@ -1,11 +1,24 @@
 # Watchfloor
 
-Personal profile site plus a public, source-checked threat service for defenders:
-an **hourly watch** of newly exploited vulnerabilities and vendor advisories, and a **daily brief**
-with a patch action and hunting focus per item. Published on GitHub Pages, delivered to WhatsApp and
-Microsoft Teams. Runs on your local model; keeps running on free cloud models when the Mac is off.
+**The free, source-checked threat brief: every claim cited, every fix actionable, open for anyone to run.**
 
-Architecture and full flow: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Watchfloor publishes an **hourly watch** of newly exploited vulnerabilities and vendor advisories and a **daily
+brief** with a patch action and a hunting line per item, at [theparijat.com](https://theparijat.com). It runs at $0 on
+GitHub Pages, GitHub Actions and free model tiers, on a local model when the Mac is on.
+
+- **Read it:** [today's brief](https://theparijat.com/today/) · [hourly watch](https://theparijat.com/watch/) ·
+  [Expert Zone](https://theparijat.com/expert-zone/) · [RSS feeds](https://theparijat.com/feeds/) ·
+  [JSON API](https://theparijat.com/api/latest.json)
+- **Why trust it:** every published claim cites a source that was actually collected; only a government source, the
+  vendor or a CISA KEV listing can mark exploitation *confirmed*; a second model checks briefs against their
+  sources (each brief says whether it was checked); every build is signed and checked hourly; corrections are public. Details:
+  [Sources and method](https://theparijat.com/method/) · [Security of this site](https://theparijat.com/security/) ·
+  [Corrections](https://theparijat.com/corrections/)
+- **For readers new to security:** newer notes carry an *In simple words* box, an *Am I affected?* checklist, read-only
+  check scripts and a [glossary](https://theparijat.com/glossary/).
+
+Architecture and full flow: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Rules for coding agents:
+[`AGENTS.md`](AGENTS.md).
 
 ## How it stays up without your laptop
 
@@ -66,7 +79,7 @@ Use a personal or community team; check your organisation's policy before postin
 
 ## Local commands
 ```bash
-python -m pytest -q tests                          # 14 offline tests
+python -m pytest -q tests                          # offline unit tests
 python -m digest.watch --no-alert                  # update hourly watch data
 python -m digest.main --dry-run                    # full brief; print WhatsApp text and Teams card size
 WF_LLM_CHAIN=gemini,groq,openrouter python -m digest.main --dry-run   # simulate Mac-off path
@@ -81,3 +94,12 @@ site/          templates, CSS, logo, fonts, profile.yaml, build.py
 mac/           launchd runner + setup           .github/workflows/  watch, brief, pages, ci
 data/          published JSON (git history = audit trail)          docs/ architecture
 ```
+
+## Licence, citation and author
+- Code: [MIT](LICENSE). Published content (briefs, watch, notes, glossary, `data/`): [CC BY 4.0](LICENSE-CONTENT.md),
+  credited as "Watchfloor by Parijat Sharma, https://theparijat.com". The Watchfloor name and marks are not
+  licensed for reuse.
+- Cite it with [`CITATION.cff`](CITATION.cff) (GitHub shows "Cite this repository").
+- Built and maintained by [Parijat Sharma](https://theparijat.com)
+  ([ORCID 0009-0000-9233-3352](https://orcid.org/0009-0000-9233-3352)). Not affiliated with or endorsed by any
+  employer.

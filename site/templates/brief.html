@@ -19,6 +19,7 @@
 <p>Window {{ brief.meta.window_start }} to {{ brief.meta.window_end }}. {{ brief.meta.items_screened }} items screened.
 {% if brief.meta.mode == "fallback" %}Automated fallback: the analyst model was offline, so this lists confirmed items without commentary.{% else %}Analyst model: {{ brief.meta.model }}, prompt {{ brief.meta.prompt_version }}.{% endif %}{{ " " }}{% set v = brief.meta.verification %}{% if v and v.status == "checked" %}Checked against its sources by a second model ({{ v.verifier }}): {% if v.flagged %}{{ v.flagged | length }} item{{ '' if v.flagged | length == 1 else 's' }} flagged and marked low confidence.{% else %}nothing flagged.{% endif %}{{ " " }}{% endif %}
 {% if brief.meta.dropped %}{{ brief.meta.dropped | length }} model output(s) rejected by source validation.{% endif %}</p>
+<p><a href="{{ root }}method/#trust">Why you can trust it, and where it stops</a></p>
 </section>{% endif %}
 {{ comments(cfg_comments, "brief-" ~ brief.run_date) }}
 {% endblock %}
