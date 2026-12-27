@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Watchfloor or its data, please cite it as below."
+title: "Watchfloor: a source-checked threat brief and hourly watch"
+type: software
+authors:
+  - family-names: Sharma
+    given-names: Parijat
+    orcid: "https://orcid.org/0009-0000-9233-3352"
+url: "https://theparijat.com"
+repository-code: "https://github.com/parijat007/parijat007.github.io"
+license: MIT
+keywords:
+  - threat intelligence
+  - vulnerability management
+  - CISA KEV
+  - detection engineering

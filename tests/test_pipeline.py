@@ -1212,6 +1212,23 @@ def test_linkedin_craft_checks():
     assert any("2,200" in p for p in probs) and sum("under 220" in p for p in probs) == 5    # 26 Dec: 220, not 280
 
 
+# ---- Packaging (26 Dec review): licences, citation, README, trust summary -------------------------------------
+def test_repository_carries_licences_citation_and_a_project_readme():
+    import yaml
+    root = HERE.parent
+    assert (root / "LICENSE").read_text().startswith("MIT License")
+    content = (root / "LICENSE-CONTENT.md").read_text()
+    assert "creativecommons.org/licenses/by/4.0" in content and "brand/" in content       # marks are not CC BY
+    cff = yaml.safe_load((root / "CITATION.cff").read_text())
+    profile = yaml.safe_load((root / "site" / "profile.yaml").read_text())
+    orcid = next(l["url"] for l in profile["links"] if l["label"] == "ORCID")
+    assert cff["cff-version"] == "1.2.0" and cff["license"] == "MIT" and cff["authors"][0]["orcid"] == orcid
+    assert cff["repository-code"] == profile["repo_url"]
+    readme = (root / "README.md").read_text()
+    for ref in ("(LICENSE)", "(LICENSE-CONTENT.md)", "(CITATION.cff)", "/method/", "/security/", "/corrections/"):
+        assert ref in readme, ref
+
+
 # ---- Glossary (Sentinel item 11) -------------------------------------------------------------------------------
 def _gloss_build():
     import importlib.util
