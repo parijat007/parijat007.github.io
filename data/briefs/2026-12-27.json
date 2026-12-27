@@ -1,0 +1,248 @@
+{
+ "run_date": "2026-12-27",
+ "quiet_day": false,
+ "executive_pulse": "Multiple high‑severity vulnerabilities disclosed affecting API gateways and AI tooling. No active exploits reported; apply patches where available and review AI‑related repos for defensive use.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Hard-coded cryptographic key enables authentication bypass in PruvaSoft Apinizer API GW",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "PruvaSoft Apinizer API GW (versions before 2027.01.02)",
+   "identifiers": [
+    "CVE-2026-160191"
+   ],
+   "kev_due_date": null,
+   "summary": "The gateway uses a static key, allowing attackers to forge valid authentication tokens and bypass login controls.",
+   "action": "Upgrade to version 2027.01.02 or later as released by vendor.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-160191",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 2,
+   "headline": "Code injection via exec() in dots.ocr demo script panel",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "dots.ocr demo_gradio_batch.py (commit 36d7248)",
+   "identifiers": [
+    "CVE-2026-160205"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated users can supply arbitrary Python to the advanced script panel, which is passed directly to exec().",
+   "action": "Remove or sandbox the demo script panel; apply vendor patch if released.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-160205",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "Eval injection in Kotori 0.29.1 allows unauthenticated Python execution",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Kotori <=0.29.1 (get_timedelta function)",
+   "identifiers": [
+    "CVE-2026-160222"
+   ],
+   "kev_due_date": null,
+   "summary": "Supplying non-date strings to query parameters triggers eval, leading to remote code execution.",
+   "action": "Upgrade to a version >0.29.1 where the eval is removed or sanitized.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-160222",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "Stop-Artex-Against – defensive repo with AI red-team detections and decoys",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "AI"
+   ],
+   "target": "AI offensive frameworks (ARTEX, Cairn, PentAGI, HexStrike)",
+   "identifiers": [
+    "JoasASantos/Stop-Artex-Against"
+   ],
+   "kev_due_date": null,
+   "summary": "Provides manifests, detection rules, edge configs, and response guides to mitigate agentic AI threats.",
+   "action": "Clone and review detection content; integrate relevant rules into your SIEM or XDR.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/JoasASantos/Stop-Artex-Against",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "codex-jailbreak – prompt collection for OpenAI Codex LLM jailbreaks",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "OpenAI Codex and compatible LLM deployments",
+   "identifiers": [
+    "vunokfertoas/codex-jailbreak"
+   ],
+   "kev_due_date": null,
+   "summary": "Repository of jailbreak prompts and techniques targeting Codex, useful for testing LLM defenses.",
+   "action": "Evaluate prompts in an isolated sandbox to harden LLM input validation.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/vunokfertoas/codex-jailbreak",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "claude-code-jailbreak – prompt collection for Anthropic Claude code model",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Anthropic Claude code model",
+   "identifiers": [
+    "casoukmilert/claude-code-jailbreak"
+   ],
+   "kev_due_date": null,
+   "summary": "Curated jailbreak prompts for Claude Code, aiding red-team assessments of prompt injection defenses.",
+   "action": "Test prompts in a controlled environment; update content filters accordingly.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/casoukmilert/claude-code-jailbreak",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-27T11:25:23+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.2",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-26 05:25 UTC",
+  "window_end": "2026-12-27 11:25 UTC",
+  "items_screened": 23,
+  "reserved_slot": null,
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (9)",
+   "GitHub Advisory": "ok (0)",
+   "GitHub": "ok (9)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (0)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (3)",
+   "The Hacker News": "ok (2)",
+   "SecurityWeek": "ok (0)",
+   "The Record": "ok (0)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 6,
+   "flagged": []
+  },
+  "perf": {
+   "collect_s": 20.1,
+   "llm_s": 11.6,
+   "total_s": 31.7,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 2.9,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
