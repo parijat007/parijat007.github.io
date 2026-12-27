@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T21:20:30+00:00",
+ "updated": "2026-12-27T22:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,8 +9,8 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (4)",
-  "GitHub Malware Advisories": "ok (36)",
+  "Hacker News": "ok (2)",
+  "GitHub Malware Advisories": "ok (40)",
   "OSV Malicious Packages": "ok (26)"
  },
  "items": [
@@ -233,11 +233,15 @@
      "GHSA-m599-h5jj-7ph3",
      "GHSA-72m5-78pp-8cq3",
      "GHSA-pc5q-7m3q-782p",
-     "GHSA-cqv2-v487-6x6m"
+     "GHSA-cqv2-v487-6x6m",
+     "GHSA-g87w-x76r-54vq",
+     "GHSA-f8v9-c5w5-8f26",
+     "GHSA-fw8j-3rq5-xh67",
+     "GHSA-9fg5-6w64-94mv"
     ],
     "by_ecosystem": {
-     "pip": 11,
-     "npm": 6
+     "pip": 12,
+     "npm": 9
     },
     "samples": [
      "pip:pkgdiagpygl6ybc",
@@ -1784,6 +1788,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51078585",
+   "title": "Show HN: AgentRules and MCP Guard – Catch hidden Unicode and unpinned npx",
+   "hn_url": "https://news.ycombinator.com/item?id=51078585",
+   "url": "https://github.com/yannabadie/agentrules-mcp-guard",
+   "created": "2026-12-27T21:53:07Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-27T22:20:28+00:00"
+  },
+  {
+   "hn_id": "51078386",
+   "title": "AI agent automated low commission delivery app",
+   "hn_url": "https://news.ycombinator.com/item?id=51078386",
+   "url": "https://fairforkai.com",
+   "created": "2026-12-27T21:26:48Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T22:20:28+00:00"
+  },
+  {
    "hn_id": "51078304",
    "title": "Finance MCP servers compared: trading permissions, remote vs. local, publisher",
    "hn_url": "https://news.ycombinator.com/item?id=51078304",
@@ -2421,5 +2449,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798406430
+ "hn_last": 1798410028
 }
