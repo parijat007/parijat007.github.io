@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:45:03+00:00",
+ "updated": "2026-12-27T20:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -1780,6 +1780,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51077499",
+   "title": "Show HN: Pass decisions between AI agent sessions (Claude Code and Copilot)",
+   "hn_url": "https://news.ycombinator.com/item?id=51077499",
+   "url": "https://github.com/owulveryck/au-courant/blob/e6d118dffe1b3611128a0acd5e6966a5fa4c08f3/docs/assets/demo-claude-copilot.en.webp",
+   "created": "2026-12-27T19:53:57Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T20:20:32+00:00"
+  },
+  {
    "hn_id": "51077188",
    "title": "Packages shipping SKILL.md and AGENTS.md files across PyPI, NPM, Go, and Rust",
    "hn_url": "https://news.ycombinator.com/item?id=51077188",
@@ -2357,5 +2369,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798400703
+ "hn_last": 1798402832
 }
