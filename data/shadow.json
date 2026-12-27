@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:20:29+00:00",
+ "updated": "2026-12-27T14:20:41+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (35)",
   "OSV Malicious Packages": "ok (23)"
  },
@@ -1778,6 +1778,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51073628",
+   "title": "AI coding agent isn't done just because it says so",
+   "hn_url": "https://news.ycombinator.com/item?id=51073628",
+   "url": "https://reggieescobar.com/posts/ai-agent-definition-of-done/",
+   "created": "2026-12-27T13:33:09Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-27T14:20:41+00:00"
+  },
+  {
    "hn_id": "51073512",
    "title": "Give your MCP service a suggestions endpoint",
    "hn_url": "https://news.ycombinator.com/item?id=51073512",
@@ -2295,5 +2307,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798377629
+ "hn_last": 1798381241
 }
