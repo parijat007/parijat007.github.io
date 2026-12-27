@@ -1,8 +1,8 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-26",
- "generated_at": "2026-12-26T13:42:01+00:00",
+ "through": "2026-12-27",
+ "generated_at": "2026-12-27T13:57:01+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 57,
  "previous_month": 44,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "10 of this month's entries reach their federal due date within a week (first: CVE-2026-125615, Six Apart Movable Type, due 2026-12-26)."
+   "text": "6 of this month's entries reach their federal due date within a week (first: CVE-2024-25608, Liferay Portal and DXP, due 2026-12-30)."
   },
   {
    "verb": "Inventory",
