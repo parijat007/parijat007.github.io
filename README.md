@@ -1,17 +1,20 @@
 # Watchfloor
 
-**The free, source-checked threat brief: every claim cited, every fix actionable, open for anyone to run.**
+**Free, auditable threat briefs: evidence-linked sources, action-oriented guidance, open for anyone to run.**
+
+Early-stage and experimental: read it as a supplementary source, not as independently verified intelligence.
 
 Watchfloor publishes an **hourly watch** of newly exploited vulnerabilities and vendor advisories and a **daily
-brief** with a patch action and a hunting line per item, at [theparijat.com](https://theparijat.com). It runs at $0 on
-GitHub Pages, GitHub Actions and free model tiers, on a local model when the Mac is on.
+brief** with a patch action and a hunting line per item, at [theparijat.com](https://theparijat.com). It uses no paid APIs
+or hosting: GitHub Pages, GitHub Actions and free model tiers, on a local model when the Mac is on.
 
 - **Read it:** [today's brief](https://theparijat.com/today/) · [hourly watch](https://theparijat.com/watch/) ·
   [Expert Zone](https://theparijat.com/expert-zone/) · [RSS feeds](https://theparijat.com/feeds/) ·
   [JSON API](https://theparijat.com/api/latest.json)
-- **Why trust it:** every published claim cites a source that was actually collected; only a government source, the
+- **Why trust it:** every published item cites sources that were actually collected; only a government source, the
   vendor or a CISA KEV listing can mark exploitation *confirmed*; a second model checks briefs against their
-  sources (each brief says whether it was checked); every build is signed and checked hourly; corrections are public. Details:
+  sources and marks flagged items low confidence (each brief says whether it was checked; flagged items are not yet
+  blocked); every build is signed and checked hourly; corrections are public. Details:
   [Sources and method](https://theparijat.com/method/) · [Security of this site](https://theparijat.com/security/) ·
   [Corrections](https://theparijat.com/corrections/)
 - **For readers new to security:** newer notes carry an *In simple words* box, an *Am I affected?* checklist, read-only
@@ -31,7 +34,8 @@ Architecture and full flow: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Rule
 | Mac wakes later | launchd catch-up runs, sees today's brief exists, does nothing |
 | Any hour | Hourly watch runs on GitHub, no model; KEV hit on your stack alerts WhatsApp + Teams |
 
-Cost: $0 (public repo Actions + Pages, free model tiers). Optional custom domain.
+No paid APIs or hosting (public repo Actions + Pages, free model tiers); the real costs are the Mac, power and
+maintenance time. Optional custom domain.
 
 ## Trusted sources
 `sources.yaml` is the only list of inputs. Each entry records operator, tier and why it is trusted.
