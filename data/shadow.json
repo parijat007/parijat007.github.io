@@ -1,19 +1,34 @@
 {
- "updated": "2026-12-27T01:20:50+00:00",
+ "updated": "2026-12-27T02:20:39+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (1)",
+  "StepSecurity": "ok (2)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (24)",
-  "OSV Malicious Packages": "ok (21)"
+  "OSV Malicious Packages": "ok (18)"
  },
  "items": [
+  {
+   "id": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+   "title": "Open Mercato CI Incident: A Compromised Maintainer Account Targeted Six Repositories and Exposed 32 Stored CI Secrets, Including npm and Signing Keys",
+   "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+   "source": "StepSecurity",
+   "tier": "research",
+   "published": "2026-12-27T01:22:41+00:00",
+   "first_seen": "2026-12-27T02:20:39+00:00",
+   "score": 40,
+   "topics": [
+    "npm_pypi",
+    "github_actions"
+   ],
+   "covered": false
+  },
   {
    "id": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
    "title": "Proxmox VE CVE-2026-157312: Console Flaw Lets Container Users Run Commands as Root on the Host",
@@ -1724,6 +1739,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51069464",
+   "title": "Compute on Demand – P2P GPU Compute Marketplace and MCP Server on Base",
+   "hn_url": "https://news.ycombinator.com/item?id=51069464",
+   "url": "https://github.com/Pinchloaf/compute-on-demand-mainnet",
+   "created": "2026-12-27T02:19:58Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-27T02:20:39+00:00"
+  },
+  {
    "hn_id": "51068748",
    "title": "Cyberbound.world –> an infinite 3D MMO via your own AI agents",
    "hn_url": "https://news.ycombinator.com/item?id=51068748",
@@ -2109,5 +2136,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798334450
+ "hn_last": 1798338039
 }
