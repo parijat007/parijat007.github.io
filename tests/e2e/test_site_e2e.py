@@ -86,6 +86,9 @@ def test_method_page_opens_with_why_trust_it_and_its_limits(site_dir):
     assert 'href="../security/"' in trust and 'href="../corrections/"' in trust
     assert "no person reviews them" in trust and "registered sources" in trust
     assert "style=" not in trust and "<script" not in trust
+    briefs = sorted((site_dir / "brief").glob("*/index.html"))
+    if briefs:                                          # every brief's run details link to it
+        assert all('method/#trust"' in b.read_text() for b in briefs if 'id="run"' in b.read_text())
 
 
 def test_sitemap_feeds_and_api_are_valid(site_dir):
