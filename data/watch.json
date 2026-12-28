@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-28T19:20:26+00:00",
+ "updated": "2026-12-28T20:20:31+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (0)",
+  "CISA Advisories": "ok (1)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
@@ -11,6 +11,174 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-152654",
+   "kind": "KEV",
+   "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-releva",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+   "published": "2026-12-28",
+   "cves": [
+    "CVE-2026-152654"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0199,
+    "percentile": 0.819
+   },
+   "poc": 1,
+   "kev_due": "2026-12-31",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-28T20:20:31+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "remote",
+     "label": "VPN & remote access",
+     "product": "SonicWall SMA1000 Appliances"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-139968",
+   "kind": "KEV",
+   "title": "Six Apart Movable Type Code Injection Vulnerability",
+   "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+   "published": "2026-12-28",
+   "cves": [
+    "CVE-2026-139968"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0223,
+    "percentile": 0.838
+   },
+   "poc": 2,
+   "kev_due": "2026-12-31",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-28T20:20:31+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Six Apart Movable Type"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-155261",
+   "kind": "KEV",
+   "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+   "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any ",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+   "published": "2026-12-28",
+   "cves": [
+    "CVE-2026-155261"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0058,
+    "percentile": 0.493
+   },
+   "poc": 0,
+   "kev_due": "2026-12-31",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-28T20:20:31+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Rocket Software Rocket Terminal Emulator"
+    }
+   ]
+  },
+  {
+   "id": "/node/26017",
+   "kind": "ADVISORY",
+   "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using a",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-28T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-139968",
+    "CVE-2026-152654",
+    "CVE-2026-155261"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0223,
+    "percentile": 0.838
+   },
+   "poc": 2,
+   "kev_due": "2026-12-31",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-28T20:20:31+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Six Apart Movable Type"
+    },
+    {
+     "category": "remote",
+     "label": "VPN & remote access",
+     "product": "SonicWall SMA1000 Appliances"
+    },
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Rocket Software Rocket Terminal Emulator"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-122920",
    "kind": "ADVISORY",
@@ -1881,45 +2049,6 @@
      "platforms": [
       "Windows"
      ]
-    }
-   ]
-  },
-  {
-   "id": "63b7fb6ef9682af4e36b40a70f1b8a0b15ae466d",
-   "kind": "ADVISORY",
-   "title": "CVE-2026-155803 - Template injection in the web application deployment tool of AWS Serverless MCP Server",
-   "summary": "Bulletin ID: 2026-237-AWS Publication Date: 12/21/2026 11:30 AM PST Description: AWS Serverless MCP Server is an open-source Model Context Protocol (MCP) server that AI agents use to build and deploy serverless applications on AWS. We identified CVE-2026-155803, an issue in the w",
-   "source": "AWS Security Bulletins",
-   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-237-aws/",
-   "published": "2026-12-21T19:35:43+00:00",
-   "cves": [
-    "CVE-2026-155803"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.0031,
-    "percentile": 0.251
-   },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
-   "stack_match": [
-    "AWS"
-   ],
-   "first_seen": "2026-12-21T20:20:28+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Vulnerability",
-    "compensating_controls": [
-     "Reduce exposure: remove internet access to the affected service or interface until patched",
-     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
-    ],
-    "verify": "Confirm the installed version on every instance after patching"
-   },
-   "affected": [
-    {
-     "category": "ai",
-     "label": "AI & LLM tooling"
     }
    ]
   }

@@ -30547,8 +30547,119 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-85809 Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-152654": {
+   "cve": "CVE-2026-152654",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "kev_added": {
+     "date": "2026-12-28",
+     "due": "2026-12-31",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-19",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-152654.json"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0199
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+  },
+  "CVE-2026-139968": {
+   "cve": "CVE-2026-139968",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "kev_added": {
+     "date": "2026-12-28",
+     "due": "2026-12-31",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-11-15",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-139968.json"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-23",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0223
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Six Apart Movable Type Code Injection Vulnerability"
+  },
+  "CVE-2026-155261": {
+   "cve": "CVE-2026-155261",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "kev_added": {
+     "date": "2026-12-28",
+     "due": "2026-12-31",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-11-15",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-155261.json"
+    },
+    "published": {
+     "date": "2026-12-18",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0058
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability"
   }
  },
  "detections_checked": "2026-12-28",
- "updated": "2026-12-28T19:20:26+00:00"
+ "updated": "2026-12-28T20:20:31+00:00"
 }
