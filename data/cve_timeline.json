@@ -30195,8 +30195,85 @@
    ],
    "detections": [],
    "title": "Eval injection in Kotori 0.29.1 allows unauthenticated Python execution"
+  },
+  "CVE-2026-160651": {
+   "cve": "CVE-2026-160651",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "published": {
+     "date": "2026-12-28",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-28"
+   ],
+   "detections": [],
+   "title": "sshpiper Kubernetes plugin authentication bypass (CVE-2026-160651)"
+  },
+  "CVE-2026-160567": {
+   "cve": "CVE-2026-160567",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "published": {
+     "date": "2026-12-27",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160567"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-28"
+   ],
+   "detections": [],
+   "title": "OpenCOOP opencode-plugin missing authentication (CVE-2026-160567)"
+  },
+  "CVE-2026-160415": {
+   "cve": "CVE-2026-160415",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "published": {
+     "date": "2026-12-26",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160415"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0546
+    }
+   ],
+   "briefs": [
+    "2026-12-28"
+   ],
+   "detections": [],
+   "title": "Volumio Socket.IO command injection (CVE-2026-160415)"
+  },
+  "CVE-2026-160317": {
+   "cve": "CVE-2026-160317",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "published": {
+     "date": "2026-12-27",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160317"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2026-12-28"
+   ],
+   "detections": [],
+   "title": "Tektronix DPO series remote code execution (CVE-2026-160317)"
   }
  },
  "detections_checked": "2026-12-28",
- "updated": "2026-12-28T11:20:35+00:00"
+ "updated": "2026-12-28T12:20:31+00:00"
 }

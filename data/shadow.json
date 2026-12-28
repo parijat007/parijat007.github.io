@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:20:35+00:00",
+ "updated": "2026-12-28T12:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (25)",
-  "OSV Malicious Packages": "ok (26)"
+  "OSV Malicious Packages": "ok (27)"
  },
  "items": [
   {
@@ -242,10 +242,11 @@
    },
    "OSV Malicious Packages": {
     "ids": [
-     "MAL-2026-22381"
+     "MAL-2026-22381",
+     "MAL-2026-18193"
     ],
     "by_ecosystem": {
-     "npm": 1
+     "npm": 2
     },
     "samples": []
    }
@@ -1824,6 +1825,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51085802",
+   "title": "Show HN: Sculta – Parametric CAD and 3D Modeling for AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51085802",
+   "url": "https://sculta.net/",
+   "created": "2026-12-28T11:29:25Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T12:20:31+00:00"
+  },
+  {
    "hn_id": "51085096",
    "title": "Ainiconva – Encrypted cloud library to move AI chats across tools via MCP",
    "hn_url": "https://news.ycombinator.com/item?id=51085096",
@@ -2569,5 +2582,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798456835
+ "hn_last": 1798460431
 }
