@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:20:31+00:00",
+ "updated": "2026-12-28T13:20:35+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (25)",
   "OSV Malicious Packages": "ok (27)"
  },
@@ -1825,6 +1825,42 @@
  },
  "triggers": [
   {
+   "hn_id": "51086381",
+   "title": "Show HN: Charter – open-source AI agents builder, alternative to Dify",
+   "hn_url": "https://news.ycombinator.com/item?id=51086381",
+   "url": "https://charterhq.io/",
+   "created": "2026-12-28T12:20:41Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T13:20:35+00:00"
+  },
+  {
+   "hn_id": "51086720",
+   "title": "FastAPI now supports MCP (powered by FastMCP)",
+   "hn_url": "https://news.ycombinator.com/item?id=51086720",
+   "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+   "created": "2026-12-28T12:43:26Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-28T13:20:35+00:00"
+  },
+  {
+   "hn_id": "51086961",
+   "title": "Show HN: 46% of big US retailers block AI agents vs. 4% on Shopify (593 stores)",
+   "hn_url": "https://news.ycombinator.com/item?id=51086961",
+   "url": "https://botfleamarket.com/reports/stores-blocking-ai-agents",
+   "created": "2026-12-28T13:04:24Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T13:20:35+00:00"
+  },
+  {
    "hn_id": "51085802",
    "title": "Show HN: Sculta – Parametric CAD and 3D Modeling for AI Agents",
    "hn_url": "https://news.ycombinator.com/item?id=51085802",
@@ -2582,5 +2618,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798460431
+ "hn_last": 1798464035
 }
