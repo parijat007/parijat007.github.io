@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T06:26:07+00:00",
+ "updated": "2026-12-28T07:20:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (25)",
   "OSV Malicious Packages": "ok (26)"
  },
@@ -1824,6 +1824,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51082990",
+   "title": "Show HN: Referry MCP – Zero-auth remote MCP server for 1,440 live remote jobs",
+   "hn_url": "https://news.ycombinator.com/item?id=51082990",
+   "url": "https://referry.io/ai-connector",
+   "created": "2026-12-28T06:58:05Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-28T07:20:33+00:00"
+  },
+  {
+   "hn_id": "51082842",
+   "title": "Show HN: AgentPath- catch AI agents weakening Playwright tests to pass CI",
+   "hn_url": "https://news.ycombinator.com/item?id=51082842",
+   "url": "https://github.com/dhruv-j11/agentpath",
+   "created": "2026-12-28T06:37:08Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T07:20:33+00:00"
+  },
+  {
    "hn_id": "51081782",
    "title": "Put an AI agent to work in your systems",
    "hn_url": "https://news.ycombinator.com/item?id=51081782",
@@ -2533,5 +2557,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798439167
+ "hn_last": 1798442433
 }
