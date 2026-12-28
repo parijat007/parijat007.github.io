@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:46:23+00:00",
+ "updated": "2026-12-28T18:20:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
-  "GitHub Malware Advisories": "ok (44)",
-  "OSV Malicious Packages": "ok (37)"
+  "Hacker News": "ok (1)",
+  "GitHub Malware Advisories": "ok (45)",
+  "OSV Malicious Packages": "ok (48)"
  },
  "items": [
   {
@@ -250,10 +250,11 @@
      "GHSA-59xj-5rmv-p856",
      "GHSA-xxc2-j567-q8p3",
      "GHSA-m9r6-5gj5-m83f",
-     "GHSA-3462-63r9-x7hq"
+     "GHSA-3462-63r9-x7hq",
+     "GHSA-jfc4-j2x7-vh65"
     ],
     "by_ecosystem": {
-     "npm": 20
+     "npm": 21
     },
     "samples": [
      "npm:magpie-privacy-jp",
@@ -282,11 +283,23 @@
      "MAL-2026-22386",
      "MAL-2026-22387",
      "MAL-2026-22383",
-     "MAL-2026-22382"
+     "MAL-2026-22382",
+     "MAL-2026-22393",
+     "MAL-2026-22325",
+     "MAL-2026-22329",
+     "MAL-2026-22357",
+     "MAL-2026-21622",
+     "MAL-2026-21829",
+     "MAL-2026-22378",
+     "MAL-2026-22394",
+     "MAL-2026-22392",
+     "MAL-2026-22391",
+     "MAL-2026-22390",
+     "MAL-2026-22389"
     ],
     "by_ecosystem": {
-     "npm": 12,
-     "PyPI": 1
+     "npm": 23,
+     "PyPI": 2
     },
     "samples": []
    }
@@ -1865,6 +1878,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51091177",
+   "title": "Show HN: 7MEX – trading system for AI agents (Zig, Agentic trading)",
+   "hn_url": "https://news.ycombinator.com/item?id=51091177",
+   "url": "https://7mex.ai/",
+   "created": "2026-12-28T17:48:34Z",
+   "query": "npm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T18:20:33+00:00"
+  },
+  {
    "hn_id": "51090827",
    "title": "FilingGraph – Normalized SEC Edgar Filings and XBRL Financials via JSON and MCP",
    "hn_url": "https://news.ycombinator.com/item?id=51090827",
@@ -2802,5 +2827,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798479983
+ "hn_last": 1798482033
 }
