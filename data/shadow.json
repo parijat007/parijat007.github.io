@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:20:35+00:00",
+ "updated": "2026-12-28T14:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,8 +9,8 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
-  "GitHub Malware Advisories": "ok (25)",
+  "Hacker News": "ok (4)",
+  "GitHub Malware Advisories": "ok (26)",
   "OSV Malicious Packages": "ok (27)"
  },
  "items": [
@@ -231,13 +231,15 @@
   "2026-12-28": {
    "GitHub Malware Advisories": {
     "ids": [
-     "GHSA-gp39-w24w-j327"
+     "GHSA-gp39-w24w-j327",
+     "GHSA-vcgj-j2wm-q6x7"
     ],
     "by_ecosystem": {
-     "npm": 1
+     "npm": 2
     },
     "samples": [
-     "npm:magpie-privacy-jp"
+     "npm:magpie-privacy-jp",
+     "npm:streak-core-lib"
     ]
    },
    "OSV Malicious Packages": {
@@ -1825,6 +1827,54 @@
  },
  "triggers": [
   {
+   "hn_id": "51087850",
+   "title": "Agentic Engineering – Make It Work for You",
+   "hn_url": "https://news.ycombinator.com/item?id=51087850",
+   "url": "https://9elements.com/blog/agentic-engineering-make-it-work-for-you/",
+   "created": "2026-12-28T14:11:33Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T14:20:32+00:00"
+  },
+  {
+   "hn_id": "51087775",
+   "title": "Show HN: Weekly Report – Zero-Dependency GitHub Actions for Markdown Reports",
+   "hn_url": "https://news.ycombinator.com/item?id=51087775",
+   "url": "https://github.com/danielecr/weekly_report",
+   "created": "2026-12-28T14:06:45Z",
+   "query": "GitHub Actions",
+   "topics": [
+    "github_actions"
+   ],
+   "first_seen": "2026-12-28T14:20:32+00:00"
+  },
+  {
+   "hn_id": "51087687",
+   "title": "Sandboxes: A core primitive to build secure AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51087687",
+   "url": "https://infisical.com/blog/agent-sandbox",
+   "created": "2026-12-28T13:59:25Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T14:20:32+00:00"
+  },
+  {
+   "hn_id": "51087362",
+   "title": "Free, Apache 2.0, pure-Rust system monitor for 12 platforms and AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51087362",
+   "url": "https://github.com/hcilabsdev/ostatmenus",
+   "created": "2026-12-28T13:36:38Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T14:20:32+00:00"
+  },
+  {
    "hn_id": "51086381",
    "title": "Show HN: Charter – open-source AI agents builder, alternative to Dify",
    "hn_url": "https://news.ycombinator.com/item?id=51086381",
@@ -2618,5 +2668,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798464035
+ "hn_last": 1798467632
 }
