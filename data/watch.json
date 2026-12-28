@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:20:42+00:00",
+ "updated": "2026-12-28T22:20:34+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -19,7 +19,9 @@
    "source": "GitHub Advisory",
    "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
    "published": "2026-12-28T20:30:37Z",
-   "cves": [],
+   "cves": [
+    "CVE-2026-161211"
+   ],
    "cvss": 9.8,
    "epss": null,
    "poc": 0,

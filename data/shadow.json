@@ -1,19 +1,31 @@
 {
- "updated": "2026-12-28T21:20:42+00:00",
+ "updated": "2026-12-28T22:20:34+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (2)",
+  "StepSecurity": "ok (3)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
-  "GitHub Malware Advisories": "ok (94)",
-  "OSV Malicious Packages": "ok (66)"
+  "Hacker News": "ok (1)",
+  "GitHub Malware Advisories": "ok (95)",
+  "OSV Malicious Packages": "ok (96)"
  },
  "items": [
+  {
+   "id": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+   "title": "Ansible Galaxy Compromise: What We Verified Across 1,026 Collection Versions, and How to Check Your Exposure",
+   "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+   "source": "StepSecurity",
+   "tier": "research",
+   "published": "2026-12-28T21:39:48+00:00",
+   "first_seen": "2026-12-28T22:20:34+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
   {
    "id": "https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets",
    "title": "0chain CI Incident: Secret Dumping Workflows Targeted Self Hosted Runners Across 13 Repositories",
@@ -300,11 +312,12 @@
      "GHSA-cv92-x29h-v8cw",
      "GHSA-c98c-766f-7wc3",
      "GHSA-h52g-gjr9-c8xq",
-     "GHSA-x33c-cgxh-95c6"
+     "GHSA-x33c-cgxh-95c6",
+     "GHSA-75j8-c65p-5pv2"
     ],
     "by_ecosystem": {
      "npm": 68,
-     "pip": 2
+     "pip": 3
     },
     "samples": [
      "npm:magpie-privacy-jp",
@@ -364,10 +377,40 @@
      "MAL-2026-22352",
      "MAL-2026-22401",
      "MAL-2026-22399",
-     "MAL-2026-22410"
+     "MAL-2026-22410",
+     "MAL-2026-22429",
+     "MAL-2026-22335",
+     "MAL-2026-22428",
+     "MAL-2026-21776",
+     "MAL-2026-22420",
+     "MAL-2026-22421",
+     "MAL-2026-21761",
+     "MAL-2026-21762",
+     "MAL-2026-22423",
+     "MAL-2026-22425",
+     "MAL-2026-22422",
+     "MAL-2026-22419",
+     "MAL-2026-22418",
+     "MAL-2026-22417",
+     "MAL-2026-22426",
+     "MAL-2026-21756",
+     "MAL-2024-7836",
+     "MAL-2026-21825",
+     "MAL-2026-22413",
+     "MAL-2026-22411",
+     "MAL-2026-22416",
+     "MAL-2026-22412",
+     "MAL-2026-19947",
+     "MAL-2026-22424",
+     "MAL-2026-18978",
+     "MAL-2026-21821",
+     "MAL-2026-21824",
+     "MAL-2026-22414",
+     "MAL-2026-22427",
+     "MAL-2026-22415"
     ],
     "by_ecosystem": {
-     "npm": 41,
+     "npm": 71,
      "PyPI": 3
     },
     "samples": []
@@ -1947,6 +1990,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51095312",
+   "title": "The recovery of the Morris Worm's original source code, after 38 years",
+   "hn_url": "https://news.ycombinator.com/item?id=51095312",
+   "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+   "created": "2026-12-28T22:13:22Z",
+   "query": "worm",
+   "topics": [
+    "worm"
+   ],
+   "first_seen": "2026-12-28T22:20:34+00:00"
+  },
+  {
    "hn_id": "51093652",
    "title": "Morris Worm Source Code",
    "hn_url": "https://news.ycombinator.com/item?id=51093652",
@@ -3004,5 +3059,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798492842
+ "hn_last": 1798496434
 }

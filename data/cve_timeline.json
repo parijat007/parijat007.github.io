@@ -30658,8 +30658,29 @@
    "briefs": [],
    "detections": [],
    "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability"
+  },
+  "CVE-2026-161211": {
+   "cve": "CVE-2026-161211",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr"
+    },
+    "published": {
+     "date": "2026-12-28",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "Validator has remote code execution in the checker service through request-supplied schemas"
   }
  },
  "detections_checked": "2026-12-28",
- "updated": "2026-12-28T21:20:42+00:00"
+ "updated": "2026-12-28T22:20:34+00:00"
 }
