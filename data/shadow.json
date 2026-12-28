@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-28T05:20:32+00:00",
+ "updated": "2026-12-28T06:20:36+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (1)",
+  "StepSecurity": "ok (2)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
@@ -14,6 +14,20 @@
   "OSV Malicious Packages": "ok (26)"
  },
  "items": [
+  {
+   "id": "https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets",
+   "title": "0chain CI Incident: Secret Dumping Workflows Targeted Self Hosted Runners Across 13 Repositories",
+   "url": "https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets",
+   "source": "StepSecurity",
+   "tier": "research",
+   "published": "2026-12-28T05:36:46+00:00",
+   "first_seen": "2026-12-28T06:20:36+00:00",
+   "score": 25,
+   "topics": [
+    "github_actions"
+   ],
+   "covered": false
+  },
   {
    "id": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
    "title": "Open Mercato CI Incident: A Compromised Maintainer Account Targeted Six Repositories and Exposed 32 Stored CI Secrets, Including npm and Signing Keys",
@@ -2519,5 +2533,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798435232
+ "hn_last": 1798438836
 }
