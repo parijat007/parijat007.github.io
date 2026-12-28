@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:20:33+00:00",
+ "updated": "2026-12-28T19:20:26+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (45)",
-  "OSV Malicious Packages": "ok (48)"
+  "Hacker News": "ok (4)",
+  "GitHub Malware Advisories": "ok (65)",
+  "OSV Malicious Packages": "ok (54)"
  },
  "items": [
   {
@@ -251,10 +251,31 @@
      "GHSA-xxc2-j567-q8p3",
      "GHSA-m9r6-5gj5-m83f",
      "GHSA-3462-63r9-x7hq",
-     "GHSA-jfc4-j2x7-vh65"
+     "GHSA-jfc4-j2x7-vh65",
+     "GHSA-q4rr-2493-3g75",
+     "GHSA-6957-87p5-73c7",
+     "GHSA-w5gf-qpjj-f7v5",
+     "GHSA-g32p-gv34-r6vc",
+     "GHSA-v8r7-j9cp-3395",
+     "GHSA-94rq-wwwq-q73q",
+     "GHSA-pr37-37x8-76xv",
+     "GHSA-986q-2346-4qjv",
+     "GHSA-v4qv-m699-hxxr",
+     "GHSA-94w5-93f9-6jg5",
+     "GHSA-6rg2-p972-fw95",
+     "GHSA-mv66-r9hv-ppr7",
+     "GHSA-7f5p-wmhf-2r5h",
+     "GHSA-4496-58mx-458c",
+     "GHSA-g3p6-qfw3-jfpj",
+     "GHSA-c42c-w735-cqj5",
+     "GHSA-mx68-qr6f-jqf5",
+     "GHSA-9984-g5pj-p633",
+     "GHSA-x832-rjvw-chvj",
+     "GHSA-8g2x-xm6f-wjp5"
     ],
     "by_ecosystem": {
-     "npm": 21
+     "npm": 39,
+     "pip": 2
     },
     "samples": [
      "npm:magpie-privacy-jp",
@@ -295,10 +316,16 @@
      "MAL-2026-22392",
      "MAL-2026-22391",
      "MAL-2026-22390",
-     "MAL-2026-22389"
+     "MAL-2026-22389",
+     "MAL-2026-21774",
+     "MAL-2026-21751",
+     "MAL-2026-22395",
+     "MAL-2026-22398",
+     "MAL-2026-22396",
+     "MAL-2026-22397"
     ],
     "by_ecosystem": {
-     "npm": 23,
+     "npm": 29,
      "PyPI": 2
     },
     "samples": []
@@ -1878,6 +1905,54 @@
  },
  "triggers": [
   {
+   "hn_id": "51092686",
+   "title": "Show HN: PinMCP – Local SHA-256 lockfile, MCP03 scanner, and STDIO proxy for MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51092686",
+   "url": "https://github.com/rohandhar6824-debug/pinmcp",
+   "created": "2026-12-28T19:18:53Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-28T19:20:26+00:00"
+  },
+  {
+   "hn_id": "51092548",
+   "title": "Puente–gateway open source para exponer tus sistemas a agentes de IA(MCP/A2A)",
+   "hn_url": "https://news.ycombinator.com/item?id=51092548",
+   "url": "https://github.com/chusiglesias/puente-gateway·Landing:https://euphonious-malabi-7d5c7f.netlify.app",
+   "created": "2026-12-28T19:08:57Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-28T19:20:26+00:00"
+  },
+  {
+   "hn_id": "51092431",
+   "title": "Lessons Outlive Their Failures: A Case Study of Rules for AI Coding Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51092431",
+   "url": "https://arxiv.org/abs/2610.32578",
+   "created": "2026-12-28T19:01:43Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T19:20:26+00:00"
+  },
+  {
+   "hn_id": "51092221",
+   "title": "Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab",
+   "hn_url": "https://news.ycombinator.com/item?id=51092221",
+   "url": "https://miuagent.com/",
+   "created": "2026-12-28T18:48:26Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T19:20:26+00:00"
+  },
+  {
    "hn_id": "51091177",
    "title": "Show HN: 7MEX – trading system for AI agents (Zig, Agentic trading)",
    "hn_url": "https://news.ycombinator.com/item?id=51091177",
@@ -2827,5 +2902,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798482033
+ "hn_last": 1798485626
 }
