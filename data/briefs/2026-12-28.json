@@ -1,0 +1,299 @@
+{
+ "run_date": "2026-12-28",
+ "quiet_day": false,
+ "executive_pulse": "Multiple high‑severity auth‑bypass and code‑execution flaws affect Kubernetes plugins and AI tooling. New open‑source LLM red‑team utilities merit isolated evaluation.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "sshpiper Kubernetes plugin authentication bypass (CVE-2026-160651)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Kubernetes"
+   ],
+   "target": "sshpiper < 1.6.4 (Kubernetes and YAML plugins)",
+   "identifiers": [
+    "CVE-2026-160651"
+   ],
+   "kev_due_date": null,
+   "summary": "Authentication bypass in sshpiper plugins allows any client to succeed without htpasswd or authorized_keys, enabling unauthorized access to Kubernetes clusters.",
+   "action": "Upgrade to sshpiper 1.6.4 or later; verify plugin config enforces credential checks.",
+   "hunt": "Kubernetes API server logs: successful sshpiper connections from unknown client IPs without prior credential validation",
+   "fixed_versions": "1.6.4",
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": "1.6.4"
+   },
+   "risk": null
+  },
+  {
+   "rank": 2,
+   "headline": "OpenCOOP opencode-plugin missing authentication (CVE-2026-160567)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "OpenCOOP opencode-plugin < 1.15.0 (host mode)",
+   "identifiers": [
+    "CVE-2026-160567"
+   ],
+   "kev_due_date": null,
+   "summary": "Missing auth on /mcp, /sse and /messages endpoints permits remote attackers to dispatch MCP tool calls without authentication.",
+   "action": "Update OpenCOOP to 1.15.0 or later; restrict host-mode endpoints to trusted networks.",
+   "hunt": "Web server access logs: requests to /mcp or /sse from unauthenticated sources",
+   "fixed_versions": "1.15.0",
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-160567",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": "1.15.0"
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "Volumio Socket.IO command injection (CVE-2026-160415)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Volumio < 4.264",
+   "identifiers": [
+    "CVE-2026-160415"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated attackers can invoke arbitrary OS commands via the Socket.IO callMethod event handler in Volumio plugins.",
+   "action": "Upgrade Volumio to 4.264 or later; firewall Socket.IO endpoints to trusted hosts.",
+   "hunt": "Volumio application logs: callMethod events originating from external IPs",
+   "fixed_versions": "4.264",
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-160415",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": "4.264"
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0546,
+     "percentile": 0.932
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "headline": "Tektronix DPO series remote code execution (CVE-2026-160317)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Tektronix Series DPO firmware up to 2.28.19",
+   "identifiers": [
+    "CVE-2026-160317"
+   ],
+   "kev_due_date": null,
+   "summary": "Manipulating SetSFPAdapterInfo daemon triggers OS command execution, allowing remote code execution on affected oscilloscopes.",
+   "action": "isolate instruments on separate network segment.",
+   "hunt": "Network traffic logs: unexpected command strings to DPO devices on management ports",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-160317",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "Artex Arsenal Kit – AI red-team tooling",
+   "category": "GITHUB_REPO",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Artex MCP ecosystem (Windows, macOS, Linux)",
+   "identifiers": [
+    "JoasASantos/artex-arsenal-kit"
+   ],
+   "kev_due_date": null,
+   "summary": "Comprehensive upgrade kit providing custom tools, MCP presets, hardening rules, and stealth profiles for AI-driven red-team operations.",
+   "action": "Clone repository; review and test components in an isolated lab before any production use.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/JoasASantos/artex-arsenal-kit",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "PyRIT – Python LLM red-team framework",
+   "category": "GITHUB_REPO",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "LLM applications (any model)",
+   "identifiers": [
+    "yyexee/pyrit"
+   ],
+   "kev_due_date": null,
+   "summary": "Open-source framework for testing LLM security, including prompt injection and jailbreak techniques.",
+   "action": "Deploy PyRIT in a sandbox; integrate with existing LLM test pipelines.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/yyexee/pyrit",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null,
+   "verify_flags": 1
+  },
+  {
+   "rank": 7,
+   "headline": "OSM – AI bug-bounty agent for terminal",
+   "category": "GITHUB_REPO",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Terminal-based AI agents (Claude, GPT, Gemi)",
+   "identifiers": [
+    "Limbo0x01/osm"
+   ],
+   "kev_due_date": null,
+   "summary": "Agent automates recon and vulnerability discovery, generating proof-of-concepts for IDOR, XSS, SSRF with LLM assistance.",
+   "action": "Evaluate OSM in a controlled environment; verify generated exploits before use.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/Limbo0x01/osm",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-28T11:25:23+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.2",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-25 05:25 UTC",
+  "window_end": "2026-12-28 11:25 UTC",
+  "items_screened": 40,
+  "reserved_slot": null,
+  "dropped": [
+   "action: removed a sentence with PSA-004-122026 (not in inputs): Tektronix DPO series remote code execution (C"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (34)",
+   "GitHub Advisory": "ok (0)",
+   "GitHub": "ok (9)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (0)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (6)",
+   "The Hacker News": "ok (15)",
+   "SecurityWeek": "ok (6)",
+   "The Record": "ok (0)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 7,
+   "flagged": [
+    {
+     "rank": 6,
+     "headline": "PyRIT – Python LLM red-team framework",
+     "unsupported": [
+      "Open-source framework for testing LLM security, including prompt injection and jailbreak techniques."
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 12.3,
+   "llm_s": 10.4,
+   "total_s": 22.7,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 3.7,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
