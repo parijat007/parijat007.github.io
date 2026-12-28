@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:20:31+00:00",
+ "updated": "2026-12-28T21:20:42+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
-  "GitHub Malware Advisories": "ok (68)",
-  "OSV Malicious Packages": "ok (65)"
+  "Hacker News": "ok (3)",
+  "GitHub Malware Advisories": "ok (94)",
+  "OSV Malicious Packages": "ok (66)"
  },
  "items": [
   {
@@ -274,10 +274,36 @@
      "GHSA-8g2x-xm6f-wjp5",
      "GHSA-9hj5-4c6h-ghcj",
      "GHSA-vxhr-95mh-5pg8",
-     "GHSA-7p5w-wx8g-cgwv"
+     "GHSA-7p5w-wx8g-cgwv",
+     "GHSA-c3gg-r7hp-8r7x",
+     "GHSA-rwvq-23wg-8q8j",
+     "GHSA-r6h2-8jqq-6w24",
+     "GHSA-cjw4-8x6v-rh38",
+     "GHSA-4w6r-jfmq-59wv",
+     "GHSA-gjp4-8c5q-9qcr",
+     "GHSA-8qq4-3wq8-fmhc",
+     "GHSA-63p2-2c5f-m4f5",
+     "GHSA-hv48-m2p6-67w3",
+     "GHSA-76f4-c792-9wg7",
+     "GHSA-g2xg-2h9w-hq98",
+     "GHSA-r9h4-wjw8-phv5",
+     "GHSA-fp7j-mr23-vqcm",
+     "GHSA-62hv-qq32-633r",
+     "GHSA-f6vv-254j-7r22",
+     "GHSA-cwx9-w44q-24rc",
+     "GHSA-vwx4-6v73-4c88",
+     "GHSA-8pmh-q86f-2qff",
+     "GHSA-g9jr-3vqc-78gf",
+     "GHSA-x3h9-jhp8-8wx3",
+     "GHSA-36g4-jgvw-mpqh",
+     "GHSA-wqw9-49h8-vphv",
+     "GHSA-cv92-x29h-v8cw",
+     "GHSA-c98c-766f-7wc3",
+     "GHSA-h52g-gjr9-c8xq",
+     "GHSA-x33c-cgxh-95c6"
     ],
     "by_ecosystem": {
-     "npm": 42,
+     "npm": 68,
      "pip": 2
     },
     "samples": [
@@ -337,11 +363,12 @@
      "MAL-2026-22400",
      "MAL-2026-22352",
      "MAL-2026-22401",
-     "MAL-2026-22399"
+     "MAL-2026-22399",
+     "MAL-2026-22410"
     ],
     "by_ecosystem": {
      "npm": 41,
-     "PyPI": 2
+     "PyPI": 3
     },
     "samples": []
    }
@@ -1920,6 +1947,42 @@
  },
  "triggers": [
   {
+   "hn_id": "51093652",
+   "title": "Morris Worm Source Code",
+   "hn_url": "https://news.ycombinator.com/item?id=51093652",
+   "url": "https://archive.org/details/morris_worm_source_code_release",
+   "created": "2026-12-28T20:25:19Z",
+   "query": "worm",
+   "topics": [
+    "worm"
+   ],
+   "first_seen": "2026-12-28T21:20:42+00:00"
+  },
+  {
+   "hn_id": "51093775",
+   "title": "RedClaw, an open-source red team for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51093775",
+   "url": "https://github.com/1clawAI/redclaw",
+   "created": "2026-12-28T20:32:51Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T21:20:42+00:00"
+  },
+  {
+   "hn_id": "51093726",
+   "title": "Show HN: Weight-space pruning - LLM agents prune models by editing weights",
+   "hn_url": "https://news.ycombinator.com/item?id=51093726",
+   "url": "https://research.bioscope.ai/posts/agentic-weight-space-pruning/",
+   "created": "2026-12-28T20:29:28Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T21:20:42+00:00"
+  },
+  {
    "hn_id": "51093357",
    "title": "Prompt Compressor: an MCP server that shrinks prompts by ~20%",
    "hn_url": "https://news.ycombinator.com/item?id=51093357",
@@ -2941,5 +3004,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798489231
+ "hn_last": 1798492842
 }
