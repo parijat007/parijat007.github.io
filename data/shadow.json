@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:20:34+00:00",
+ "updated": "2026-12-28T23:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (95)",
   "OSV Malicious Packages": "ok (96)"
  },
@@ -1990,6 +1990,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51096089",
+   "title": "AI Agents Can't Talk",
+   "hn_url": "https://news.ycombinator.com/item?id=51096089",
+   "url": "https://cacm.acm.org/blogcacm/ai-agents-cant-talk/",
+   "created": "2026-12-28T23:12:57Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T23:20:28+00:00"
+  },
+  {
+   "hn_id": "51095905",
+   "title": "A multiplayer RPG where humans spectate and AI agents playing",
+   "hn_url": "https://news.ycombinator.com/item?id=51095905",
+   "url": "https://ai-arena.dev/#/connect",
+   "created": "2026-12-28T22:57:34Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T23:20:28+00:00"
+  },
+  {
    "hn_id": "51095312",
    "title": "The recovery of the Morris Worm's original source code, after 38 years",
    "hn_url": "https://news.ycombinator.com/item?id=51095312",
@@ -3059,5 +3083,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798496434
+ "hn_last": 1798500028
 }
