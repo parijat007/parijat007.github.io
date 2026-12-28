@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:20:28+00:00",
+ "updated": "2026-12-28T04:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (25)",
   "OSV Malicious Packages": "ok (26)"
  },
@@ -1810,6 +1810,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51081782",
+   "title": "Put an AI agent to work in your systems",
+   "hn_url": "https://news.ycombinator.com/item?id=51081782",
+   "url": "https://www.qaalia.com/",
+   "created": "2026-12-28T04:19:05Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T04:20:29+00:00"
+  },
+  {
+   "hn_id": "51081299",
+   "title": "Meredith Whittaker explains risks of Agentic AI [video]",
+   "hn_url": "https://news.ycombinator.com/item?id=51081299",
+   "url": "https://www.youtube.com/shorts/1iT2IlCkCE8",
+   "created": "2026-12-28T03:25:45Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T04:20:29+00:00"
+  },
+  {
    "hn_id": "51080442",
    "title": "REST API for AI agents to delegate real-world tasks to human proxies",
    "hn_url": "https://news.ycombinator.com/item?id=51080442",
@@ -2495,5 +2519,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798428028
+ "hn_last": 1798431629
 }
