@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:20:31+00:00",
+ "updated": "2026-12-28T02:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (25)",
-  "OSV Malicious Packages": "ok (26)"
+  "OSV Malicious Packages": "ok (27)"
  },
  "items": [
   {
@@ -225,6 +225,15 @@
     "samples": [
      "npm:magpie-privacy-jp"
     ]
+   },
+   "OSV Malicious Packages": {
+    "ids": [
+     "MAL-2026-22381"
+    ],
+    "by_ecosystem": {
+     "npm": 1
+    },
+    "samples": []
    }
   },
   "2026-12-27": {
@@ -1801,6 +1810,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51080442",
+   "title": "REST API for AI agents to delegate real-world tasks to human proxies",
+   "hn_url": "https://news.ycombinator.com/item?id=51080442",
+   "url": "https://proxysack.ai/for-developers",
+   "created": "2026-12-28T01:44:06Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-28T02:20:28+00:00"
+  },
+  {
    "hn_id": "51080138",
    "title": "BurnGuard – a local circuit breaker for runaway AI coding agent spend",
    "hn_url": "https://news.ycombinator.com/item?id=51080138",
@@ -2474,5 +2495,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798420831
+ "hn_last": 1798424428
 }
