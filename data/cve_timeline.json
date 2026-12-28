@@ -30287,8 +30287,268 @@
    ],
    "detections": [],
    "title": "Tektronix DPO series remote code execution (CVE-2026-160317)"
+  },
+  "CVE-2026-122920": {
+   "cve": "CVE-2026-122920",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122920"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122920"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0036
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-122920 Windows Kernel Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-69918": {
+   "cve": "CVE-2026-69918",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69918"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0041
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-69918 Windows Core Messaging Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-70127": {
+   "cve": "CVE-2026-70127",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70127"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-70127"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0082
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-70127 Windows Domain Name Service Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-70252": {
+   "cve": "CVE-2026-70252",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70252"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-70252"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0028
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-70252 Virtual Hard Disk (VHD) Miniport Driver Elevation of Privilege Vulernability"
+  },
+  "CVE-2026-72934": {
+   "cve": "CVE-2026-72934",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72934"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-72934"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.003
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-72934 Windows Program Compatibility Assistant Service Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-83650": {
+   "cve": "CVE-2026-83650",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83650"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83650"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0035
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-83650 Windows Media Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-84018": {
+   "cve": "CVE-2026-84018",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84018"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84018"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0021
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-84018 Windows Print Spooler Components Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-85318": {
+   "cve": "CVE-2026-85318",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85318"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85318"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0035
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-85318 Servicing Stack Updates Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-85365": {
+   "cve": "CVE-2026-85365",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85365"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85365"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0025
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-85365 Servicing Stack Updates Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-85809": {
+   "cve": "CVE-2026-85809",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-28"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-28",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85809"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0105
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-85809 Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability"
   }
  },
  "detections_checked": "2026-12-28",
- "updated": "2026-12-28T15:20:43+00:00"
+ "updated": "2026-12-28T16:20:32+00:00"
 }

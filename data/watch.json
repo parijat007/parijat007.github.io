@@ -1,16 +1,417 @@
 {
- "updated": "2026-12-28T15:20:43+00:00",
+ "updated": "2026-12-28T16:20:32+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
   "CISA Advisories": "ok (0)",
-  "Microsoft MSRC": "ok (0)",
+  "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-122920",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-122920 Windows Kernel Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122920",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-122920"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0036,
+    "percentile": 0.31
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-69918",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-69918 Windows Core Messaging Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-69918"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0041,
+    "percentile": 0.365
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-70127",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-70127 Windows Domain Name Service Remote Code Execution Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70127",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-70127"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0082,
+    "percentile": 0.59
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-70252",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-70252 Virtual Hard Disk (VHD) Miniport Driver Elevation of Privilege Vulernability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70252",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-70252"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0028,
+    "percentile": 0.211
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-72934",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-72934 Windows Program Compatibility Assistant Service Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72934",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-72934"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.003,
+    "percentile": 0.237
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-83650",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-83650 Windows Media Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83650",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-83650"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0035,
+    "percentile": 0.304
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-84018",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-84018 Windows Print Spooler Components Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84018",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-84018"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0021,
+    "percentile": 0.118
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-85318",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-85318 Servicing Stack Updates Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85318",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-85318"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0035,
+    "percentile": 0.303
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-85365",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-85365 Servicing Stack Updates Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85365",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-85365"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0025,
+    "percentile": 0.17
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-85809",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-85809 Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809",
+   "published": "2026-12-28T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-85809"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0105,
+    "percentile": 0.661
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-28T16:20:32+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "remote",
+     "label": "VPN & remote access",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
   {
    "id": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
    "kind": "ADVISORY",

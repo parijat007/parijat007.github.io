@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T15:20:43+00:00",
+ "updated": "2026-12-28T16:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -10,8 +10,8 @@
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (27)",
-  "OSV Malicious Packages": "ok (27)"
+  "GitHub Malware Advisories": "ok (29)",
+  "OSV Malicious Packages": "ok (29)"
  },
  "items": [
   {
@@ -233,24 +233,30 @@
     "ids": [
      "GHSA-gp39-w24w-j327",
      "GHSA-vcgj-j2wm-q6x7",
-     "GHSA-5j42-64jv-rpvw"
+     "GHSA-5j42-64jv-rpvw",
+     "GHSA-6qgh-6266-f43h",
+     "GHSA-qqp8-2qq8-3c8m"
     ],
     "by_ecosystem": {
-     "npm": 3
+     "npm": 5
     },
     "samples": [
      "npm:magpie-privacy-jp",
      "npm:streak-core-lib",
-     "npm:@lekzyoung/baileys"
+     "npm:@lekzyoung/baileys",
+     "npm:danzvip",
+     "npm:@callmewanz/bails"
     ]
    },
    "OSV Malicious Packages": {
     "ids": [
      "MAL-2026-22381",
-     "MAL-2026-18193"
+     "MAL-2026-18193",
+     "MAL-2026-20949",
+     "MAL-2026-11148"
     ],
     "by_ecosystem": {
-     "npm": 2
+     "npm": 4
     },
     "samples": []
    }
@@ -1829,6 +1835,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51089748",
+   "title": "Show HN: I built an MCP that finds jobs before Google and LinkedIn",
+   "hn_url": "https://news.ycombinator.com/item?id=51089748",
+   "url": "https://github.com/elearningplugins/briansjobsearch-mcp",
+   "created": "2026-12-28T16:13:32Z",
+   "query": "worm",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-28T16:20:32+00:00"
+  },
+  {
    "hn_id": "51088684",
    "title": "Show HN: Free Direct ATS Job Map (6,300 jobs, no aggregators) and Read-Only MCP",
    "hn_url": "https://news.ycombinator.com/item?id=51088684",
@@ -2682,5 +2700,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798471243
+ "hn_last": 1798474832
 }
