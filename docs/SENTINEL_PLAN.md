@@ -65,10 +65,17 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 19 | 3 | Rotate the Mac's private logs `prompt_trace.jsonl` and `llm_usage.jsonl` (keep 90 days); receipts, the ledger and training examples stay append-only | - | Not started | |
 | 20 | 3 | Count a week of Telegram messages by source; the owner then decides whether routine notices move into one daily digest | - | Not started | |
 | 21 | 3 | Quarterly editorial-humanize audit of 10 recent briefs and notes, as a scheduled task that reports findings (no code change) | - | Not started | |
+| 22 | 1 | Fail-closed gate for daily briefs: statements the second model flags as unsupported are removed, an item it flags as contradicted is held out of the brief, and the brief records what was removed and why; when no checker answers, today's label stays (owner may choose facts-only instead) | - | Not started | |
+| 23 | 1 | Claim-level evidence in briefs: each summary claim carries an exact quote from a collected source (as Sentinel 8a does); code drops a claim whose quote is not in the source text; quotes kept in the brief's record | 22 | Not started | |
+| 24 | 2 | Annotated evaluation set: a frozen set of real brief items with the correct claims and labels, including adversarial cases (lab demo versus production exploitation, a poisoned feed); scored on every prompt or rule change | 22 | Not started | |
+| 25 | 2 | "Observed exploitation" label for first-hand incident-response or telemetry evidence from research teams, between confirmed and reported; confirmed rules unchanged | 23 | Not started | |
+| 26 | 2 | Sigma rules only where a source names the log events, with a syntax check in CI | 23 | Not started | |
+| 27 | 3 | Evaluate candidate sources against the admission criteria: CERT/CC, Cisco Talos, Google Project Zero, Shadowserver, national CERTs | - | Not started | |
 
 ## Soak (26 Dec 2026 to 2 Jan 2027)
 Owner's decision after the 26 Dec review: no new agent workflows for seven days while 8a-8c run in shadow. Site and
-documentation items (such as item 11) may go ahead. During the soak, check:
+documentation items (such as item 11) may go ahead, and so may items 22-24, which tighten the existing brief pipeline
+rather than add an agent. During the soak, check:
 1. One live profile post under the #194 format rules, published from Telegram.
 2. One clean brief cycle: Mac run, cloud fence, read-back receipts, and the hourly integrity check matching the
    live site, with no duplicate alerts.
@@ -79,7 +86,9 @@ and adds a path to a hand-approved pipeline). Revisit after the soak.
 
 ## Builder procedure
 1. Stop if a PR labelled `hold` and `builder` is open, or if any held PR touches the same files.
-2. Pick the lowest-numbered item that is Not started and whose Depends items are all Done. Stop if none.
+2. Pick the next item in the owner's order below if it is Not started and its Depends items are all Done; otherwise
+   the lowest-numbered item that is Not started and whose Depends items are all Done. Stop if none.
+   Owner's order (27 Dec 2026, from the AI peer review): 22, 23, 24, then by number.
 3. Read AGENTS.md, docs/ARCHITECTURE.md and the code the item touches. Keep the change small.
 4. Build it with tests; run the unit tests, the site build and the browser tests (and actionlint for workflows).
 5. Set the item to "In review" in this file, open a PR labelled `hold` and `builder`, and say in the PR what was
