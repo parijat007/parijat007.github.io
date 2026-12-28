@@ -30207,7 +30207,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.013
+    }
+   ],
    "briefs": [
     "2026-12-28"
    ],
@@ -30225,7 +30230,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160567"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0111
+    }
+   ],
    "briefs": [
     "2026-12-28"
    ],
@@ -30266,7 +30276,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160317"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-28",
+     "score": 0.0272
+    }
+   ],
    "briefs": [
     "2026-12-28"
    ],
@@ -30275,5 +30290,5 @@
   }
  },
  "detections_checked": "2026-12-28",
- "updated": "2026-12-28T14:20:32+00:00"
+ "updated": "2026-12-28T15:20:43+00:00"
 }
