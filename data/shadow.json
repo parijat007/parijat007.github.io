@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T01:20:46+00:00",
+ "updated": "2026-12-29T01:52:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (95)",
   "OSV Malicious Packages": "ok (93)"
  },
@@ -2015,6 +2015,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51097594",
+   "title": "Who Let the Dogs Out? Why Every AI Agent Needs Someone to Answer for It",
+   "hn_url": "https://news.ycombinator.com/item?id=51097594",
+   "url": "https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/",
+   "created": "2026-12-29T01:38:07Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T01:52:31+00:00"
+  },
+  {
+   "hn_id": "51097581",
+   "title": "Cryptographic execution receipts and post-quantum guardrails for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51097581",
+   "url": "https://github.com/cxp-oss/cxp",
+   "created": "2026-12-29T01:36:56Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T01:52:31+00:00"
+  },
+  {
    "hn_id": "51096889",
    "title": "Show HN:Projects First Agent Skills–Cryptographic HITL Gates for AI Agents",
    "hn_url": "https://news.ycombinator.com/item?id=51096889",
@@ -3120,5 +3144,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798507246
+ "hn_last": 1798509151
 }
