@@ -46,10 +46,13 @@ def note_message(note: dict, base: str) -> str:
 
 
 def is_live(url: str, tries: int = 10, wait: float = 30) -> bool:
-    """True once the public page answers 200. A fresh query string skips the Pages CDN's cached 404."""
+    """True once the public page answers 200 and is that page: its canonical link names this exact URL, so a
+    404 page, a redirect elsewhere or another page never counts. A fresh query string skips the Pages CDN's cache."""
+    want = f'<link rel="canonical" href="{url}">'
     for i in range(tries):
         try:
-            if requests.get(url, params={"fresh": int(time.time())}, timeout=30).status_code == 200:
+            r = requests.get(url, params={"fresh": int(time.time())}, timeout=30)
+            if r.status_code == 200 and want in r.text:
                 return True
         except requests.RequestException as e:
             log.info("channel: %s not reachable yet (%s)", url, type(e).__name__)
@@ -81,7 +84,7 @@ def pending(root: Path, base: str, today: date, note_days: int = 3) -> list[tupl
 
 
 def publish_pending(root: Path, base: str, chan: str, token: str, today: date | None = None,
-                    tries: int = 10, wait: float = 30) -> list[str]:
+                    tries: int = 10, wait: float = 30, dry_run: bool = False) -> list[str]:
     """Post each pending brief and note to the channel as soon as its page is live, once each.
     Run after every deploy (.github/workflows/channel.yml), so a post never links to a page that is not up yet
     (29 Dec 2026: 23 of 24 posts went out before their page, one 32 hours early). The record is written after
@@ -91,6 +94,10 @@ def publish_pending(root: Path, base: str, chan: str, token: str, today: date | 
     for key, text, url in pending(root, base, today or datetime.now(timezone.utc).date()):
         if not is_live(url, tries, wait):
             log.warning("channel: %s is not live yet; %s waits for the next deploy", url, key)
+            continue
+        if dry_run:                                   # checks the live page, sends and records nothing
+            print(f"--- would post {key}\n{text}\n")
+            posted.append(key)
             continue
         r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=60,
                           json={"chat_id": chan, "text": text, "disable_web_page_preview": False})
@@ -135,16 +142,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--welcome", action="store_true", help="post the channel's welcome message")
     ap.add_argument("--pending", action="store_true", help="post every new brief and note whose page is live")
+    ap.add_argument("--dry-run", action="store_true", help="with --pending: show what would be posted, send nothing")
     args = ap.parse_args()
     chan = os.environ.get("TELEGRAM_CHANNEL_ID") or load_config().get("delivery", {}).get("telegram_channel")
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    token = os.environ.get("TELEGRAM_BOT_TOKEN") or ("" if not args.dry_run else "dry-run")
     if not (chan and token):
         print("channel or bot token not configured")
         return 1
     if args.pending:
         base = (load_config().get("site", {}).get("url") or "").rstrip("/")
         root = Path(__file__).resolve().parent.parent
-        print("posted:", ", ".join(publish_pending(root, base, chan, token)) or "nothing new")
+        done = publish_pending(root, base, chan, token, dry_run=args.dry_run)
+        print("would post:" if args.dry_run else "posted:", ", ".join(done) or "nothing new")
         return 0
     status = can_post(chan, token)
     print(f"{chan}: {status}")

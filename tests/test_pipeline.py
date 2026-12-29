@@ -1024,7 +1024,13 @@ def test_channel_posts_only_once_the_page_is_live(tmp_path, monkeypatch):
     class R:
         def __init__(self, code):
             self.status_code, self.text = code, ""
-    monkeypatch.setattr(channel.requests, "get", lambda url, **k: got.append(url) or R(200 if url in live else 404))
+    def get(url, **k):
+        got.append(url)
+        r = R(200 if url in live or url in wrong else 404)
+        r.text = f'<link rel="canonical" href="{url if url in live else "https://site.test/"}">'
+        return r
+    wrong = {"https://site.test/brief/2026-11-26/"}                      # answers 200, but it is not that page
+    monkeypatch.setattr(channel.requests, "get", get)
     monkeypatch.setattr(channel.requests, "post", lambda url, **k: sent.append(k["json"]["text"]) or R(200))
     monkeypatch.setattr(channel.time, "sleep", lambda s: None)
     run = lambda: channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=2)  # noqa: E731
@@ -1033,7 +1039,11 @@ def test_channel_posts_only_once_the_page_is_live(tmp_path, monkeypatch):
     live.add("https://site.test/expert-zone/2026-11-25-spot/")
     assert run() == ["note:2026-11-25-spot"]                            # the note is up, the brief still is not
     assert sent == ["AI Security Spotlight: tools\n\nShort summary.\n\nRead it: https://site.test/expert-zone/2026-11-25-spot/"]
+    dry = channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=1, dry_run=True)
+    assert dry == [] and len(sent) == 1                                 # 200 alone is not enough
     live.add("https://site.test/brief/2026-11-26/")
+    assert channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=1,
+                                   dry_run=True) == ["2026-11-26"] and len(sent) == 1      # dry run sends nothing
     assert run() == ["2026-11-26"] and sent[-1].endswith("https://site.test/brief/2026-11-26/")
     assert run() == [] and len(sent) == 2                               # once only; old brief and note never post
     done = json.loads((tmp_path / "state" / "channel_posted.json").read_text())
