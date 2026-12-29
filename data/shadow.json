@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:20:31+00:00",
+ "updated": "2026-12-29T20:04:46+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (107)"
+  "OSV Malicious Packages": "ok (116)"
  },
  "items": [
   {
@@ -348,11 +348,21 @@
      "MAL-2026-22442",
      "MAL-2026-22445",
      "MAL-2026-22450",
-     "MAL-2026-22441"
+     "MAL-2026-22441",
+     "MAL-2026-22460",
+     "MAL-2026-22457",
+     "MAL-2026-22458",
+     "MAL-2026-22453",
+     "MAL-2026-22456",
+     "MAL-2026-22454",
+     "MAL-2026-22364",
+     "MAL-2026-22461",
+     "MAL-2026-22459",
+     "MAL-2026-22455"
     ],
     "by_ecosystem": {
      "PyPI": 2,
-     "npm": 31
+     "npm": 41
     },
     "samples": []
    }
@@ -2110,6 +2120,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51108660",
+   "title": "Who pays when your AI agent makes a mistake with your money?",
+   "hn_url": "https://news.ycombinator.com/item?id=51108660",
+   "url": "https://www.euronews.com/2026/12/29/would-you-trust-ai-to-invest-your-money-heres-who-pays-if-it-makes-a-mistake",
+   "created": "2026-12-29T19:35:06Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T20:04:46+00:00"
+  },
+  {
    "hn_id": "51108296",
    "title": "Show HN: Ixway – OSS AI gateway for coding agents, apps and teams in Elixir",
    "hn_url": "https://news.ycombinator.com/item?id=51108296",
@@ -3722,5 +3744,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798572031
+ "hn_last": 1798574686
 }
