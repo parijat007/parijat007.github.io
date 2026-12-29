@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:09:57+00:00",
+ "updated": "2026-12-29T23:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -3836,5 +3836,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798585797
+ "hn_last": 1798586430
 }
