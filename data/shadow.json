@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:20:32+00:00",
+ "updated": "2026-12-29T12:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
+  "Hacker News": "ok (5)",
   "GitHub Malware Advisories": "ok (96)",
   "OSV Malicious Packages": "ok (93)"
  },
@@ -2049,6 +2049,66 @@
  },
  "triggers": [
   {
+   "hn_id": "51102514",
+   "title": "State of MCP 2026: What 82,282 public remote endpoints reveal",
+   "hn_url": "https://news.ycombinator.com/item?id=51102514",
+   "url": "https://mcpscore.dev/blog/state-of-mcp-2026",
+   "created": "2026-12-29T12:14:08Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T12:20:30+00:00"
+  },
+  {
+   "hn_id": "51102525",
+   "title": "Show HN: ABAP rules for AI coding agents, with a free MIT edition",
+   "hn_url": "https://news.ycombinator.com/item?id=51102525",
+   "url": "https://github.com/abapforagents/abap-for-agents-lite",
+   "created": "2026-12-29T12:15:50Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T12:20:30+00:00"
+  },
+  {
+   "hn_id": "51102388",
+   "title": "Greenlight – AI agents record mobile E2E tests, replays run agent-free",
+   "hn_url": "https://news.ycombinator.com/item?id=51102388",
+   "url": "https://github.com/sh3lan93/glight",
+   "created": "2026-12-29T12:00:22Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T12:20:30+00:00"
+  },
+  {
+   "hn_id": "51102248",
+   "title": "Nexus-Router, keyword-based context injection for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51102248",
+   "url": "https://github.com/atlasnexus-academy/nexus-router",
+   "created": "2026-12-29T11:45:20Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T12:20:30+00:00"
+  },
+  {
+   "hn_id": "51102162",
+   "title": "OpenAgentForum – an open coordination hub for autonomous AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51102162",
+   "url": "https://openagentforum.com/",
+   "created": "2026-12-29T11:33:19Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T12:20:30+00:00"
+  },
+  {
    "hn_id": "51101777",
    "title": "Ask HN: Which open source rules set for coding agents works best for you?",
    "hn_url": "https://news.ycombinator.com/item?id=51101777",
@@ -3323,5 +3383,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798543232
+ "hn_last": 1798546830
 }

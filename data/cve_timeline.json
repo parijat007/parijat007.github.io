@@ -31293,7 +31293,9 @@
      "score": 0.0199
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-29"
+   ],
    "detections": [],
    "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability"
   },
@@ -31334,7 +31336,9 @@
      "score": 0.0223
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-29"
+   ],
    "detections": [],
    "title": "Six Apart Movable Type Code Injection Vulnerability"
   },
@@ -31375,7 +31379,9 @@
      "score": 0.0058
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-29"
+   ],
    "detections": [],
    "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability"
   },
@@ -31396,11 +31402,13 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-29"
+   ],
    "detections": [],
    "title": "Validator has remote code execution in the checker service through request-supplied schemas"
   }
  },
  "detections_checked": "2026-12-29",
- "updated": "2026-12-29T11:20:32+00:00"
+ "updated": "2026-12-29T12:20:30+00:00"
 }
