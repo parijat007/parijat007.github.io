@@ -1,0 +1,45 @@
+name: Channel publisher
+
+# Posts each new brief and note to the public Telegram channel as soon as its page answers on the live site, once
+# each (state/channel_posted.json). Runs after every deploy: a Mac publish (Build and deploy site), the hourly watch
+# and the cloud brief. A post never links to a page that is not up yet; one whose page is not live waits for the next
+# deploy. See digest/channel.py (publish_pending).
+on:
+  workflow_run:
+    workflows: ["Build and deploy site", "Hourly watch", "Cloud brief (Mac offline backup)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: channel-post        # one at a time, never cancelled mid-post; its own group so a data run cannot drop it
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write          # commit state/channel_posted.json only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install --require-hashes -r requirements.lock
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python -m digest.channel --pending
+      - name: Record what was posted
+        if: always()           # a post sent before a later failure must still be recorded, or it would go out twice
+        run: |
+          git config user.name  "watchfloor-bot"
+          git config user.email "watchfloor-bot@users.noreply.github.com"
+          git add state/channel_posted.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -qm "channel: posted $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1

@@ -15,7 +15,8 @@ on:
     types: [opened, ready_for_review, closed]
   workflow_run:
     workflows: ["CI", "CodeQL", "Security checks", "OpenSSF Scorecard", "Health check", "Self-test (all models, no publishing)",
-                "Weekly backup", "Model evaluation", "Performance", "Unblock agent", "KEV trends"]
+                "Weekly backup", "Model evaluation", "Performance", "Unblock agent", "KEV trends",
+                "Channel publisher"]
     types: [completed]
   discussion:
     types: [created]

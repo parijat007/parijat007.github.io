@@ -20,6 +20,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "live: safe to run against the live site (read-only)")
+    config.addinivalue_line("markers", "layout: a pixel budget that new content can exceed; runs in CI and on the live site, never gates a content deploy (29 Dec 2026)")
 
 
 @pytest.fixture(scope="session")

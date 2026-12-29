@@ -401,16 +401,8 @@ def run(args) -> int:
             log.info("fence: %s; not sending this run's brief", why)
             return 0
     errors = send(blocks, cfg, f"Watchfloor brief {run_date}", dry_run=args.dry_run, digest=digest, run_date=run_date)
-    if not args.llm_fixture:   # public channel: after the brief is written, once per date (digest/channel.py)
-        from .channel import post as post_channel
-        try:
-            if cfg.get("delivery", {}).get("telegram_channel"):
-                os.environ.setdefault("TELEGRAM_CHANNEL_ID", cfg["delivery"]["telegram_channel"])
-            post_channel(digest, run_date, (cfg.get("site", {}).get("url") or "").rstrip("/"), ROOT, dry_run=args.dry_run)
-            from .channel import post_notes
-            post_notes(run_date, (cfg.get("site", {}).get("url") or "").rstrip("/"), ROOT, dry_run=args.dry_run)
-        except Exception as e:   # never fail a published brief over the channel
-            log.warning("channel post failed: %s", e)
+    # The public channel post is no longer sent from here: it waits until the page is live (digest/channel.py,
+    # .github/workflows/channel.yml), so a reader never taps a link to a page that is not up yet.
     if not args.dry_run and not args.llm_fixture:
         save_state(seen, digest, run_date, cfg["repeat_suppression_days"])
     (ROOT / "state" / "last_digest.json").write_text(json.dumps(digest, indent=1))
