@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:20:36+00:00",
+ "updated": "2026-12-29T16:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (4)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (93)"
  },
@@ -278,10 +278,14 @@
      "GHSA-m8xq-mf3g-93hw",
      "GHSA-x65h-p2jq-w9jr",
      "GHSA-f3xp-6frf-56gh",
-     "GHSA-g4xf-c64w-m9vh"
+     "GHSA-g4xf-c64w-m9vh",
+     "GHSA-5pcm-jfgf-hvcv",
+     "GHSA-j7h4-rfc4-gp6p",
+     "GHSA-mf5x-q2vr-q7v8",
+     "GHSA-5rjp-5vfc-x5cx"
     ],
     "by_ecosystem": {
-     "npm": 12
+     "npm": 16
     },
     "samples": [
      "npm:@vinzzstarid/baileys",
@@ -2074,6 +2078,55 @@
  },
  "triggers": [
   {
+   "hn_id": "51105725",
+   "title": "Check external IP exposure, March 2027 TLS cliff, and MCP vetting",
+   "hn_url": "https://news.ycombinator.com/item?id=51105725",
+   "url": "https://www.aismond.com/check",
+   "created": "2026-12-29T16:09:53Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T16:20:32+00:00"
+  },
+  {
+   "hn_id": "51105115",
+   "title": "Show HN: Free Remote MCP Endpoint Tester (health, SSE, initialize, tools/list)",
+   "hn_url": "https://news.ycombinator.com/item?id=51105115",
+   "url": "https://litelambda.in/tools/mcp-endpoint-tester/",
+   "created": "2026-12-29T15:31:26Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T16:20:32+00:00"
+  },
+  {
+   "hn_id": "51105024",
+   "title": "Show HN: Open-source rubric and MCP index auditing 1,473 APIs for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51105024",
+   "url": "https://agentnativeregistry.com/",
+   "created": "2026-12-29T15:25:29Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent",
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T16:20:32+00:00"
+  },
+  {
+   "hn_id": "51105081",
+   "title": "Zero-Trust Memory for AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51105081",
+   "url": "https://waryengine.com/notes/zero-trust-memory/",
+   "created": "2026-12-29T15:29:33Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T16:20:32+00:00"
+  },
+  {
    "hn_id": "51104510",
    "title": "Show HN: Rupert. Proactive AI agents for my work, health, family, and home",
    "hn_url": "https://news.ycombinator.com/item?id=51104510",
@@ -3529,5 +3582,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798557636
+ "hn_last": 1798561232
 }
