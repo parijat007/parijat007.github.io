@@ -6232,6 +6232,201 @@ def test_cloud_desk_workflow_and_worker():
     assert "# fail 0" in r.stdout and "# skipped 0" in r.stdout
 
 
+# ---- Cloud LinkedIn (plan PR3): the M1 drafts and judges, the cloud posts the exact approved post -----------------
+LI_ID = "20261229-2200-abc123"
+LI_LINK = "https://theparijat.com/expert-zone/2026-12-29-ai-topic-cloud-desk/"
+
+
+def _li_store(monkeypatch):
+    """An in-memory drafts store with GitHub's create-only behaviour (a second create of the same file fails)."""
+    from digest import drafts_store as D
+    files = {}
+
+    def put(path, data, create_only=False):
+        if not D.LINKEDIN.fullmatch(path):
+            return None
+        if create_only and path in files:
+            return False
+        files[path] = data
+        return True
+    monkeypatch.setattr(D, "put_bytes", put)
+    monkeypatch.setattr(D, "get_bytes", lambda path: files.get(path))
+    monkeypatch.setattr(D, "remove_path", lambda path, why: files.pop(path, None))
+    return files
+
+
+def _li_draft(tmp_path, text="One fact, cited.\n\n#ThreatIntelligence"):
+    img = tmp_path / f"{LI_ID}.png"
+    img.write_bytes(b"\x89PNG fake image bytes")
+    return {"id": LI_ID, "text": text + f"\n\n{LI_LINK}", "image": str(img), "alt": "A chart", "problems": [],
+            "source": {"kind": "note", "title": "T", "link": LI_LINK}, "judge": {"verdict": "pass"}, "status": "draft",
+            "created": "2026-12-29T22:00:00+00:00", "provider": "local", "source_raw": "One fact, cited."}
+
+
+def _li_cloud(tmp_path, monkeypatch):
+    from digest import desk, linkedin as L
+    files = _li_store(monkeypatch)
+    d = _li_draft(tmp_path)
+    sha = L.share_draft({"linkedin": {"cloud_publish": True}}, d)
+    calls = []
+    monkeypatch.setattr(desk, "load_config", lambda: {"linkedin": {}})
+    monkeypatch.setattr(L, "check", lambda text, src, cfg: [])
+    monkeypatch.setattr(L, "secret", lambda name: {"linkedin-access-token": "tok", "linkedin-person-urn": "urn:li:person:x"}.get(name))
+    monkeypatch.setattr(L, "page_live", lambda url: True)
+    monkeypatch.setattr(L, "upload_image", lambda path, *a: calls.append(("image", Path(path).read_bytes())) or "urn:li:image:1")
+    monkeypatch.setattr(L, "post", lambda text, *a: calls.append(("post", text)) or "urn:li:share:9")
+    monkeypatch.setattr(L, "verify_post", lambda *a: {"status": "unverifiable", "note": "cannot be read back"})
+    monkeypatch.setattr(L, "page_reminder", lambda cfg, d: calls.append(("reminder", d["url"])))
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "receipts.jsonl"))
+    return desk, L, files, d, sha, calls
+
+
+def test_cloud_posts_only_the_exact_approved_post_once(tmp_path, monkeypatch):
+    desk, L, files, d, sha, calls = _li_cloud(tmp_path, monkeypatch)
+    assert sha and f"linkedin/{LI_ID}.json" in files and f"linkedin/{LI_ID}.png" in files
+    other = "0" * 64
+    assert desk.act_linkedin("publish", LI_ID, other)[0] == "refused" and calls == []          # not what was tapped
+    status, pub, msg = desk.act_linkedin("publish", LI_ID, sha)
+    assert (status, pub) == ("done", False) and msg.startswith("Posted to your LinkedIn profile from the cloud: ")
+    assert [c[0] for c in calls] == ["image", "post", "reminder"] and calls[1][1] == d["text"]
+    assert calls[0][1] == b"\x89PNG fake image bytes"
+    marker = json.loads(files[L._marker(LI_LINK)])
+    assert (marker["status"], marker["by"], marker["draft"]) == ("posted", "cloud", LI_ID)
+    assert f"linkedin/{LI_ID}.json" not in files                                               # package removed
+    assert desk.act_linkedin("publish", LI_ID, sha)[0] == "refused" and len(calls) == 3        # never twice
+
+
+def test_cloud_refuses_a_changed_image_destination_or_unjudged_post(tmp_path, monkeypatch):
+    desk, L, files, d, sha, calls = _li_cloud(tmp_path, monkeypatch)
+    files[f"linkedin/{LI_ID}.png"] = b"another image"
+    assert "image is missing or changed" in desk.act_linkedin("publish", LI_ID, sha)[2]
+    files[f"linkedin/{LI_ID}.png"] = b"\x89PNG fake image bytes"
+    pkg = json.loads(files[f"linkedin/{LI_ID}.json"])
+    files[f"linkedin/{LI_ID}.json"] = json.dumps({**pkg, "destination": "linkedin_org"}).encode()
+    assert "changed after the notice" in desk.act_linkedin("publish", LI_ID, sha)[2]
+    files[f"linkedin/{LI_ID}.json"] = json.dumps({**pkg, "judge": "unavailable"}).encode()
+    assert "M1's checks" in desk.act_linkedin("publish", LI_ID, sha)[2]
+    assert calls == []
+
+
+def test_cloud_and_mac_never_both_post_a_piece_and_unknown_is_never_retried(tmp_path, monkeypatch):
+    desk, L, files, d, sha, calls = _li_cloud(tmp_path, monkeypatch)
+    assert L.claim_piece(LI_LINK, "20261229-2100-0000aa", "mac") is True                       # the Mac got there first
+    st, _, msg = desk.act_linkedin("publish", LI_ID, sha)
+    assert st == "refused" and "already posting on LinkedIn (by the mac)" in msg and calls == []
+    files.pop(L._marker(LI_LINK))
+    monkeypatch.setattr(L, "post", lambda *a: (_ for _ in ()).throw(L.PostUnknown("LinkedIn did not answer (Timeout)")))
+    st, _, msg = desk.act_linkedin("publish", LI_ID, sha)
+    assert st == "failed" and "not posted again by itself" in msg
+    assert json.loads(files[L._marker(LI_LINK)])["status"] == "unknown"
+    files[L._marker(LI_LINK)] = json.dumps({"status": "posting", "draft": LI_ID, "by": "cloud"}).encode()
+    assert desk.act_linkedin("publish", LI_ID, sha)[0] == "failed"                              # died mid-post: no repost
+    files.pop(L._marker(LI_LINK))
+    monkeypatch.setattr(L, "post", lambda *a: (_ for _ in ()).throw(RuntimeError("LinkedIn HTTP 422: duplicate")))
+    assert desk.act_linkedin("publish", LI_ID, sha)[0] == "refused"
+    assert L._marker(LI_LINK) not in files                                                       # refused: marker released
+    monkeypatch.setattr(L, "page_live", lambda url: False)
+    with pytest.raises(RuntimeError, match="not live yet"):                                      # retried later
+        desk.act_linkedin("publish", LI_ID, sha)
+    assert desk.act_linkedin("drop", LI_ID, sha)[0] == "done" and f"linkedin/{LI_ID}.json" not in files
+
+
+def test_m1_shares_only_judged_posts_and_the_notice_carries_their_hash(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    files = _li_store(monkeypatch)
+    d = _li_draft(tmp_path)
+    assert L.share_draft({"linkedin": {}}, d) is None and files == {}                          # switched off
+    assert L.share_draft({"linkedin": {"cloud_publish": True}}, {**d, "judge": {"verdict": "unavailable"}}) is None
+    assert L.share_draft({"linkedin": {"cloud_publish": True}}, {**d, "problems": ["too long"]}) is None
+    sha = L.share_draft({"linkedin": {"cloud_publish": True}}, d)
+    pkg, _ = L.post_package(d)
+    assert sha == L.post_sha(pkg) and L.post_sha({**pkg, "text": pkg["text"] + "!"}) != sha
+    sent = []
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    monkeypatch.setattr(L, "load_config", lambda: {"linkedin": {"cloud_publish": True}})
+
+    class R:
+        ok, status_code = True, 200
+    monkeypatch.setattr(L.requests, "post", lambda url, **k: sent.append(k) or R())
+    L.notify_draft(d)
+    body = next(k["json"] for k in sent if "json" in k)
+    assert body["text"].endswith(f"Post SHA-256: {sha}")
+    assert body["reply_markup"]["inline_keyboard"][0][0]["callback_data"] == f"p:{LI_ID}:{sha[:16]}"
+    me = {"id": 42, "type": "private"}
+    tap = {"callback_query": {"id": "q", "data": f"p:{LI_ID}:{sha[:16]}", "from": {"id": 42}, "message": {"chat": me}}}
+    assert L.owner_commands([tap], "42") == [("post", LI_ID)]                                   # the Mac still handles it
+
+
+def test_mac_posts_only_after_claiming_the_piece_and_syncs_cloud_posts(tmp_path, monkeypatch):
+    from digest import linkedin as L
+    files = _li_store(monkeypatch)
+    store = tmp_path / "store"; store.mkdir()
+    monkeypatch.setattr(L, "STORE", store)
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "receipts.jsonl"))
+    d = _li_draft(tmp_path)
+    (store / f"{LI_ID}.json").write_text(json.dumps(d))
+    cfg = {"linkedin": {"cloud_publish": True}}
+    for name, value in (("check", lambda *a: []), ("complete_draft", lambda d, cfg: d), ("run_judge", lambda cfg, d: {"verdict": "pass"}),
+                        ("secret", lambda n: "x"), ("upload_image", lambda *a: "urn:li:image:1"), ("verify_post", lambda *a: {}),
+                        ("page_reminder", lambda *a: False)):
+        monkeypatch.setattr(L, name, value)
+    monkeypatch.setattr(L.post_judge, "report", lambda v: "")
+    posted = []
+    monkeypatch.setattr(L, "post", lambda text, *a, **k: posted.append(text) or "urn:li:share:1")
+    files[L._marker(LI_LINK)] = json.dumps({"status": "posted", "by": "cloud", "draft": "other"}).encode()
+    with pytest.raises(SystemExit, match="already posted on LinkedIn"):
+        L.publish(cfg, LI_ID, yes=True)
+    monkeypatch.setattr(L, "claim_piece", lambda *a: None)
+    with pytest.raises(SystemExit, match="did not answer"):
+        L.publish(cfg, LI_ID, yes=True)
+    assert posted == []
+    monkeypatch.undo()                                                                           # the cloud posted it
+    files = _li_store(monkeypatch)
+    monkeypatch.setattr(L, "STORE", store)
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "receipts.jsonl"))
+    monkeypatch.setattr(L, "waiting_drafts", lambda: [json.loads((store / f"{LI_ID}.json").read_text())])
+    files[L._marker(LI_LINK)] = json.dumps({"status": "posted", "by": "cloud", "draft": LI_ID, "url": "https://li/x", "urn": "u"}).encode()
+    assert L.settle_cloud_posts(cfg) == [LI_ID]
+    local = json.loads((store / f"{LI_ID}.json").read_text())
+    assert (local["status"], local["url"], local["via"]) == ("published", "https://li/x", "cloud")
+
+
+def test_renewed_linkedin_sign_in_reaches_the_cloud_through_stdin_only(monkeypatch):
+    from digest import linkedin as L
+    import shutil as sh
+    runs = []
+    monkeypatch.setattr(sh, "which", lambda name: "/usr/bin/gh")
+
+    class P:
+        returncode = 0
+    monkeypatch.setattr(L.subprocess, "run", lambda cmd, **k: runs.append((cmd, k.get("input"))) or P())
+    assert L.cloud_token("secret-token-value", "urn:li:person:x", "2027-02-27") == "Cloud publishing has the new sign-in."
+    assert [r[0][1:4] for r in runs] == [["secret", "set", "LINKEDIN_ACCESS_TOKEN"], ["secret", "set", "LINKEDIN_PERSON_URN"],
+                                         ["variable", "set", "LINKEDIN_TOKEN_EXPIRES"]]
+    assert all("secret-token-value" not in " ".join(cmd) for cmd, _ in runs) and runs[0][1] == "secret-token-value"
+    assert "--env" in runs[0][0] and runs[0][0][runs[0][0].index("--env") + 1] == "linkedin"
+
+
+def test_monitor_warns_before_the_cloud_linkedin_sign_in_expires():
+    from datetime import datetime, timezone
+    from digest.desk_monitor import check
+    at = lambda h: datetime(2026, 12, 29, h, 0, tzinfo=timezone.utc)  # noqa: E731
+    assert "expires in 7 day(s)" in check(at(14), "", None, None, None, None, "2027-01-05")[0]
+    assert check(at(15), "", None, None, None, None, "2027-01-05") == []                       # once a day
+    assert check(at(14), "", None, None, None, None, "2027-02-27") == []
+    assert "has expired" in check(at(14), "", None, None, None, None, "2026-12-01")[0]
+
+
+def test_only_the_cloud_linkedin_job_can_read_the_linkedin_sign_in():
+    wf = ROOT / ".github" / "workflows"
+    readers = [f.name for f in wf.glob("*.yml") if "LINKEDIN_ACCESS_TOKEN" in f.read_text()]
+    assert readers == ["linkedin.yml"]
+    li = yaml.safe_load((wf / "linkedin.yml").read_text())
+    job = li["jobs"]["post"]
+    assert li["permissions"] == {} and job["permissions"] == {"contents": "read"} and job["environment"] == "linkedin"
+    assert job["steps"][0]["with"]["persist-credentials"] is False and li[True] == {"workflow_dispatch": None}
+
+
 # ---- Reader self-check kit (Sentinel item 7) ---------------------------------------------------------------------
 CHECKS = ROOT / "data" / "checks"
 FORBIDDEN = [r"\brm\b", r"\bmv\b", r"\bcp\b", r"\bcurl\b", r"\bwget\b", r"\bsudo\b", r"\bchmod\b", r"\bchown\b",

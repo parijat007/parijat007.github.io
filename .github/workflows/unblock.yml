@@ -42,6 +42,7 @@ jobs:
           TELEGRAM_BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
           DESK_API_TOKEN:      ${{ secrets.DESK_API_TOKEN }}     # cloud desk health (digest/desk_monitor.py)
+          LINKEDIN_TOKEN_EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}   # set by `linkedin auth` (not a secret)
           # presence only, to tick off the owner's to-do list; values are never printed
           AWS_BACKUP_ROLE_ARN: ${{ secrets.AWS_BACKUP_ROLE_ARN }}
           NVD_API_KEY:         ${{ secrets.NVD_API_KEY }}
