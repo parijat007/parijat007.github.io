@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:20:30+00:00",
+ "updated": "2026-12-29T23:35:33+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,72 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-764j-84wf-2r33",
+   "kind": "GHSA",
+   "title": "brotlic-sys has out-of-bounds write in bundled brotli C decoder",
+   "summary": "Packages: rust:brotlic-sys. `brotlic-sys` bundles and compiles Google's brotli C library. All releases before 0.2.3 bundle a brotli version affected by CVE-2026-111497, an out-of-bounds write in the decoder's block-switch handling. A crafted brotli stream can corrupt memory, pote",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-764j-84wf-2r33",
+   "published": "2026-12-29T23:28:34Z",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T23:35:33+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "brotlic-sys"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-x524-jrqf-vwq6",
+   "kind": "GHSA",
+   "title": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
+   "summary": "Packages: maven:com.aayushatharva.brotli4j:brotli4j, maven:com.aayushatharva.brotli4j:all, maven:com.aayushatharva.brotli4j:native-linux-x86_64, maven:com.aayushatharva.brotli4j:native-linux-aarch64. ### Impact Brotli4j bundles its own native build of the Brotli C library. Every ",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-x524-jrqf-vwq6",
+   "published": "2026-12-29T23:20:38Z",
+   "cves": [],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T23:35:33+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Memory corruption",
+    "compensating_controls": [
+     "Remove internet exposure of the affected service until patched",
+     "Enable platform exploit mitigations and restart the service after patching"
+    ],
+    "verify": "Monitor for crashes or unexpected restarts of the affected service"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "com.aayushatharva.brotli4j:brotli4j"
+    }
+   ]
+  },
   {
    "id": "/node/26022",
    "kind": "ADVISORY",

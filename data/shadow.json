@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:20:30+00:00",
+ "updated": "2026-12-29T23:35:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (143)"
+  "OSV Malicious Packages": "ok (142)"
  },
  "items": [
   {
@@ -2188,6 +2188,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51111919",
+   "title": "Show HN: MCP agent governance with signed receipts and schema pinning",
+   "hn_url": "https://news.ycombinator.com/item?id=51111919",
+   "url": "https://www.npmjs.com/package/@oconnectortech/mcp-gateway",
+   "created": "2026-12-29T23:32:48Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T23:35:33+00:00"
+  },
+  {
    "hn_id": "51110669",
    "title": "Agents are users too: What AI agents love and hate about my library",
    "hn_url": "https://news.ycombinator.com/item?id=51110669",
@@ -3836,5 +3848,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798586430
+ "hn_last": 1798587333
 }
