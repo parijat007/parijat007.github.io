@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-28",
- "generated_at": "2026-12-28T17:14:04+00:00",
+ "through": "2026-12-29",
+ "generated_at": "2026-12-29T15:25:45+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 57,
+ "total": 60,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -33,11 +33,11 @@
    3
   ],
   [
-   "Cisco",
-   2
+   "Six Apart",
+   3
   ],
   [
-   "Fortinet",
+   "Cisco",
    2
   ]
  ],
@@ -55,11 +55,11 @@
    3
   ],
   [
-   "Microsoft Windows",
-   2
+   "Six Apart Movable Type",
+   3
   ],
   [
-   "Apple Multiple Products",
+   "Microsoft Windows",
    2
   ]
  ],
@@ -80,6 +80,11 @@
    4
   ],
   [
+   "CWE-306",
+   "Missing authentication for critical function",
+   4
+  ],
+  [
    "CWE-89",
    "SQL injection",
    4
@@ -87,11 +92,6 @@
   [
    "CWE-863",
    "Incorrect authorization",
-   3
-  ],
-  [
-   "CWE-787",
-   "Out-of-bounds write",
    3
   ]
  ],
@@ -107,14 +107,14 @@
    9
   ],
   [
+   "other",
+   "Other",
+   9
+  ],
+  [
    "web",
    "Web & app server",
    8
-  ],
-  [
-   "other",
-   "Other",
-   7
   ],
   [
    "itops",
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "6 of this month's entries reach their federal due date within a week (first: CVE-2024-25608, Liferay Portal and DXP, due 2026-12-30)."
+   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2024-25608, Liferay Portal and DXP, due 2026-12-30)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Mitel first: 8 of 57 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 60 entries this month."
   },
   {
    "verb": "Inventory",
@@ -905,6 +905,46 @@
     "CWE-89"
    ],
    "category": "network"
+  },
+  {
+   "cve": "CVE-2026-139968",
+   "vendor": "Six Apart",
+   "product": "Movable Type",
+   "name": "Six Apart Movable Type Code Injection Vulnerability",
+   "added": "2026-12-28",
+   "due": "2026-12-31",
+   "ransomware": false,
+   "cwes": [
+    "CWE-94"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-152654",
+   "vendor": "SonicWall",
+   "product": "SMA1000 Appliances",
+   "name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "added": "2026-12-28",
+   "due": "2026-12-31",
+   "ransomware": false,
+   "cwes": [
+    "CWE-288"
+   ],
+   "category": "remote"
+  },
+  {
+   "cve": "CVE-2026-155261",
+   "vendor": "Rocket Software",
+   "product": "Rocket Terminal Emulator",
+   "name": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+   "added": "2026-12-28",
+   "due": "2026-12-31",
+   "ransomware": false,
+   "cwes": [
+    "CWE-306",
+    "CWE-441"
+   ],
+   "category": "other"
   }
  ]
 }
