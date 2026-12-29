@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:58:51+00:00",
+ "updated": "2026-12-29T18:20:41+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (95)"
  },
@@ -2097,6 +2097,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51107490",
+   "title": "We gave five AI agents a CSV and no API key",
+   "hn_url": "https://news.ycombinator.com/item?id=51107490",
+   "url": "https://papermill.io/blog/ai-agents-sign-up-pdf-report",
+   "created": "2026-12-29T18:07:19Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T18:20:41+00:00"
+  },
+  {
    "hn_id": "51106902",
    "title": "Ergon: A workspace where small teams and their AI agents build projects",
    "hn_url": "https://news.ycombinator.com/item?id=51106902",
@@ -3661,5 +3673,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798567131
+ "hn_last": 1798568441
 }
