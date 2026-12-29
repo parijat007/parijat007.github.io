@@ -8,12 +8,12 @@
 // one decision only (Publish or Drop, from the cloud or the Mac), enforced by a unique index.
 //
 // POST /telegram     Telegram's webhook: Telegram's secret header, then the owner's private chat only. Each update
-//                    is handled once. A note button carries the draft's handle and a 16-hex hash prefix; the full
-//                    SHA-256 is read from the notice text Telegram sends back with the tap. Anything else waits for
-//                    the Mac in a queue.
+//                    is handled once. A note's Publish / Drop or a LinkedIn draft's Post / Skip carries the draft's id
+//                    and a 16-hex hash prefix; the full SHA-256 is read from the notice text Telegram sends back with
+//                    the tap. Anything else waits for the Mac in a queue.
 // GET  /getUpdates   Mac: its queue, in Telegram's getUpdates shape and offset rule.
 // POST /decide       Mac: claim the decision on a draft before acting on it.
-// POST /claim        Actions: take the oldest pending approval.
+// POST /claim        Actions: take the oldest pending approval of one kind ({kind: "note" | "linkedin"}).
 // POST /result       Actions or Mac: finish a claimed approval (done, refused, failed, or retry up to 3 attempts).
 // GET  /health       Actions: open and failed approvals and the Mac queue, for monitoring (digest/desk_monitor.py).
 //
@@ -21,7 +21,9 @@
 // OWNER_CHAT_ID. Each token can reach only its own routes. No secret is logged or returned. The Worker holds no bot
 // token: it answers a tap in the webhook reply.
 
-const BUTTON = /^(no|nd):([0-9a-f]{12}):([0-9a-f]{16})$/;
+const BUTTON = /^(no|nd):([0-9a-f]{12}):([0-9a-f]{16})$/;                           // a note: Publish / Drop
+const POST_BUTTON = /^(p|s):([0-9]{8}-[0-9]{4}-[0-9a-f]{6}):([0-9a-f]{16})$/;          // a LinkedIn post: Post / Skip
+const KEY = /^(?:[0-9a-f]{12}|li:[0-9]{8}-[0-9]{4}-[0-9a-f]{6})$/;
 const FULL = /SHA-256: ([0-9a-f]{64})/;
 const APPROVE = /^(?:publish|post|yes|approve|approved|go|go ahead|ok)(?:\s+(?:it|now|it now))?\s*[.!]*$/i;
 const DROP = /^(?:skip|drop|no)\s*[.!]*$/i;
@@ -68,25 +70,33 @@ export async function handle(request, env, fetchFn) {
 
 // ---------- Telegram ----------
 
+// A button's decision: a note (key = its 12-hex handle) or a LinkedIn post (key = "li:<draft id>").
+function decoded(data) {
+  let b = BUTTON.exec(data || "");
+  if (b) return { yes: b[1] === "no", key: b[2], prefix: b[3] };
+  b = POST_BUTTON.exec(data || "");
+  return b ? { yes: b[1] === "p", key: `li:${b[2]}`, prefix: b[3] } : null;
+}
+
 // What a tap or reply asks: {action, key, prefix, sha} (sha is null when the notice text carries no full hash,
-// as on notices sent before this change), or null when it is not a note decision.
+// as on notices sent before this change), or null when it is not a decision the cloud makes.
 export function approval(update) {
   const q = update.callback_query;
   let m, text;
   if (q) {
-    m = BUTTON.exec(q.data || "");
-    if (!m) return null;
+    const b = decoded(q.data);
+    if (!b) return null;
     text = (q.message || {}).text || "";
-    m = { action: m[1] === "no" ? "publish" : "drop", key: m[2], prefix: m[3] };
+    m = { action: b.yes ? "publish" : "drop", key: b.key, prefix: b.prefix };
   } else {
     const msg = update.message || {};
     const said = (msg.text || "").trim();
     if (!APPROVE.test(said) && !DROP.test(said)) return null;
     const rep = msg.reply_to_message || {};
-    const b = ((rep.reply_markup || {}).inline_keyboard || []).flat().map((x) => BUTTON.exec(x.callback_data || "")).find(Boolean);
+    const b = ((rep.reply_markup || {}).inline_keyboard || []).flat().map((x) => decoded(x.callback_data)).find(Boolean);
     if (!b) return null;
     text = rep.text || "";
-    m = { action: APPROVE.test(said) ? "publish" : "drop", key: b[2], prefix: b[3] };
+    m = { action: APPROVE.test(said) ? "publish" : "drop", key: b.key, prefix: b.prefix };
   }
   const full = FULL.exec(text);
   m.sha = full && full[1].startsWith(m.prefix) ? full[1] : null;
@@ -107,10 +117,13 @@ function reply(update, text) {
   return json({ method: "sendMessage", chat_id: update.message.chat.id, text });
 }
 
-async function dispatch(env, fetchFn) {
+// Notes go to desk.yml; LinkedIn posts to linkedin.yml, the only workflow whose job can read the LinkedIn token.
+const workflowFor = (key) => (key.startsWith("li:") ? "linkedin.yml" : "desk.yml");
+
+async function dispatch(env, fetchFn, workflow) {
   // true when GitHub took the start; a refusal or a network error leaves the approval queued for the cron
   try {
-    const r = await fetchFn(`https://api.github.com/repos/${env.REPO}/actions/workflows/desk.yml/dispatches`, {
+    const r = await fetchFn(`https://api.github.com/repos/${env.REPO}/actions/workflows/${workflow}/dispatches`, {
       method: "POST",
       headers: {
         authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -154,8 +167,9 @@ async function telegram(request, env, fetchFn) {
       return reply(update, d && d.action === a.action ? "Already received. The cloud desk is on it."
         : `Already decided: ${d ? d.action : "another decision"}${d ? ` (${d.status})` : ""}. Nothing else was done.`);
     }
-    const started = await dispatch(env, fetchFn);
-    const verb = a.action === "publish" ? "Publishing" : "Dropping";
+    const started = await dispatch(env, fetchFn, workflowFor(a.key));
+    const post = a.key.startsWith("li:");
+    const verb = a.action === "publish" ? (post ? "Posting" : "Publishing") : (post ? "Skipping" : "Dropping");
     return reply(update, started ? `Got it. ${verb} from the cloud.` : `Got it. Queued: the cloud desk starts within a few minutes.`);
   }
   await env.DB.prepare("UPDATE updates SET route = 'mac', body = ? WHERE update_id = ?").bind(JSON.stringify(update), id).run();
@@ -172,10 +186,16 @@ export async function sweep(env, fetchFn) {
     "WHERE status = 'claimed' AND updated < datetime('now', '-15 minutes')",
   ).run();
   const waiting = await env.DB.prepare(
-    "SELECT COUNT(*) AS n FROM approvals WHERE status = 'pending' AND updated < datetime('now', '-2 minutes')",
-  ).first();
-  if (waiting.n && (await dispatch(env, fetchFn))) {
-    await env.DB.prepare("UPDATE approvals SET updated = datetime('now') WHERE status = 'pending'").run();
+    "SELECT DISTINCT CASE WHEN key LIKE 'li:%' THEN 'linkedin.yml' ELSE 'desk.yml' END AS workflow FROM approvals " +
+    "WHERE status = 'pending' AND updated < datetime('now', '-2 minutes')",
+  ).all();
+  for (const { workflow } of waiting.results) {
+    if (await dispatch(env, fetchFn, workflow)) {
+      await env.DB.prepare(
+        "UPDATE approvals SET updated = datetime('now') WHERE status = 'pending' AND " +
+        "(CASE WHEN ? = 'linkedin.yml' THEN key LIKE 'li:%' ELSE key NOT LIKE 'li:%' END)",
+      ).bind(workflow).run();
+    }
   }
 }
 
@@ -203,7 +223,7 @@ async function macQueue(request, env, who, url) {
 
 async function decide(request, env) {
   const b = await body(request);
-  if (!/^[0-9a-f]{12}$/.test(b.key || "") || !["publish", "drop"].includes(b.action)) return json({ ok: false, error: "bad request" }, 400);
+  if (!KEY.test(b.key || "") || !["publish", "drop"].includes(b.action)) return json({ ok: false, error: "bad request" }, 400);
   const row = await env.DB.prepare(
     "INSERT OR IGNORE INTO approvals (key, sha, action, update_id, source, status, attempts) " +
     "VALUES (?, '', ?, 0, 'mac', 'claimed', 1) RETURNING id",
@@ -214,11 +234,14 @@ async function decide(request, env) {
 }
 
 async function claim(request, env) {
+  // notes and LinkedIn posts are claimed by different jobs: only the LinkedIn job holds the LinkedIn token
+  const kind = (await body(request)).kind === "linkedin" ? "li:%" : "note";
   const row = await env.DB.prepare(
     "UPDATE approvals SET status = 'claimed', attempts = attempts + 1, updated = datetime('now') " +
-    "WHERE id = (SELECT id FROM approvals WHERE status = 'pending' AND source = 'cloud' ORDER BY id LIMIT 1) " +
+    "WHERE id = (SELECT id FROM approvals WHERE status = 'pending' AND source = 'cloud' AND " +
+    "(CASE WHEN ? = 'note' THEN key NOT LIKE 'li:%' ELSE key LIKE ? END) ORDER BY id LIMIT 1) " +
     "RETURNING id, key, sha, action",
-  ).first();
+  ).bind(kind, kind).first();
   return json({ approval: row || null });
 }
 

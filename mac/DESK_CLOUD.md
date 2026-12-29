@@ -44,10 +44,47 @@ tap ─▶ Cloudflare Worker + D1 (desk/worker.mjs, free plan) ─▶ GitHub "Cl
    you should see "Published from the cloud", then the page, then the channel post. Tap Drop on the same notice: it
    should say the note was already decided. `./mac/desk_setup.sh check` shows the webhook's state and last error.
 
+## LinkedIn from the cloud (off until you turn it on)
+
+The M1 still drafts every post, runs the code checks and the judge (a second model), and draws the image. With
+`linkedin.cloud_publish: true`, a draft that passes them is also stored, exactly as shown to you, in the private
+drafts store, and its notice ends with `Post SHA-256: ...`. Tapping **Post** then publishes it from the cloud, Mac on
+or off, through the **Cloud LinkedIn** workflow:
+
+- **Exact post.** It goes out only if the text, image, alt text and destination (your profile) hash to what you
+  tapped, the page it links to is live, and the code checks still pass.
+- **Once per piece.** Before posting, the Mac and the cloud both create a marker for the piece in the drafts store;
+  GitHub lets only one create it. A second tap, the Mac waking up, or another draft of the same piece cannot post
+  it again.
+- **Unknown outcomes are never retried.** If LinkedIn does not answer, the post is marked unknown and you are asked
+  to check your profile.
+- **Checked after posting.** The post is read back, but LinkedIn restricts reading personal posts, so the receipt
+  usually says "unverifiable". The Company Page repost stays a reminder with Done / Skip, as before.
+- **When the M1 wakes,** drafts the cloud posted are marked published on the Mac, with a receipt.
+- Drafts the judge could not check (no second model answered) keep the old Mac-only buttons.
+
+### Turn it on
+
+1. Run `./mac/linkedin.sh auth` with `gh` signed in. Besides the Keychain, it stores the sign-in as the `linkedin`
+   Environment's secrets `LINKEDIN_ACCESS_TOKEN` and `LINKEDIN_PERSON_URN`, and the expiry date as the repository
+   variable `LINKEDIN_TOKEN_EXPIRES`. Nothing is printed. Renewing later works the same way.
+2. In GitHub → Settings → Environments → `linkedin` (only you can change these; agents never do):
+   - **Deployment branches:** `main` only.
+   - **Required reviewers** (optional): yourself. Each cloud post then waits for one more approval in GitHub; the
+     notes desk is not affected, because it runs in a different workflow.
+   - Protect `main` and make yourself code owner of `.github/workflows/`, so no change to `linkedin.yml` lands
+     without your review.
+3. Set `linkedin.cloud_publish: true` in `config.yaml`.
+4. Test with the Mac asleep: tap Post on the next draft that shows `Post SHA-256`. You should get "Posted to your
+   LinkedIn profile from the cloud", then the Company Page reminder.
+
+The monitor warns at 14 UTC each day from 7 days before the sign-in expires.
+
 ## Rollback
 
 `./mac/desk_setup.sh off` removes the webhook. The Mac reads Telegram itself again on its next run, as before.
-Nothing else needs changing.
+Nothing else needs changing. To stop cloud LinkedIn posting only, set `linkedin.cloud_publish: false`: new notices then carry the
+Mac-only buttons again.
 
 ## Where the secrets live
 
@@ -58,5 +95,6 @@ Nothing else needs changing.
 | Actions token | Keychain `desk-actions-token`, GitHub secret `DESK_API_TOKEN`, Worker `ACTIONS_TOKEN` | Cloud desk runs claim approvals; the Unblock agent reads health |
 | GitHub token (Actions read and write, this repo only) | Worker `GITHUB_TOKEN` | The Worker starts the Cloud desk |
 | Telegram chat id | Keychain `telegram-chat-id`, Worker `OWNER_CHAT_ID` | Only your private chat counts |
+| LinkedIn sign-in | Keychain, and the `linkedin` Environment's secrets (Cloud LinkedIn job only) | Posting your approved posts from the cloud |
 
 The Worker holds no Telegram bot token and no Cloudflare token. It answers a tap in its webhook reply instead.

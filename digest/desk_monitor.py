@@ -4,6 +4,7 @@
   approval that failed in the last hour, a Worker that does not answer.
 - Telegram webhook: not pointing at the Worker, an error in the last hour, updates piling up.
 - Site: content committed 30 to 90 minutes ago and still not deployed.
+- LinkedIn: the cloud's sign-in expires within 7 days, or has expired (once a day, at 14 UTC).
 The time windows are one hour wide, and the agent runs about hourly, so a problem is reported once, not every hour.
 Nothing here changes anything; it only reports. No token or URL with a token is ever logged.
 """
@@ -19,8 +20,17 @@ log = logging.getLogger("digest.desk_monitor")
 
 
 def check(now: datetime, worker_url: str, health: dict | None, webhook: dict | None,
-          data_at: datetime | None, deploy_at: datetime | None) -> list[str]:
+          data_at: datetime | None, deploy_at: datetime | None, linkedin_expires: str = "") -> list[str]:
     out = []
+    if linkedin_expires and now.hour == 14:
+        try:
+            left = (datetime.fromisoformat(linkedin_expires).date() - now.date()).days
+        except ValueError:
+            left = None
+        if left is not None and left <= 7:
+            out.append(("LinkedIn sign-in for cloud posting has expired: " if left < 0 else
+                        f"LinkedIn sign-in for cloud posting expires in {left} day(s) ({linkedin_expires}): ")
+                       + "run ./mac/linkedin.sh auth on the Mac with gh signed in; it updates the cloud too.")
     if worker_url:
         if health is None:
             out.append("Cloud desk: the Worker did not answer its health check, so Publish and Drop may not work. "
@@ -79,4 +89,4 @@ def run(repo: str, now: datetime, gh, cfg: dict) -> list[str]:
         deploy_at = _ts(d[0]["created_at"]) if d else None
     except (RuntimeError, KeyError, IndexError, ValueError):
         data_at = None                                   # unknown: say nothing rather than guess
-    return check(now, worker, health, webhook, data_at, deploy_at)
+    return check(now, worker, health, webhook, data_at, deploy_at, os.environ.get("LINKEDIN_TOKEN_EXPIRES", ""))

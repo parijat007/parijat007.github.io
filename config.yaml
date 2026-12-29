@@ -259,6 +259,7 @@ watch:
 
 # LinkedIn agent (python -m digest.linkedin). Drafts only; publishing needs your explicit approval.
 linkedin:
+  cloud_publish: false      # PR3: approved posts publish from the cloud (Cloud LinkedIn). Turn on after mac/DESK_CLOUD.md
   api_version: "202608"          # LinkedIn-Version header (YYYYMM)
   redirect_port: 8766            # must match the redirect URL in your LinkedIn app
   never_name: [Hearst, Morgan Stanley, Merrill, "Johnson & Johnson", Ford, MTA]   # drafts naming these are blocked

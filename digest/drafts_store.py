@@ -122,6 +122,42 @@ def put_file(path: str, text: str, sha: str | None) -> bool | None:
     return False if r.status_code in (409, 422) else None
 
 
+# LinkedIn (cloud publishing, plan PR3): the exact post the owner approves (linkedin/<id>.json and its image
+# linkedin/<id>.png), and one marker per published piece (linkedin/posted/<piece>.json) that the Mac and the cloud
+# both create before posting. GitHub refuses to create a file that exists, so only one of them can post a piece.
+LINKEDIN = re.compile(r"linkedin/(?:[0-9]{8}-[0-9]{4}-[0-9a-f]{6}\.(?:json|png)|posted/[a-z0-9-]{1,120}\.json)")
+
+
+def put_bytes(path: str, data: bytes, create_only: bool = False) -> bool | None:
+    """Write a LinkedIn file. create_only: succeed only if it does not exist yet. True on success, False when it
+    already exists (create_only), None when the store did not take it."""
+    if not LINKEDIN.fullmatch(path):
+        return None
+    body = {"message": f"linkedin: {path}", "content": base64.b64encode(data).decode()}
+    if not create_only and (sha := _sha(path)):
+        body["sha"] = sha
+    r = _call("PUT", path, json=body)
+    if r is not None and r.status_code in (200, 201):
+        return True
+    if create_only and r is not None and r.status_code == 422:
+        return False
+    log.warning("drafts store: could not store %s (HTTP %s)", path.split("/")[0], getattr(r, "status_code", "none"))
+    return None
+
+
+def get_bytes(path: str) -> bytes | None:
+    if not LINKEDIN.fullmatch(path):
+        return None
+    r = _call("GET", path, raw=True)
+    return r.content if r is not None and r.status_code == 200 else None
+
+
+def remove_path(path: str, why: str) -> None:
+    if not LINKEDIN.fullmatch(path) or not (sha := _sha(path)):
+        return
+    _call("DELETE", path, json={"message": f"{why}: {path}", "sha": sha})
+
+
 SMOKE_DIR = "selftest"          # outside notes/: the smoke test never touches drafts or topic memory
 
 

@@ -99,6 +99,7 @@ test("if GitHub refuses the start, the approval stays queued and the cron starts
   db.raw.exec("UPDATE approvals SET updated = datetime('now', '-3 minutes')");
   await sweep(env(db), gh);
   assert.equal(gh.calls.length, 1);
+  assert.match(gh.calls[0].url, /workflows\/desk\.yml\/dispatches$/);
   db.raw.exec("UPDATE approvals SET status = 'claimed', attempts = 1, updated = datetime('now', '-16 minutes')");
   await sweep(env(db), gh);                                                   // a run died holding the claim
   assert.equal(rows(db)[0].status, "pending");
@@ -162,4 +163,22 @@ test("the entry module exports only the handler, which serves the routes", async
   const mod = await import("./worker.mjs");
   assert.deepEqual(Object.keys(mod), ["default"]);
   assert.equal((await worker.fetch(new Request("https://desk.test/nope"), {})).status, 404);
+});
+
+test("a LinkedIn Post tap with its hash is queued for the LinkedIn job only; old Post buttons go to the Mac", async () => {
+  const db = d1(), gh = github();
+  const DID = "20261229-2200-abc123", POSTHASH = "fedcba9876543210".repeat(4);
+  const li = (id, data, text = `LinkedIn draft ${DID}\n\nPost SHA-256: ${POSTHASH}`) => tap(id, data, { text });
+  assert.equal(await said(await handle(hook(li(1, `p:${DID}:${POSTHASH.slice(0, 16)}`)), env(db), gh)), "Got it. Posting from the cloud.");
+  assert.match(gh.calls[0].url, /workflows\/linkedin\.yml\/dispatches$/);       // its own workflow, not desk.yml
+  assert.match(await said(await handle(hook(li(2, `s:${DID}:${POSTHASH.slice(0, 16)}`)), env(db), gh)), /^Already decided: publish/);
+  assert.match(await said(await handle(hook(li(3, `p:20261229-2200-ffffff`)), env(db), gh)), /Mac acts on this/);   // no hash
+  const claim = async (kind) => (await (await handle(api("POST", "/claim", "actions-token", kind ? { kind } : undefined), env(db), gh)).json()).approval;
+  assert.equal(await claim(), null);                                         // the notes job never gets a post
+  assert.deepEqual(await claim("linkedin"), { id: 1, key: `li:${DID}`, sha: POSTHASH, action: "publish" });
+  await handle(hook(publish(4)), env(db), gh);
+  assert.equal(await claim("linkedin"), null);                               // and the LinkedIn job never gets a note
+  assert.equal((await claim()).key, HANDLE);
+  const mac = await (await handle(api("POST", "/decide", "mac-token", { key: `li:${DID}`, action: "drop" }), env(db), gh)).json();
+  assert.equal(mac.ok, false);                                               // the Mac sees the cloud's decision
 });

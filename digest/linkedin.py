@@ -507,6 +507,98 @@ def complete_draft(d: dict, cfg: dict) -> dict:
     return d
 
 
+# ---------- cloud publishing (plan PR3): the M1 drafts and judges, the cloud posts what the owner approved ----------
+DESTINATION = "linkedin_personal"             # the owner's profile; the Company Page is reposted by hand
+GH_REPO = "parijat007/parijat007.github.io"
+
+
+def cloud_on(cfg: dict) -> bool:
+    """linkedin.cloud_publish in config.yaml: off until the owner has stored the token in the `linkedin` Environment."""
+    return bool((cfg.get("linkedin") or {}).get("cloud_publish"))
+
+
+def post_package(d: dict) -> tuple[dict, bytes | None]:
+    """The exact post the owner approves: text, image, alt text and destination, plus what the cloud checks."""
+    img = Path(d["image"]).read_bytes() if d.get("image") and Path(d["image"]).exists() else None
+    return ({"id": d["id"], "destination": DESTINATION, "text": d["text"], "alt": d.get("alt", "") if img else "",
+             "image_sha256": hashlib.sha256(img).hexdigest() if img else "", "source": d["source"],
+             "judge": (d.get("judge") or {}).get("verdict"), "problems": d.get("problems") or []}, img)
+
+
+def post_sha(pkg: dict) -> str:
+    """SHA-256 of what is approved: the text, the image, its alt text and the destination, nothing else."""
+    core = {k: pkg.get(k, "") for k in ("destination", "text", "alt", "image_sha256")}
+    return hashlib.sha256(json.dumps(core, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def share_draft(cfg: dict, d: dict) -> str | None:
+    """Store the exact post in the private drafts store for the cloud desk, if cloud publishing is on and the draft
+    passed the code checks and the judge on the M1. Returns its SHA-256 (shown in the notice), or None: then the
+    notice keeps the Mac-only buttons and the Mac judges again when you tap Post, as before."""
+    if not cloud_on(cfg) or d.get("problems") or (d.get("judge") or {}).get("verdict") != "pass":
+        return None
+    from . import drafts_store  # noqa: PLC0415
+    pkg, img = post_package(d)
+    if img is not None and not drafts_store.put_bytes(f"linkedin/{d['id']}.png", img):
+        return None
+    if not drafts_store.put_bytes(f"linkedin/{d['id']}.json", json.dumps(pkg, ensure_ascii=False).encode()):
+        return None
+    return post_sha(pkg)
+
+
+def _marker(link: str) -> str:
+    from . import receipts  # noqa: PLC0415
+    return "linkedin/posted/" + (re.sub(r"[^a-z0-9-]+", "-", receipts.key_of(link).lower()).strip("-")[:120] or "piece") + ".json"
+
+
+def claim_piece(link: str, did: str, by: str) -> bool | None:
+    """Create the piece's marker before posting: True = ours to post, False = the Mac or the cloud already has it,
+    None = the store did not answer (do not post: it cannot be ruled out)."""
+    from . import drafts_store  # noqa: PLC0415
+    rec = {"status": "posting", "draft": did, "by": by, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    return drafts_store.put_bytes(_marker(link), json.dumps(rec).encode(), create_only=True)
+
+
+def piece_marker(link: str) -> dict | None:
+    from . import drafts_store  # noqa: PLC0415
+    raw = drafts_store.get_bytes(_marker(link))
+    try:
+        return json.loads(raw) if raw else None
+    except ValueError:
+        return None
+
+
+def finish_piece(link: str, did: str, by: str, status: str, **fields) -> None:
+    """status: posted | unknown (never posted again by itself) | released (LinkedIn refused: nothing was posted)."""
+    from . import drafts_store  # noqa: PLC0415
+    if status == "released":
+        drafts_store.remove_path(_marker(link), "nothing posted")
+        return
+    rec = {"status": status, "draft": did, "by": by, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **fields}
+    drafts_store.put_bytes(_marker(link), json.dumps(rec).encode())
+
+
+def settle_cloud_posts(cfg: dict) -> list[str]:
+    """When the M1 wakes: drafts the cloud posted (or tried to) while it was off are marked here, with a receipt, so
+    the Mac never offers or posts them again. Returns their ids."""
+    if not cloud_on(cfg):
+        return []
+    from . import receipts  # noqa: PLC0415
+    done = []
+    for d in waiting_drafts():
+        m = piece_marker(d["source"]["link"])
+        if not m or m.get("by") != "cloud" or m.get("draft") != d["id"] or m.get("status") not in ("posted", "unknown"):
+            continue
+        d.update(status="published" if m["status"] == "posted" else "unknown", url=m.get("url"), post_urn=m.get("urn"),
+                 published=m.get("at"), via="cloud")
+        (STORE / f"{d['id']}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False))
+        if m["status"] == "posted":
+            receipts.record("linkedin_personal", d["source"]["link"], "accepted", url=m.get("url"), post_urn=m.get("urn"),
+                            draft=d["id"], via="cloud desk", text_sha256=receipts.text_sha(d["text"]))
+        done.append(d["id"])
+    return done
+
+
 def notify_draft(d: dict) -> None:
     """Send the draft to Telegram so you can review it on your phone."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN") or secret("telegram-bot-token"), \
@@ -524,12 +616,21 @@ def notify_draft(d: dict) -> None:
         with open(d["image"], "rb") as fh:
             requests.post(f"https://api.telegram.org/bot{tok}/sendPhoto", data={"chat_id": chat,
                           "caption": f"Image for draft {d['id']}"}, files={"photo": fh}, timeout=60)
+    try:
+        sha = share_draft(load_config(), d)
+    except Exception as e:  # noqa: BLE001  the notice still goes out, with the Mac-only buttons
+        log.warning("cloud publishing: could not share the draft (%s)", type(e).__name__)
+        sha = None
+    how = ("Post publishes this exact text, image and destination (your profile) from the cloud, Mac on or off."
+           if sha else "Post still goes through the judge.")
     msg = (f"{head}\n\n{d['text']}\n\nNo time limit: tap Post whenever you are ready, or reply \"publish\" to this "
-           f"message. Skip drops it. Post still goes through the judge. Draft {d['id']} (typed backup: /post {d['id']})")
+           f"message. Skip drops it. {how} Draft {d['id']} (typed backup: /post {d['id']})"
+           + (f"\n\nPost SHA-256: {sha}" if sha else ""))
+    tail = f":{sha[:16]}" if sha else ""
     r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
-                      json={"chat_id": chat, "text": msg[:4000], "disable_web_page_preview": True,
-                            "reply_markup": {"inline_keyboard": [[{"text": "Post", "callback_data": f"p:{d['id']}"},
-                                                                  {"text": "Skip", "callback_data": f"s:{d['id']}"}]]}})
+                      json={"chat_id": chat, "text": msg[-4000:] if sha else msg[:4000], "disable_web_page_preview": True,
+                            "reply_markup": {"inline_keyboard": [[{"text": "Post", "callback_data": f"p:{d['id']}{tail}"},
+                                                                  {"text": "Skip", "callback_data": f"s:{d['id']}{tail}"}]]}})
     log.info("telegram: draft notice %s", "sent" if r.ok else f"NOT sent (HTTP {r.status_code})")
 
 
@@ -749,14 +850,32 @@ def publish(cfg: dict, did: str, yes: bool = False, skip_judge: bool = False, re
     version = cfg.get("linkedin", {}).get("api_version", "202608")
     from . import receipts  # noqa: PLC0415
     receipts.guard("linkedin_personal", d["source"]["link"])        # one post per piece on the profile (7 Dec)
-    image = upload_image(d["image"], token, author, version) if d.get("image") else None
+    link, shared = d["source"]["link"], cloud_on(cfg)
+    if shared:                                     # the cloud desk may post too: one marker per piece, shared
+        got = claim_piece(link, did, "mac")
+        if got is None:
+            raise SystemExit(f"{did}: the drafts store did not answer, so I cannot rule out that the cloud desk is "
+                             f"posting it. Nothing was posted; try again shortly.")
+        if got is False:
+            m = piece_marker(link) or {}
+            raise SystemExit(f"{did}: this piece is already {m.get('status', 'taken')} on LinkedIn (by the "
+                             f"{m.get('by', 'other desk')}, draft {m.get('draft', '?')}). Nothing was posted.")
     try:
+        image = upload_image(d["image"], token, author, version) if d.get("image") else None
         urn = post(d["text"], token, author, version, image, d.get("alt", ""))
     except PostUnknown as e:
+        if shared:
+            finish_piece(link, did, "mac", "unknown", reason=str(e))
         d.update(status="unknown", unknown_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                  unknown_reason=str(e), image_urn=image)
         f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
         raise SystemExit(f"{did}: {e}. " + UNKNOWN_HELP.format(did=did)) from e
+    except RuntimeError:
+        if shared:
+            finish_piece(link, did, "mac", "released")   # LinkedIn refused: nothing was posted
+        raise
+    if shared:
+        finish_piece(link, did, "mac", "posted", url=f"https://www.linkedin.com/feed/update/{urn}/" if urn else None, urn=urn)
     d.update(status="published", published=datetime.now(timezone.utc).isoformat(timespec="seconds"),
              post_urn=urn, image_urn=image, url=f"https://www.linkedin.com/feed/update/{urn}/" if urn else None)
     f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
@@ -866,6 +985,23 @@ def auth(cfg: dict) -> None:
     save_secret("linkedin-person-urn", f"urn:li:person:{me['sub']}")
     save_secret("linkedin-token-expires", expires)
     print(f"Signed in as {me.get('name')}. Token saved to Keychain; it expires {expires}.")
+    if cloud_on(cfg):
+        print(cloud_token(tok["access_token"], f"urn:li:person:{me['sub']}", expires))
+
+
+def cloud_token(token: str, urn: str, expires: str) -> str:
+    """Give the cloud desk the renewed sign-in: the `linkedin` Environment's secrets (the only place a job can read
+    them) and the expiry date the monitor warns on. Through gh, which reads each value from stdin: none is printed."""
+    import shutil  # noqa: PLC0415
+    if not shutil.which("gh"):
+        return "gh is not installed: cloud publishing keeps the old token until you run auth again with gh signed in."
+    steps = [(["gh", "secret", "set", "LINKEDIN_ACCESS_TOKEN", "--env", "linkedin", "--repo", GH_REPO], token),
+             (["gh", "secret", "set", "LINKEDIN_PERSON_URN", "--env", "linkedin", "--repo", GH_REPO], urn),
+             (["gh", "variable", "set", "LINKEDIN_TOKEN_EXPIRES", "--repo", GH_REPO], expires)]
+    failed = [cmd[3] for cmd, value in steps
+              if subprocess.run(cmd, input=value, text=True, capture_output=True, check=False).returncode != 0]
+    return ("Cloud publishing has the new sign-in." if not failed else
+            f"Could not update {', '.join(failed)} on GitHub (is gh signed in?): cloud posts will fail until it is fixed.")
 
 
 def status() -> None:
@@ -881,7 +1017,7 @@ def status() -> None:
 
 CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
-BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}(?::[0-9a-f]{{16}})?))$")   # note: handle[:content hash]
+BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})(?::[0-9a-f]{{16}})?|(no|nd):([0-9a-f]{{12}}(?::[0-9a-f]{{16}})?))$")   # [:content hash]
 PAGE_BUTTON = re.compile(rf"^(pd|px):({DRAFT_ID})$")   # Company Page repost reminder: Done / Skip
 PRESS_CMD = re.compile(r"^/press\s+(export|status)(?:\s+(\S+))?\s*$")
 APPROVE = re.compile(r"^(?:publish|post|yes|approve|approved|go|go ahead|ok)(?:\s+(?:it|now|it now))?\s*[.!]*$", re.I)
@@ -1088,6 +1224,10 @@ def autopilot(cfg: dict) -> None:
     chat = os.environ.get("TELEGRAM_CHAT_ID") or setting("telegram-chat-id")
     from . import ai_notes  # noqa: PLC0415
     ai_notes.settle_published()       # drafts the cloud desk published while the Mac was off are not offered again
+    try:
+        settle_cloud_posts(cfg)       # the same for LinkedIn drafts the cloud desk posted
+    except Exception as e:  # noqa: BLE001  a sync fault must not stop the desk
+        log.warning("cloud publishing: could not sync posted drafts (%s)", type(e).__name__)
     def say(text: str) -> None:
         """Reply to the owner in Telegram (nothing is printed: messages can quote drafts and ids)."""
         if chat:
