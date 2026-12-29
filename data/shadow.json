@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T23:20:28+00:00",
+ "updated": "2026-12-29T00:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (95)",
-  "OSV Malicious Packages": "ok (96)"
+  "OSV Malicious Packages": "ok (92)"
  },
  "items": [
   {
@@ -240,6 +240,21 @@
   }
  ],
  "malware": {
+  "2026-12-29": {
+   "GitHub Malware Advisories": {
+    "ids": [
+     "GHSA-vh8q-43cr-rq68",
+     "GHSA-jxg7-r9gv-v33w"
+    ],
+    "by_ecosystem": {
+     "npm": 2
+    },
+    "samples": [
+     "npm:@vinzzstarid/baileys",
+     "npm:mzazibaileys"
+    ]
+   }
+  },
   "2026-12-28": {
    "GitHub Malware Advisories": {
     "ids": [
@@ -313,10 +328,11 @@
      "GHSA-c98c-766f-7wc3",
      "GHSA-h52g-gjr9-c8xq",
      "GHSA-x33c-cgxh-95c6",
-     "GHSA-75j8-c65p-5pv2"
+     "GHSA-75j8-c65p-5pv2",
+     "GHSA-8xq7-v57h-45x8"
     ],
     "by_ecosystem": {
-     "npm": 68,
+     "npm": 69,
      "pip": 3
     },
     "samples": [
@@ -3083,5 +3099,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798500028
+ "hn_last": 1798503630
 }
