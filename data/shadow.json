@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:20:29+00:00",
+ "updated": "2026-12-29T09:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -7,13 +7,37 @@
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
-  "AIR Research Lab": "ok (34, 0 new)",
+  "AIR Research Lab": "ok (36, 2 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (96)",
   "OSV Malicious Packages": "ok (95)"
  },
  "items": [
+  {
+   "id": "https://www.air.security/blog-posts/malicious-ai-skills-campaigns-a-timeline-of-incidents-2026",
+   "title": "malicious ai skills campaigns a timeline of incidents 2026",
+   "url": "https://www.air.security/blog-posts/malicious-ai-skills-campaigns-a-timeline-of-incidents-2026",
+   "source": "AIR Research Lab",
+   "tier": "research",
+   "published": null,
+   "first_seen": "2026-12-29T09:20:29+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
+  {
+   "id": "https://www.air.security/blog-posts/the-naughty-list",
+   "title": "the naughty list",
+   "url": "https://www.air.security/blog-posts/the-naughty-list",
+   "source": "AIR Research Lab",
+   "tier": "research",
+   "published": null,
+   "first_seen": "2026-12-29T09:20:29+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
   {
    "id": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
    "title": "Ansible Galaxy Compromise: What We Verified Across 1,026 Collection Versions, and How to Check Your Exposure",
@@ -1855,6 +1879,7 @@
    "https://www.air.security/blog-posts/fake-it",
    "https://www.air.security/blog-posts/finders-keepers",
    "https://www.air.security/blog-posts/latio-2026-ai-security-market-report",
+   "https://www.air.security/blog-posts/malicious-ai-skills-campaigns-a-timeline-of-incidents-2026",
    "https://www.air.security/blog-posts/mcpjacking",
    "https://www.air.security/blog-posts/nvidia-nemotron-ai-security-reviews",
    "https://www.air.security/blog-posts/office-party",
@@ -1868,6 +1893,7 @@
    "https://www.air.security/blog-posts/skills-use-php2shell",
    "https://www.air.security/blog-posts/solanacry",
    "https://www.air.security/blog-posts/the-circus-of-skills",
+   "https://www.air.security/blog-posts/the-naughty-list",
    "https://www.air.security/blog-posts/the-story-of-skills",
    "https://www.air.security/blog-posts/trojanpony",
    "https://www.air.security/blog-posts/vercel-break",
@@ -2022,6 +2048,30 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51100957",
+   "title": "Show HN: Vacumify – Local-first disk cleaner and zero-dep MCP server",
+   "hn_url": "https://news.ycombinator.com/item?id=51100957",
+   "url": "https://github.com/kuroi17/vacumify",
+   "created": "2026-12-29T08:57:14Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T09:20:29+00:00"
+  },
+  {
+   "hn_id": "51101068",
+   "title": "How We Took Control of Amazon’s Health AI Agent",
+   "hn_url": "https://news.ycombinator.com/item?id=51101068",
+   "url": "https://reinsec.io/blog/amazon-health-ai-agent-research/",
+   "created": "2026-12-29T09:11:34Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T09:20:29+00:00"
+  },
   {
    "hn_id": "51100651",
    "title": "Complete 1988 Morris Worm source code",
@@ -3225,5 +3275,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798532429
+ "hn_last": 1798536029
 }
