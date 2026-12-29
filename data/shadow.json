@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:20:33+00:00",
+ "updated": "2026-12-29T05:20:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -2021,6 +2021,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51099204",
+   "title": "AI Agents Complicate the Lives of Human Customer Support Staff",
+   "hn_url": "https://news.ycombinator.com/item?id=51099204",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-28/ai-agents-complicate-the-lives-of-human-customer-support-staff",
+   "created": "2026-12-29T05:10:57Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T05:20:27+00:00"
+  },
+  {
    "hn_id": "51098777",
    "title": "Show HN: AntiTox Code VS Code extension is live: AI coding agents in your editor",
    "hn_url": "https://news.ycombinator.com/item?id=51098777",
@@ -3162,5 +3174,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798518033
+ "hn_last": 1798521627
 }
