@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T01:52:31+00:00",
+ "updated": "2026-12-29T02:20:45+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (95)",
-  "OSV Malicious Packages": "ok (93)"
+  "OSV Malicious Packages": "ok (96)"
  },
  "items": [
   {
@@ -256,10 +256,14 @@
    },
    "OSV Malicious Packages": {
     "ids": [
-     "MAL-2026-22228"
+     "MAL-2026-22228",
+     "MAL-2026-22297",
+     "MAL-2026-22311",
+     "MAL-2026-22356"
     ],
     "by_ecosystem": {
-     "PyPI": 1
+     "PyPI": 1,
+     "npm": 3
     },
     "samples": []
    }
@@ -3144,5 +3148,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798509151
+ "hn_last": 1798510845
 }
