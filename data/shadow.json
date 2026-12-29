@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:20:32+00:00",
+ "updated": "2026-12-29T11:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (96)",
   "OSV Malicious Packages": "ok (93)"
  },
@@ -2049,6 +2049,42 @@
  },
  "triggers": [
   {
+   "hn_id": "51101777",
+   "title": "Ask HN: Which open source rules set for coding agents works best for you?",
+   "hn_url": "https://news.ycombinator.com/item?id=51101777",
+   "url": "https://news.ycombinator.com/item?id=51101777",
+   "created": "2026-12-29T10:46:32Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T11:20:32+00:00"
+  },
+  {
+   "hn_id": "51101838",
+   "title": "Show HN: Postman for AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51101838",
+   "url": "https://www.mockagent.online/",
+   "created": "2026-12-29T10:54:32Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T11:20:32+00:00"
+  },
+  {
+   "hn_id": "51101602",
+   "title": "LibreFang is a production-grade runtime for autonomous AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51101602",
+   "url": "https://librefang.ai/",
+   "created": "2026-12-29T10:22:03Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T11:20:32+00:00"
+  },
+  {
    "hn_id": "51101346",
    "title": "Show HN: Delivrie – email API with spending limits and approvals for AI agents",
    "hn_url": "https://news.ycombinator.com/item?id=51101346",
@@ -3287,5 +3323,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798539632
+ "hn_last": 1798543232
 }
