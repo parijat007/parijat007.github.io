@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:20:42+00:00",
+ "updated": "2026-12-29T08:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (96)",
   "OSV Malicious Packages": "ok (95)"
  },
@@ -2023,6 +2023,43 @@
  },
  "triggers": [
   {
+   "hn_id": "51100651",
+   "title": "Complete 1988 Morris Worm source code",
+   "hn_url": "https://news.ycombinator.com/item?id=51100651",
+   "url": "https://github.com/dstadulis/morris_worm_source_code_release",
+   "created": "2026-12-29T08:10:54Z",
+   "query": "worm",
+   "topics": [
+    "worm"
+   ],
+   "first_seen": "2026-12-29T08:20:29+00:00"
+  },
+  {
+   "hn_id": "51100638",
+   "title": "CVSS 10 in ByteDance's UI-TARS MCP servers is under attack; NPM still ships it",
+   "hn_url": "https://news.ycombinator.com/item?id=51100638",
+   "url": "https://pluto.security/blog/cvss-10-in-bytedance/",
+   "created": "2026-12-29T08:08:36Z",
+   "query": "MCP",
+   "topics": [
+    "mcp",
+    "npm_pypi"
+   ],
+   "first_seen": "2026-12-29T08:20:29+00:00"
+  },
+  {
+   "hn_id": "51100615",
+   "title": "AI Agent Security in the Cloud Layer: Credentials, Audit",
+   "hn_url": "https://news.ycombinator.com/item?id=51100615",
+   "url": "https://www.cloudanix.com/learn/ai-agents-are-using-your-cloud-credentials",
+   "created": "2026-12-29T08:06:35Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T08:20:29+00:00"
+  },
+  {
    "hn_id": "51100203",
    "title": "Show HN: Relay - Route each AI agent task to the right model",
    "hn_url": "https://news.ycombinator.com/item?id=51100203",
@@ -3188,5 +3225,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798528842
+ "hn_last": 1798532429
 }
