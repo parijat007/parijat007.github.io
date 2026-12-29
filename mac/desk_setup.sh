@@ -23,11 +23,18 @@ case "${1:-on}" in
 esac
 
 chat=$(kc telegram-chat-id) || { echo "Keychain telegram-chat-id is missing" >&2; exit 1; }
-"${W[@]}" whoami >/dev/null 2>&1 || "${W[@]}" login
+# `wrangler whoami` exits 0 even when signed out, so read what it says; wrangler commands run in a pipe below
+# are non-interactive and refuse to work without a saved sign-in (29 Dec 2026).
+signed_in() { "${W[@]}" whoami 2>&1 | grep -qi "you are logged in"; }
+signed_in || "${W[@]}" login
+signed_in || { echo "Not signed in to Cloudflare. Run: npx --yes wrangler@4.177.0 login, then this script again." >&2; exit 1; }
 
 # 1. D1 database (created once) and its tables (safe to apply again)
-id() { "${W[@]}" d1 list --json | $PY -c 'import json,sys; print(next((d["uuid"] for d in json.load(sys.stdin) if d["name"]=="watchfloor-desk"), ""))'; }
+id() { "${W[@]}" d1 list --json 2>/dev/null | $PY -c 'import json,sys
+try: print(next((d["uuid"] for d in json.load(sys.stdin) if d["name"]=="watchfloor-desk"), ""))
+except ValueError: print("")'; }
 db=$(id); [[ -n "$db" ]] || { "${W[@]}" d1 create watchfloor-desk >/dev/null; db=$(id); }
+[[ -n "$db" ]] || { echo "Could not create or find the D1 database watchfloor-desk (see wrangler's message above)." >&2; exit 1; }
 tmp=$(mktemp -d); cfg="$tmp/wrangler.toml"
 trap 'rm -rf "$tmp"' EXIT
 sed "s/SET_BY_DESK_SETUP/$db/; s#^main = \"worker.mjs\"#main = \"$PWD/desk/worker.mjs\"#" desk/wrangler.toml > "$cfg"
