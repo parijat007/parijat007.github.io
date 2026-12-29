@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T16:20:32+00:00",
+ "updated": "2026-12-29T17:20:35+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (4)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (93)"
+  "OSV Malicious Packages": "ok (95)"
  },
  "items": [
   {
@@ -282,10 +282,24 @@
      "GHSA-5pcm-jfgf-hvcv",
      "GHSA-j7h4-rfc4-gp6p",
      "GHSA-mf5x-q2vr-q7v8",
-     "GHSA-5rjp-5vfc-x5cx"
+     "GHSA-5rjp-5vfc-x5cx",
+     "GHSA-57q7-65wg-wfxc",
+     "GHSA-3rr6-w6jr-5mvp",
+     "GHSA-xm8v-6chf-8r4v",
+     "GHSA-5qpq-ff82-qqcj",
+     "GHSA-8v7g-4f4r-rq3q",
+     "GHSA-hvf4-44wr-hpj5",
+     "GHSA-2mcc-87x4-rc29",
+     "GHSA-22vp-mjc3-6ggf",
+     "GHSA-hcqm-9f5v-h27p",
+     "GHSA-h2j9-pvv8-c7h7",
+     "GHSA-c879-4j2v-gfp6",
+     "GHSA-4m2x-mfxc-9j52",
+     "GHSA-rq5m-q5cc-99w4",
+     "GHSA-5p65-hm5x-chmv"
     ],
     "by_ecosystem": {
-     "npm": 16
+     "npm": 30
     },
     "samples": [
      "npm:@vinzzstarid/baileys",
@@ -316,11 +330,15 @@
      "MAL-2026-22438",
      "MAL-2026-22437",
      "MAL-2026-22432",
-     "MAL-2026-22434"
+     "MAL-2026-22434",
+     "MAL-2026-22387",
+     "MAL-2026-22384",
+     "MAL-2026-22440",
+     "MAL-2026-22439"
     ],
     "by_ecosystem": {
      "PyPI": 2,
-     "npm": 13
+     "npm": 17
     },
     "samples": []
    }
@@ -2078,6 +2096,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51106405",
+   "title": "Show HN: Substate – Coordinate coding agents without a wrapper",
+   "hn_url": "https://news.ycombinator.com/item?id=51106405",
+   "url": "https://substate.dev/",
+   "created": "2026-12-29T16:55:25Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T17:20:35+00:00"
+  },
+  {
+   "hn_id": "51106096",
+   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+   "hn_url": "https://news.ycombinator.com/item?id=51106096",
+   "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+   "created": "2026-12-29T16:35:56Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T17:20:35+00:00"
+  },
+  {
    "hn_id": "51105725",
    "title": "Check external IP exposure, March 2027 TLS cliff, and MCP vetting",
    "hn_url": "https://news.ycombinator.com/item?id=51105725",
@@ -3582,5 +3624,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798561232
+ "hn_last": 1798564835
 }
