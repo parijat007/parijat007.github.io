@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:09:34+00:00",
+ "updated": "2026-12-29T21:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (120)"
+  "OSV Malicious Packages": "ok (119)"
  },
  "items": [
   {
@@ -296,10 +296,25 @@
      "GHSA-c879-4j2v-gfp6",
      "GHSA-4m2x-mfxc-9j52",
      "GHSA-rq5m-q5cc-99w4",
-     "GHSA-5p65-hm5x-chmv"
+     "GHSA-5p65-hm5x-chmv",
+     "GHSA-cj44-f5r2-3p99",
+     "GHSA-j2qv-49ph-6983",
+     "GHSA-g98x-38wc-cr7r",
+     "GHSA-297q-ffm7-4mfw",
+     "GHSA-vjw6-hhg8-c584",
+     "GHSA-gp39-hjcf-r72h",
+     "GHSA-v59f-5cxh-5chw",
+     "GHSA-vrhh-h739-637r",
+     "GHSA-7x9j-4c9p-hxg7",
+     "GHSA-5pcq-j6gr-55ph",
+     "GHSA-9jxx-mpmp-2g89",
+     "GHSA-4hgc-v7xc-cm24",
+     "GHSA-4xcc-hwf8-9q48",
+     "GHSA-rwcr-mmxw-w5p9",
+     "GHSA-8q2h-cf6j-7xw7"
     ],
     "by_ecosystem": {
-     "npm": 30
+     "npm": 45
     },
     "samples": [
      "npm:@vinzzstarid/baileys",
@@ -3762,5 +3777,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798578574
+ "hn_last": 1798579230
 }
