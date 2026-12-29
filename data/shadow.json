@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:20:30+00:00",
+ "updated": "2026-12-29T22:09:39+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (119)"
+  "OSV Malicious Packages": "ok (122)"
  },
  "items": [
   {
@@ -311,10 +311,30 @@
      "GHSA-4hgc-v7xc-cm24",
      "GHSA-4xcc-hwf8-9q48",
      "GHSA-rwcr-mmxw-w5p9",
-     "GHSA-8q2h-cf6j-7xw7"
+     "GHSA-8q2h-cf6j-7xw7",
+     "GHSA-28c3-qp96-gv6x",
+     "GHSA-4c86-526q-qmf2",
+     "GHSA-qq8q-36mc-3f3r",
+     "GHSA-qhwv-jrh8-jwv4",
+     "GHSA-3qhx-g8wc-22mc",
+     "GHSA-966c-2xp8-w984",
+     "GHSA-65hh-xr4w-6242",
+     "GHSA-f898-wmj8-8mf4",
+     "GHSA-xppj-93g8-9vp5",
+     "GHSA-w4g6-7m9h-4hgg",
+     "GHSA-ww85-xmfm-xwvq",
+     "GHSA-pxrx-qr5c-4836",
+     "GHSA-57cm-qhr6-55jj",
+     "GHSA-cm4v-qm97-f262",
+     "GHSA-r4hf-pjv3-p65q",
+     "GHSA-rrp4-294j-5pgv",
+     "GHSA-35c3-qcwc-cr59",
+     "GHSA-qg3w-357j-wm4q"
     ],
     "by_ecosystem": {
-     "npm": 45
+     "npm": 57,
+     "rubygems": 1,
+     "pip": 5
     },
     "samples": [
      "npm:@vinzzstarid/baileys",
@@ -379,11 +399,14 @@
      "MAL-2026-22464",
      "MAL-2026-22462",
      "MAL-2026-22466",
-     "MAL-2026-22465"
+     "MAL-2026-22465",
+     "MAL-2026-13517",
+     "MAL-2026-13516",
+     "MAL-2026-22468"
     ],
     "by_ecosystem": {
      "PyPI": 8,
-     "npm": 41
+     "npm": 44
     },
     "samples": []
    }
@@ -2141,6 +2164,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51110669",
+   "title": "Agents are users too: What AI agents love and hate about my library",
+   "hn_url": "https://news.ycombinator.com/item?id=51110669",
+   "url": "https://lackofimagination.org/2026/12/agents-are-users-too/",
+   "created": "2026-12-29T21:51:06Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T22:09:39+00:00"
+  },
+  {
    "hn_id": "51109812",
    "title": "Show HN: AegisAgent – Open-source firewall for AI agents (<5ms loop breaker)",
    "hn_url": "https://news.ycombinator.com/item?id=51109812",
@@ -3777,5 +3812,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798579230
+ "hn_last": 1798582179
 }
