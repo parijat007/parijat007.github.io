@@ -1,0 +1,315 @@
+{
+ "run_date": "2026-12-29",
+ "quiet_day": false,
+ "executive_pulse": "Three new KEV-listed flaws are actively exploited in Movable Type, SonicWall SMA1000 and Rocket Terminal Emulator. A critical RCE in nu.validator and a new AI‑config hardener also merit attention.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "Six Apart Movable Type code injection (CVE-2026-139968)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Six Apart Movable Type (all versions)",
+   "identifiers": [
+    "CVE-2026-139968"
+   ],
+   "kev_due_date": "2026-12-31",
+   "summary": "Unauthenticated remote attacker can execute arbitrary Perl code via crafted input.",
+   "action": "Apply vendor-provided mitigations per Six Apart advisory; monitor for exploitation indicators.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+   "corroborating_sources": [
+    "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0223,
+     "percentile": 0.838
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "SonicWall SMA1000 authentication bypass (CVE-2026-152654)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "SonicWall SMA1000 appliances (management console)",
+   "identifiers": [
+    "CVE-2026-152654"
+   ],
+   "kev_due_date": "2026-12-31",
+   "summary": "Unauthenticated attacker can bypass authentication via alternate REST API path.",
+   "action": "Apply SonicWall mitigation guidance; restrict management API access and enforce MFA.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+   "corroborating_sources": [
+    "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0223,
+     "percentile": 0.838
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 3,
+   "headline": "Rocket Software Rocket Terminal Emulator auth flaw (CVE-2026-155261)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Rocket Terminal Emulator Web Edition",
+   "identifiers": [
+    "CVE-2026-155261"
+   ],
+   "kev_due_date": "2026-12-31",
+   "summary": "Missing authentication on critical function allows remote unauthenticated code execution.",
+   "action": "Deploy vendor patches and enforce strict access controls on the web interface.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+   "corroborating_sources": [
+    "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0223,
+     "percentile": 0.838
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 4,
+   "headline": "Validator RCE via crafted schemas (CVE-2026-161211)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "Docker",
+    "npm"
+   ],
+   "target": "nu.validator:validator (Maven) and vnu-jar (npm)",
+   "identifiers": [
+    "CVE-2026-161211",
+    "GHSA-h42g-x9f9-rgvr"
+   ],
+   "kev_due_date": null,
+   "summary": "Remote code execution when validator service processes attacker-supplied schema files.",
+   "action": "Update to patched validator releases; block untrusted schema uploads.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": null,
+   "verify_flags": 2
+  },
+  {
+   "rank": 5,
+   "headline": "ai-secret-guard – LLM config hardening tool",
+   "category": "AI_THREAT",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "AI/LLM agents and API key configurations",
+   "identifiers": [
+    "kathaleenprahm/ai-secret-guard"
+   ],
+   "kev_due_date": null,
+   "summary": "CLI scanner that detects exposed API keys and hardens file ACLs against infostealers.",
+   "action": "Integrate ai-secret-guard into CI pipelines to scan repos for leaked keys and enforce ACL policies.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/kathaleenprahm/ai-secret-guard",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-29T11:25:24+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.2",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-28 05:25 UTC",
+  "window_end": "2026-12-29 11:25 UTC",
+  "items_screened": 40,
+  "reserved_slot": {
+   "url": "https://github.com/kathaleenprahm/ai-secret-guard",
+   "topics": [
+    "ai_agent",
+    "mcp",
+    "token_theft"
+   ],
+   "kept": true
+  },
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (3 new)",
+   "NVD": "ok (6)",
+   "GitHub Advisory": "ok (7)",
+   "GitHub": "ok (12)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (15)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (11)",
+   "The Hacker News": "ok (14)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 5,
+   "flagged": [
+    {
+     "rank": 2,
+     "headline": "SonicWall SMA1000 authentication bypass (CVE-2026-152654)",
+     "unsupported": [
+      "CVE-2026-152654"
+     ]
+    },
+    {
+     "rank": 3,
+     "headline": "Rocket Software Rocket Terminal Emulator auth flaw (CVE-2026-155261)",
+     "unsupported": [
+      "CVE-2026-155261"
+     ]
+    },
+    {
+     "rank": 4,
+     "headline": "Validator RCE via crafted schemas (CVE-2026-161211)",
+     "unsupported": [
+      "CVE-2026-161211",
+      "NO_KNOWN_EXPLOIT"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 16.5,
+   "llm_s": 11.1,
+   "total_s": 27.5,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 2.8,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
