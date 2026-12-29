@@ -25,6 +25,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -317,6 +318,12 @@ def key(slug: str) -> str:
     return hashlib.sha256(slug.encode()).hexdigest()[:12]
 
 
+def content_sha(text: str) -> str:
+    """The first 16 hex of the draft's SHA-256: carried on its Publish and Drop buttons, so a tap acts only on the
+    exact text the owner was shown (cloud desk, digest/desk.py; the Mac desk checks it too)."""
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
 def slug_for(k: str) -> str | None:
     """The draft a button's handle points to, or None if no such draft is waiting."""
     if not re.fullmatch(r"[0-9a-f]{12}", k or ""):
@@ -352,15 +359,13 @@ def notify(slug: str, md: str, problems: list[str]) -> bool:
     fm = yaml.safe_load(md.split("---", 2)[1])
     msg = (f"Draft note: {fm['title']}\n\n{fm['summary']}\n\nSources: {len(fm['sources'])}. "
            + (f"Removed before you see it: {len(problems)} sentence(s) with figures not in the sources.\n" if problems else "")
-           + (f"\nDrafted in the cloud: the Mac missed this morning's run. The Mac publishes it when you approve "
-              f"and it is next online (kept in your private drafts store). If it stays off more than a day, "
-              f"tap again once it is back.\n\n"
+           + (f"\nDrafted in the cloud: the Mac missed this morning's run (kept in your private drafts store).\n\n"
               if os.environ.get("WF_DRAFT_ORIGIN") == "cloud" else
               f"\nFull draft on the Mac: ~/.watchfloor/notes/{slug}.md\n\n")
            + f"No time limit: tap Publish or Drop whenever you are ready, or reply \"publish\" to this message. "
            + f"Typed backup: /note ok {slug}")
-    k = key(slug)
-    return telegram(msg, [[("Publish", f"no:{k}"), ("Drop", f"nd:{k}")]])
+    k, h = key(slug), content_sha(md)
+    return telegram(msg, [[("Publish", f"no:{k}:{h}"), ("Drop", f"nd:{k}:{h}")]])
 
 
 def notify_failure(what: str, err: object) -> None:
@@ -470,7 +475,8 @@ def publish(slug: str) -> str:
     # desk draft went live still saying "awaiting the owner's approval"); match it across that whitespace
     text = re.sub(r"\s+".join(map(re.escape, PENDING.split())), "approved by the owner", text, count=1)
     dest.write_text(text.replace("\nverdict_status: proposed\n", "\nverdict_status: approved\n", 1))
-    env = {**os.environ, "PYTHON": str(ROOT / ".venv" / "bin" / "python"), "PUBLISH_PREFER": "ours"}
+    venv = ROOT / ".venv" / "bin" / "python"                # the Mac's venv; the cloud desk runs its own Python
+    env = {**os.environ, "PYTHON": str(venv if venv.exists() else sys.executable), "PUBLISH_PREFER": "ours"}
     r = subprocess.run(["bash", "tools/publish.sh", f"note: {slug}"], cwd=ROOT, env=env, capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit(f"publish failed: {(r.stderr or r.stdout)[-300:]}")

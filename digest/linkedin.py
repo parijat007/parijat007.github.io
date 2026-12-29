@@ -881,7 +881,7 @@ def status() -> None:
 
 CMD = re.compile(r"^/(post|skip)\s+([0-9]{8}-[0-9]{4}-[0-9a-f]{6})\s*$")
 DRAFT_ID = r"[0-9]{8}-[0-9]{4}-[0-9a-f]{6}"
-BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}))$")
+BUTTON = re.compile(rf"^(?:(p|s):({DRAFT_ID})|(no|nd):([0-9a-f]{{12}}(?::[0-9a-f]{{16}})?))$")   # note: handle[:content hash]
 PAGE_BUTTON = re.compile(rf"^(pd|px):({DRAFT_ID})$")   # Company Page repost reminder: Done / Skip
 PRESS_CMD = re.compile(r"^/press\s+(export|status)(?:\s+(\S+))?\s*$")
 APPROVE = re.compile(r"^(?:publish|post|yes|approve|approved|go|go ahead|ok)(?:\s+(?:it|now|it now))?\s*[.!]*$", re.I)
@@ -904,9 +904,38 @@ def _tg(method: str, **kw) -> dict:
         return {}
     if not r.ok:
         # Status code only: the reply is not logged (the request carried the bot token).
-        log.warning("telegram %s failed: HTTP %s", method, r.status_code)
+        _TG_STATUS[method] = r.status_code
+        if not (method == "getUpdates" and r.status_code == 409):      # 409: the cloud desk's webhook is set
+            log.warning("telegram %s failed: HTTP %s", method, r.status_code)
         return {}
     return r.json()
+
+
+_TG_STATUS: dict[str, int] = {}
+
+
+def _updates(**kw) -> dict:
+    """The owner's new taps and messages. Telegram serves them by getUpdates, except while the cloud desk's webhook is
+    set (Telegram answers 409): then the Worker (desk/worker.mjs) has answered Publish and Drop itself and keeps the
+    rest, which only the Mac can act on, in a queue with the same shape and offset rule. The queue does not hold a
+    request open, so an empty answer waits here instead."""
+    res = _tg("getUpdates", **kw)
+    if res or _TG_STATUS.get("getUpdates") != 409:
+        return res
+    url, tok = (load_config().get("desk") or {}).get("worker_url", "").rstrip("/"), secret("desk-queue-token")
+    if not (url.startswith("https://") and tok):
+        log.warning("desk: the cloud desk's webhook is set, but desk.worker_url or Keychain desk-queue-token is missing")
+        return {}
+    try:
+        r = requests.get(f"{url}/getUpdates", params={k: kw[k] for k in ("offset",) if k in kw}, timeout=30,
+                         headers={"Authorization": f"Bearer {tok}"})
+        res = r.json() if r.ok else {}
+    except (requests.RequestException, ValueError) as e:
+        log.warning("desk: the cloud desk queue did not answer (%s)", type(e).__name__)
+        res = {}
+    if not res.get("result"):
+        time.sleep(min(int(kw.get("timeout") or 0), 15))
+    return res
 
 
 def _from_owner(chat_obj: dict, chat: str) -> bool:
@@ -916,7 +945,8 @@ def _from_owner(chat_obj: dict, chat: str) -> bool:
 def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
     """Desk commands from the owner's private chat only: button taps and typed /post, /skip, /note commands.
 
-    Note buttons carry a 12-character handle ("#<handle>") that the autopilot resolves to a waiting draft.
+    Note buttons carry a 12-character handle ("#<handle>") that the autopilot resolves to a waiting draft, and on
+    notices sent since the cloud desk a content hash ("#<handle>:<hash>") that must match the draft's text.
     A message from the owner that is not a command comes back as ("help", "") so the bot can say what it expects
     (typing "/post" alone, e.g. by tapping the highlighted word, used to be ignored silently).
     """
@@ -1173,7 +1203,7 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
         kw = {"timeout": wait, "allowed_updates": ["message", "callback_query"]}
         if offset is not None:
             kw["offset"] = offset
-        res = _tg("getUpdates", **kw)
+        res = _updates(**kw)
         updates = res.get("result") or []
         if updates or wait == 0:
             log.info("telegram: %d new message(s)", len(updates))
@@ -1187,7 +1217,7 @@ def listen(cfg: dict, chat: str, say, seconds: float = 0) -> None:
         if time.monotonic() >= deadline:
             break
     if offset is not None:                     # confirm the last batch; anything newer stays for the next run
-        _tg("getUpdates", offset=offset, limit=1, timeout=0)
+        _updates(offset=offset, limit=1, timeout=0)
     if seconds > 0:
         log.info("desk: stopped listening after %d update(s); the next run starts within 10 minutes", seen)
 
@@ -1226,11 +1256,15 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
         if cmd.startswith("note-"):
             from . import ai_notes  # noqa: PLC0415
             if did.startswith("#"):
+                handle, _, want = did[1:].partition(":")
                 # a draft the cloud made while the Mac was off is fetched on first use (plan 4.3b)
-                if not (slug := ai_notes.slug_for(did[1:])) and ai_notes.fetch_cloud_drafts():
-                    slug = ai_notes.slug_for(did[1:])
+                if not (slug := ai_notes.slug_for(handle)) and ai_notes.fetch_cloud_drafts():
+                    slug = ai_notes.slug_for(handle)
                 if not slug:
                     say("That note is no longer waiting (already published or dropped).")
+                    continue
+                if want and ai_notes.content_sha((ai_notes.DRAFTS / f"{slug}.md").read_text()) != want:
+                    say(f"Note {slug} changed after the notice you tapped, so nothing was done. Tap the newest notice.")
                     continue
                 did = slug
             elif not (ai_notes.DRAFTS / f"{did}.md").exists():
