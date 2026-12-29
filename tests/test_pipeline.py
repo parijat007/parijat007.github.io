@@ -6227,7 +6227,7 @@ def test_cloud_desk_workflow_and_worker():
     version = subprocess.run([node, "--version"], capture_output=True, text=True).stdout if node else ""
     if not re.match(r"v(2[3-9]|[3-9]\d)\.|v22\.([5-9]|\d\d)\.", version):
         pytest.skip("the Worker tests need Node 22.5+ (node:sqlite); CI installs Node 22")
-    r = subprocess.run([node, "--test", str(ROOT / "desk" / "worker.test.mjs")], capture_output=True, text=True, timeout=120)
+    r = subprocess.run([node, "--test", "--test-reporter=tap", str(ROOT / "desk" / "worker.test.mjs")], capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
     assert "# fail 0" in r.stdout and "# skipped 0" in r.stdout
 
