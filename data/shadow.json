@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:02:08+00:00",
+ "updated": "2026-12-29T04:20:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (95)",
-  "OSV Malicious Packages": "ok (96)"
+  "OSV Malicious Packages": "ok (97)"
  },
  "items": [
   {
@@ -259,11 +259,13 @@
      "MAL-2026-22228",
      "MAL-2026-22297",
      "MAL-2026-22311",
-     "MAL-2026-22356"
+     "MAL-2026-22356",
+     "MAL-2026-22430",
+     "MAL-2026-22410"
     ],
     "by_ecosystem": {
-     "PyPI": 1,
-     "npm": 3
+     "PyPI": 2,
+     "npm": 4
     },
     "samples": []
    }
@@ -2019,6 +2021,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51098777",
+   "title": "Show HN: AntiTox Code VS Code extension is live: AI coding agents in your editor",
+   "hn_url": "https://news.ycombinator.com/item?id=51098777",
+   "url": "https://github.com/Spidertox-Labs/Antitox-vscode-extension",
+   "created": "2026-12-29T04:15:03Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T04:20:33+00:00"
+  },
+  {
    "hn_id": "51097594",
    "title": "Who Let the Dogs Out? Why Every AI Agent Needs Someone to Answer for It",
    "hn_url": "https://news.ycombinator.com/item?id=51097594",
@@ -3148,5 +3162,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798516928
+ "hn_last": 1798518033
 }
