@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:20:30+00:00",
+ "updated": "2026-12-29T13:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (5)",
-  "GitHub Malware Advisories": "ok (96)",
-  "OSV Malicious Packages": "ok (93)"
+  "Hacker News": "ok (2)",
+  "GitHub Malware Advisories": "ok (97)",
+  "OSV Malicious Packages": "ok (84)"
  },
  "items": [
   {
@@ -269,15 +269,17 @@
     "ids": [
      "GHSA-vh8q-43cr-rq68",
      "GHSA-jxg7-r9gv-v33w",
-     "GHSA-j246-q6mf-3m2m"
+     "GHSA-j246-q6mf-3m2m",
+     "GHSA-q34f-vgj9-wh8h"
     ],
     "by_ecosystem": {
-     "npm": 3
+     "npm": 4
     },
     "samples": [
      "npm:@vinzzstarid/baileys",
      "npm:mzazibaileys",
-     "npm:pixel-shell-assets-c5ee22"
+     "npm:pixel-shell-assets-c5ee22",
+     "npm:bfin-utils"
     ]
    },
    "OSV Malicious Packages": {
@@ -2049,6 +2051,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51103088",
+   "title": "Show HN: NexaPilot – Approval-Gated B2B AR Ledger, Odoo Connector, and MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51103088",
+   "url": "https://nexapilot.xyz/demo",
+   "created": "2026-12-29T13:07:51Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T13:20:32+00:00"
+  },
+  {
+   "hn_id": "51102823",
+   "title": "Show HN: SkyCanvasPro – Figma-compatible canvas for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51102823",
+   "url": "https://skycanvaspro.vercel.app",
+   "created": "2026-12-29T12:43:29Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T13:20:32+00:00"
+  },
+  {
    "hn_id": "51102514",
    "title": "State of MCP 2026: What 82,282 public remote endpoints reveal",
    "hn_url": "https://news.ycombinator.com/item?id=51102514",
@@ -3383,5 +3409,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798546830
+ "hn_last": 1798550432
 }
