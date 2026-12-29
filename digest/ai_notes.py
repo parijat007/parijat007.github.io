@@ -324,6 +324,15 @@ def content_sha(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
+def settle_published() -> list[str]:
+    """Mark local drafts whose note is already on the site (published by the cloud desk while the Mac was off), so
+    the Mac never offers or publishes them again. Returns their ids."""
+    done = [f for f in DRAFTS.glob("*.md") if (ROOT / "data" / "notes" / f.name).exists()] if DRAFTS.exists() else []
+    for f in done:
+        f.rename(f.with_suffix(".published"))
+    return [f.stem for f in done]
+
+
 def slug_for(k: str) -> str | None:
     """The draft a button's handle points to, or None if no such draft is waiting."""
     if not re.fullmatch(r"[0-9a-f]{12}", k or ""):
@@ -363,7 +372,8 @@ def notify(slug: str, md: str, problems: list[str]) -> bool:
               if os.environ.get("WF_DRAFT_ORIGIN") == "cloud" else
               f"\nFull draft on the Mac: ~/.watchfloor/notes/{slug}.md\n\n")
            + f"No time limit: tap Publish or Drop whenever you are ready, or reply \"publish\" to this message. "
-           + f"Typed backup: /note ok {slug}")
+           + f"Typed backup: /note ok {slug}\n\n"
+           + f"Text SHA-256: {hashlib.sha256(md.encode()).hexdigest()}")   # the cloud desk checks the whole hash
     k, h = key(slug), content_sha(md)
     return telegram(msg, [[("Publish", f"no:{k}:{h}"), ("Drop", f"nd:{k}:{h}")]])
 

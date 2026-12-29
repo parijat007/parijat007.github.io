@@ -914,6 +914,37 @@ def _tg(method: str, **kw) -> dict:
 _TG_STATUS: dict[str, int] = {}
 
 
+class DeskUnreachable(Exception):
+    """The cloud desk is set up but its Worker did not answer."""
+
+
+def _desk(path: str, payload: dict) -> dict | None:
+    """A call to the cloud desk Worker with the Mac's token, or None when the cloud desk is not set up."""
+    url, tok = (load_config().get("desk") or {}).get("worker_url", "").rstrip("/"), secret("desk-queue-token")
+    if not (url.startswith("https://") and tok):
+        return None
+    try:
+        r = requests.post(f"{url}{path}", json=payload, timeout=30, headers={"Authorization": f"Bearer {tok}"})
+        r.raise_for_status()
+        return r.json()
+    except (requests.RequestException, ValueError) as e:
+        log.warning("desk: the cloud desk did not answer (%s)", type(e).__name__)
+        raise DeskUnreachable from None
+
+
+def cloud_decide(key: str, action: str) -> dict | None:
+    """Claim the one decision on a draft before the Mac acts (desk/worker.mjs /decide). None: no cloud desk."""
+    return _desk("/decide", {"key": key, "action": action})
+
+
+def cloud_result(decision: dict | None, status: str, note: str = "") -> None:
+    if decision and decision.get("ok"):
+        try:
+            _desk("/result", {"id": decision["id"], "status": status, "note": note[:300]})
+        except DeskUnreachable:
+            pass                                  # the decision stays claimed; the record is best effort
+
+
 def _updates(**kw) -> dict:
     """The owner's new taps and messages. Telegram serves them by getUpdates, except while the cloud desk's webhook is
     set (Telegram answers 409): then the Worker (desk/worker.mjs) has answered Publish and Drop itself and keeps the
@@ -969,7 +1000,11 @@ def owner_commands(updates: list[dict], chat: str) -> list[tuple[str, str]]:
             if b.group(1):
                 out.append(("post" if b.group(1) == "p" else "skip", b.group(2)))
             else:
-                out.append(("note-ok" if b.group(3) == "no" else "note-drop", "#" + b.group(4)))
+                did = b.group(4)
+                full = re.search(r"SHA-256: ([0-9a-f]{64})", msg.get("text") or "")
+                if full and ":" in did and full[1].startswith(did.split(":")[1]):
+                    did = did.split(":")[0] + ":" + full[1]          # the whole hash from the notice text
+                out.append(("note-ok" if b.group(3) == "no" else "note-drop", "#" + did))
             continue
         m = u.get("message") or {}
         if not _from_owner(m.get("chat") or {}, chat):
@@ -1051,6 +1086,8 @@ def autopilot(cfg: dict) -> None:
         log.info("the desk is already running and listening (up to 9 minutes); it handles taps within seconds")
         return
     chat = os.environ.get("TELEGRAM_CHAT_ID") or setting("telegram-chat-id")
+    from . import ai_notes  # noqa: PLC0415
+    ai_notes.settle_published()       # drafts the cloud desk published while the Mac was off are not offered again
     def say(text: str) -> None:
         """Reply to the owner in Telegram (nothing is printed: messages can quote drafts and ids)."""
         if chat:
@@ -1263,12 +1300,27 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                 if not slug:
                     say("That note is no longer waiting (already published or dropped).")
                     continue
-                if want and ai_notes.content_sha((ai_notes.DRAFTS / f"{slug}.md").read_text()) != want:
+                if want and not hashlib.sha256((ai_notes.DRAFTS / f"{slug}.md").read_text().encode()).hexdigest().startswith(want):
                     say(f"Note {slug} changed after the notice you tapped, so nothing was done. Tap the newest notice.")
                     continue
                 did = slug
             elif not (ai_notes.DRAFTS / f"{did}.md").exists():
                 ai_notes.fetch_cloud_drafts()
+            if (ai_notes.ROOT / "data" / "notes" / f"{did}.md").exists():      # the cloud desk got there first
+                ai_notes.settle_published()
+                say(f"Note {did} is already published, so nothing else was done.")
+                continue
+            try:
+                decision = cloud_decide(ai_notes.key(did), "publish" if cmd == "note-ok" else "drop")
+            except DeskUnreachable:
+                say(f"Note {did}: the cloud desk did not answer, so nothing was done (it records who acts on each "
+                    f"note, so the Mac and the cloud never both act). Try again in a few minutes.")
+                continue
+            if decision and not decision.get("ok"):
+                d = decision.get("existing") or {}
+                say(f"Note {did} was already decided: {d.get('action', 'another decision')} ({d.get('status', '?')}, "
+                    f"{d.get('source', '?')}). Nothing else was done.")
+                continue
             try:
                 if cmd == "note-ok":
                     ai_notes.publish(did)
@@ -1283,7 +1335,9 @@ def act(cfg: dict, chat: str, say, updates: list[dict]) -> None:
                     from . import training  # noqa: PLC0415
                     training.on_dropped(did)
                     say(f"Dropped note {did}. Nothing was published.")
+                cloud_result(decision, "done")
             except (SystemExit, OSError) as e:
+                cloud_result(decision, "failed", str(e))
                 say(f"Note {did}: {e}")
             continue
         if cmd in ("post-latest", "skip-latest"):

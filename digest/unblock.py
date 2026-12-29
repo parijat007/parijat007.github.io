@@ -256,6 +256,13 @@ def main() -> None:
 
     msgs += run_merge_queue(repo, owner, now)
 
+    try:                                         # the publish path: cloud desk, Telegram webhook, late deploys
+        from . import desk_monitor  # noqa: PLC0415
+        from .config import load_config  # noqa: PLC0415
+        msgs += desk_monitor.run(repo, now, gh, load_config())
+    except Exception as e:  # noqa: BLE001  a monitor fault must not stop the agent's other checks
+        log.warning("desk monitor failed: %s", type(e).__name__)
+
     weekly = (now.weekday() == 0 and now.hour == 14) or a.owner_check
     if now.hour == 14 or a.owner_check:
         m = owner_message(owner_checks(repo), now.date(), weekly)

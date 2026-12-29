@@ -6019,7 +6019,7 @@ def test_note_notice_has_no_time_limit_and_reply_publish_acts_on_that_note(monke
         A.notify(slug, md, [])
     assert len(sent) == 2
     for msg in sent:
-        assert "10 minutes" not in msg and "No time limit" in msg and msg.endswith(f"/note ok {slug}")
+        assert "10 minutes" not in msg and "No time limit" in msg and f"/note ok {slug}\n" in msg
     assert "Mac missed" in sent[0] and "Mac missed" not in sent[1]
     assert "when it is next online" not in sent[0]           # the cloud desk publishes with the Mac off
     me = {"id": 42, "type": "private"}
@@ -6032,7 +6032,11 @@ def test_note_notice_has_no_time_limit_and_reply_publish_acts_on_that_note(monke
 
 
 # ---- Cloud desk: Publish and Drop with the Mac off ----------------------------------------------------------------
-def _desk(tmp_path, monkeypatch, text="---\ntitle: T\nsummary: S\nsources: [{url: x}]\n---\nBody\n"):
+DESK_TEXT = "---\ntitle: T\nsummary: S\nsources: [{url: x}]\n---\nBody\n"
+
+
+def _desk(tmp_path, monkeypatch, text=DESK_TEXT):
+    import hashlib
     from digest import ai_notes as A, desk, drafts_store
     slug = "2026-12-29-ai-topic-cloud-desk"
     store = {slug: text}
@@ -6043,7 +6047,7 @@ def _desk(tmp_path, monkeypatch, text="---\ntitle: T\nsummary: S\nsources: [{url
     monkeypatch.setattr(drafts_store, "names", lambda: list(store))
     monkeypatch.setattr(drafts_store, "get", lambda s: store.get(s))
     removed = []
-    monkeypatch.setattr(drafts_store, "remove", lambda s, why: removed.append((s, why)))
+    monkeypatch.setattr(drafts_store, "remove", lambda s, why: removed.append((s, why)) or store.pop(s, None))
     published = []
 
     def fake_publish(s):
@@ -6052,57 +6056,121 @@ def _desk(tmp_path, monkeypatch, text="---\ntitle: T\nsummary: S\nsources: [{url
         return f"https://theparijat.com/expert-zone/{s}/"
     monkeypatch.setattr(A, "publish", fake_publish)
     monkeypatch.setattr(desk, "_site", lambda: "https://theparijat.com")
-    return desk, A, slug, A.key(slug), A.content_sha(text), published, removed
+    return desk, A, slug, A.key(slug), hashlib.sha256(text.encode()).hexdigest(), published, removed
 
 
-def test_cloud_desk_publishes_only_the_exact_text_the_owner_tapped_and_only_once(tmp_path, monkeypatch):
+def test_cloud_desk_acts_only_on_the_whole_sha256_the_owner_tapped(tmp_path, monkeypatch):
     desk, A, slug, k, h, published, _ = _desk(tmp_path, monkeypatch)
-    assert desk.act("publish", k, "f" * 16) == (False, f"Note {slug} changed after the notice you tapped, so nothing "
-                                                    "was done. Tap the newest notice.")
-    assert published == []
-    ok, msg = desk.act("publish", k, h)
-    assert ok and published == [slug] and msg.startswith(f"Published from the cloud: https://theparijat.com/expert-zone/{slug}/")
-    assert desk.act("publish", k, h) == (False, f"Already published: https://theparijat.com/expert-zone/{slug}/")
-    assert published == [slug]                                                   # a second tap does nothing
-    for bad in (("publish", "zz", h), ("publish", k, "short"), ("delete", k, h), ("publish", k + ";rm", h)):
-        assert desk.act(*bad)[0] is False
+    near = h[:16] + "0" * 48                                                    # same 16-hex prefix, different text
+    assert desk.act("publish", k, near)[:2] == ("refused", False) and published == []
+    status, pub, msg = desk.act("publish", k, h)
+    assert (status, pub, published) == ("done", True, [slug]) and msg.startswith("Published from the cloud: ")
+    assert desk.act("publish", k, h)[:2] == ("done", True)                     # a retried attempt: deploy, no re-push
     assert published == [slug]
+    assert desk.act("drop", k, h)[0] == "refused"                               # published notes cannot be dropped
+    for bad in (("publish", "zz", h), ("publish", k, h[:16]), ("delete", k, h), ("publish", k + ";rm", h)):
+        assert desk.act(*bad)[0] == "refused"
 
 
 def test_cloud_desk_drops_and_leaves_press_to_the_mac(tmp_path, monkeypatch):
+    import hashlib
     desk, A, slug, k, h, published, removed = _desk(tmp_path, monkeypatch)
-    from digest import memory
+    from digest import memory, drafts_store
     monkeypatch.setattr(memory, "on_dropped", lambda s: None)
-    assert desk.act("drop", k, h) == (False, f"Dropped note {slug}. Nothing was published.")
+    assert desk.act("drop", k, h) == ("done", False, f"Dropped note {slug}. Nothing was published.")
     assert removed == [(slug, "dropped")] and published == []
-    press = "2026-12-29-press-a-view"
-    from digest import drafts_store
+    press, ptext = "2026-12-29-press-a-view", "---\ntitle: P\n---\nB"
     monkeypatch.setattr(drafts_store, "names", lambda: [press])
-    monkeypatch.setattr(drafts_store, "get", lambda s: "---\ntitle: P\n---\nB")
-    ok, msg = desk.act("publish", A.key(press), A.content_sha("---\ntitle: P\n---\nB"))
-    assert not ok and "Press piece" in msg and published == []
+    monkeypatch.setattr(drafts_store, "get", lambda s: ptext)
+    status, _, msg = desk.act("publish", A.key(press), hashlib.sha256(ptext.encode()).hexdigest())
+    assert status == "refused" and "Press piece" in msg and published == []
 
 
-def test_note_buttons_carry_the_content_hash_and_both_desks_check_it(tmp_path, monkeypatch):
+def test_cloud_desk_completes_every_pending_approval_and_retries_failures(tmp_path, monkeypatch):
+    """Review of #206: a run GitHub drops must lose nothing, and a failure must stay queued, not be deleted."""
+    desk, A, slug, k, h, published, _ = _desk(tmp_path, monkeypatch)
+    queue = [{"id": 1, "key": k, "sha": h, "action": "publish"}, {"id": 2, "key": "f" * 12, "sha": h, "action": "drop"}]
+    results, told = [], []
+
+    def api(path, payload=None):
+        if path == "/claim":
+            return {"approval": queue.pop(0) if queue else None}
+        results.append((payload["id"], payload["status"]))
+        return {"ok": True}
+    monkeypatch.setattr(desk, "_api", api)
+    monkeypatch.setattr(A, "telegram", lambda m, buttons=None: told.append(m))
+    assert desk.drain() is True
+    assert results == [(1, "done"), (2, "refused")] and len(told) == 2           # both completed in one run
+    queue.append({"id": 3, "key": k, "sha": h, "action": "publish"})
+    (tmp_path / "repo" / "data" / "notes" / f"{slug}.md").unlink()
+    monkeypatch.setattr(A, "publish", lambda s: (_ for _ in ()).throw(SystemExit("publish failed: push rejected")))
+    assert desk.drain() is False
+    assert results[-1] == (3, "retry") and "tries again" in told[-1]             # back to the queue, not deleted
+
+
+def test_note_notice_carries_the_whole_hash_and_the_mac_checks_it(tmp_path, monkeypatch):
+    import hashlib
     from digest import ai_notes as A, linkedin as L
-    slug, md = "2026-12-29-ai-topic-cloud-desk", "---\ntitle: T\nsummary: S\nsources: [{url: x}]\n---\nBody\n"
+    slug, md = "2026-12-29-ai-topic-cloud-desk", DESK_TEXT
+    full = hashlib.sha256(md.encode()).hexdigest()
     got = []
-    monkeypatch.setattr(A, "telegram", lambda msg, buttons=None: got.append(buttons) or True)
+    monkeypatch.setattr(A, "telegram", lambda msg, buttons=None: got.append((msg, buttons)) or True)
     A.notify(slug, md, [])
-    (pub, data), (_, drop) = got[0][0]
-    assert data == f"no:{A.key(slug)}:{A.content_sha(md)}" and drop.startswith("nd:") and len(data.encode()) <= 64
+    msg, buttons = got[0]
+    (_, data), (_, drop) = buttons[0]
+    assert msg.endswith(f"Text SHA-256: {full}") and f"/note ok {slug}" in msg
+    assert data == f"no:{A.key(slug)}:{full[:16]}" and drop.startswith("nd:") and len(data.encode()) <= 64
     me = {"id": 42, "type": "private"}
-    tap = lambda d: {"callback_query": {"id": "q", "data": d, "from": {"id": 42}, "message": {"chat": me}}}  # noqa: E731
-    assert L.owner_commands([tap(data), tap(f"no:{A.key(slug)}")], "42") == [
-        ("note-ok", f"#{A.key(slug)}:{A.content_sha(md)}"), ("note-ok", f"#{A.key(slug)}")]   # old buttons still work
-    drafts = tmp_path / "drafts"; drafts.mkdir()
+    tap = lambda d, text=msg: {"callback_query": {"id": "q", "data": d, "from": {"id": 42}, "message": {"chat": me, "text": text}}}  # noqa: E731
+    assert L.owner_commands([tap(data), tap(data, "an old notice"), tap(f"no:{A.key(slug)}")], "42") == [
+        ("note-ok", f"#{A.key(slug)}:{full}"), ("note-ok", f"#{A.key(slug)}:{full[:16]}"), ("note-ok", f"#{A.key(slug)}")]
+    drafts, repo = tmp_path / "drafts", tmp_path / "repo"
+    drafts.mkdir(); (repo / "data" / "notes").mkdir(parents=True)
     (drafts / f"{slug}.md").write_text(md + "edited after the notice\n")
     monkeypatch.setattr(A, "DRAFTS", drafts)
+    monkeypatch.setattr(A, "ROOT", repo)
+    monkeypatch.setattr(L, "_tg", lambda method, **k: {})
+    monkeypatch.setattr(L, "cloud_decide", lambda key, action: None)
     said, published = [], []
     monkeypatch.setattr(A, "publish", lambda s: published.append(s))
-    monkeypatch.setattr(L, "_tg", lambda method, **k: {})
     L.act({"site": {"url": "https://s"}}, "42", said.append, [{"update_id": 1, **tap(data)}])
     assert published == [] and "changed after the notice" in said[-1]
+
+
+def test_mac_never_acts_on_a_note_the_cloud_published_or_decided(tmp_path, monkeypatch):
+    """Review of #206: when the Mac wakes it must not publish again what the cloud desk already handled."""
+    from digest import ai_notes as A, linkedin as L
+    slug = "2026-12-29-ai-topic-cloud-desk"
+    drafts, repo = tmp_path / "drafts", tmp_path / "repo"
+    drafts.mkdir(); (repo / "data" / "notes").mkdir(parents=True)
+    (drafts / f"{slug}.md").write_text(DESK_TEXT)
+    monkeypatch.setattr(A, "DRAFTS", drafts)
+    monkeypatch.setattr(A, "ROOT", repo)
+    monkeypatch.setattr(L, "_tg", lambda method, **k: {})
+    monkeypatch.setattr(A, "fetch_cloud_drafts", lambda: 0)
+    published, said = [], []
+    monkeypatch.setattr(A, "publish", lambda s: published.append(s))
+    cmd = [{"update_id": 1, "message": {"chat": {"id": 42, "type": "private"}, "text": f"/note ok {slug}"}}]
+    monkeypatch.setattr(L, "cloud_decide", lambda key, action: {"ok": False, "existing": {"action": "drop", "status": "done", "source": "cloud"}})
+    L.act({"site": {"url": "https://s"}}, "42", said.append, cmd)
+    assert published == [] and "already decided: drop (done, cloud)" in said[-1]
+    def unreachable(key, action):
+        raise L.DeskUnreachable
+    monkeypatch.setattr(L, "cloud_decide", unreachable)
+    L.act({"site": {"url": "https://s"}}, "42", said.append, cmd)
+    assert published == [] and "did not answer" in said[-1]                     # unsure: do nothing
+    (repo / "data" / "notes" / f"{slug}.md").write_text(DESK_TEXT)               # the cloud published it
+    assert A.settle_published() == [slug] and (drafts / f"{slug}.published").exists()
+    (drafts / f"{slug}.published").rename(drafts / f"{slug}.md")
+    L.act({"site": {"url": "https://s"}}, "42", said.append, cmd)
+    assert published == [] and "already published" in said[-1]
+    calls = []
+    monkeypatch.setattr(L, "cloud_decide", lambda key, action: calls.append(action) or {"ok": True, "id": 5})
+    monkeypatch.setattr(L, "cloud_result", lambda d, status, note="": calls.append(status))
+    (repo / "data" / "notes" / f"{slug}.md").unlink()
+    monkeypatch.setattr(L, "watch_live", lambda url: None)
+    L.act({"site": {"url": "https://s"}}, "42", said.append, cmd)
+    assert published == [slug] and calls == ["publish", "done"]                 # decided first, then recorded
 
 
 def test_mac_reads_the_worker_queue_while_the_webhook_is_set(monkeypatch):
@@ -6127,17 +6195,41 @@ def test_mac_reads_the_worker_queue_while_the_webhook_is_set(monkeypatch):
     assert L._updates(timeout=0) == {"ok": True, "result": []} and len(asked) == 1
 
 
+def test_desk_monitor_reports_stuck_approvals_webhook_errors_and_late_deploys_once():
+    from datetime import datetime, timedelta, timezone
+    from digest.desk_monitor import check
+    now, w = datetime(2026, 12, 29, 21, 0, tzinfo=timezone.utc), "https://desk.example.workers.dev"
+    ok_hook = {"url": f"{w}/telegram", "pending_update_count": 0}
+    healthy = {"pending": 0, "claimed": 0, "oldest_open_min": None, "failed_last_hour": 0}
+    assert check(now, w, healthy, ok_hook, now - timedelta(minutes=5), now - timedelta(minutes=3)) == []
+    assert check(now, "", None, None, None, None) == []                             # no cloud desk: nothing to check
+    stuck = {**healthy, "pending": 1, "oldest_open_min": 12}
+    assert "open for 12 minutes" in check(now, w, stuck, ok_hook, None, None)[0]
+    assert check(now, w, {**stuck, "oldest_open_min": 75}, ok_hook, None, None) == []   # reported in its first hour only
+    assert "failed after 3 attempts" in check(now, w, {**healthy, "failed_last_hour": 1}, ok_hook, None, None)[0]
+    assert "did not answer" in check(now, w, None, ok_hook, None, None)[0]
+    assert "not pointing" in check(now, w, healthy, {"url": ""}, None, None)[0]
+    err = {**ok_hook, "last_error_date": int((now - timedelta(minutes=20)).timestamp()), "last_error_message": "Wrong response"}
+    assert "Wrong response" in check(now, w, healthy, err, None, None)[0]
+    late = check(now, w, healthy, ok_hook, now - timedelta(minutes=40), now - timedelta(minutes=50))
+    assert late == ["Site: content committed 40 minutes ago is still not deployed. See the latest deploy run in Actions."]
+    assert check(now, w, healthy, ok_hook, now - timedelta(minutes=100), None) == []
+
+
 def test_cloud_desk_workflow_and_worker():
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "desk.yml").read_text())
+    assert wf[True] == {"workflow_dispatch": None}                                   # no inputs: the queue is in D1
     step = next(s for s in wf["jobs"]["act"]["steps"] if s.get("id") == "desk")
-    assert "${{" not in step["run"] and step["env"]["KEY"] == "${{ inputs.key }}"     # inputs never in the script
+    assert "${{" not in step["run"] and "DESK_API_TOKEN" in step["env"]
     assert wf["jobs"]["deploy"]["uses"] == "./.github/workflows/pages.yml"
     assert wf["concurrency"]["group"] != "data-writer" and wf["concurrency"]["cancel-in-progress"] is False
     node = shutil.which("node")
-    if not node:
-        pytest.skip("node is not installed")
+    version = subprocess.run([node, "--version"], capture_output=True, text=True).stdout if node else ""
+    if not re.match(r"v(2[3-9]|[3-9]\d)\.|v22\.([5-9]|\d\d)\.", version):
+        pytest.skip("the Worker tests need Node 22.5+ (node:sqlite); CI installs Node 22")
     r = subprocess.run([node, "--test", str(ROOT / "desk" / "worker.test.mjs")], capture_output=True, text=True, timeout=120)
-    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
+    assert "# fail 0" in r.stdout and "# skipped 0" in r.stdout
 
 
 # ---- Reader self-check kit (Sentinel item 7) ---------------------------------------------------------------------

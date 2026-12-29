@@ -54,8 +54,8 @@ actionlint                                              # if you touched a workf
 - **Merging:** nothing merges without the owner's "merge N" naming the PR, with required checks green.
   "Go ahead" is not a merge approval. Agents open PRs with the `hold` label; they never merge.
 - **Keys:** never print, log, commit or ask for a key. They live only in GitHub secrets and the Mac Keychain
-  (account `watchfloor`), plus the cloud desk Worker's own secrets (`mac/DESK_CLOUD.md`: webhook secret, Mac
-  queue token, an Actions-only GitHub token for this repo).
+  (account `watchfloor`), plus the cloud desk Worker's own secrets (`mac/DESK_CLOUD.md`: webhook secret, Mac and
+  Actions tokens for the Worker, an Actions-only GitHub token for this repo).
 - **Models:** free providers only, no card, no paid tiers, with one owner-approved exception (5 Dec 2026): the
   OpenAI executive reviewer (`llm.providers.openai`), Press and escalations only, capped at its
   `monthly_budget_usd`. Add no other paid provider. Never automate a chat UI.

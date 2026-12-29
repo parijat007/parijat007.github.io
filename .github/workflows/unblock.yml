@@ -30,6 +30,7 @@ jobs:
       actions: write             # re-run failed jobs
       checks: read
       security-events: read      # new code-scanning alerts -> Telegram
+      deployments: read          # is committed content deployed? (digest/desk_monitor.py)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -40,6 +41,7 @@ jobs:
           GITHUB_TOKEN:        ${{ github.token }}
           TELEGRAM_BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
+          DESK_API_TOKEN:      ${{ secrets.DESK_API_TOKEN }}     # cloud desk health (digest/desk_monitor.py)
           # presence only, to tick off the owner's to-do list; values are never printed
           AWS_BACKUP_ROLE_ARN: ${{ secrets.AWS_BACKUP_ROLE_ARN }}
           NVD_API_KEY:         ${{ secrets.NVD_API_KEY }}

@@ -33,13 +33,16 @@ trap 'rm -rf "$tmp"' EXIT
 sed "s/SET_BY_DESK_SETUP/$db/; s#^main = \"worker.mjs\"#main = \"$PWD/desk/worker.mjs\"#" desk/wrangler.toml > "$cfg"
 "${W[@]}" d1 execute watchfloor-desk --remote --file desk/schema.sql --config "$cfg" >/dev/null
 
-# 2. Secrets. The webhook secret and the Mac's queue token are made here once and kept in the Keychain.
-for name in desk-webhook-secret desk-queue-token; do
+# 2. Secrets, made here once and kept in the Keychain: the webhook secret, the Mac's token, and the Actions token
+#    (also stored as the GitHub secret DESK_API_TOKEN through gh, which reads it from stdin; nothing is printed).
+for name in desk-webhook-secret desk-queue-token desk-actions-token; do
   kc "$name" >/dev/null || $PY -c "import secrets; from digest.linkedin import save_secret; save_secret('$name', secrets.token_hex(32))"
 done
 "${W[@]}" deploy --config "$cfg" >/dev/null       # the script must exist before its secrets can be set
 kc desk-webhook-secret | "${W[@]}" secret put WEBHOOK_SECRET --config "$cfg" >/dev/null
 kc desk-queue-token    | "${W[@]}" secret put MAC_TOKEN      --config "$cfg" >/dev/null
+kc desk-actions-token  | "${W[@]}" secret put ACTIONS_TOKEN  --config "$cfg" >/dev/null
+kc desk-actions-token  | gh secret set DESK_API_TOKEN --repo parijat007/parijat007.github.io
 print -rn -- "$chat"   | "${W[@]}" secret put OWNER_CHAT_ID  --config "$cfg" >/dev/null
 if ! "${W[@]}" secret list --config "$cfg" | grep -q '"GITHUB_TOKEN"'; then
   echo "Paste the fine-grained GitHub token (this repository only; Actions: Read and write; nothing else)."

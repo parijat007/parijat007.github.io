@@ -1,20 +1,18 @@
 name: Cloud desk
 
-# Acts on the owner's Publish or Drop tap with the Mac on or off. Started only by the Telegram webhook Worker
-# (desk/worker.mjs), which has checked the tap came from the owner's private chat and recorded it once in D1. The
-# draft is published only if its text still has the content hash shown on the button (digest/desk.py). A push made
-# with this job's token starts no other workflow, so the deploy is called here; the Channel publisher follows it.
+# Completes the owner's Publish and Drop taps with the Mac on or off. The Telegram webhook Worker (desk/worker.mjs)
+# keeps each tap as a pending approval in D1 and starts this workflow; each run claims and completes every pending
+# approval (digest/desk.py), so a run GitHub drops loses nothing, and the Worker's 2-minute cron starts it again
+# while anything is pending or stuck. A draft is published only if its text has the exact SHA-256 the owner tapped.
+# A push made with this job's token starts no other workflow, so the deploy is called here; the Channel publisher
+# follows it.
 on:
   workflow_dispatch:
-    inputs:
-      action: { description: "publish or drop", required: true, type: choice, options: [publish, drop] }
-      key:    { description: "the draft's 12-character handle, from the button", required: true, type: string }
-      sha:    { description: "the first 16 hex of the draft's SHA-256, from the button", required: true, type: string }
 
 permissions: {}
 
 concurrency:
-  group: cloud-desk          # its own group: a data-writer run can never drop an approval
+  group: cloud-desk          # one run at a time; a dropped waiting run loses nothing (approvals live in D1)
   cancel-in-progress: false
 
 jobs:
@@ -32,10 +30,8 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install --require-hashes -r requirements.lock
       - id: desk
-        env:                     # inputs reach the code only as environment values, never inside the script
-          ACTION:             ${{ inputs.action }}
-          KEY:                ${{ inputs.key }}
-          SHA:                ${{ inputs.sha }}
+        env:
+          DESK_API_TOKEN:     ${{ secrets.DESK_API_TOKEN }}     # this job's token for the Worker (claim, result)
           WF_NOTES_DIR:       ${{ runner.temp }}/notes
           WF_RECEIPTS:        ${{ runner.temp }}/receipts.jsonl
           DRAFTS_TOKEN:       ${{ secrets.DRAFTS_TOKEN }}

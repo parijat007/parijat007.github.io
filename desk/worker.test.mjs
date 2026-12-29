@@ -1,110 +1,165 @@
-// node --test desk/worker.test.mjs   (no dependencies; also run by tests/test_pipeline.py when node is installed)
+// node --test desk/worker.test.mjs   (Node 22.5+, no dependencies; also run by tests/test_pipeline.py)
+// The Worker runs against a real SQLite database built from desk/schema.sql, through a small D1-shaped wrapper.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { handle, approval } from "./worker.mjs";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { handle, approval, sweep, MAX_TAPS } from "./desk.mjs";
+import worker from "./worker.mjs";
 
-// A small stand-in for D1 that understands exactly the statements the Worker uses.
-function fakeDB() {
-  const updates = new Map(), approvals = [];
-  const run = (sql, a) => {
-    if (sql.startsWith("INSERT OR IGNORE INTO updates")) {
-      if (updates.has(a[0])) return 0;
-      updates.set(a[0], { route: "seen", body: null });
-      return 1;
-    }
-    if (sql.startsWith("DELETE FROM updates WHERE route <> 'mac'")) return 0;
-    if (sql.startsWith("INSERT OR IGNORE INTO approvals")) {
-      if (approvals.some((x) => x.key === a[0] && x.sha === a[1] && x.action === a[2])) return 0;
-      approvals.push({ key: a[0], sha: a[1], action: a[2], update_id: a[3], status: "starting" });
-      return 1;
-    }
-    if (sql.startsWith("UPDATE approvals")) { approvals.filter((x) => x.update_id === a[0]).forEach((x) => (x.status = "started")); return 1; }
-    if (sql.startsWith("DELETE FROM approvals")) { const i = approvals.findIndex((x) => x.update_id === a[0]); if (i >= 0) approvals.splice(i, 1); return 1; }
-    if (sql.startsWith("UPDATE updates SET route = 'mac'")) { updates.set(a[1], { route: "mac", body: a[0] }); return 1; }
-    if (sql.startsWith("DELETE FROM updates WHERE route = 'mac'")) { for (const [k, v] of updates) if (v.route === "mac" && k < a[0]) updates.delete(k); return 1; }
-    throw new Error("unexpected SQL: " + sql);
-  };
-  const stmt = (sql, a = []) => ({
-    bind: (...b) => stmt(sql, b),
-    run: async () => ({ meta: { changes: run(sql, a) } }),
-    all: async () => ({ results: [...updates].filter(([, v]) => v.route === "mac" && v.body).sort((x, y) => x[0] - y[0]).map(([, v]) => ({ body: v.body })) }),
+function d1() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a),
+    run: async () => ({ meta: { changes: db.prepare(sql).run(...args).changes } }),
+    first: async () => { const r = db.prepare(sql).get(...args); return r ? { ...r } : null; },   // D1 rows are plain objects
+    all: async () => ({ results: db.prepare(sql).all(...args).map((r) => ({ ...r })) }),
   });
-  return { prepare: (sql) => stmt(sql), updates, approvals };
+  return { prepare: (sql) => stmt(sql), raw: db };
 }
 
-const OWNER = 42, HANDLE = "a1b2c3d4e5f6", SHA = "0123456789abcdef";
-const env = (db) => ({ DB: db, WEBHOOK_SECRET: "s3cret", MAC_TOKEN: "mac-token", GITHUB_TOKEN: "gh", OWNER_CHAT_ID: String(OWNER), REPO: "o/r" });
-const tap = (id, data, from = OWNER) => ({ update_id: id, callback_query: { id: "q" + id, data, from: { id: from }, message: { chat: { id: from, type: "private" } } } });
-const post = (body, secret = "s3cret") => new Request("https://desk.test/telegram", {
-  method: "POST", body: JSON.stringify(body), headers: { "X-Telegram-Bot-Api-Secret-Token": secret },
-});
+const OWNER = 42, HANDLE = "a1b2c3d4e5f6";
+const FULLHASH = "0123456789abcdef".repeat(4), PREFIX = FULLHASH.slice(0, 16);
+const NOTICE = `Draft note: T\n\nText SHA-256: ${FULLHASH}`;
+const env = (db) => ({ DB: db, WEBHOOK_SECRET: "s3cret", MAC_TOKEN: "mac-token", ACTIONS_TOKEN: "actions-token", GITHUB_TOKEN: "gh", OWNER_CHAT_ID: String(OWNER), REPO: "o/r" });
+const tap = (id, data, { from = OWNER, text = NOTICE, handle = HANDLE } = {}) => ({ update_id: id, callback_query: {
+  id: "q" + id, data: data.replace("H", handle), from: { id: from }, message: { text, chat: { id: from, type: "private" } } } });
+const publish = (id, opts) => tap(id, `no:H:${PREFIX}`, opts);
+const drop = (id, opts) => tap(id, `nd:H:${PREFIX}`, opts);
+const hook = (update, secret = "s3cret") => new Request("https://desk.test/telegram", {
+  method: "POST", body: JSON.stringify(update), headers: { "X-Telegram-Bot-Api-Secret-Token": secret } });
+const api = (method, path, token, payload) => new Request(`https://desk.test${path}`, {
+  method, headers: { authorization: `Bearer ${token}` }, body: payload ? JSON.stringify(payload) : undefined });
 function github(status = 204) {
   const calls = [];
-  const fn = async (url, init) => { calls.push({ url, body: JSON.parse(init.body), auth: init.headers.authorization }); return new Response(null, { status }); };
+  const fn = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return new Response(null, { status }); };
   fn.calls = calls;
   return fn;
 }
+const rows = (db) => db.raw.prepare("SELECT key, sha, action, source, status, attempts FROM approvals ORDER BY id").all().map((r) => ({ ...r }));
+const said = async (r) => (await r.json()).text;
 
-test("a request without Telegram's secret header is refused and recorded nowhere", async () => {
-  const db = fakeDB(), gh = github();
-  for (const s of ["", "wrong", "s3cret-but-longer"]) assert.equal((await handle(post(tap(1, `no:${HANDLE}:${SHA}`), s), env(db), gh)).status, 403);
-  assert.equal(db.updates.size, 0);
+test("requests without Telegram's secret, or with the wrong token, are refused and touch nothing", async () => {
+  const db = d1(), gh = github();
+  for (const s of ["", "wrong", "s3cret-but-longer"]) assert.equal((await handle(hook(publish(1), s), env(db), gh)).status, 403);
+  assert.equal((await handle(api("POST", "/claim", "mac-token"), env(db), gh)).status, 403);      // Mac cannot claim
+  assert.equal((await handle(api("POST", "/decide", "actions-token", {}), env(db), gh)).status, 403);   // Actions cannot decide
+  assert.equal((await handle(api("GET", "/health", "nope"), env(db), gh)).status, 403);
+  assert.equal(db.raw.prepare("SELECT COUNT(*) AS n FROM updates").get().n, 0);
   assert.equal(gh.calls.length, 0);
 });
 
-test("the owner's Publish tap starts the cloud desk once; a double tap and a Telegram retry do nothing", async () => {
-  const db = fakeDB(), gh = github();
-  const r = await handle(post(tap(1, `no:${HANDLE}:${SHA}`)), env(db), gh);
-  const body = await r.json();
-  assert.equal(body.method, "answerCallbackQuery");
-  assert.match(body.text, /Publishing from the cloud/);
-  assert.deepEqual(gh.calls[0].body, { ref: "main", inputs: { action: "publish", key: HANDLE, sha: SHA } });
-  assert.match(gh.calls[0].url, /repos\/o\/r\/actions\/workflows\/desk\.yml\/dispatches$/);
-  await handle(post(tap(1, `no:${HANDLE}:${SHA}`)), env(db), gh);          // Telegram retried the same update
-  const again = await (await handle(post(tap(2, `no:${HANDLE}:${SHA}`)), env(db), gh)).json();   // a second tap
-  assert.match(again.text, /Already received/);
+test("Publish queues one approval with the full hash from the notice; a retry or double tap adds nothing", async () => {
+  const db = d1(), gh = github();
+  assert.equal(await said(await handle(hook(publish(1)), env(db), gh)), "Got it. Publishing from the cloud.");
+  assert.deepEqual(gh.calls[0].body, { ref: "main" });                         // the run drains D1; no inputs
+  await handle(hook(publish(1)), env(db), gh);                                 // Telegram retried the update
+  assert.equal(await said(await handle(hook(publish(2)), env(db), gh)), "Already received. The cloud desk is on it.");
+  assert.deepEqual(rows(db), [{ key: HANDLE, sha: FULLHASH, action: "publish", source: "cloud", status: "pending", attempts: 0 }]);
   assert.equal(gh.calls.length, 1);
-  assert.equal(db.approvals[0].status, "started");
 });
 
-test("a tap from anyone but the owner, or outside the private chat, does nothing", async () => {
-  const db = fakeDB(), gh = github();
-  await handle(post(tap(1, `no:${HANDLE}:${SHA}`, 7)), env(db), gh);
-  const group = tap(2, `no:${HANDLE}:${SHA}`);
-  group.callback_query.message.chat.type = "group";
-  await handle(post(group), env(db), gh);
-  assert.equal(gh.calls.length, 0);
-  assert.equal([...db.updates.values()].filter((v) => v.route === "mac").length, 0);
+test("Publish then Drop on the same draft: only the first decision exists", async () => {
+  const db = d1(), gh = github();
+  await handle(hook(publish(1)), env(db), gh);
+  assert.match(await said(await handle(hook(drop(2)), env(db), gh)), /^Already decided: publish \(pending\)/);
+  assert.equal(rows(db).length, 1);
+  const mac = await (await handle(api("POST", "/decide", "mac-token", { key: HANDLE, action: "drop" }), env(db), gh)).json();
+  assert.deepEqual(mac, { ok: false, existing: { action: "publish", status: "pending", source: "cloud" } });   // nor the Mac
 });
 
-test("old buttons without a content hash, and LinkedIn taps, wait for the Mac in its queue", async () => {
-  const db = fakeDB(), gh = github();
-  const r = await (await handle(post(tap(5, `no:${HANDLE}`)), env(db), gh)).json();
-  assert.match(r.text, /Mac acts on this/);
-  await handle(post(tap(6, "p:20261229-1200-abc123")), env(db), gh);
-  assert.equal(gh.calls.length, 0);
-  const q = (offset, token = "mac-token") => handle(new Request(`https://desk.test/getUpdates?offset=${offset}`, { headers: { authorization: `Bearer ${token}` } }), env(db), gh);
-  assert.equal((await q(0, "nope")).status, 403);
-  assert.deepEqual((await (await q(0)).json()).result.map((u) => u.update_id), [5, 6]);
-  assert.deepEqual((await (await q(6)).json()).result.map((u) => u.update_id), [6]);   // offset confirms what came before
+test("a claim is taken once; a retry goes back to the queue up to 3 attempts, then fails and frees the draft", async () => {
+  const db = d1(), gh = github();
+  await handle(hook(publish(1)), env(db), gh);
+  const claim = async () => (await (await handle(api("POST", "/claim", "actions-token"), env(db), gh)).json()).approval;
+  const result = async (id, status) => (await (await handle(api("POST", "/result", "actions-token", { id, status, note: "n" }), env(db), gh)).json()).ok;
+  const a = await claim();
+  assert.deepEqual(a, { id: 1, key: HANDLE, sha: FULLHASH, action: "publish" });
+  assert.equal(await claim(), null);                                          // claimed: nobody else gets it
+  assert.equal(await result(1, "retry"), true);
+  assert.equal(rows(db)[0].status, "pending");
+  for (let i = 0; i < 2; i++) { await claim(); await result(1, "retry"); }
+  assert.deepEqual([rows(db)[0].status, rows(db)[0].attempts], ["failed", 3]);
+  assert.equal(await result(1, "done"), false);                               // only a claimed approval can finish
+  assert.equal(await said(await handle(hook(drop(9)), env(db), gh)), "Got it. Dropping from the cloud.");   // failed does not block
 });
 
-test("if GitHub refuses, the tap goes to the Mac and a second tap can retry", async () => {
-  const db = fakeDB();
-  const r = await (await handle(post(tap(1, `no:${HANDLE}:${SHA}`)), env(db), github(401))).json();
-  assert.match(r.text, /could not start \(HTTP 401\)/);
-  assert.equal(db.approvals.length, 0);
-  assert.equal(db.updates.get(1).route, "mac");
+test("if GitHub refuses the start, the approval stays queued and the cron starts the desk later", async () => {
+  const db = d1();
+  const down = async () => { throw new TypeError("network error"); };
+  assert.equal(await said(await handle(hook(publish(1)), env(db), down)), "Got it. Queued: the cloud desk starts within a few minutes.");
+  await sweep(env(db), down);                                                 // a network error does not crash the cron
+  db.raw.exec("DELETE FROM approvals; DELETE FROM updates");
+  assert.equal(await said(await handle(hook(publish(1)), env(db), github(401))), "Got it. Queued: the cloud desk starts within a few minutes.");
+  assert.equal(rows(db)[0].status, "pending");                                // kept, not deleted
   const gh = github();
-  await handle(post(tap(2, `no:${HANDLE}:${SHA}`)), env(db), gh);
+  await sweep(env(db), gh);
+  assert.equal(gh.calls.length, 0);                                           // waits 2 minutes before re-starting
+  db.raw.exec("UPDATE approvals SET updated = datetime('now', '-3 minutes')");
+  await sweep(env(db), gh);
   assert.equal(gh.calls.length, 1);
+  db.raw.exec("UPDATE approvals SET status = 'claimed', attempts = 1, updated = datetime('now', '-16 minutes')");
+  await sweep(env(db), gh);                                                   // a run died holding the claim
+  assert.equal(rows(db)[0].status, "pending");
 });
 
-test('"publish" typed as a reply to a notice acts on that notice\'s draft and hash', () => {
+test("the Mac claims a decision before acting, and the cloud then refuses a different one", async () => {
+  const db = d1(), gh = github();
+  const d = await (await handle(api("POST", "/decide", "mac-token", { key: HANDLE, action: "publish" }), env(db), gh)).json();
+  assert.deepEqual(d, { ok: true, id: 1 });
+  assert.match(await said(await handle(hook(drop(2)), env(db), gh)), /^Already decided: publish \(claimed\)/);
+  const done = await (await handle(api("POST", "/result", "mac-token", { id: 1, status: "done" }), env(db), gh)).json();
+  assert.equal(done.ok, true);
+  assert.equal((await (await handle(api("POST", "/result", "actions-token", { id: 1, status: "failed" }), env(db), gh)).json()).ok, false);
+});
+
+test("strangers, groups, old notices and LinkedIn taps never start the desk; the last two wait for the Mac", async () => {
+  const db = d1(), gh = github();
+  await handle(hook(publish(1, { from: 7 })), env(db), gh);
+  const group = publish(2);
+  group.callback_query.message.chat.type = "group";
+  await handle(hook(group), env(db), gh);
+  assert.match(await said(await handle(hook(publish(5, { text: "Draft note: an old notice" })), env(db), gh)), /Mac acts on this/);
+  await handle(hook(tap(6, "p:20261229-1200-abc123")), env(db), gh);
+  assert.equal(gh.calls.length, 0);
+  assert.equal(rows(db).length, 0);
+  const q = async (offset) => (await (await handle(api("GET", `/getUpdates?offset=${offset}`, "mac-token"), env(db), gh)).json()).result.map((u) => u.update_id);
+  assert.deepEqual(await q(0), [5, 6]);
+  assert.deepEqual(await q(6), [6]);                                         // an offset confirms what came before
+});
+
+test("a notice whose text hash does not match its button is not trusted", () => {
+  const u = publish(1, { text: `Text SHA-256: ${"f".repeat(64)}` });
+  assert.equal(approval(u).sha, null);
+});
+
+test('"publish" typed as a reply acts on that notice, with its full hash', () => {
   const msg = (text) => ({ update_id: 9, message: { text, chat: { id: OWNER, type: "private" }, from: { id: OWNER },
-    reply_to_message: { reply_markup: { inline_keyboard: [[{ text: "Publish", callback_data: `no:${HANDLE}:${SHA}` }, { text: "Drop", callback_data: `nd:${HANDLE}:${SHA}` }]] } } } });
-  assert.deepEqual(approval(msg("publish")), { action: "publish", key: HANDLE, sha: SHA });
-  assert.deepEqual(approval(msg("drop")), { action: "drop", key: HANDLE, sha: SHA });
+    reply_to_message: { text: NOTICE, reply_markup: { inline_keyboard: [[{ text: "Publish", callback_data: `no:${HANDLE}:${PREFIX}` }]] } } } });
+  assert.deepEqual(approval(msg("publish")), { action: "publish", key: HANDLE, prefix: PREFIX, sha: FULLHASH });
+  assert.equal(approval(msg("drop")).action, "drop");
   assert.equal(approval(msg("what is this")), null);
-  assert.equal(approval({ update_id: 1, message: { text: "publish", chat: { id: OWNER, type: "private" } } }), null);
+});
+
+test(`more than ${MAX_TAPS} approvals in ten minutes are refused`, async () => {
+  const db = d1(), gh = github();
+  for (let i = 0; i < MAX_TAPS; i++) await handle(hook(publish(100 + i, { handle: i.toString(16).padStart(12, "0") })), env(db), gh);
+  assert.match(await said(await handle(hook(publish(999)), env(db), gh)), /^Too many taps/);
+  assert.equal(rows(db).length, MAX_TAPS);
+});
+
+test("health reports open, stuck and failed approvals", async () => {
+  const db = d1(), gh = github();
+  await handle(hook(publish(1)), env(db), gh);
+  db.raw.exec("UPDATE approvals SET created = datetime('now', '-12 minutes')");
+  const h = await (await handle(api("GET", "/health", "actions-token"), env(db), gh)).json();
+  assert.deepEqual([h.pending, h.claimed, h.oldest_open_min, h.failed_last_hour], [1, 0, 12, 0]);
+});
+
+test("the entry module exports only the handler, which serves the routes", async () => {
+  // the Workers runtime refuses an entry module with other named exports (caught under wrangler dev, 29 Dec)
+  const mod = await import("./worker.mjs");
+  assert.deepEqual(Object.keys(mod), ["default"]);
+  assert.equal((await worker.fetch(new Request("https://desk.test/nope"), {})).status, 404);
 });
