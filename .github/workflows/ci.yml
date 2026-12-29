@@ -19,6 +19,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.12", cache: pip }
       - run: pip install --require-hashes -r requirements.lock && pip install --require-hashes -r requirements-tools.lock
+      # Node 22 for the cloud desk Worker's tests (node:sqlite runs its real schema); called from the pytest suite
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "22" }
       - run: python -m pytest -q tests
 
   e2e:                         # the built site in a real browser (the same checks gate every deploy)

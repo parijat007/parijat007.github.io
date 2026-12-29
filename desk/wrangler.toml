@@ -1,0 +1,18 @@
+# Watchfloor cloud desk (desk/worker.mjs). Deployed by mac/desk_setup.sh, which fills database_id in a temporary
+# copy; this file stays as committed. Secrets are set with `wrangler secret put`, never written here:
+# WEBHOOK_SECRET, GITHUB_TOKEN, MAC_TOKEN, ACTIONS_TOKEN, OWNER_CHAT_ID.
+name = "watchfloor-desk"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/2 * * * *"]   # start the desk again while an approval is pending or stuck (sweep in worker.mjs)
+
+[vars]
+REPO = "parijat007/parijat007.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "watchfloor-desk"
+database_id = "SET_BY_DESK_SETUP"

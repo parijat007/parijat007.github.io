@@ -10,6 +10,7 @@ Watchfloor: a static site (theparijat.com) plus a daily threat brief and an hour
   `run.py` is the one entry point for Mac jobs (`python -m digest.run note|topic|linkedin|doctor|model|fence`).
 - `site/`: Jinja templates and `build.py`. `data/` and `state/` are written by the jobs; don't hand-edit them.
 - `mac/`: launchd scripts for the Mac (local model, 05:45 ET brief). `.github/workflows/`: the cloud side.
+- `desk/`: the cloud desk Worker (Cloudflare free plan, D1): Publish and Drop with the Mac off (`mac/DESK_CLOUD.md`).
 - `config.yaml`: providers, chains per job (`llm.jobs`), daily caps, local time budgets.
 
 ## Prompts and skills (v5.0)
@@ -53,7 +54,8 @@ actionlint                                              # if you touched a workf
 - **Merging:** nothing merges without the owner's "merge N" naming the PR, with required checks green.
   "Go ahead" is not a merge approval. Agents open PRs with the `hold` label; they never merge.
 - **Keys:** never print, log, commit or ask for a key. They live only in GitHub secrets and the Mac Keychain
-  (account `watchfloor`).
+  (account `watchfloor`), plus the cloud desk Worker's own secrets (`mac/DESK_CLOUD.md`: webhook secret, Mac and
+  Actions tokens for the Worker, an Actions-only GitHub token for this repo).
 - **Models:** free providers only, no card, no paid tiers, with one owner-approved exception (5 Dec 2026): the
   OpenAI executive reviewer (`llm.providers.openai`), Press and escalations only, capped at its
   `monthly_budget_usd`. Add no other paid provider. Never automate a chat UI.

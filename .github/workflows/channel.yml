@@ -1,12 +1,12 @@
 name: Channel publisher
 
 # Posts each new brief and note to the public Telegram channel as soon as its page answers on the live site, once
-# each (state/channel_posted.json). Runs after every deploy: a Mac publish (Build and deploy site), the hourly watch
-# and the cloud brief. A post never links to a page that is not up yet; one whose page is not live waits for the next
-# deploy. See digest/channel.py (publish_pending).
+# each (state/channel_posted.json). Runs after every deploy: a Mac publish (Build and deploy site), the hourly watch,
+# the cloud brief and the cloud desk. A post never links to a page that is not up yet; one whose page is not live
+# waits for the next deploy. See digest/channel.py (publish_pending).
 on:
   workflow_run:
-    workflows: ["Build and deploy site", "Hourly watch", "Cloud brief (Mac offline backup)"]
+    workflows: ["Build and deploy site", "Hourly watch", "Cloud brief (Mac offline backup)", "Cloud desk"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

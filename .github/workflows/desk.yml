@@ -1,0 +1,49 @@
+name: Cloud desk
+
+# Completes the owner's Publish and Drop taps with the Mac on or off. The Telegram webhook Worker (desk/worker.mjs)
+# keeps each tap as a pending approval in D1 and starts this workflow; each run claims and completes every pending
+# approval (digest/desk.py), so a run GitHub drops loses nothing, and the Worker's 2-minute cron starts it again
+# while anything is pending or stuck. A draft is published only if its text has the exact SHA-256 the owner tapped.
+# A push made with this job's token starts no other workflow, so the deploy is called here; the Channel publisher
+# follows it.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: cloud-desk          # one run at a time; a dropped waiting run loses nothing (approvals live in D1)
+  cancel-in-progress: false
+
+jobs:
+  act:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write          # push data/notes/<slug>.md (tools/publish.sh, with the ledger)
+    outputs:
+      published: ${{ steps.desk.outputs.published }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install --require-hashes -r requirements.lock
+      - id: desk
+        env:
+          DESK_API_TOKEN:     ${{ secrets.DESK_API_TOKEN }}     # this job's token for the Worker (claim, result)
+          WF_NOTES_DIR:       ${{ runner.temp }}/notes
+          WF_RECEIPTS:        ${{ runner.temp }}/receipts.jsonl
+          DRAFTS_TOKEN:       ${{ secrets.DRAFTS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git config user.name  "watchfloor-bot"
+          git config user.email "watchfloor-bot@users.noreply.github.com"
+          python -m digest.desk
+
+  deploy:
+    needs: act
+    if: needs.act.outputs.published == 'true'
+    uses: ./.github/workflows/pages.yml
+    permissions: { contents: read, pages: write, id-token: write, attestations: write }
