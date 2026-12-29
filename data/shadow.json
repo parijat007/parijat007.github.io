@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:20:43+00:00",
+ "updated": "2026-12-29T07:20:42+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (34, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
-  "GitHub Malware Advisories": "ok (95)",
-  "OSV Malicious Packages": "ok (97)"
+  "Hacker News": "ok (1)",
+  "GitHub Malware Advisories": "ok (96)",
+  "OSV Malicious Packages": "ok (95)"
  },
  "items": [
   {
@@ -244,14 +244,16 @@
    "GitHub Malware Advisories": {
     "ids": [
      "GHSA-vh8q-43cr-rq68",
-     "GHSA-jxg7-r9gv-v33w"
+     "GHSA-jxg7-r9gv-v33w",
+     "GHSA-j246-q6mf-3m2m"
     ],
     "by_ecosystem": {
-     "npm": 2
+     "npm": 3
     },
     "samples": [
      "npm:@vinzzstarid/baileys",
-     "npm:mzazibaileys"
+     "npm:mzazibaileys",
+     "npm:pixel-shell-assets-c5ee22"
     ]
    },
    "OSV Malicious Packages": {
@@ -2021,6 +2023,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51100203",
+   "title": "Show HN: Relay - Route each AI agent task to the right model",
+   "hn_url": "https://news.ycombinator.com/item?id=51100203",
+   "url": "https://trynavix.com/",
+   "created": "2026-12-29T07:15:39Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T07:20:42+00:00"
+  },
+  {
    "hn_id": "51099204",
    "title": "AI Agents Complicate the Lives of Human Customer Support Staff",
    "hn_url": "https://news.ycombinator.com/item?id=51099204",
@@ -3174,5 +3188,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798525243
+ "hn_last": 1798528842
 }
