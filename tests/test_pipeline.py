@@ -805,7 +805,7 @@ def test_corrections_view_lists_only_changes_newest_first():
     assert [e["seq"] for e in v["fixes"]] == [4, 3] and v["briefs"] == 2 and v["head"] == "h4"
 
 
-def test_channel_post_is_plain_once_per_date(tmp_path, monkeypatch):
+def test_channel_post_is_plain_text():
     from digest import channel
     d = {"executive_pulse": "Two exploited flaws.", "items": [
         {"headline": "Flaw *with* _markdown_ [x]", "exploitation": "EXPLOITED_CONFIRMED"},
@@ -814,16 +814,6 @@ def test_channel_post_is_plain_once_per_date(tmp_path, monkeypatch):
     assert text.startswith("Watchfloor threat brief, Tuesday 24 November 2026")
     assert "• Flaw *with* _markdown_ [x] (Exploited (confirmed))" in text and "• Tool\n" in text
     assert text.endswith("https://theparijat.com/brief/2026-11-24/")
-    sent = []
-
-    class R:
-        status_code = 200
-        text = ""
-    monkeypatch.setattr(channel.requests, "post", lambda url, **k: sent.append(k["json"]) or R())
-    monkeypatch.setenv("TELEGRAM_CHANNEL_ID", "@test"); monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
-    assert channel.post(d, "2026-11-24", "https://x.test", tmp_path) is True
-    assert channel.post(d, "2026-11-24", "https://x.test", tmp_path) is False      # second runner: no repost
-    assert len(sent) == 1 and "parse_mode" not in sent[0]
 
 
 def _eval_tool():
@@ -1013,22 +1003,65 @@ def test_openrouter_discovery_accepts_switchable_reasoning_models(monkeypatch):
     llm._DISCOVERED.clear()
 
 
-def test_channel_posts_recent_notes_once(tmp_path, monkeypatch):
-    from digest import channel
+def _channel_site(tmp_path):
     (tmp_path / "data" / "notes").mkdir(parents=True)
+    (tmp_path / "data" / "briefs").mkdir(parents=True)
     (tmp_path / "data" / "notes" / "2026-11-25-spot.md").write_text(
         '---\ntitle: "AI Security Spotlight: tools"\ndate: 2026-11-25\nsummary: >\n  Short\n  summary.\ntags: [AI Security Spotlight]\n---\nBody')
     (tmp_path / "data" / "notes" / "2026-11-10-old.md").write_text('---\ntitle: "Old"\ndate: 2026-11-10\nsummary: x\n---\nBody')
-    sent = []
+    (tmp_path / "data" / "briefs" / "2026-11-26.json").write_text('{"executive_pulse": "Quiet.", "items": []}')
+    (tmp_path / "data" / "briefs" / "2026-11-20.json").write_text('{"executive_pulse": "Old.", "items": []}')
+
+
+def test_channel_posts_only_once_the_page_is_live(tmp_path, monkeypatch):
+    """29 Dec 2026: the brief job posted before its deploy, so 23 of 24 posts linked to a page that was not up yet
+    (one 32 hours early). Now nothing posts until its page answers 200, and each item posts once."""
+    from datetime import date
+    from digest import channel
+    _channel_site(tmp_path)
+    live, got, sent = set(), [], []
 
     class R:
-        status_code = 200
-        text = ""
-    monkeypatch.setattr(channel.requests, "post", lambda url, **k: sent.append(k["json"]["text"]) or R())
-    monkeypatch.setenv("TELEGRAM_CHANNEL_ID", "@t"); monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "x")
-    assert channel.post_notes("2026-11-26", "https://site.test", tmp_path) == ["2026-11-25-spot"]
-    assert channel.post_notes("2026-11-27", "https://site.test", tmp_path) == []          # once only
+        def __init__(self, code):
+            self.status_code, self.text = code, ""
+    def get(url, **k):
+        got.append(url)
+        r = R(200 if url in live or url in wrong else 404)
+        r.text = f'<link rel="canonical" href="{url if url in live else "https://site.test/"}">'
+        return r
+    wrong = {"https://site.test/brief/2026-11-26/"}                      # answers 200, but it is not that page
+    monkeypatch.setattr(channel.requests, "get", get)
+    monkeypatch.setattr(channel.requests, "post", lambda url, **k: sent.append(k["json"]["text"]) or R(200))
+    monkeypatch.setattr(channel.time, "sleep", lambda s: None)
+    run = lambda: channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=2)  # noqa: E731
+    assert run() == [] and sent == []                                   # deploy not done: nothing goes out
+    assert set(got) == {"https://site.test/brief/2026-11-26/", "https://site.test/expert-zone/2026-11-25-spot/"}
+    live.add("https://site.test/expert-zone/2026-11-25-spot/")
+    assert run() == ["note:2026-11-25-spot"]                            # the note is up, the brief still is not
     assert sent == ["AI Security Spotlight: tools\n\nShort summary.\n\nRead it: https://site.test/expert-zone/2026-11-25-spot/"]
+    dry = channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=1, dry_run=True)
+    assert dry == [] and len(sent) == 1                                 # 200 alone is not enough
+    live.add("https://site.test/brief/2026-11-26/")
+    assert channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=1,
+                                   dry_run=True) == ["2026-11-26"] and len(sent) == 1      # dry run sends nothing
+    assert run() == ["2026-11-26"] and sent[-1].endswith("https://site.test/brief/2026-11-26/")
+    assert run() == [] and len(sent) == 2                               # once only; old brief and note never post
+    done = json.loads((tmp_path / "state" / "channel_posted.json").read_text())
+    assert set(done) == {"2026-11-26", "note:2026-11-25-spot"}
+
+
+def test_channel_publisher_follows_every_deploy_and_layout_never_gates_one():
+    wf = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+    names = {yaml.safe_load(f.read_text())["name"] for f in wf.glob("*.yml")}
+    on = yaml.safe_load((wf / "channel.yml").read_text())[True]["workflow_run"]["workflows"]
+    assert set(on) <= names and {"Build and deploy site", "Hourly watch", "Cloud brief (Mac offline backup)"} <= set(on)
+    pages = (wf / "pages.yml").read_text()
+    assert '-m "not layout"' in pages and "needs: [test, build]" in pages
+
+
+def test_brief_run_no_longer_posts_to_the_channel():
+    src = (Path(__file__).resolve().parent.parent / "digest" / "main.py").read_text()
+    assert "post_notes" not in src and "channel import post" not in src
 
 
 def test_judge_fact_check_catches_numbers_not_in_source():

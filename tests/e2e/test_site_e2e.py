@@ -382,6 +382,7 @@ def test_styles_and_scripts_carry_a_content_fingerprint(site_dir):
     assert not bad, bad
 
 
+@pytest.mark.layout
 @pytest.mark.live
 def test_today_on_a_phone_puts_the_ranked_list_first_and_every_brief_says_how_it_was_made(browser, base_url):
     """UX plan items 1 and 2 (25 Dec 2026): on a phone the first ranked item sat 2,150px down, under the stats and the
@@ -499,6 +500,7 @@ def test_no_page_shows_a_cut_cve_id(site_dir):
     assert not bad, "CVE ids without their number:\n" + "\n".join(bad[:10])
 
 
+@pytest.mark.layout
 @pytest.mark.live
 def test_note_pages_put_simple_words_first_with_contents_and_share_at_the_end(browser, base_url):
     """UX plan item 6: on a phone six share buttons came before "In simple words"; long notes had no contents."""

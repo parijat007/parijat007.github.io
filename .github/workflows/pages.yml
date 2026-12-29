@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:                        # a failing test stops the deploy, whatever triggered it
+  test:                        # a failing test stops the deploy, whatever triggered it (runs beside build, not before it)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,7 +26,6 @@ jobs:
       - run: pip install --require-hashes -r requirements.lock && pip install --require-hashes -r requirements-tools.lock
       - run: python -m pytest -q tests
   build:
-    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -43,7 +42,9 @@ jobs:
       # End-to-end check of the built site before it can ship: every page loads in a real browser with no
       # script error, CSP violation or missing file, every internal link resolves, feeds parse, features work.
       - run: pip install --require-hashes -r requirements-e2e.lock && python -m playwright install --with-deps chromium
-      - run: python -m pytest -q -p no:cacheprovider tests/e2e
+      # Pixel budgets that new content can exceed (marker `layout`) run in CI on every PR and on the live site in
+      # `smoke`, never here: a long headline must not hold a brief or note off the site (29 Dec 2026, 7+ hours).
+      - run: python -m pytest -q -p no:cacheprovider -m "not layout" tests/e2e
         env: { E2E_SITE_DIR: _site }
       # Signed build provenance (Sigstore, public transparency log): proves build.json, and through its
       # per-file hashes and ledger head every file of the site, came from this repository's workflow.
@@ -54,7 +55,7 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with: { path: _site, include-hidden-files: true }
   deploy:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write
