@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:04:43+00:00",
+ "updated": "2026-12-29T19:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (107)"
  },
@@ -2110,6 +2110,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51108296",
+   "title": "Show HN: Ixway – OSS AI gateway for coding agents, apps and teams in Elixir",
+   "hn_url": "https://news.ycombinator.com/item?id=51108296",
+   "url": "https://github.com/Ixway-Labs/ixway",
+   "created": "2026-12-29T19:07:27Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T19:20:31+00:00"
+  },
+  {
    "hn_id": "51107988",
    "title": "Doroko A secure p2p zero-account workspace where AI agents work as a team",
    "hn_url": "https://news.ycombinator.com/item?id=51107988",
@@ -3710,5 +3722,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798571083
+ "hn_last": 1798572031
 }
