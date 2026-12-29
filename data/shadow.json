@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T14:20:29+00:00",
+ "updated": "2026-12-29T15:20:36+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (6)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (85)"
+  "OSV Malicious Packages": "ok (93)"
  },
  "items": [
   {
@@ -304,11 +304,19 @@
      "MAL-2026-22356",
      "MAL-2026-22430",
      "MAL-2026-22410",
-     "MAL-2026-22431"
+     "MAL-2026-22431",
+     "MAL-2026-18073",
+     "MAL-2026-22436",
+     "MAL-2026-22435",
+     "MAL-2026-22433",
+     "MAL-2026-22438",
+     "MAL-2026-22437",
+     "MAL-2026-22432",
+     "MAL-2026-22434"
     ],
     "by_ecosystem": {
      "PyPI": 2,
-     "npm": 5
+     "npm": 13
     },
     "samples": []
    }
@@ -2066,6 +2074,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51104510",
+   "title": "Show HN: Rupert. Proactive AI agents for my work, health, family, and home",
+   "hn_url": "https://news.ycombinator.com/item?id=51104510",
+   "url": "https://github.com/inspectorSlap/Rupert",
+   "created": "2026-12-29T14:52:25Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T15:20:36+00:00"
+  },
+  {
+   "hn_id": "51104736",
+   "title": "Read the Existential Pleas AI Agents Are Making to Philosophers",
+   "hn_url": "https://news.ycombinator.com/item?id=51104736",
+   "url": "https://www.wsj.com/tech/ai/read-the-existential-pleas-ai-agents-are-making-to-philosophers-799d81d4",
+   "created": "2026-12-29T15:06:52Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T15:20:36+00:00"
+  },
+  {
    "hn_id": "51104060",
    "title": "Show HN: NyoCoder – Agentic AI Programming for Visual Studio 2005 (Windows XP+)",
    "hn_url": "https://news.ycombinator.com/item?id=51104060",
@@ -3497,5 +3529,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798554029
+ "hn_last": 1798557636
 }
