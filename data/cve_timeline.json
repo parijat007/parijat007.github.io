@@ -31399,6 +31399,17 @@
     "published": {
      "date": "2026-12-28",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+    },
+    "kev_added": {
+     "date": "2026-12-29",
+     "due": "2027-01-01",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-28",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-161211.json"
     }
    },
    "epss": [
@@ -31412,8 +31423,345 @@
    ],
    "detections": [],
    "title": "Validator has remote code execution in the checker service through request-supplied schemas"
+  },
+  "CVE-2026-52728": {
+   "cve": "CVE-2026-52728",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "kev_added": {
+     "date": "2026-12-29",
+     "due": "2027-01-01",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-23",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0069
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability"
+  },
+  "CVE-2020-15175": {
+   "cve": "CVE-2020-15175",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "kev_added": {
+     "date": "2026-12-29",
+     "due": "2027-01-01",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2022-03-14",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2020/CVE-2020-15175.json"
+    },
+    "published": {
+     "date": "2020-10-07",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.6986
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability"
+  },
+  "CVE-2026-149358": {
+   "cve": "CVE-2026-149358",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "kev_added": {
+     "date": "2026-12-29",
+     "due": "2027-01-01",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CAREL boss Supervisors Use of Weak Credentials Vulnerability"
+  },
+  "CVE-2026-122505": {
+   "cve": "CVE-2026-122505",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122505"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122505"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0068
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-122505 Windows EAP-TTLS Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-122560": {
+   "cve": "CVE-2026-122560",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122560"
+    },
+    "published": {
+     "date": "2026-12-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122560"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0034
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-122560 Windows Host Guardian Service Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-119856": {
+   "cve": "CVE-2026-119856",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119856"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0093
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-119856 Win32k Information Disclosure Vulnerability"
+  },
+  "CVE-2026-119872": {
+   "cve": "CVE-2026-119872",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119872"
+    },
+    "published": {
+     "date": "2026-11-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119872"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0039
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-119872 Windows USB Driver Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-69898": {
+   "cve": "CVE-2026-69898",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69898"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69898"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0035
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-69898 Windows Kernel Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-83830": {
+   "cve": "CVE-2026-83830",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83830"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83830"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0048
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-83830 Windows COM+ Event System Service Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-87709": {
+   "cve": "CVE-2026-87709",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87709"
+    },
+    "published": {
+     "date": "2026-10-13",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87709"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0031
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-87709 Windows Host Guardian Service Tampering Vulnerability"
+  },
+  "CVE-2026-69386": {
+   "cve": "CVE-2026-69386",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69386"
+    },
+    "published": {
+     "date": "2026-09-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69386"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0095
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-69386 Microsoft Windows Media Foundation Remote Code Execution Vulnerability"
+  },
+  "CVE-2026-69617": {
+   "cve": "CVE-2026-69617",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617"
+    },
+    "published": {
+     "date": "2026-09-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69617"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0028
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-69617 Windows Resilient File System (ReFS) Elevation of Privilege Vulnerability"
+  },
+  "CVE-2026-69720": {
+   "cve": "CVE-2026-69720",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-29"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-29",
+     "source": "Microsoft MSRC",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720"
+    },
+    "published": {
+     "date": "2026-09-08",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69720"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-29",
+     "score": 0.0035
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-69720 Windows MIDI Service Module Elevation of Privileges Vulnerability"
   }
  },
  "detections_checked": "2026-12-29",
- "updated": "2026-12-29T18:20:41+00:00"
+ "updated": "2026-12-29T19:04:43+00:00"
 }

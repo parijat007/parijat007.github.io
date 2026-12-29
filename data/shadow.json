@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:20:41+00:00",
+ "updated": "2026-12-29T19:04:43+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (95)"
+  "OSV Malicious Packages": "ok (107)"
  },
  "items": [
   {
@@ -335,11 +335,24 @@
      "MAL-2026-22384",
      "MAL-2026-22440",
      "MAL-2026-22439",
-     "MAL-2026-22388"
+     "MAL-2026-22388",
+     "MAL-2026-20948",
+     "MAL-2026-22449",
+     "MAL-2026-22452",
+     "MAL-2026-22447",
+     "MAL-2026-22443",
+     "MAL-2026-22451",
+     "MAL-2026-22446",
+     "MAL-2026-22448",
+     "MAL-2026-22444",
+     "MAL-2026-22442",
+     "MAL-2026-22445",
+     "MAL-2026-22450",
+     "MAL-2026-22441"
     ],
     "by_ecosystem": {
      "PyPI": 2,
-     "npm": 18
+     "npm": 31
     },
     "samples": []
    }
@@ -2097,6 +2110,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51107988",
+   "title": "Doroko A secure p2p zero-account workspace where AI agents work as a team",
+   "hn_url": "https://news.ycombinator.com/item?id=51107988",
+   "url": "http://doroko.jaysmito.dev/",
+   "created": "2026-12-29T18:45:44Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T19:04:43+00:00"
+  },
+  {
+   "hn_id": "51107958",
+   "title": "Run DeepSeek v4.1 Flash on AMD Ryzen AI Max Pro 400 Series Agentic PCs",
+   "hn_url": "https://news.ycombinator.com/item?id=51107958",
+   "url": "https://www.amd.com/en/blogs/2026/run-deepseek-v4-1-flash-ryzen-ai-max-pro-400-agentic-pcs.html",
+   "created": "2026-12-29T18:43:09Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T19:04:43+00:00"
+  },
+  {
    "hn_id": "51107490",
    "title": "We gave five AI agents a CSV and no API key",
    "hn_url": "https://news.ycombinator.com/item?id=51107490",
@@ -3673,5 +3710,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798568441
+ "hn_last": 1798571083
 }

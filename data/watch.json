@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:20:41+00:00",
+ "updated": "2026-12-29T19:04:43+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,567 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-161211",
+   "kind": "KEV",
+   "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+   "summary": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user r",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+   "published": "2026-12-29",
+   "cves": [
+    "CVE-2026-161211"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0295,
+    "percentile": 0.88
+   },
+   "poc": 1,
+   "kev_due": "2027-01-01",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Validator Nu.Validator"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-52728",
+   "kind": "KEV",
+   "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+   "summary": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+   "published": "2026-12-29",
+   "cves": [
+    "CVE-2026-52728"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0069,
+    "percentile": 0.542
+   },
+   "poc": 0,
+   "kev_due": "2027-01-01",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "pluginsGLPI GenericObject"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2020-15175",
+   "kind": "KEV",
+   "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+   "summary": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing s",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+   "published": "2026-12-29",
+   "cves": [
+    "CVE-2020-15175"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.6986,
+    "percentile": 0.994
+   },
+   "poc": 1,
+   "kev_due": "2027-01-01",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "GLPI Project / Teclib GLPI"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-149358",
+   "kind": "KEV",
+   "title": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+   "summary": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose sup",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+   "published": "2026-12-29",
+   "cves": [
+    "CVE-2026-149358"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": "2027-01-01",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "CAREL boss Supervisors"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-122505",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-122505 Windows EAP-TTLS Remote Code Execution Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122505",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-122505"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0068,
+    "percentile": 0.539
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-122560",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-122560 Windows Host Guardian Service Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122560",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-122560"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0034,
+    "percentile": 0.287
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-119856",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-119856 Win32k Information Disclosure Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-119856"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0093,
+    "percentile": 0.626
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-119872",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-119872 Windows USB Driver Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119872",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-119872"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0039,
+    "percentile": 0.342
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-69898",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-69898 Windows Kernel Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69898",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-69898"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0035,
+    "percentile": 0.303
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-83830",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-83830 Windows COM+ Event System Service Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83830",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-83830"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0048,
+    "percentile": 0.43
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-87709",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-87709 Windows Host Guardian Service Tampering Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87709",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-87709"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0031,
+    "percentile": 0.246
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-69386",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-69386 Microsoft Windows Media Foundation Remote Code Execution Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69386",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-69386"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0095,
+    "percentile": 0.632
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-69617",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-69617 Windows Resilient File System (ReFS) Elevation of Privilege Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-69617"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0028,
+    "percentile": 0.211
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-69720",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-69720 Windows MIDI Service Module Elevation of Privileges Vulnerability",
+   "summary": "Updated an acknowledgement. This is an informational change only.",
+   "source": "Microsoft MSRC",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720",
+   "published": "2026-12-29T16:00:00+00:00",
+   "cves": [
+    "CVE-2026-69720"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0035,
+    "percentile": 0.304
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-29T19:04:43+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system",
+     "platforms": [
+      "Windows"
+     ]
+    }
+   ]
+  },
   {
    "id": "GHSA-h42g-x9f9-rgvr",
    "kind": "GHSA",
@@ -27,9 +588,9 @@
     "score": 0.0295,
     "percentile": 0.88
    },
-   "poc": 0,
-   "kev_due": null,
-   "ransomware": null,
+   "poc": 1,
+   "kev_due": "2027-01-01",
+   "ransomware": "Unknown",
    "stack_match": [
     "Docker",
     "npm"
@@ -47,9 +608,9 @@
    },
    "affected": [
     {
-     "category": "dev",
-     "label": "Code & CI/CD",
-     "product": "nu.validator:validator"
+     "category": "other",
+     "label": "Other",
+     "product": "Validator Nu.Validator"
     }
    ]
   },
