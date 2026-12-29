@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:20:32+00:00",
+ "updated": "2026-12-29T14:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
-  "GitHub Malware Advisories": "ok (97)",
-  "OSV Malicious Packages": "ok (84)"
+  "Hacker News": "ok (6)",
+  "GitHub Malware Advisories": "ok (100)",
+  "OSV Malicious Packages": "ok (85)"
  },
  "items": [
   {
@@ -270,16 +270,30 @@
      "GHSA-vh8q-43cr-rq68",
      "GHSA-jxg7-r9gv-v33w",
      "GHSA-j246-q6mf-3m2m",
-     "GHSA-q34f-vgj9-wh8h"
+     "GHSA-q34f-vgj9-wh8h",
+     "GHSA-j7hw-f4v4-34wp",
+     "GHSA-ghp8-jwvj-g3rm",
+     "GHSA-p9r3-7j7x-c8r6",
+     "GHSA-p8wx-cxm3-6wwx",
+     "GHSA-m8xq-mf3g-93hw",
+     "GHSA-x65h-p2jq-w9jr",
+     "GHSA-f3xp-6frf-56gh",
+     "GHSA-g4xf-c64w-m9vh"
     ],
     "by_ecosystem": {
-     "npm": 4
+     "npm": 12
     },
     "samples": [
      "npm:@vinzzstarid/baileys",
      "npm:mzazibaileys",
      "npm:pixel-shell-assets-c5ee22",
-     "npm:bfin-utils"
+     "npm:bfin-utils",
+     "npm:@bmhlabs/postcss-motion-scale",
+     "npm:tailwindcss-motion-extras",
+     "npm:tailwind-kinetica",
+     "npm:tailwind-animora",
+     "npm:motion-helpers-compat",
+     "npm:animatecss-tailwind-keyframes"
     ]
    },
    "OSV Malicious Packages": {
@@ -289,11 +303,12 @@
      "MAL-2026-22311",
      "MAL-2026-22356",
      "MAL-2026-22430",
-     "MAL-2026-22410"
+     "MAL-2026-22410",
+     "MAL-2026-22431"
     ],
     "by_ecosystem": {
      "PyPI": 2,
-     "npm": 4
+     "npm": 5
     },
     "samples": []
    }
@@ -2051,6 +2066,79 @@
  },
  "triggers": [
   {
+   "hn_id": "51104060",
+   "title": "Show HN: NyoCoder – Agentic AI Programming for Visual Studio 2005 (Windows XP+)",
+   "hn_url": "https://news.ycombinator.com/item?id=51104060",
+   "url": "https://github.com/randomNinja64/NyoCoder",
+   "created": "2026-12-29T14:20:05Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T14:20:29+00:00"
+  },
+  {
+   "hn_id": "51103697",
+   "title": "Show HN: Session Handoff Kit – Markdown templates so coding agents resume work",
+   "hn_url": "https://news.ycombinator.com/item?id=51103697",
+   "url": "https://github.com/thebuilderspatch/session-handoff-kit",
+   "created": "2026-12-29T13:49:03Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T14:20:29+00:00"
+  },
+  {
+   "hn_id": "51104052",
+   "title": "Show HN: Offline-verifiable Ed25519 receipts, pre-execution guard for MCP agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51104052",
+   "url": "https://github.com/caelara-labs/mcp",
+   "created": "2026-12-29T14:19:38Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-29T14:20:29+00:00"
+  },
+  {
+   "hn_id": "51103294",
+   "title": "Show HN: Ceviora – Which secrets to rotate after NPM/GitHub Action compromise",
+   "hn_url": "https://news.ycombinator.com/item?id=51103294",
+   "url": "https://github.com/ceviora/ceviora",
+   "created": "2026-12-29T13:21:08Z",
+   "query": "npm",
+   "topics": [
+    "npm_pypi",
+    "github_actions"
+   ],
+   "first_seen": "2026-12-29T14:20:29+00:00"
+  },
+  {
+   "hn_id": "51103706",
+   "title": "Show HN:Free security skills for AI agents (MIT, open source)",
+   "hn_url": "https://news.ycombinator.com/item?id=51103706",
+   "url": "https://github.com/AbliteratedAIHQ/awesome-abliterated-security",
+   "created": "2026-12-29T13:49:40Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T14:20:29+00:00"
+  },
+  {
+   "hn_id": "51103315",
+   "title": "Show HN: Soltraya, governed execution for AI agents that cannot exceed intent",
+   "hn_url": "https://news.ycombinator.com/item?id=51103315",
+   "url": "https://soltraya.com",
+   "created": "2026-12-29T13:22:28Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-29T14:20:29+00:00"
+  },
+  {
    "hn_id": "51103088",
    "title": "Show HN: NexaPilot – Approval-Gated B2B AR Ledger, Odoo Connector, and MCP",
    "hn_url": "https://news.ycombinator.com/item?id=51103088",
@@ -3409,5 +3497,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798550432
+ "hn_last": 1798554029
 }
