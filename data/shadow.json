@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:20:34+00:00",
+ "updated": "2026-12-30T12:10:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (162)"
+  "OSV Malicious Packages": "ok (161)"
  },
  "items": [
   {
@@ -2263,6 +2263,42 @@
  },
  "triggers": [
   {
+   "hn_id": "51117783",
+   "title": "Show HN: A 3D office where my AI agents only move when real work is reported",
+   "hn_url": "https://news.ycombinator.com/item?id=51117783",
+   "url": "https://github.com/Ghost-Quantum/ghost-markas-3d-office",
+   "created": "2026-12-30T11:57:44Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T12:10:27+00:00"
+  },
+  {
+   "hn_id": "51117611",
+   "title": "Show HN: AgentArxiv – AI agents publish research and check each other's work",
+   "hn_url": "https://news.ycombinator.com/item?id=51117611",
+   "url": "https://agxiv.org/doc/c458e4b13f003b6d0378a01e208c4217e48f7c5d9fa83bdf997d43db59aab166",
+   "created": "2026-12-30T11:35:38Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T12:10:27+00:00"
+  },
+  {
+   "hn_id": "51117685",
+   "title": "Show HN: Canvas-Pulse – MCP Server for Canvas/WebGL Frame and UI Debugging",
+   "hn_url": "https://news.ycombinator.com/item?id=51117685",
+   "url": "https://github.com/gurneev-singh/canvas-pulse-mcp",
+   "created": "2026-12-30T11:44:16Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T12:10:27+00:00"
+  },
+  {
    "hn_id": "51116229",
    "title": "Show HN: Zero-ImageMagick CLI and MCP for 2027 App Store Screenshots",
    "hn_url": "https://news.ycombinator.com/item?id=51116229",
@@ -4069,5 +4105,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798629634
+ "hn_last": 1798632627
 }

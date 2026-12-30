@@ -32071,7 +32071,8 @@
     }
    ],
    "briefs": [
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
    ],
    "detections": [],
    "title": "Validator has remote code execution in the checker service through request-supplied schemas"
@@ -32113,7 +32114,9 @@
      "score": 0.0069
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-30"
+   ],
    "detections": [],
    "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability"
   },
@@ -32154,7 +32157,9 @@
      "score": 0.6986
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-30"
+   ],
    "detections": [],
    "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability"
   },
@@ -32182,7 +32187,9 @@
     }
    },
    "epss": [],
-   "briefs": [],
+   "briefs": [
+    "2026-12-30"
+   ],
    "detections": [],
    "title": "CAREL boss Supervisors Use of Weak Credentials Vulnerability"
   },
@@ -32488,5 +32495,5 @@
   }
  },
  "detections_checked": "2026-12-30",
- "updated": "2026-12-30T11:20:34+00:00"
+ "updated": "2026-12-30T12:10:27+00:00"
 }
