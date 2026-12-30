@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:20:31+00:00",
+ "updated": "2026-12-30T08:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (160)"
+  "OSV Malicious Packages": "ok (161)"
  },
  "items": [
   {
@@ -317,10 +317,11 @@
      "MAL-2026-22493",
      "MAL-2026-22496",
      "MAL-2026-22498",
-     "MAL-2026-22499"
+     "MAL-2026-22499",
+     "MAL-2026-22497"
     ],
     "by_ecosystem": {
-     "npm": 10,
+     "npm": 11,
      "PyPI": 6
     },
     "samples": []
@@ -2260,6 +2261,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51115576",
+   "title": "Market microstructure terminal with an MCP server that draws on charts",
+   "hn_url": "https://news.ycombinator.com/item?id=51115576",
+   "url": "https://github.com/shadowsync8-oss/sniperp-mcp",
+   "created": "2026-12-30T07:22:36Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T08:20:30+00:00"
+  },
+  {
    "hn_id": "51114959",
    "title": "Show HN: Tik2Text – No-Signup TikTok/Douyin Transcription API, Remote MCP, Skill",
    "hn_url": "https://news.ycombinator.com/item?id=51114959",
@@ -4042,5 +4055,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798615231
+ "hn_last": 1798618830
 }
