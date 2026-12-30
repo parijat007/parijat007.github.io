@@ -249,7 +249,7 @@ delivery:
 # Cloud desk (desk/worker.js, mac/DESK_CLOUD.md): Publish and Drop work with the Mac off. The Worker's public URL
 # (not a secret), set after mac/desk_setup.sh; empty = the Mac reads Telegram itself, as before.
 desk:
-  worker_url: ""
+  worker_url: "https://watchfloor-desk.watchfloor-desk.workers.dev"
 
 # Hourly Watch (deterministic, runs on GitHub Actions)
 watch:
