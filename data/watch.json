@@ -1,16 +1,137 @@
 {
- "updated": "2026-12-30T19:20:29+00:00",
+ "updated": "2026-12-30T20:20:33+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (1)",
+  "CISA Advisories": "ok (2)",
   "Microsoft MSRC": "ok (10)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
-  "AWS Security Bulletins": "ok (0)"
+  "AWS Security Bulletins": "ok (2)"
  },
  "entries": [
+  {
+   "id": "/node/26031",
+   "kind": "ADVISORY",
+   "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+   "summary": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CV",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+   "published": "2026-12-30T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-107101",
+    "CVE-2026-107105",
+    "CVE-2026-13403",
+    "CVE-2026-149566"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0126,
+    "percentile": 0.714
+   },
+   "poc": 2,
+   "kev_due": "2027-01-02",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "VMware"
+   ],
+   "first_seen": "2026-12-30T20:20:33+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Trellix Trellix HX Console"
+    },
+    {
+     "category": "virtual",
+     "label": "Virtualisation & containers",
+     "product": "Broadcom VMware vCenter"
+    }
+   ]
+  },
+  {
+   "id": "f932d143a2125a5d592823156b445fdbda745a68",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-151871 - Missing authorization in the kernel-internal supervisor calls in the Arm Cortex-R82 MPU port in FreeRTOS-Kernel",
+   "summary": "Bulletin ID: 2026-239-AWS Publication Date: 12/30/2026 11:30 AM PST Description: FreeRTOS-Kernel is an open-source real-time operating system kernel for microcontrollers and small microprocessors. We are aware of CVE-2026-151871, an issue in the Arm Cortex-R82 MPU port in FreeRTO",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-239-aws/",
+   "published": "2026-12-30T19:43:52+00:00",
+   "cves": [
+    "CVE-2026-151871"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-30T20:20:33+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "os",
+     "label": "Operating system"
+    }
+   ]
+  },
+  {
+   "id": "23dcf37b14e12ee60fe0ae628b33b7c326197db5",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-156608 - Improper verification of a communication endpoint in web experience auto-discovery in the Amazon Q Business browser extension",
+   "summary": "Bulletin ID: 2026-240-AWS Publication Date: 12/30/2026 12:00 PM PST Description: The Amazon Q Business browser extension is a browser add-on for Chrome and Firefox that lets enterprise users interact with their organization's Amazon Q Business web experience from the browser side",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-240-aws/",
+   "published": "2026-12-30T20:05:33+00:00",
+   "cves": [
+    "CVE-2026-156608"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-30T20:20:33+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "GHSA-rc5x-vh5v-473f",
    "kind": "GHSA",
@@ -1948,53 +2069,6 @@
      "platforms": [
       "Windows"
      ]
-    }
-   ]
-  },
-  {
-   "id": "/node/26007",
-   "kind": "ADVISORY",
-   "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-   "summary": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnera",
-   "source": "CISA Advisories",
-   "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-   "published": "2026-12-23T12:00:00+00:00",
-   "cves": [
-    "CVE-2026-125615",
-    "CVE-2026-144980",
-    "CVE-2026-156441",
-    "CVE-2026-156442"
-   ],
-   "cvss": null,
-   "epss": {
-    "score": 0.7463,
-    "percentile": 0.995
-   },
-   "poc": 1,
-   "kev_due": "2026-12-26",
-   "ransomware": "Unknown",
-   "stack_match": [],
-   "first_seen": "2026-12-23T19:20:33+00:00",
-   "required_action": null,
-   "fix": {
-    "weakness": "Authentication bypass",
-    "compensating_controls": [
-     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
-     "Require phishing-resistant MFA for administrative access where the product supports it",
-     "Rotate admin credentials and API keys, and remove unknown admin accounts"
-    ],
-    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
-   },
-   "affected": [
-    {
-     "category": "other",
-     "label": "Other",
-     "product": "Six Apart Movable Type"
-    },
-    {
-     "category": "network",
-     "label": "Network device",
-     "product": "Quantum CatDV"
     }
    ]
   }

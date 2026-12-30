@@ -1,19 +1,33 @@
 {
- "updated": "2026-12-30T19:20:29+00:00",
+ "updated": "2026-12-30T20:20:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
   "StepSecurity": "ok (1)",
   "Snyk": "ok (1)",
   "Wiz": "ok (0)",
-  "ReversingLabs": "ok (0)",
+  "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (143)"
+  "OSV Malicious Packages": "ok (142)"
  },
  "items": [
+  {
+   "id": "https://www.reversinglabs.com/blog/securing-software-from-agentic-code-to-quantum-readiness-spectra-assure-2026-year-in-review",
+   "title": "Securing Software from Agentic Code to Quantum Readiness: Spectra Assure 2026 Year in Review",
+   "url": "https://www.reversinglabs.com/blog/securing-software-from-agentic-code-to-quantum-readiness-spectra-assure-2026-year-in-review",
+   "source": "ReversingLabs",
+   "tier": "research",
+   "published": "2026-12-31T15:00:00+00:00",
+   "first_seen": "2026-12-30T20:20:33+00:00",
+   "score": 25,
+   "topics": [
+    "ai_agent"
+   ],
+   "covered": false
+  },
   {
    "id": "https://snyk.io/blog/best-of-snyk-content-2026-proof-is-in-the-pudding/",
    "title": "The Proof Is in the Pudding: The Best of Snyk Content in 2026",
@@ -361,10 +375,19 @@
      "MAL-2026-21613",
      "MAL-2026-22385",
      "MAL-2026-22454",
-     "MAL-2026-22457"
+     "MAL-2026-22457",
+     "MAL-2025-3398",
+     "MAL-2026-22510",
+     "MAL-2026-22508",
+     "MAL-2026-22509",
+     "MAL-2026-22507",
+     "MAL-2026-22506",
+     "MAL-2025-3424",
+     "MAL-2026-22511",
+     "MAL-2026-22512"
     ],
     "by_ecosystem": {
-     "npm": 19,
+     "npm": 28,
      "PyPI": 8
     },
     "samples": []
@@ -2303,6 +2326,42 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51123756",
+   "title": "FrostWire: BitTorrent Client for AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51123756",
+   "url": "https://torrentfreak.com/frostwire-launches-bittorrent-client-for-ai-agents/",
+   "created": "2026-12-30T20:15:45Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T20:20:33+00:00"
+  },
+  {
+   "hn_id": "51123407",
+   "title": "Spool: Messaging for AI agent swarms in Rust and Python",
+   "hn_url": "https://news.ycombinator.com/item?id=51123407",
+   "url": "https://github.com/matt-quant-heads-io/spool",
+   "created": "2026-12-30T19:52:15Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T20:20:33+00:00"
+  },
+  {
+   "hn_id": "51123076",
+   "title": "Scammers have AI agents. So should you",
+   "hn_url": "https://news.ycombinator.com/item?id=51123076",
+   "url": "https://wonderstand.ai/tools/guard",
+   "created": "2026-12-30T19:31:30Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T20:20:33+00:00"
+  },
   {
    "hn_id": "51122489",
    "title": "Bleeding Frog, a headless site crawler and MCP server in Blood 0.0.26",
@@ -4340,5 +4399,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798658429
+ "hn_last": 1798662033
 }

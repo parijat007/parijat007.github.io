@@ -32508,6 +32508,16 @@
     "published": {
      "date": "2026-12-14",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-11",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-107105.json"
     }
    },
    "epss": [
@@ -32535,6 +32545,16 @@
     "published": {
      "date": "2026-12-17",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-11",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-149566.json"
     }
    },
    "epss": [
@@ -32562,6 +32582,16 @@
     "published": {
      "date": "2026-12-14",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-11",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-13403.json"
     }
    },
    "epss": [
@@ -32589,6 +32619,16 @@
     "published": {
      "date": "2026-12-14",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-11",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-107101.json"
     }
    },
    "epss": [
@@ -32621,6 +32661,11 @@
     "published": {
      "date": "2026-12-10",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
     }
    },
    "epss": [
@@ -32648,6 +32693,16 @@
     "published": {
      "date": "2026-12-29",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-11",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-160616.json"
     }
    },
    "epss": [
@@ -32744,8 +32799,50 @@
    "briefs": [],
    "detections": [],
    "title": "AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"`"
+  },
+  "CVE-2026-151871": {
+   "cve": "CVE-2026-151871",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-239-aws/"
+    },
+    "published": {
+     "date": "2026-12-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151871"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-151871 - Missing authorization in the kernel-internal supervisor calls in the Arm Cortex-R82 MPU port in FreeRTOS-Kernel"
+  },
+  "CVE-2026-156608": {
+   "cve": "CVE-2026-156608",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "AWS Security Bulletins",
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-240-aws/"
+    },
+    "published": {
+     "date": "2026-12-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156608"
+    }
+   },
+   "epss": [],
+   "briefs": [],
+   "detections": [],
+   "title": "CVE-2026-156608 - Improper verification of a communication endpoint in web experience auto-discovery in the Amazon Q Business browser extension"
   }
  },
  "detections_checked": "2026-12-30",
- "updated": "2026-12-30T19:20:29+00:00"
+ "updated": "2026-12-30T20:20:33+00:00"
 }
