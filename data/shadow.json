@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:20:46+00:00",
+ "updated": "2026-12-30T13:10:36+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (161)"
+  "OSV Malicious Packages": "ok (162)"
  },
  "items": [
   {
@@ -296,11 +296,16 @@
      "GHSA-x222-xghc-654v",
      "GHSA-cjm6-c7wx-xfrh",
      "GHSA-2f2j-vpx6-qvjj",
-     "GHSA-j9w2-8p8f-wgr5"
+     "GHSA-j9w2-8p8f-wgr5",
+     "GHSA-vcr7-9m4q-fhcv",
+     "GHSA-974c-x9c9-q2qx",
+     "GHSA-v9w8-5r5m-3hmc",
+     "GHSA-r7q4-f7pp-jgwp",
+     "GHSA-4396-w8g5-mwpg"
     ],
     "by_ecosystem": {
-     "npm": 9,
-     "pip": 7
+     "npm": 13,
+     "pip": 8
     },
     "samples": [
      "npm:ucm-portal",
@@ -334,11 +339,12 @@
      "MAL-2026-22498",
      "MAL-2026-22499",
      "MAL-2026-22497",
-     "MAL-2026-22500"
+     "MAL-2026-22500",
+     "MAL-2026-22501"
     ],
     "by_ecosystem": {
      "npm": 11,
-     "PyPI": 7
+     "PyPI": 8
     },
     "samples": []
    }
@@ -4119,5 +4125,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798633246
+ "hn_last": 1798636236
 }
