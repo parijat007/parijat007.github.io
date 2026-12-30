@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:06:23+00:00",
+ "updated": "2026-12-30T15:20:48+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (165)"
  },
@@ -2287,6 +2287,30 @@
  },
  "triggers": [
   {
+   "hn_id": "51119834",
+   "title": "MayPlane v0.3.0 – MCP, agent approvals and free MayPlane Relay",
+   "hn_url": "https://news.ycombinator.com/item?id=51119834",
+   "url": "https://github.com/develop-mdv/MayPlane/releases/tag/v0.3.0",
+   "created": "2026-12-30T15:15:10Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T15:20:48+00:00"
+  },
+  {
+   "hn_id": "51119768",
+   "title": "Show HN: Xrpc.sh – Zero-KYC multi-chain RPC, MCP (24 tools), L402 and x402",
+   "hn_url": "https://news.ycombinator.com/item?id=51119768",
+   "url": "https://xrpc.sh/",
+   "created": "2026-12-30T15:10:10Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T15:20:48+00:00"
+  },
+  {
    "hn_id": "51119039",
    "title": "FlowReplay – Record and replay AI agent tool calls",
    "hn_url": "https://news.ycombinator.com/item?id=51119039",
@@ -4202,5 +4226,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798643183
+ "hn_last": 1798644048
 }
