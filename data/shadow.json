@@ -1,19 +1,33 @@
 {
- "updated": "2026-12-30T12:10:27+00:00",
+ "updated": "2026-12-30T12:20:46+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
   "StepSecurity": "ok (1)",
-  "Snyk": "ok (0)",
+  "Snyk": "ok (1)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (161)"
  },
  "items": [
+  {
+   "id": "https://snyk.io/blog/best-of-snyk-content-2026-proof-is-in-the-pudding/",
+   "title": "The Proof Is in the Pudding: The Best of Snyk Content in 2026",
+   "url": "https://snyk.io/blog/best-of-snyk-content-2026-proof-is-in-the-pudding/",
+   "source": "Snyk",
+   "tier": "research",
+   "published": "2026-12-30T00:00:00+00:00",
+   "first_seen": "2026-12-30T12:20:46+00:00",
+   "score": 25,
+   "topics": [
+    "ai_agent"
+   ],
+   "covered": false
+  },
   {
    "id": "https://www.air.security/blog-posts/malicious-ai-skills-campaigns-a-timeline-of-incidents-2026",
    "title": "malicious ai skills campaigns a timeline of incidents 2026",
@@ -4105,5 +4119,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798632627
+ "hn_last": 1798633246
 }
