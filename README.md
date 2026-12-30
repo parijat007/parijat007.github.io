@@ -13,8 +13,8 @@ or hosting: GitHub Pages, GitHub Actions and free model tiers, on a local model 
   [JSON API](https://theparijat.com/api/latest.json)
 - **Why trust it:** every published item cites sources that were actually collected; only a government source, the
   vendor or a CISA KEV listing can mark exploitation *confirmed*; a second model checks briefs against their
-  sources and marks flagged items low confidence (each brief says whether it was checked; flagged items are not yet
-  blocked); every build is signed and checked hourly; corrections are public. Details:
+  sources, and statements it finds unsupported are removed and contradicted items held out (each brief lists what
+  was removed); every build is signed and checked hourly; corrections are public. Details:
   [Sources and method](https://theparijat.com/method/) · [Security of this site](https://theparijat.com/security/) ·
   [Corrections](https://theparijat.com/corrections/)
 - **For readers new to security:** newer notes carry an *In simple words* box, an *Am I affected?* checklist, read-only
