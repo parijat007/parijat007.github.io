@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-29",
- "generated_at": "2026-12-29T15:25:45+00:00",
+ "through": "2026-12-30",
+ "generated_at": "2026-12-30T14:41:47+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 60,
+ "total": 64,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -67,11 +67,16 @@
   [
    "CWE-78",
    "OS command injection",
-   6
+   7
   ],
   [
    "CWE-79",
    "Cross-site scripting",
+   4
+  ],
+  [
+   "CWE-94",
+   "Code injection",
    4
   ],
   [
@@ -88,14 +93,14 @@
    "CWE-89",
    "SQL injection",
    4
-  ],
-  [
-   "CWE-863",
-   "Incorrect authorization",
-   3
   ]
  ],
  "categories": [
+  [
+   "other",
+   "Other",
+   13
+  ],
   [
    "network",
    "Network device",
@@ -104,11 +109,6 @@
   [
    "email",
    "Email & collaboration",
-   9
-  ],
-  [
-   "other",
-   "Other",
    9
   ],
   [
@@ -138,22 +138,22 @@
   ]
  ],
  "ransomware_known": 1,
- "old_cves": 8,
+ "old_cves": 9,
  "old_cutoff_year": 2024,
  "median_window": 3,
  "median_window_prev": 3,
  "actions": [
   {
    "verb": "Patch",
-   "text": "9 of this month's entries reach their federal due date within a week (first: CVE-2024-25608, Liferay Portal and DXP, due 2026-12-30)."
+   "text": "13 of this month's entries reach their federal due date within a week (first: CVE-2024-25608, Liferay Portal and DXP, due 2026-12-30)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Mitel first: 8 of 60 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 64 entries this month."
   },
   {
    "verb": "Inventory",
-   "text": "8 entries carry CVE ids from 2024 or earlier: old, unpatched systems are still being exploited, so include end-of-life assets in the scan."
+   "text": "9 entries carry CVE ids from 2024 or earlier: old, unpatched systems are still being exploited, so include end-of-life assets in the scan."
   },
   {
    "verb": "Hunt",
@@ -943,6 +943,60 @@
    "cwes": [
     "CWE-306",
     "CWE-441"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2020-15175",
+   "vendor": "GLPI Project / Teclib",
+   "product": "GLPI",
+   "name": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+   "added": "2026-12-29",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-552"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-149358",
+   "vendor": "CAREL",
+   "product": "boss Supervisors",
+   "name": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+   "added": "2026-12-29",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-1391"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-161211",
+   "vendor": "Validator",
+   "product": "Nu.Validator",
+   "name": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+   "added": "2026-12-29",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-73",
+    "CWE-94"
+   ],
+   "category": "other"
+  },
+  {
+   "cve": "CVE-2026-52728",
+   "vendor": "pluginsGLPI",
+   "product": "GenericObject",
+   "name": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+   "added": "2026-12-29",
+   "due": "2027-01-01",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78",
+    "CWE-94"
    ],
    "category": "other"
   }
