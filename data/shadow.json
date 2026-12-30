@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:24:14+00:00",
+ "updated": "2026-12-30T07:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (158)"
+  "OSV Malicious Packages": "ok (160)"
  },
  "items": [
   {
@@ -272,10 +272,20 @@
      "GHSA-7mw9-pcgx-mcxp",
      "GHSA-9wjv-wg7f-73g9",
      "GHSA-833x-q95j-27r3",
-     "GHSA-qq3g-7pxm-qv7x"
+     "GHSA-qq3g-7pxm-qv7x",
+     "GHSA-mx29-vmmg-mmhj",
+     "GHSA-rxx8-6qm2-jhxc",
+     "GHSA-7p4v-mg52-fcqx",
+     "GHSA-pf93-7fv6-c6jr",
+     "GHSA-4w8f-p2x7-jx27",
+     "GHSA-cm49-8jcj-pm4g",
+     "GHSA-x222-xghc-654v",
+     "GHSA-cjm6-c7wx-xfrh",
+     "GHSA-2f2j-vpx6-qvjj"
     ],
     "by_ecosystem": {
-     "npm": 6
+     "npm": 9,
+     "pip": 6
     },
     "samples": [
      "npm:ucm-portal",
@@ -283,7 +293,11 @@
      "npm:user-profile-api-client",
      "npm:@xiven/baileys",
      "npm:nulxzy",
-     "npm:@rosyn/whats"
+     "npm:@rosyn/whats",
+     "npm:@ironwallet/mcp-server",
+     "pip:tenpureto",
+     "pip:recursiveai-cli",
+     "pip:recursiveai"
     ]
    },
    "OSV Malicious Packages": {
@@ -301,11 +315,13 @@
      "MAL-2026-22494",
      "MAL-2026-22495",
      "MAL-2026-22493",
-     "MAL-2026-22496"
+     "MAL-2026-22496",
+     "MAL-2026-22498",
+     "MAL-2026-22499"
     ],
     "by_ecosystem": {
      "npm": 10,
-     "PyPI": 4
+     "PyPI": 6
     },
     "samples": []
    }
@@ -4026,5 +4042,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798611854
+ "hn_last": 1798615231
 }
