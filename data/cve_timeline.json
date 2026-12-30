@@ -32862,8 +32862,60 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-156607 - Document-Level Security bypass via aggregations in the OpenSearch Security Plugin"
+  },
+  "CVE-2026-162279": {
+   "cve": "CVE-2026-162279",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-7r39-x8rp-x2hf"
+    },
+    "published": {
+     "date": "2026-12-29",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162279"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0052
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "debug: Remote debugger cookie is not checked for some kinds of clients"
+  },
+  "CVE-2026-162280": {
+   "cve": "CVE-2026-162280",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-wg5r-4h8f-3w25"
+    },
+    "published": {
+     "date": "2026-12-29",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162280"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0052
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "debug: Remote rdbg cookie can be bypassed by sending the unauthenticated '-' sentinel"
   }
  },
  "detections_checked": "2026-12-30",
- "updated": "2026-12-30T21:20:34+00:00"
+ "updated": "2026-12-30T21:24:28+00:00"
 }
