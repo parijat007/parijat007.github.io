@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:20:27+00:00",
+ "updated": "2026-12-30T02:10:16+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (152)"
  },
@@ -2237,6 +2237,31 @@
  },
  "triggers": [
   {
+   "hn_id": "51113290",
+   "title": "Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server",
+   "hn_url": "https://news.ycombinator.com/item?id=51113290",
+   "url": "https://github.com/uniteonline/ru-open-skydive",
+   "created": "2026-12-30T02:05:40Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent",
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T02:10:16+00:00"
+  },
+  {
+   "hn_id": "51113206",
+   "title": "AI Agents: A Bestiary of Our New Familiars",
+   "hn_url": "https://news.ycombinator.com/item?id=51113206",
+   "url": "https://www.science.org/doi/10.1126/science.aek9760",
+   "created": "2026-12-30T01:55:24Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T02:10:16+00:00"
+  },
+  {
    "hn_id": "51112264",
    "title": "Show HN: OpenFigma MCP – Let any AI agent read and edit your Figma designs",
    "hn_url": "https://news.ycombinator.com/item?id=51112264",
@@ -3910,5 +3935,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798593627
+ "hn_last": 1798596616
 }
