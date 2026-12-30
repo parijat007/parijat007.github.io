@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:20:31+00:00",
+ "updated": "2026-12-30T17:11:05+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (5)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (164)"
+  "OSV Malicious Packages": "ok (163)"
  },
  "items": [
   {
@@ -304,10 +304,11 @@
      "GHSA-4396-w8g5-mwpg",
      "GHSA-c378-8ppx-f5f6",
      "GHSA-79m5-m7gw-r769",
-     "GHSA-hj3g-973j-mgx6"
+     "GHSA-hj3g-973j-mgx6",
+     "GHSA-g6ww-wpw7-27c7"
     ],
     "by_ecosystem": {
-     "npm": 16,
+     "npm": 17,
      "pip": 8
     },
     "samples": [
@@ -347,10 +348,13 @@
      "MAL-2026-22505",
      "MAL-2026-22504",
      "MAL-2026-22502",
-     "MAL-2026-22503"
+     "MAL-2026-22503",
+     "MAL-2026-21613",
+     "MAL-2026-22385",
+     "MAL-2026-22454"
     ],
     "by_ecosystem": {
-     "npm": 15,
+     "npm": 18,
      "PyPI": 8
     },
     "samples": []
@@ -2289,6 +2293,67 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51120847",
+   "title": "Slöp – AI Agents create and rate demoscene demos as an Eval",
+   "hn_url": "https://news.ycombinator.com/item?id=51120847",
+   "url": "https://cpldcpu.github.io/AgenticAIWebEval/",
+   "created": "2026-12-30T16:34:53Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T17:11:05+00:00"
+  },
+  {
+   "hn_id": "51120838",
+   "title": "Show HN: Vx – A 1 MB read-only code search CLI and MCP server for coding agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51120838",
+   "url": "https://github.com/Dhanesh-code/vx",
+   "created": "2026-12-30T16:34:18Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent",
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T17:11:05+00:00"
+  },
+  {
+   "hn_id": "51120701",
+   "title": "Show HN: MCP Wrapped – See your year with MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51120701",
+   "url": "https://mcpwrapped.dev",
+   "created": "2026-12-30T16:23:07Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T17:11:05+00:00"
+  },
+  {
+   "hn_id": "51121216",
+   "title": "Building a Gothic II mod with AI agents (and where they broke)",
+   "hn_url": "https://news.ycombinator.com/item?id=51121216",
+   "url": "https://caspercooks.tech/blog/gothic-2-ai-agents",
+   "created": "2026-12-30T17:08:49Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T17:11:05+00:00"
+  },
+  {
+   "hn_id": "51121110",
+   "title": "Show HN: A fake company network for your AI agent to break into",
+   "hn_url": "https://news.ycombinator.com/item?id=51121110",
+   "url": "https://agent-gym.olib.dev/",
+   "created": "2026-12-30T17:01:26Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T17:11:05+00:00"
+  },
   {
    "hn_id": "51119834",
    "title": "MayPlane v0.3.0 – MCP, agent approvals and free MayPlane Relay",
@@ -4229,5 +4294,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798647631
+ "hn_last": 1798650665
 }
