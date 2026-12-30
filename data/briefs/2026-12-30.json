@@ -1,0 +1,324 @@
+{
+ "run_date": "2026-12-30",
+ "quiet_day": false,
+ "executive_pulse": "CISA added four actively exploited vulnerabilities to its KEV catalog and a ByteDance AI agent flaw is being weaponized. A new open‑source LLM secret scanner is available for CI/CD.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV adds CVE-2020-15175 (GLPI file disclosure)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "GLPI Project / Teclib GLPI",
+   "identifiers": [
+    "CVE-2020-15175"
+   ],
+   "kev_due_date": "2027-01-01",
+   "summary": "Unauthenticated attackers can access files or directories via the pluginimage.send.php endpoint in GLPI, enabling data exposure. Active exploitation confirmed.",
+   "action": "Apply vendor-provided mitigations and patch per CISA guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "LOW",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.6986,
+     "percentile": 0.994
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   },
+   "verify_flags": 1
+  },
+  {
+   "rank": 2,
+   "headline": "CISA KEV adds CVE-2026-149358 (CAREL boss supervisors weak credentials)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "CAREL boss Supervisors",
+   "identifiers": [
+    "CVE-2026-149358"
+   ],
+   "kev_due_date": "2027-01-01",
+   "summary": "Predictable built-in credentials allow remote attackers with web-interface access to gain privileged access to CAREL boss supervisors.",
+   "action": "Apply vendor mitigations and rotate default credentials per CISA guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.6986,
+     "percentile": 0.994
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "CISA KEV adds CVE-2026-161211 (Nu.Validator code generation flaw)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Validator Nu.Validator",
+   "identifiers": [
+    "CVE-2026-161211"
+   ],
+   "kev_due_date": "2027-01-01",
+   "summary": "Unauthenticated attackers can supply malicious schemas to the validator service, leading to arbitrary code execution via improper control of code generation.",
+   "action": "Deploy vendor patches and enforce input validation per CISA guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.6986,
+     "percentile": 0.994
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "headline": "CISA KEV adds CVE-2026-52728 (pluginsGLPI GenericObject code generation)",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "pluginsGLPI GenericObject",
+   "identifiers": [
+    "CVE-2026-52728"
+   ],
+   "kev_due_date": "2027-01-01",
+   "summary": "Authenticated users with update permission can trigger code execution via crafted object-type names in GenericObject plugin.",
+   "action": "Apply vendor updates and restrict GenericObject update permissions per CISA guidance.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.6986,
+     "percentile": 0.994
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "headline": "ByteDance AI agent vulnerability exploited in the wild (npm)",
+   "category": "AI_THREAT",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [
+    "npm"
+   ],
+   "target": "ByteDance AI Agent (UI-TARS)",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "A critical flaw in ByteDance's UI-TARS AI agent was exploited; the patch exists in source but was never published to NPM, leaving deployments vulnerable.",
+   "action": "Audit npm dependencies for UI-TARS, block unpatched versions, and monitor for malicious activity.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "ai-secret-guard – CLI to block LLM API keys in repos",
+   "category": "GITHUB_REPO",
+   "severity": "MEDIUM",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "GitHub repositories / CI pipelines",
+   "identifiers": [
+    "hilligy262/ai-secret-guard"
+   ],
+   "kev_due_date": null,
+   "summary": "Open-source CLI and pre-commit hook that scans for AI API keys, LLM tokens, and high-entropy secrets, preventing leakage into code bases and CI/CD pipelines.",
+   "action": "Integrate ai-secret-guard into pre-commit hooks and CI pipelines to block secret commits.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/hilligy262/ai-secret-guard",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-30T11:25:40+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.2",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-29 05:25 UTC",
+  "window_end": "2026-12-30 11:25 UTC",
+  "items_screened": 40,
+  "reserved_slot": {
+   "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+   "topics": [
+    "ai_agent",
+    "npm_pypi"
+   ],
+   "kept": true
+  },
+  "dropped": [],
+  "sources": {
+   "CISA KEV": "ok (4 new)",
+   "NVD": "ok (19)",
+   "GitHub Advisory": "ok (32)",
+   "GitHub": "ok (15)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (13)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (11)",
+   "The Hacker News": "ok (11)",
+   "SecurityWeek": "ok (10)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (1)"
+  },
+  "verification": {
+   "verifier": "Cloudflare Workers AI (free allocation)",
+   "status": "checked",
+   "items": 6,
+   "flagged": [
+    {
+     "rank": 1,
+     "headline": "CISA KEV adds CVE-2020-15175 (GLPI file disclosure)",
+     "unsupported": [
+      "Unauthenticated attackers can access files or directories via the pluginimage.send.php endpoint in GLPI"
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 30.4,
+   "llm_s": 10.1,
+   "total_s": 40.5,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 2.9,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
