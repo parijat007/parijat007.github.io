@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:20:33+00:00",
+ "updated": "2026-12-30T21:20:34+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -8,9 +8,45 @@
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
   "Cisco PSIRT": "ok (0)",
-  "AWS Security Bulletins": "ok (2)"
+  "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
+  {
+   "id": "c9ac854a6c4caecfec0c4ffeee41e4e9c86bd4e1",
+   "kind": "ADVISORY",
+   "title": "CVE-2026-156607 - Document-Level Security bypass via aggregations in the OpenSearch Security Plugin",
+   "summary": "Bulletin ID: 2026-241-AWS Publication Date: 12/30/2026 12:30 PM PST Description: The OpenSearch Security Plugin is the open-source plugin that provides fine-grained access control, including Document-Level Security (DLS), for OpenSearch and Amazon OpenSearch Service. We identifie",
+   "source": "AWS Security Bulletins",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-241-aws/",
+   "published": "2026-12-30T20:57:17+00:00",
+   "cves": [
+    "CVE-2026-156607"
+   ],
+   "cvss": null,
+   "epss": null,
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [
+    "AWS"
+   ],
+   "first_seen": "2026-12-30T21:20:34+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "cloud",
+     "label": "Cloud & SaaS"
+    }
+   ]
+  },
   {
    "id": "/node/26031",
    "kind": "ADVISORY",

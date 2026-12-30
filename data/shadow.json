@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-30T20:20:33+00:00",
+ "updated": "2026-12-30T21:20:34+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (1)",
+  "StepSecurity": "ok (2)",
   "Snyk": "ok (1)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (1)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (142)"
+  "OSV Malicious Packages": "ok (121)"
  },
  "items": [
   {
@@ -384,11 +384,16 @@
      "MAL-2026-22506",
      "MAL-2025-3424",
      "MAL-2026-22511",
-     "MAL-2026-22512"
+     "MAL-2026-22512",
+     "MAL-2026-22517",
+     "MAL-2026-22516",
+     "MAL-2026-22515",
+     "MAL-2026-22514",
+     "MAL-2026-22513"
     ],
     "by_ecosystem": {
      "npm": 28,
-     "PyPI": 8
+     "PyPI": 13
     },
     "samples": []
    }
@@ -2326,6 +2331,43 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51124302",
+   "title": "Show HN: Static OWASP MCP03/04 scanner and SHA-256 pin for MCP and SKILL.md",
+   "hn_url": "https://news.ycombinator.com/item?id=51124302",
+   "url": "https://www.oikonomia-platform.com/mcp-certify",
+   "created": "2026-12-30T20:59:03Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T21:20:34+00:00"
+  },
+  {
+   "hn_id": "51123833",
+   "title": "Why I'd Bet on Email over MCP for AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51123833",
+   "url": "https://deskofjim.com/blog/email/",
+   "created": "2026-12-30T20:20:59Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent",
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T21:20:34+00:00"
+  },
+  {
+   "hn_id": "51124076",
+   "title": "Can AI agent security be a convenient choice rather than just a burden?",
+   "hn_url": "https://news.ycombinator.com/item?id=51124076",
+   "url": "https://medium.com/humanai/ai-agents-sandbox-as-code-1c202ca5fd1c?sk=69772c74d5be9fb1c19301c617f7ecf9",
+   "created": "2026-12-30T20:38:49Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T21:20:34+00:00"
+  },
   {
    "hn_id": "51123756",
    "title": "FrostWire: BitTorrent Client for AI Agents",
@@ -4399,5 +4441,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798662033
+ "hn_last": 1798665634
 }
