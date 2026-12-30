@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:20:48+00:00",
+ "updated": "2026-12-30T15:06:23+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -93,7 +93,7 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.6986,
+    "score": 0.6975,
     "percentile": 0.994
    },
    "poc": 1,
@@ -146,8 +146,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0295,
-    "percentile": 0.88
+    "score": 0.0626,
+    "percentile": 0.94
    },
    "poc": 1,
    "kev_due": "2027-01-01",
@@ -185,8 +185,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0069,
-    "percentile": 0.542
+    "score": 0.0211,
+    "percentile": 0.83
    },
    "poc": 0,
    "kev_due": "2027-01-01",
@@ -224,7 +224,7 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.6986,
+    "score": 0.6975,
     "percentile": 0.994
    },
    "poc": 1,
@@ -380,7 +380,7 @@
    "cvss": null,
    "epss": {
     "score": 0.0093,
-    "percentile": 0.626
+    "percentile": 0.627
    },
    "poc": 0,
    "kev_due": null,
@@ -707,8 +707,8 @@
    ],
    "cvss": 9.8,
    "epss": {
-    "score": 0.0295,
-    "percentile": 0.88
+    "score": 0.0626,
+    "percentile": 0.94
    },
    "poc": 1,
    "kev_due": "2027-01-01",
@@ -749,8 +749,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0267,
-    "percentile": 0.866
+    "score": 0.027,
+    "percentile": 0.869
    },
    "poc": 2,
    "kev_due": "2026-12-31",
@@ -788,8 +788,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.0881,
-    "percentile": 0.955
+    "score": 0.0936,
+    "percentile": 0.957
    },
    "poc": 2,
    "kev_due": "2026-12-31",
@@ -827,8 +827,8 @@
    ],
    "cvss": null,
    "epss": {
-    "score": 0.014,
-    "percentile": 0.741
+    "score": 0.016,
+    "percentile": 0.773
    },
    "poc": 0,
    "kev_due": "2026-12-31",
