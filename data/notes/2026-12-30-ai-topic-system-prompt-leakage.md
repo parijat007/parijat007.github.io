@@ -1,18 +1,17 @@
 ---
-title: 'AI Security Topics: System Prompt Leakage'
+title: System Prompt Leakage
 date: '2026-12-30'
 summary: System prompt leakage occurs when the instructions that steer an LLM unintentionally expose secrets or
   internal rules. Defenders must keep sensitive data out of prompts and enforce controls outside the model.
 tlp: CLEAR
 tags:
-- AI Security Topics
 - AI security
 - OWASP Top 10 for LLM Applications 2025
 - LLM07
 topic_id: owasp-llm07
 framework: OWASP Top 10 for LLM Applications 2025 LLM07:2025
 visual:
-  kicker: AI Security Topics
+  kicker: AI Topic
   title: System Prompt Leakage Attack Flow
   steps:
   - Prompt contains secret data

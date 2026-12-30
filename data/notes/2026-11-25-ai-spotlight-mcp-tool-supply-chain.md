@@ -1,5 +1,5 @@
 ---
-title: "AI Security Spotlight: when the tool tells the agent what to do"
+title: When the tool tells the agent what to do
 date: 2026-11-25
 summary: >
   Model Context Protocol (MCP) servers are now a supply-chain risk of their own. This week: new research finds
@@ -7,9 +7,9 @@ summary: >
   prompt injection made its ECS MCP server hand back cleartext secrets, and a Langflow MCP flaw has been under
   automated attack since September. What happened, how the attack works, and what to check.
 tlp: CLEAR
-tags: [AI Security Spotlight, MCP, AI agents, Supply chain, Prompt injection]
+tags: [MCP, AI agents, Supply chain, Prompt injection]
 visual:
-  kicker: AI Security Spotlight
+  kicker: AI Spotlight
   title: When the tool tells the agent what to do
   steps:
     - The agent reads text an attacker can influence (a ticket, log line, page or tool description)

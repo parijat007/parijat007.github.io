@@ -114,7 +114,7 @@ else
 say "AI note: starting"
 if caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.run note auto; then mark note ok
 else echo "AI note draft failed (the brief is unaffected)"; mark note failed; fi
-# AI Security Topics explainer (weekdays), from the next topic's official OWASP or MITRE ATLAS text. Also a draft.
+# AI Topic explainer (weekdays), from the next topic's official OWASP or MITRE ATLAS text. Also a draft.
 say "AI topic: starting"
 if caffeinate -i "$REPO_DIR/.venv/bin/python" -m digest.run topic; then mark topic ok
 else echo "AI topic draft failed (the brief is unaffected)"; mark topic failed; fi

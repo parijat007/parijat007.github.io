@@ -36,7 +36,7 @@ from . import llm
 from . import drafts_store
 from .config import load_config
 from .post_judge import tokens
-from .render import CAN_CONFIRM, ground_facts, note_url, parse_json
+from .render import CAN_CONFIRM, clean_title, ground_facts, note_url, parse_json
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUTS = ROOT / "state" / "inputs"
@@ -76,7 +76,7 @@ elevate, paradigm, testament, substrate, furthermore, moreover, in conclusion, g
 """ + SIMPLE + """
 
 Return JSON only:
-{{"title": "AI Security {label}: <specific finding, under 80 characters>",
+{{"title": "<specific finding, under 80 characters; no series name or prefix>",
  "summary": "<2-3 sentences: what happened and why a defender should care>",
  "body": [{{"heading": "What happened" | "How the attack works" | "Why it matters", "markdown": "<paragraphs>"}}],
  "actions": [{{"verb": "Patch|Inventory|Contain|Hunt|Detect", "text": "<one concrete step>"}}],
@@ -215,7 +215,7 @@ def scrub(note: dict, items: list[dict]) -> list[str]:
     return notes
 
 
-LABEL = {"daily": "AI Security Daily", "weekly": "AI Security Spotlight", "topic": "AI Security Topics"}
+LABEL = {"daily": "AI Daily", "weekly": "AI Spotlight", "topic": "AI Topic"}   # the site's series names (render.py)
 PREFIX = {"daily": "ai-daily", "weekly": "ai-spotlight", "topic": "ai-topic"}
 
 
@@ -253,16 +253,16 @@ def slugify(s: str) -> str:
 
 def to_markdown(note: dict, kind: str, day: date, provider: str, extra: dict | None = None) -> tuple[str, str]:
     label = LABEL[kind]
-    title = note["title"] if note["title"].lower().startswith("ai security") else f"{label}: {note['title']}"
-    slug = f"{day}-{PREFIX[kind]}-{slugify(title.split(':', 1)[-1])}"
+    title = clean_title(note["title"])          # the series is the label above the title, never in it (30 Dec)
+    slug = f"{day}-{PREFIX[kind]}-{slugify(title)}"
     v = note.get("visual") or {}
-    visual = {"kicker": label, "title": v.get("title") or title.split(":", 1)[-1].strip()}
+    visual = {"kicker": label, "title": v.get("title") or title}
     if v.get("steps"):
         visual["steps"] = v["steps"][:5]
     if v.get("figures"):
         visual["figures"] = v["figures"][:3]
     fm = {"title": title, "date": day.isoformat(), "summary": note["summary"], "tlp": "CLEAR",
-          "tags": [label, "AI security", *(extra or {}).pop("tags", [])], **(extra or {}), "visual": visual,
+          "tags": ["AI security", *(extra or {}).pop("tags", [])], **(extra or {}), "visual": visual,
           **_simple_fields(note),
           "status": note.get("status") or [], "sources": note.get("sources") or [],
           "drafted_by": f"{provider} (model), {PENDING}"}

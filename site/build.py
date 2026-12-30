@@ -249,16 +249,15 @@ MD = MarkdownIt("commonmark", {"html": False, "linkify": False}).enable("table")
 NOTES_DIR, OLD_NOTES_DIR = "expert-zone", "notes"   # same values as digest.render (a test checks they match)
 PRESS_DIR = "press"                                 # opinion editorials (v4.8), ids <date>-press-...
 PRESS_ID = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}-press-")
-SERIES_BY_SLUG = (("-ai-daily-", "AI Daily"), ("-ai-spotlight-", "AI Spotlight"), ("-ai-topic-", "AI Topic"))
-DEFAULT_SERIES = "Analyst note"
 
 
 def note_series(slug: str, front: dict | None = None) -> str:
     """A note's series: front matter `series:` if set, else from the slug (-ai-daily-, -ai-spotlight-, -ai-topic-)."""
+    from digest.render import series_for  # noqa: PLC0415  (one table, shared with the channel and the drafts)
     named = str((front or {}).get("series") or "").strip()
     if named:
         return named
-    return next((label for key, label in SERIES_BY_SLUG if key in slug), DEFAULT_SERIES)
+    return series_for(slug)
 
 
 def redirect_html(to: str, canonical: str, title: str) -> str:

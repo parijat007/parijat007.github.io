@@ -1,5 +1,5 @@
 ---
-title: 'AI Security Daily: AWS HealthOmics Code Execution and Langflow RCEs'
+title: AWS HealthOmics Code Execution and Langflow RCEs
 date: '2026-12-03'
 updated: '2026-12-05'
 summary: AWS disclosed a code execution flaw in the HealthOmics MCP Server's workflow linting (versions 0.0.9 up
@@ -7,7 +7,6 @@ summary: AWS disclosed a code execution flaw in the HealthOmics MCP Server's wor
   at CVSS 9.9 and recommends upgrading to 1.13.1.
 tlp: CLEAR
 tags:
-- AI Security Daily
 - AI security
 corrections:
 - date: '2026-12-05'
@@ -17,7 +16,7 @@ corrections:
     does not give, replaced an inferred Langflow fix with IBM's named release (1.13.1), and separated possible code
     execution from confirmed compromise.
 visual:
-  kicker: AI Security Daily
+  kicker: AI Daily
   title: AWS HealthOmics and Langflow fixes
   figures:
   - value: 0.1.10

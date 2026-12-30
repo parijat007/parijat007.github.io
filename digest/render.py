@@ -16,6 +16,23 @@ EXPLOIT_LABEL = {
 }
 CAT_LABEL = {"ACTIVE_ATTACK": "Active attack", "VULNERABILITY": "Vulnerability",
              "SUPPLY_CHAIN": "Supply chain", "AI_THREAT": "AI threat", "GITHUB_REPO": "GitHub repo"}
+# A note's series, from its slug. Shown once, as the label above the title; never inside the title (30 Dec 2026:
+# "AI Security Topics: ..." repeated the label, in titles, tags, image kickers, hashtags and channel posts).
+SERIES_BY_SLUG = (("-ai-daily-", "AI Daily"), ("-ai-spotlight-", "AI Spotlight"), ("-ai-topic-", "AI Topic"))
+DEFAULT_SERIES = "Analyst note"
+SERIES_PREFIX = re.compile(r"^\s*AI Security (?:Daily|Spotlight|Topics?)\s*:\s*", re.I)
+
+
+def series_for(slug: str) -> str:
+    return next((label for key, label in SERIES_BY_SLUG if key in slug), DEFAULT_SERIES)
+
+
+def clean_title(title: str) -> str:
+    """The title without a series prefix a model may still add, first letter capitalized."""
+    t = SERIES_PREFIX.sub("", str(title or "")).strip()
+    return t[:1].upper() + t[1:]
+
+
 BANNED = re.compile(r"\b(landscape|delve|elevate|paradigm|testament|substrate|furthermore|moreover|in conclusion)\b", re.I)
 
 

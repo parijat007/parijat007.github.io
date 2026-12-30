@@ -1,4 +1,4 @@
-"""AI Security Topics: one explainer each weekday, drawn only from the topic's official text.
+"""AI Topic: one explainer each weekday, drawn only from the topic's official text.
 
     python -m digest.ai_topics            # weekdays, on the Mac after the brief (skips weekends)
     python -m digest.ai_topics --topic owasp-llm06 --dry-run
@@ -29,7 +29,7 @@ CACHE = ROOT / "state" / "topic_refs"
 log = logging.getLogger("digest.ai_topics")
 
 SYSTEM = """You are a senior detection and response architect writing a short explainer in a series called
-AI Security Topics, for security engineers and their leaders. Topic: {code} {name} ({framework}).
+AI Topic, for security engineers and their leaders. Topic: {code} {name} ({framework}).
 
 Write ONLY from <items>, which hold the official text for this topic. Do not add attacks, incidents, products,
 numbers, CVEs or vendors that are not in it. Explain it plainly for a practitioner who has not read the source.
@@ -49,7 +49,7 @@ elevate, paradigm, testament, substrate, furthermore, moreover, in conclusion, g
 """ + A.SIMPLE + """
 
 Return JSON only:
-{{"title": "AI Security Topics: {name}", "summary": "<2 sentences: what it is and why a defender should care>",
+{{"title": "{name}", "summary": "<2 sentences: what it is and why a defender should care>",
  "body": [{{"heading": "What it is" | "How the attack works" | "Problem, risk, mitigation", "markdown": "<text>"}}],
  "actions": [{{"verb": "...", "text": "..."}}], "hunt": null, "status": [],
 """ + A.SIMPLE_JSON + """ "sources": [{{"title": "...", "url": "<one of the item urls>"}}],
@@ -135,7 +135,7 @@ def run(topic_id: str | None = None, dry: bool = False) -> Path | None:
     items = items_for(t)
     system = SYSTEM.format(code=t["code"], name=t["name"], framework=t["framework"])
     note, provider = A.draft("topic", items, load_config(), system=system)
-    note["title"] = f"AI Security Topics: {t['name']}"
+    note["title"] = t["name"]                    # the series name is shown above it, not in it
     removed = A.scrub(note, items)
     A.require_content(note)
     slug, md = A.to_markdown(note, "topic", today, provider,
@@ -164,7 +164,7 @@ def main() -> None:
         if isinstance(e, SystemExit) and e.code in (0, None):
             raise
         if not a.dry_run:
-            A.notify_failure("AI Security Topics", e)
+            A.notify_failure("AI Topic", e)
         raise
 
 

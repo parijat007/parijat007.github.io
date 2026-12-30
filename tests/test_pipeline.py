@@ -1003,10 +1003,30 @@ def test_openrouter_discovery_accepts_switchable_reasoning_models(monkeypatch):
     llm._DISCOVERED.clear()
 
 
+def test_published_notes_name_their_series_once_above_the_title_never_in_it():
+    """30 Dec 2026: "AI Security Topics: System Prompt Leakage" repeated the series label, which the page already
+    shows above the title, in the title, the tags, the image kicker, the hashtags and the channel post."""
+    from digest.render import clean_title, series_for
+    bad = []
+    for f in sorted((ROOT / "data" / "notes").glob("*.md")):
+        raw = f.read_text()
+        fm = yaml.safe_load(raw.split("---", 2)[1]) or {}
+        found = [k for k, v in (("title", fm.get("title")), ("kicker", (fm.get("visual") or {}).get("kicker")),
+                                ("tags", " ".join(map(str, fm.get("tags") or []))))
+                 if re.search(r"AI Security (Daily|Spotlight|Topics?)\b", str(v or ""))]
+        if found:
+            bad.append(f"{f.name}: {', '.join(found)}")
+    assert not bad, bad
+    assert clean_title("AI Security Topics: System Prompt Leakage") == "System Prompt Leakage"
+    assert clean_title("ai security spotlight: when the tool lies") == "When the tool lies"
+    assert clean_title("ARTEX and NemesIIS: Patching Ends the Exposure") == "ARTEX and NemesIIS: Patching Ends the Exposure"
+    assert series_for("2026-12-30-ai-topic-system-prompt-leakage") == "AI Topic"
+
+
 def _channel_site(tmp_path):
     (tmp_path / "data" / "notes").mkdir(parents=True)
     (tmp_path / "data" / "briefs").mkdir(parents=True)
-    (tmp_path / "data" / "notes" / "2026-11-25-spot.md").write_text(
+    (tmp_path / "data" / "notes" / "2026-11-25-ai-spotlight-tools.md").write_text(
         '---\ntitle: "AI Security Spotlight: tools"\ndate: 2026-11-25\nsummary: >\n  Short\n  summary.\ntags: [AI Security Spotlight]\n---\nBody')
     (tmp_path / "data" / "notes" / "2026-11-10-old.md").write_text('---\ntitle: "Old"\ndate: 2026-11-10\nsummary: x\n---\nBody')
     (tmp_path / "data" / "briefs" / "2026-11-26.json").write_text('{"executive_pulse": "Quiet.", "items": []}')
@@ -1035,10 +1055,10 @@ def test_channel_posts_only_once_the_page_is_live(tmp_path, monkeypatch):
     monkeypatch.setattr(channel.time, "sleep", lambda s: None)
     run = lambda: channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=2)  # noqa: E731
     assert run() == [] and sent == []                                   # deploy not done: nothing goes out
-    assert set(got) == {"https://site.test/brief/2026-11-26/", "https://site.test/expert-zone/2026-11-25-spot/"}
-    live.add("https://site.test/expert-zone/2026-11-25-spot/")
-    assert run() == ["note:2026-11-25-spot"]                            # the note is up, the brief still is not
-    assert sent == ["AI Security Spotlight: tools\n\nShort summary.\n\nRead it: https://site.test/expert-zone/2026-11-25-spot/"]
+    assert set(got) == {"https://site.test/brief/2026-11-26/", "https://site.test/expert-zone/2026-11-25-ai-spotlight-tools/"}
+    live.add("https://site.test/expert-zone/2026-11-25-ai-spotlight-tools/")
+    assert run() == ["note:2026-11-25-ai-spotlight-tools"]                            # the note is up, the brief still is not
+    assert sent == ["AI Spotlight: Tools\n\nShort summary.\n\nRead it: https://site.test/expert-zone/2026-11-25-ai-spotlight-tools/"]
     dry = channel.publish_pending(tmp_path, "https://site.test", "@t", "x", today=date(2026, 11, 26), tries=1, dry_run=True)
     assert dry == [] and len(sent) == 1                                 # 200 alone is not enough
     live.add("https://site.test/brief/2026-11-26/")
@@ -1047,7 +1067,7 @@ def test_channel_posts_only_once_the_page_is_live(tmp_path, monkeypatch):
     assert run() == ["2026-11-26"] and sent[-1].endswith("https://site.test/brief/2026-11-26/")
     assert run() == [] and len(sent) == 2                               # once only; old brief and note never post
     done = json.loads((tmp_path / "state" / "channel_posted.json").read_text())
-    assert set(done) == {"2026-11-26", "note:2026-11-25-spot"}
+    assert set(done) == {"2026-11-26", "note:2026-11-25-ai-spotlight-tools"}
 
 
 def test_channel_publisher_follows_every_deploy_and_layout_never_gates_one():
@@ -1501,7 +1521,9 @@ def test_ai_notes_keep_to_the_inputs(tmp_path, monkeypatch):
     assert note["visual"]["figures"] == [{"value": "3", "label": "campaigns", "state": "reported"}]
     assert note["status"][0]["state"] == "confirmed"          # Microsoft is a vendor source
     slug, md = A.to_markdown(note, "daily", date(2026, 11, 26), "local")
-    assert slug == "2026-11-26-ai-daily-artex-abuse" and "## What to do" in md and "AI Security Daily" in md
+    assert slug == "2026-11-26-ai-daily-artex-abuse" and "## What to do" in md
+    fm = yaml.safe_load(md.split("---", 2)[1])                   # the series is the label above the title (30 Dec)
+    assert fm["title"] == "ARTEX abuse" and fm["visual"]["kicker"] == "AI Daily" and "AI Security Daily" not in md
     with pytest.raises(SystemExit, match="not a note draft id"):
         A.publish("../../etc/passwd")
 
@@ -1971,7 +1993,7 @@ def test_topic_failure_by_systemexit_reaches_the_owner(monkeypatch):
     monkeypatch.setattr("sys.argv", ["ai_topics"])
     with pytest.raises(SystemExit):
         T.main()
-    assert told == [("AI Security Topics", "no model produced a note (x)")]
+    assert told == [("AI Topic", "no model produced a note (x)")]
 
 
 def test_empty_note_is_an_error_not_a_draft():
