@@ -32492,8 +32492,234 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-69720 Windows MIDI Service Module Elevation of Privileges Vulnerability"
+  },
+  "CVE-2026-107105": {
+   "cve": "CVE-2026-107105",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-02",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-14",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.008
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+  },
+  "CVE-2026-149566": {
+   "cve": "CVE-2026-149566",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-02",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-17",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0126
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Broadcom VMware vCenter OS Command Injection Vulnerability"
+  },
+  "CVE-2026-13403": {
+   "cve": "CVE-2026-13403",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-02",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-14",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0068
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Trellix HX Console Server-Side Request Forgery Vulnerability"
+  },
+  "CVE-2026-107101": {
+   "cve": "CVE-2026-107101",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-02",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-14",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0081
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability"
+  },
+  "CVE-2026-94182": {
+   "cve": "CVE-2026-94182",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-02",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-11",
+     "count": 2,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-94182.json"
+    },
+    "published": {
+     "date": "2026-12-10",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0076
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "PaperCut NG/MF Weak Authentication Vulnerability"
+  },
+  "CVE-2026-160616": {
+   "cve": "CVE-2026-160616",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-13",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-29",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0054
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability"
+  },
+  "CVE-2026-160618": {
+   "cve": "CVE-2026-160618",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-13",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-12-29",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0061
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "PaperCut NG/MF: PaperCut MF External Control of File Name or Path Vulnerability"
+  },
+  "CVE-2026-160619": {
+   "cve": "CVE-2026-160619",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "kev_added": {
+     "date": "2026-12-30",
+     "due": "2027-01-02",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "poc_first_seen": {
+     "date": "2026-12-29",
+     "count": 1,
+     "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-160619.json"
+    },
+    "published": {
+     "date": "2026-12-29",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0148
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability"
   }
  },
  "detections_checked": "2026-12-30",
- "updated": "2026-12-30T15:20:48+00:00"
+ "updated": "2026-12-30T16:11:15+00:00"
 }

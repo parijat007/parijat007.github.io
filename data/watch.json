@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:20:48+00:00",
+ "updated": "2026-12-30T16:11:15+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,315 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-107105",
+   "kind": "KEV",
+   "title": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "summary": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrar",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-107105"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.008,
+    "percentile": 0.584
+   },
+   "poc": 0,
+   "kev_due": "2027-01-02",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Trellix Trellix HX Console"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-149566",
+   "kind": "KEV",
+   "title": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+   "summary": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-149566"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0126,
+    "percentile": 0.714
+   },
+   "poc": 0,
+   "kev_due": "2027-01-02",
+   "ransomware": "Unknown",
+   "stack_match": [
+    "VMware"
+   ],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "virtual",
+     "label": "Virtualisation & containers",
+     "product": "Broadcom VMware vCenter"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-13403",
+   "kind": "KEV",
+   "title": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+   "summary": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vu",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-13403"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0068,
+    "percentile": 0.54
+   },
+   "poc": 0,
+   "kev_due": "2027-01-02",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Server-side request forgery",
+    "compensating_controls": [
+     "Restrict the server's outbound traffic to required destinations only",
+     "Block access to cloud instance metadata from the application (for example IMDSv2 with hop limit 1 on AWS)"
+    ],
+    "verify": "Review egress and metadata-service access logs from the affected host"
+   },
+   "affected": [
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Trellix Trellix HX Console"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-107101",
+   "kind": "KEV",
+   "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+   "summary": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can ",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-107101"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0081,
+    "percentile": 0.587
+   },
+   "poc": 0,
+   "kev_due": "2027-01-02",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "security",
+     "label": "Security software",
+     "product": "Trellix Trellix HX Console"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-94182",
+   "kind": "KEV",
+   "title": "PaperCut NG/MF Weak Authentication Vulnerability",
+   "summary": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-94182"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0076,
+    "percentile": 0.571
+   },
+   "poc": 2,
+   "kev_due": "2027-01-02",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "itops",
+     "label": "IT management & backup",
+     "product": "PaperCut PaperCut NG/MF"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-160616",
+   "kind": "KEV",
+   "title": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+   "summary": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-160616"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0054,
+    "percentile": 0.467
+   },
+   "poc": 0,
+   "kev_due": "2027-01-13",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "itops",
+     "label": "IT management & backup",
+     "product": "PaperCut PaperCut NG/MF"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-160618",
+   "kind": "KEV",
+   "title": "PaperCut NG/MF: PaperCut MF External Control of File Name or Path Vulnerability",
+   "summary": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-160618"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0061,
+    "percentile": 0.508
+   },
+   "poc": 0,
+   "kev_due": "2027-01-13",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching"
+   },
+   "affected": [
+    {
+     "category": "itops",
+     "label": "IT management & backup",
+     "product": "PaperCut NG/MF"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-160619",
+   "kind": "KEV",
+   "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+   "summary": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges.",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+   "published": "2026-12-30",
+   "cves": [
+    "CVE-2026-160619"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0148,
+    "percentile": 0.755
+   },
+   "poc": 1,
+   "kev_due": "2027-01-02",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-30T16:11:15+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Unsafe deserialization",
+    "compensating_controls": [
+     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
+     "Run the service with least privilege and no outbound internet access where possible"
+    ],
+    "verify": "Hunt for unexpected child processes spawned by the application server process"
+   },
+   "affected": [
+    {
+     "category": "itops",
+     "label": "IT management & backup",
+     "product": "PaperCut MF"
+    }
+   ]
+  },
   {
    "id": "GHSA-764j-84wf-2r33",
    "kind": "GHSA",
