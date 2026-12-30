@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:20:32+00:00",
+ "updated": "2026-12-30T06:24:14+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (153)"
+  "OSV Malicious Packages": "ok (158)"
  },
  "items": [
   {
@@ -296,10 +296,16 @@
      "MAL-2026-22489",
      "MAL-2026-22487",
      "MAL-2026-22488",
-     "MAL-2026-22491"
+     "MAL-2026-22491",
+     "MAL-2026-22492",
+     "MAL-2026-22494",
+     "MAL-2026-22495",
+     "MAL-2026-22493",
+     "MAL-2026-22496"
     ],
     "by_ecosystem": {
-     "npm": 9
+     "npm": 10,
+     "PyPI": 4
     },
     "samples": []
    }
@@ -2247,7 +2253,7 @@
    "topics": [
     "mcp"
    ],
-   "first_seen": "2026-12-30T06:20:32+00:00"
+   "first_seen": "2026-12-30T06:24:14+00:00"
   },
   {
    "hn_id": "51114921",
@@ -2259,7 +2265,7 @@
    "topics": [
     "ai_agent"
    ],
-   "first_seen": "2026-12-30T06:20:32+00:00"
+   "first_seen": "2026-12-30T06:24:14+00:00"
   },
   {
    "hn_id": "51114814",
@@ -2271,7 +2277,7 @@
    "topics": [
     "ai_agent"
    ],
-   "first_seen": "2026-12-30T06:20:32+00:00"
+   "first_seen": "2026-12-30T06:24:14+00:00"
   },
   {
    "hn_id": "51114350",
@@ -4020,5 +4026,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798611632
+ "hn_last": 1798611854
 }
