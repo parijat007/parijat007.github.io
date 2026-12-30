@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:20:33+00:00",
+ "updated": "2026-12-30T18:11:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (160)"
+  "OSV Malicious Packages": "ok (150)"
  },
  "items": [
   {
@@ -351,10 +351,11 @@
      "MAL-2026-22503",
      "MAL-2026-21613",
      "MAL-2026-22385",
-     "MAL-2026-22454"
+     "MAL-2026-22454",
+     "MAL-2026-22457"
     ],
     "by_ecosystem": {
-     "npm": 18,
+     "npm": 19,
      "PyPI": 8
     },
     "samples": []
@@ -2293,6 +2294,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51121683",
+   "title": "TraqtMCP – Zero-Dep CLI/MCP for iOS/Play Metadata and App Review Checks",
+   "hn_url": "https://news.ycombinator.com/item?id=51121683",
+   "url": "https://github.com/traqt/TraqtMCP",
+   "created": "2026-12-30T17:47:15Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T18:11:29+00:00"
+  },
   {
    "hn_id": "51120847",
    "title": "Slöp – AI Agents create and rate demoscene demos as an Eval",
@@ -4294,5 +4307,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798651233
+ "hn_last": 1798654289
 }
