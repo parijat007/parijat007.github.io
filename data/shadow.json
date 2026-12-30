@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-30T05:20:29+00:00",
+ "updated": "2026-12-30T06:20:32+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (2)",
+  "StepSecurity": "ok (1)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (153)"
  },
@@ -2238,6 +2238,42 @@
  },
  "triggers": [
   {
+   "hn_id": "51114959",
+   "title": "Show HN: Tik2Text – No-Signup TikTok/Douyin Transcription API, Remote MCP, Skill",
+   "hn_url": "https://news.ycombinator.com/item?id=51114959",
+   "url": "https://tik2text.com/developers",
+   "created": "2026-12-30T05:49:37Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T06:20:32+00:00"
+  },
+  {
+   "hn_id": "51114921",
+   "title": "Anthropic Is No Longer Run by Humans: Shadow Swarm of AI Agents Runs It",
+   "hn_url": "https://news.ycombinator.com/item?id=51114921",
+   "url": "https://x.com/i/broadcasts/2evloqLPXJAybX",
+   "created": "2026-12-30T05:43:13Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T06:20:32+00:00"
+  },
+  {
+   "hn_id": "51114814",
+   "title": "Ixway – Open-Source AI Gateway for Coding Agents, Apps and Teams in Elixir",
+   "hn_url": "https://news.ycombinator.com/item?id=51114814",
+   "url": "https://github.com/Ixway-Labs/ixway",
+   "created": "2026-12-30T05:27:24Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T06:20:32+00:00"
+  },
+  {
    "hn_id": "51114350",
    "title": "Show HN: Toil-radar – estimate DevOps toil from Git history and GitHub Actions",
    "hn_url": "https://news.ycombinator.com/item?id=51114350",
@@ -3984,5 +4020,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798608029
+ "hn_last": 1798611632
 }
