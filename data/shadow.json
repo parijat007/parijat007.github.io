@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-30T00:20:31+00:00",
+ "updated": "2026-12-30T01:09:51+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (3)",
+  "StepSecurity": "ok (2)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (143)"
+  "OSV Malicious Packages": "ok (144)"
  },
  "items": [
   {
@@ -264,6 +264,29 @@
   }
  ],
  "malware": {
+  "2026-12-30": {
+   "GitHub Malware Advisories": {
+    "ids": [
+     "GHSA-6hq3-xr24-56q2",
+     "GHSA-4p2p-4gwh-4mgx",
+     "GHSA-7mw9-pcgx-mcxp",
+     "GHSA-9wjv-wg7f-73g9",
+     "GHSA-833x-q95j-27r3",
+     "GHSA-qq3g-7pxm-qv7x"
+    ],
+    "by_ecosystem": {
+     "npm": 6
+    },
+    "samples": [
+     "npm:ucm-portal",
+     "npm:@zahidtechx/awan-baileys",
+     "npm:user-profile-api-client",
+     "npm:@xiven/baileys",
+     "npm:nulxzy",
+     "npm:@rosyn/whats"
+    ]
+   }
+  },
   "2026-12-29": {
    "GitHub Malware Advisories": {
     "ids": [
@@ -434,11 +457,13 @@
      "MAL-2026-22472",
      "MAL-2026-22469",
      "MAL-2026-22358",
-     "MAL-2026-22370"
+     "MAL-2026-22370",
+     "MAL-2026-22482",
+     "MAL-2026-22481"
     ],
     "by_ecosystem": {
      "PyPI": 10,
-     "npm": 66
+     "npm": 68
     },
     "samples": []
    }
@@ -3869,5 +3894,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798590031
+ "hn_last": 1798592991
 }
