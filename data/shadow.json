@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:20:30+00:00",
+ "updated": "2026-12-30T09:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (161)"
+  "OSV Malicious Packages": "ok (162)"
  },
  "items": [
   {
@@ -318,11 +318,12 @@
      "MAL-2026-22496",
      "MAL-2026-22498",
      "MAL-2026-22499",
-     "MAL-2026-22497"
+     "MAL-2026-22497",
+     "MAL-2026-22500"
     ],
     "by_ecosystem": {
      "npm": 11,
-     "PyPI": 6
+     "PyPI": 7
     },
     "samples": []
    }
@@ -2261,6 +2262,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51116229",
+   "title": "Show HN: Zero-ImageMagick CLI and MCP for 2027 App Store Screenshots",
+   "hn_url": "https://news.ycombinator.com/item?id=51116229",
+   "url": "https://github.com/founden-bot/app-store-screenshots",
+   "created": "2026-12-30T08:41:12Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T09:20:30+00:00"
+  },
+  {
    "hn_id": "51115576",
    "title": "Market microstructure terminal with an MCP server that draws on charts",
    "hn_url": "https://news.ycombinator.com/item?id=51115576",
@@ -4055,5 +4068,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798618830
+ "hn_last": 1798622430
 }
