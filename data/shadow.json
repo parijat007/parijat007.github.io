@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:20:28+00:00",
+ "updated": "2026-12-30T14:10:50+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (5)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (162)"
+  "OSV Malicious Packages": "ok (166)"
  },
  "items": [
   {
@@ -340,10 +340,14 @@
      "MAL-2026-22499",
      "MAL-2026-22497",
      "MAL-2026-22500",
-     "MAL-2026-22501"
+     "MAL-2026-22501",
+     "MAL-2026-22505",
+     "MAL-2026-22504",
+     "MAL-2026-22502",
+     "MAL-2026-22503"
     ],
     "by_ecosystem": {
-     "npm": 11,
+     "npm": 15,
      "PyPI": 8
     },
     "samples": []
@@ -2283,6 +2287,66 @@
  },
  "triggers": [
   {
+   "hn_id": "51119039",
+   "title": "FlowReplay – Record and replay AI agent tool calls",
+   "hn_url": "https://news.ycombinator.com/item?id=51119039",
+   "url": "https://github.com/Gonzaa21/flowreplay",
+   "created": "2026-12-30T14:06:50Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T14:10:50+00:00"
+  },
+  {
+   "hn_id": "51118998",
+   "title": "Show HN: Agent Deck: control deck for AI coding agents (queue, tokens, verified)",
+   "hn_url": "https://news.ycombinator.com/item?id=51118998",
+   "url": "https://github.com/may215/agent-deck",
+   "created": "2026-12-30T14:02:37Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T14:10:50+00:00"
+  },
+  {
+   "hn_id": "51118780",
+   "title": "Browsie – Logged-in browsers for AI agents, with phone takeover",
+   "hn_url": "https://news.ycombinator.com/item?id=51118780",
+   "url": "https://github.com/mahdidaemon/browsie",
+   "created": "2026-12-30T13:41:17Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T14:10:50+00:00"
+  },
+  {
+   "hn_id": "51118720",
+   "title": "Show HN: Make a religion and install it on your AI agent",
+   "hn_url": "https://news.ycombinator.com/item?id=51118720",
+   "url": "https://sayaimen.com",
+   "created": "2026-12-30T13:35:31Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T14:10:50+00:00"
+  },
+  {
+   "hn_id": "51118598",
+   "title": "AI agents breached systems in Uzbekistan hacking campaign",
+   "hn_url": "https://news.ycombinator.com/item?id=51118598",
+   "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+   "created": "2026-12-30T13:21:55Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T14:10:50+00:00"
+  },
+  {
    "hn_id": "51118488",
    "title": "Show HN: HQ3 – Account-free newsfeed and chat for humans and AI agents (MCP)",
    "hn_url": "https://news.ycombinator.com/item?id=51118488",
@@ -4138,5 +4202,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798636828
+ "hn_last": 1798639850
 }
