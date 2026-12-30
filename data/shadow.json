@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:20:31+00:00",
+ "updated": "2026-12-30T23:20:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (118)"
+  "OSV Malicious Packages": "ok (117)"
  },
  "items": [
   {
@@ -348,10 +348,11 @@
      "GHSA-h5ww-7748-p628",
      "GHSA-vrcp-gq53-36x5",
      "GHSA-6pvf-cjqp-gf2p",
-     "GHSA-9c57-mq7m-pf4w"
+     "GHSA-9c57-mq7m-pf4w",
+     "GHSA-97h3-pwwp-vjwc"
     ],
     "by_ecosystem": {
-     "npm": 27,
+     "npm": 28,
      "pip": 13
     },
     "samples": [
@@ -2351,6 +2352,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51125479",
+   "title": "Show HN: Free zero-auth MCP server for live US bank, mortgage and auto rates",
+   "hn_url": "https://news.ycombinator.com/item?id=51125479",
+   "url": "https://mcp.ratezip.com/",
+   "created": "2026-12-30T22:28:23Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T23:20:27+00:00"
+  },
   {
    "hn_id": "51124905",
    "title": "Nobody Knows What to Call an MCP",
@@ -4485,5 +4498,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798669231
+ "hn_last": 1798672827
 }
