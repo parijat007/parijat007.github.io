@@ -1,51 +1,51 @@
 {
- "updated": "2026-12-29T22:26:52+00:00",
+ "updated": "2026-12-30T22:31:13+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
-   "scores": {
-    "performance": 0.93,
-    "accessibility": 1,
-    "best-practices": 1,
-    "seo": 1
-   },
-   "lcp_ms": 1077,
-   "cls": 0,
-   "tbt_ms": 318,
-   "bytes": 166896
-  },
-  "today": {
-   "url": "https://theparijat.com/today/",
-   "scores": {
-    "performance": 0.91,
-    "accessibility": 1,
-    "best-practices": 1,
-    "seo": 1
-   },
-   "lcp_ms": 980,
-   "cls": 0.18,
-   "tbt_ms": 99,
-   "bytes": 111082
-  },
-  "watch": {
-   "url": "https://theparijat.com/watch/",
    "scores": {
     "performance": 0.9,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 996,
+   "lcp_ms": 1066,
    "cls": 0,
-   "tbt_ms": 394,
-   "bytes": 155809
+   "tbt_ms": 420,
+   "bytes": 167078
+  },
+  "today": {
+   "url": "https://theparijat.com/today/",
+   "scores": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1
+   },
+   "lcp_ms": 932,
+   "cls": 0,
+   "tbt_ms": 48,
+   "bytes": 111328
+  },
+  "watch": {
+   "url": "https://theparijat.com/watch/",
+   "scores": {
+    "performance": 0.87,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1
+   },
+   "lcp_ms": 905,
+   "cls": 0.129,
+   "tbt_ms": 364,
+   "bytes": 157116
   }
  },
  "pipeline": {
   "brief": {
    "runs": 40,
    "success_rate": 0.975,
-   "p50_s": 28,
+   "p50_s": 29,
    "max_s": 733,
    "scheduled_runs": 24,
    "schedule_delay_p50_min": 336,
@@ -54,38 +54,38 @@
   "watch": {
    "runs": 100,
    "success_rate": 0.87,
-   "p50_s": 284,
+   "p50_s": 262,
    "max_s": 769,
-   "scheduled_runs": 12,
-   "schedule_delay_p50_min": 30,
-   "schedule_delay_max_min": 56
+   "scheduled_runs": 10,
+   "schedule_delay_p50_min": 26,
+   "schedule_delay_max_min": 51
   },
   "health": {
    "runs": 100,
    "success_rate": 1.0,
    "p50_s": 28,
    "max_s": 52,
-   "scheduled_runs": 14,
-   "schedule_delay_p50_min": 22,
-   "schedule_delay_max_min": 50
+   "scheduled_runs": 12,
+   "schedule_delay_p50_min": 20,
+   "schedule_delay_max_min": 47
   }
  },
  "models": {
   "briefs": 31,
   "written_by": {
-   "gemini": 1,
    "local": 16,
-   "groq": 14
+   "groq": 15
   },
   "analyst_rate": 1.0,
-  "llm_s_p50": 76,
-  "total_s_p50": 98,
+  "llm_s_p50": 72,
+  "total_s_p50": 97,
   "top_failures": {
    "groq: under-reported": 4,
    "local: under-reported": 1
   }
  },
  "alerts": [
+  "Site watch: performance score 0.87 (below 0.90)",
   "Hourly watch: 87% of runs succeeded in the last 7 days"
  ]
 }
