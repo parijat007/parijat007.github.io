@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:20:34+00:00",
+ "updated": "2026-12-30T03:10:04+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (0)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (152)"
  },
@@ -2237,6 +2237,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51113653",
+   "title": "Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site",
+   "hn_url": "https://news.ycombinator.com/item?id=51113653",
+   "url": "https://pulseagent.io/leaderboard",
+   "created": "2026-12-30T02:49:59Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T03:10:04+00:00"
+  },
+  {
    "hn_id": "51113290",
    "title": "Show HN: Ru-skydive – Native Rust Windows AI agent (84.5% WAA) and MCP server",
    "hn_url": "https://news.ycombinator.com/item?id=51113290",
@@ -3935,5 +3947,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798597234
+ "hn_last": 1798600204
 }
