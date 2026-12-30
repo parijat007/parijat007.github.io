@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:24:28+00:00",
+ "updated": "2026-12-30T22:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,11 +9,25 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (121)"
+  "OSV Malicious Packages": "ok (118)"
  },
  "items": [
+  {
+   "id": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
+   "title": "ByteDance MCP Filesystem Server: A Cloned Git Repo Can Read SSH Keys and Overwrite .zshrc",
+   "url": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
+   "source": "StepSecurity",
+   "tier": "research",
+   "published": "2026-12-30T21:47:25+00:00",
+   "first_seen": "2026-12-30T22:20:31+00:00",
+   "score": 0,
+   "topics": [
+    "mcp"
+   ],
+   "covered": true
+  },
   {
    "id": "https://www.reversinglabs.com/blog/securing-software-from-agentic-code-to-quantum-readiness-spectra-assure-2026-year-in-review",
    "title": "Securing Software from Agentic Code to Quantum Readiness: Spectra Assure 2026 Year in Review",
@@ -328,11 +342,17 @@
      "GHSA-m9rm-6hf4-4rr2",
      "GHSA-f8g9-ggxx-fwr7",
      "GHSA-8244-9r4x-jr93",
-     "GHSA-6qrc-vh2m-36wh"
+     "GHSA-6qrc-vh2m-36wh",
+     "GHSA-6x4v-445f-mwh8",
+     "GHSA-qjgr-6f7f-j87q",
+     "GHSA-h5ww-7748-p628",
+     "GHSA-vrcp-gq53-36x5",
+     "GHSA-6pvf-cjqp-gf2p",
+     "GHSA-9c57-mq7m-pf4w"
     ],
     "by_ecosystem": {
-     "npm": 26,
-     "pip": 8
+     "npm": 27,
+     "pip": 13
     },
     "samples": [
      "npm:ucm-portal",
@@ -2331,6 +2351,30 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51124905",
+   "title": "Nobody Knows What to Call an MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51124905",
+   "url": "https://usepowerplant.com/blog/how-mcps-became-connectors/",
+   "created": "2026-12-30T21:48:13Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T22:20:31+00:00"
+  },
+  {
+   "hn_id": "51124666",
+   "title": "Autonomous Infrastructure for AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51124666",
+   "url": "https://moltbunker.com/",
+   "created": "2026-12-30T21:29:38Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T22:20:31+00:00"
+  },
   {
    "hn_id": "51124302",
    "title": "Show HN: Static OWASP MCP03/04 scanner and SHA-256 pin for MCP and SKILL.md",
@@ -4441,5 +4485,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798665868
+ "hn_last": 1798669231
 }

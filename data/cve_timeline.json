@@ -32914,8 +32914,34 @@
    "briefs": [],
    "detections": [],
    "title": "debug: Remote rdbg cookie can be bypassed by sending the unauthenticated '-' sentinel"
+  },
+  "CVE-2026-15978": {
+   "cve": "CVE-2026-15978",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm"
+    },
+    "published": {
+     "date": "2026-07-30",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15978"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0053
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)"
   }
  },
  "detections_checked": "2026-12-30",
- "updated": "2026-12-30T21:24:28+00:00"
+ "updated": "2026-12-30T22:20:31+00:00"
 }
