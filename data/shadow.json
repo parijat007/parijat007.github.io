@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:35:33+00:00",
+ "updated": "2026-12-30T00:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (142)"
+  "OSV Malicious Packages": "ok (143)"
  },
  "items": [
   {
@@ -329,10 +329,18 @@
      "GHSA-r4hf-pjv3-p65q",
      "GHSA-rrp4-294j-5pgv",
      "GHSA-35c3-qcwc-cr59",
-     "GHSA-qg3w-357j-wm4q"
+     "GHSA-qg3w-357j-wm4q",
+     "GHSA-7m4r-4m3m-6gm8",
+     "GHSA-j547-gv39-c4mj",
+     "GHSA-8crf-6pg9-jjmw",
+     "GHSA-48r7-mch7-j93x",
+     "GHSA-hq8x-cvc4-hhv7",
+     "GHSA-cxvr-fxgx-p8x4",
+     "GHSA-w9w8-r886-xm46",
+     "GHSA-6j46-hh23-882f"
     ],
     "by_ecosystem": {
-     "npm": 57,
+     "npm": 65,
      "rubygems": 1,
      "pip": 5
     },
@@ -2188,6 +2196,19 @@
  },
  "triggers": [
   {
+   "hn_id": "51112264",
+   "title": "Show HN: OpenFigma MCP – Let any AI agent read and edit your Figma designs",
+   "hn_url": "https://news.ycombinator.com/item?id=51112264",
+   "url": "https://github.com/mishafyi/OpenFigma-MCP",
+   "created": "2026-12-30T00:04:17Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent",
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T00:20:31+00:00"
+  },
+  {
    "hn_id": "51111919",
    "title": "Show HN: MCP agent governance with signed receipts and schema pinning",
    "hn_url": "https://news.ycombinator.com/item?id=51111919",
@@ -3848,5 +3869,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798587333
+ "hn_last": 1798590031
 }
