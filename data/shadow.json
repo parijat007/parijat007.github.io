@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:20:41+00:00",
+ "updated": "2026-12-30T19:15:20+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (150)"
+  "OSV Malicious Packages": "ok (143)"
  },
  "items": [
   {
@@ -305,10 +305,19 @@
      "GHSA-c378-8ppx-f5f6",
      "GHSA-79m5-m7gw-r769",
      "GHSA-hj3g-973j-mgx6",
-     "GHSA-g6ww-wpw7-27c7"
+     "GHSA-g6ww-wpw7-27c7",
+     "GHSA-x7fg-987r-9p5j",
+     "GHSA-x6p3-v86j-wrfc",
+     "GHSA-j5rx-m2wr-w8gc",
+     "GHSA-wg7f-5gw3-98hr",
+     "GHSA-xfm8-p7h9-4455",
+     "GHSA-m9rm-6hf4-4rr2",
+     "GHSA-f8g9-ggxx-fwr7",
+     "GHSA-8244-9r4x-jr93",
+     "GHSA-6qrc-vh2m-36wh"
     ],
     "by_ecosystem": {
-     "npm": 17,
+     "npm": 26,
      "pip": 8
     },
     "samples": [
@@ -2294,6 +2303,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51122489",
+   "title": "Bleeding Frog, a headless site crawler and MCP server in Blood 0.0.26",
+   "hn_url": "https://news.ycombinator.com/item?id=51122489",
+   "url": "https://github.com/DreamwareDevelopment/BleedingFrog",
+   "created": "2026-12-30T18:50:23Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-30T19:15:20+00:00"
+  },
   {
    "hn_id": "51122024",
    "title": "Laid-off developers are using AI agents to clone Salesforce, Jira, and Auth0",
@@ -4319,5 +4340,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798654841
+ "hn_last": 1798658120
 }
