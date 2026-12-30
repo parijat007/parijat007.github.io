@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:10:04+00:00",
+ "updated": "2026-12-30T03:20:35+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -2237,6 +2237,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51113819",
+   "title": "Failover drill and Conformance testing on a agentic workflow engine",
+   "hn_url": "https://news.ycombinator.com/item?id=51113819",
+   "url": "https://demo.stabilize.work/",
+   "created": "2026-12-30T03:11:37Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-30T03:20:35+00:00"
+  },
+  {
    "hn_id": "51113653",
    "title": "Show HN: PulseAgent AX Audit – Free check if AI agents can parse your site",
    "hn_url": "https://news.ycombinator.com/item?id=51113653",
@@ -3947,5 +3959,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798600204
+ "hn_last": 1798600835
 }
