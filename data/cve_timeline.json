@@ -32718,8 +32718,34 @@
    "briefs": [],
    "detections": [],
    "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability"
+  },
+  "CVE-2026-64625": {
+   "cve": "CVE-2026-64625",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-30"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-30",
+     "source": "GitHub Advisory",
+     "url": "https://github.com/advisories/GHSA-rc5x-vh5v-473f"
+    },
+    "published": {
+     "date": "2026-07-20",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64625"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-30",
+     "score": 0.0035
+    }
+   ],
+   "briefs": [],
+   "detections": [],
+   "title": "AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"`"
   }
  },
  "detections_checked": "2026-12-30",
- "updated": "2026-12-30T19:15:20+00:00"
+ "updated": "2026-12-30T19:20:29+00:00"
 }

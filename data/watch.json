@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:15:20+00:00",
+ "updated": "2026-12-30T19:20:29+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,45 @@
   "AWS Security Bulletins": "ok (0)"
  },
  "entries": [
+  {
+   "id": "GHSA-rc5x-vh5v-473f",
+   "kind": "GHSA",
+   "title": "AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"`",
+   "summary": "Packages: composer:wwbn/avideo. # Responsible-disclosure draft — AVideo **Title:** Incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"` re-enables OS command injection via `$()`/backtick despite `escapeshellarg()` **Summary** The remediation for CVE-2026-45",
+   "source": "GitHub Advisory",
+   "url": "https://github.com/advisories/GHSA-rc5x-vh5v-473f",
+   "published": "2026-12-30T19:18:29Z",
+   "cves": [
+    "CVE-2026-64625"
+   ],
+   "cvss": 9.8,
+   "epss": {
+    "score": 0.0035,
+    "percentile": 0.301
+   },
+   "poc": 0,
+   "kev_due": null,
+   "ransomware": null,
+   "stack_match": [],
+   "first_seen": "2026-12-30T19:20:29+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode",
+     "Run the service as a non-privileged user and restrict outbound connections"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries"
+   },
+   "affected": [
+    {
+     "category": "dev",
+     "label": "Code & CI/CD",
+     "product": "wwbn/avideo"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-107105",
    "kind": "KEV",
