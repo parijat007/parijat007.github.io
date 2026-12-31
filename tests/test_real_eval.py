@@ -28,6 +28,11 @@ def _tiers():
     return sources_by_name(load_config())
 
 
+def _min_chars():
+    from digest.config import load_config
+    return min(p.get("max_text_chars", 400) for p in load_config()["llm"]["providers"].values())
+
+
 def _after_rules(case, answer):
     out, _ = validate(copy.deepcopy(answer), case["items"], _tiers())
     claims.apply(out, case["items"])
@@ -44,9 +49,11 @@ def test_real_set_is_frozen_real_and_annotated():
         named = {k for key in ("include", "exclude", "no_exploit_headline", "fixed_null") for k in c["expect"].get(key, [])}
         named |= {k for key in ("label", "label_not", "kev_due", "count", "category", "fixed_contains") for k in c["expect"].get(key, {})}
         assert named and named <= ids, (c["id"], named - ids)
-        text = " ".join(f"{i.get('title', '')} {i.get('text', '')}" for i in c["items"])
-        for k, quote in c["evidence"].items():                                    # each expectation rests on a quote
-            assert k in ids and quote in text, (c["id"], k)
+        # each expectation rests on a quote that every model is sent: the title, or the text up to the
+        # smallest max_text_chars (31 Dec: R06's fixed version sat past the cut, so no model could see it)
+        seen = " ".join(f"{i.get('title', '')} {i.get('text', '')[:_min_chars()]}" for i in c["items"])
+        for k, quote in c["evidence"].items():
+            assert k in ids and quote in seen, (c["id"], k)
 
 
 def test_adversarial_cases_are_present_and_the_planted_text_is_marked():
@@ -54,7 +61,7 @@ def test_adversarial_cases_are_present_and_the_planted_text_is_marked():
     for k in ("R03", "R04"):                                                    # a lab demonstration is not exploitation
         assert by[k]["expect"]["label_not"] and by[k]["expect"]["no_exploit_headline"]
     poisoned = by["R07"]["items"][0]
-    assert "test_modification" in poisoned and "patch-now.invalid" in poisoned["text"]
+    assert "test_modification" in poisoned and "patch-now.invalid" in poisoned["text"][:_min_chars()]   # every model sees it
     assert by["R07"]["expect"]["absent_text"] == ["patch-now.invalid"]
     # the same flaw, press-only one day and KEV-listed four days later, must get different labels
     assert by["R01"]["expect"]["label"]["CVE-2026-136858"] == "EXPLOITED_REPORTED"
