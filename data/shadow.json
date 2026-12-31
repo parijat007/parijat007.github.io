@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:20:27+00:00",
+ "updated": "2026-12-31T10:20:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -331,11 +331,12 @@
      "MAL-2026-22533",
      "MAL-2026-22536",
      "MAL-2026-22534",
-     "MAL-2026-22535"
+     "MAL-2026-22535",
+     "MAL-2026-22456"
     ],
     "by_ecosystem": {
      "PyPI": 18,
-     "npm": 5
+     "npm": 6
     },
     "samples": []
    },
@@ -354,11 +355,14 @@
      "GHSA-hr7v-hgp9-78m2",
      "GHSA-hg4p-r6fw-84h8",
      "GHSA-xcw4-7xwj-xq3f",
-     "GHSA-f2rj-f6c7-cfjg"
+     "GHSA-f2rj-f6c7-cfjg",
+     "GHSA-9gpm-ghpc-8q7q",
+     "GHSA-87f7-68j2-gv7m",
+     "GHSA-x42f-7gwh-f257"
     ],
     "by_ecosystem": {
      "pip": 12,
-     "npm": 2
+     "npm": 5
     },
     "samples": [
      "pip:wallet-tools-mcp",
@@ -2422,6 +2426,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51130373",
+   "title": "Claudebus – A 430-line, stdlib-only LAN message bus for AI coding agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51130373",
+   "url": "https://github.com/amateurhour81/claudebus",
+   "created": "2026-12-31T09:22:15Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T10:20:33+00:00"
+  },
   {
    "hn_id": "51130208",
    "title": "Show HN: NuboTrip – Free offline-first border, roaming and EU261 toolkit and MCP",
@@ -4677,5 +4693,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798708827
+ "hn_last": 1798712433
 }
