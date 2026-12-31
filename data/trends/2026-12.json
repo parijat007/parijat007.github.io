@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
  "partial": true,
- "through": "2026-12-30",
- "generated_at": "2026-12-30T14:41:47+00:00",
+ "through": "2026-12-31",
+ "generated_at": "2026-12-31T14:53:11+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 64,
+ "total": 72,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -15,6 +15,10 @@
   [
    "Microsoft",
    5
+  ],
+  [
+   "PaperCut",
+   4
   ],
   [
    "Acronis",
@@ -35,10 +39,6 @@
   [
    "Six Apart",
    3
-  ],
-  [
-   "Cisco",
-   2
   ]
  ],
  "products": [
@@ -59,15 +59,15 @@
    3
   ],
   [
-   "Microsoft Windows",
-   2
+   "Trellix Trellix HX Console",
+   3
   ]
  ],
  "cwes": [
   [
    "CWE-78",
    "OS command injection",
-   7
+   8
   ],
   [
    "CWE-79",
@@ -107,6 +107,11 @@
    10
   ],
   [
+   "itops",
+   "IT management & backup",
+   9
+  ],
+  [
    "email",
    "Email & collaboration",
    9
@@ -117,8 +122,8 @@
    8
   ],
   [
-   "itops",
-   "IT management & backup",
+   "security",
+   "Security software",
    5
   ],
   [
@@ -130,11 +135,6 @@
    "desktop",
    "Desktop & office app",
    3
-  ],
-  [
-   "mobile",
-   "Mobile & chipsets",
-   3
   ]
  ],
  "ransomware_known": 1,
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "13 of this month's entries reach their federal due date within a week (first: CVE-2024-25608, Liferay Portal and DXP, due 2026-12-30)."
+   "text": "15 of this month's entries reach their federal due date within a week (first: CVE-2026-139968, Six Apart Movable Type, due 2026-12-31)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Mitel first: 8 of 64 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 72 entries this month."
   },
   {
    "verb": "Inventory",
@@ -999,6 +999,110 @@
     "CWE-94"
    ],
    "category": "other"
+  },
+  {
+   "cve": "CVE-2026-107101",
+   "vendor": "Trellix",
+   "product": "Trellix HX Console",
+   "name": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-02",
+   "ransomware": false,
+   "cwes": [
+    "CWE-290"
+   ],
+   "category": "security"
+  },
+  {
+   "cve": "CVE-2026-107105",
+   "vendor": "Trellix",
+   "product": "Trellix HX Console",
+   "name": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-02",
+   "ransomware": false,
+   "cwes": [
+    "CWE-288"
+   ],
+   "category": "security"
+  },
+  {
+   "cve": "CVE-2026-13403",
+   "vendor": "Trellix",
+   "product": "Trellix HX Console",
+   "name": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-02",
+   "ransomware": false,
+   "cwes": [
+    "CWE-918"
+   ],
+   "category": "security"
+  },
+  {
+   "cve": "CVE-2026-149566",
+   "vendor": "Broadcom",
+   "product": "VMware vCenter",
+   "name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-02",
+   "ransomware": false,
+   "cwes": [
+    "CWE-78"
+   ],
+   "category": "virtual"
+  },
+  {
+   "cve": "CVE-2026-160616",
+   "vendor": "PaperCut",
+   "product": "PaperCut NG/MF",
+   "name": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-1220"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-160618",
+   "vendor": "PaperCut",
+   "product": "NG/MF",
+   "name": "PaperCut MF External Control of File Name or Path Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-13",
+   "ransomware": false,
+   "cwes": [
+    "CWE-73"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-160619",
+   "vendor": "PaperCut",
+   "product": "MF",
+   "name": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-02",
+   "ransomware": false,
+   "cwes": [
+    "CWE-502"
+   ],
+   "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-94182",
+   "vendor": "PaperCut",
+   "product": "PaperCut NG/MF",
+   "name": "PaperCut NG/MF Weak Authentication Vulnerability",
+   "added": "2026-12-30",
+   "due": "2027-01-02",
+   "ransomware": false,
+   "cwes": [
+    "CWE-1390"
+   ],
+   "category": "itops"
   }
  ]
 }
