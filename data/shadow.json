@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:48:56+00:00",
+ "updated": "2026-12-31T19:49:07+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (4)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (110)"
+  "OSV Malicious Packages": "ok (101)"
  },
  "items": [
   {
@@ -348,10 +348,11 @@
      "MAL-2026-22353",
      "MAL-2026-22537",
      "MAL-2026-22513",
-     "MAL-2026-22538"
+     "MAL-2026-22538",
+     "MAL-2026-22539"
     ],
     "by_ecosystem": {
-     "PyPI": 21,
+     "PyPI": 22,
      "npm": 7
     },
     "samples": []
@@ -2445,6 +2446,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51137191",
+   "title": "AI-OFFICE, where a coding agent needs an exit code to say done",
+   "hn_url": "https://news.ycombinator.com/item?id=51137191",
+   "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+   "created": "2026-12-31T18:58:33Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T19:49:07+00:00"
+  },
   {
    "hn_id": "51135972",
    "title": "Show HN: Helios ADE, all your coding agents in single chat, across machines",
@@ -4857,5 +4870,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798742936
+ "hn_last": 1798746547
 }
