@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-30T22:31:13+00:00",
+ "updated": "2026-12-31T22:16:34+00:00",
  "site": {
   "home": {
    "url": "https://theparijat.com/",
    "scores": {
-    "performance": 0.9,
+    "performance": 1,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 1066,
+   "lcp_ms": 990,
    "cls": 0,
-   "tbt_ms": 420,
-   "bytes": 167078
+   "tbt_ms": 57,
+   "bytes": 166924
   },
   "today": {
    "url": "https://theparijat.com/today/",
@@ -22,40 +22,40 @@
     "best-practices": 1,
     "seo": 1
    },
-   "lcp_ms": 932,
+   "lcp_ms": 912,
    "cls": 0,
-   "tbt_ms": 48,
-   "bytes": 111328
+   "tbt_ms": 0,
+   "bytes": 112295
   },
   "watch": {
    "url": "https://theparijat.com/watch/",
    "scores": {
-    "performance": 0.87,
+    "performance": 0.97,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
    },
    "lcp_ms": 905,
-   "cls": 0.129,
-   "tbt_ms": 364,
-   "bytes": 157116
+   "cls": 0.108,
+   "tbt_ms": 6,
+   "bytes": 156773
   }
  },
  "pipeline": {
   "brief": {
    "runs": 40,
    "success_rate": 0.975,
-   "p50_s": 29,
-   "max_s": 733,
+   "p50_s": 28,
+   "max_s": 524,
    "scheduled_runs": 24,
    "schedule_delay_p50_min": 336,
    "schedule_delay_max_min": 604
   },
   "watch": {
    "runs": 100,
-   "success_rate": 0.87,
-   "p50_s": 262,
-   "max_s": 769,
+   "success_rate": 0.85,
+   "p50_s": 237,
+   "max_s": 1920,
    "scheduled_runs": 10,
    "schedule_delay_p50_min": 26,
    "schedule_delay_max_min": 51
@@ -63,29 +63,30 @@
   "health": {
    "runs": 100,
    "success_rate": 1.0,
-   "p50_s": 28,
+   "p50_s": 29,
    "max_s": 52,
    "scheduled_runs": 12,
-   "schedule_delay_p50_min": 20,
-   "schedule_delay_max_min": 47
+   "schedule_delay_p50_min": 24,
+   "schedule_delay_max_min": 57
   }
  },
  "models": {
   "briefs": 31,
   "written_by": {
-   "local": 16,
-   "groq": 15
+   "local": 15,
+   "groq": 15,
+   "gemini": 1
   },
   "analyst_rate": 1.0,
-  "llm_s_p50": 72,
+  "llm_s_p50": 76,
   "total_s_p50": 97,
   "top_failures": {
-   "groq: under-reported": 4,
+   "groq: under-reported": 6,
+   "cloudflare: under-reported": 2,
    "local: under-reported": 1
   }
  },
  "alerts": [
-  "Site watch: performance score 0.87 (below 0.90)",
-  "Hourly watch: 87% of runs succeeded in the last 7 days"
+  "Hourly watch: 85% of runs succeeded in the last 7 days"
  ]
 }
