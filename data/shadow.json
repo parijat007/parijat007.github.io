@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:08:02+00:00",
+ "updated": "2026-12-31T07:20:37+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (129)"
+  "OSV Malicious Packages": "ok (132)"
  },
  "items": [
   {
@@ -328,11 +328,14 @@
      "MAL-2026-22529",
      "MAL-2026-22531",
      "MAL-2026-22532",
-     "MAL-2026-22533"
+     "MAL-2026-22533",
+     "MAL-2026-22536",
+     "MAL-2026-22534",
+     "MAL-2026-22535"
     ],
     "by_ecosystem": {
      "PyPI": 18,
-     "npm": 2
+     "npm": 5
     },
     "samples": []
    },
@@ -2419,6 +2422,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51129586",
+   "title": "Show HN: Taiko: native sample manager for Mac with auto tagging and MCP built in",
+   "hn_url": "https://news.ycombinator.com/item?id=51129586",
+   "url": "https://taiko.weichart.de",
+   "created": "2026-12-31T07:08:58Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T07:20:37+00:00"
+  },
   {
    "hn_id": "51129479",
    "title": "AI Trends 2027: What's next for AI agents and agentic AI [video]",
@@ -4638,5 +4653,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798700882
+ "hn_last": 1798701637
 }
