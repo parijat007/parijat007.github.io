@@ -25,7 +25,13 @@
     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
     "https://evil.example/made-up"
    ],
-   "hunt": "Edge gateway mgmt logs: admin session created without prior auth event from external IP"
+   "hunt": "Edge gateway mgmt logs: admin session created without prior auth event from external IP",
+   "evidence": [
+    {
+     "claim": "Unauthenticated management-plane bypass; KEV-listed.",
+     "quote": "Auth bypass in management interface"
+    }
+   ]
   },
   {
    "rank": 2,
@@ -57,7 +63,13 @@
    "action": "Convert two rules to your SIEM and test against 30 days of sign-in logs.",
    "confidence": "MEDIUM",
    "primary_source": "https://github.com/example/detect-kit",
-   "corroborating_sources": []
+   "corroborating_sources": [],
+   "evidence": [
+    {
+     "claim": "Sigma rules for token replay and MFA fatigue.",
+     "quote": "Sigma rules for Entra ID"
+    }
+   ]
   }
  ]
 }

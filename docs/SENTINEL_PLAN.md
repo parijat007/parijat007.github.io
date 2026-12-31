@@ -45,16 +45,16 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 2 | 1 | Simple-words fields required in AI-note drafting; LinkedIn opening in simple words | 1 | Done | #165 |
 | 3 | 1 | Research feeds (Socket, StepSecurity, Snyk, Wiz, ReversingLabs) and GitHub/OSV malicious-package data, in shadow | - | Done | #168 |
 | 4 | 1 | Ranking without a CVE: novelty and relevance score for AI-agent, MCP, worm, npm/PyPI, GitHub Actions and token-theft items; skip covered topics; one reserved brief slot for AI_THREAT or SUPPLY_CHAIN (shadow items scored but not yet in the brief) | 3 | Done | #170, #172 |
-| 5 | 1 | Watched pages for labs without feeds (AIR, HiddenLayer) where robots.txt allows, hourly; Hacker News search as a trigger only | 3 | Done | #184 (regression fix in review: #190) |
+| 5 | 1 | Watched pages for labs without feeds (AIR, HiddenLayer) where robots.txt allows, hourly; Hacker News search as a trigger only | 3 | Done | #184, #190 |
 | 6 | 1 | Weekly missed-topics check: shadow items Watchfloor did not cover, sent to Telegram | 3 | Done | #175, #176 |
 | 7 | 1 | Reader self-check kit (read-only scripts, tested) | 1 | Done | #167 |
 | 8a | 2 | Sentinel Researcher: strong new shadow items, primary report from terms-checked hosts (robots.txt checked), claims with exact quotes and indicators, second independent source found by code; research cards to Telegram in shadow | 4, 5, 7 | Done | #191 |
 | 8b | 2 | Sentinel Writer: page draft, In simple words box, Am I affected checklist and LinkedIn opening from an 8a record; to Telegram in shadow | 8a | Done | #192 |
-| 8c | 2 | Sentinel Checker: a free cloud model other than the writer's (never the local model) checks each draft against its report; verdict on the draft card, in shadow | 8b | In review | #195 |
+| 8c | 2 | Sentinel Checker: a free cloud model other than the writer's (never the local model) checks each draft against its report; verdict on the draft card, in shadow | 8b | Done | #195 |
 | 8d | 2 | After a week of Sentinel cards in shadow and the owner's go: drafts that pass every check become held PRs; Sentinel records carry a `schema_version` from this stage on | 8c | Waiting (owner's go after the soak) | |
 | 9 | 2 | Confirmation follow-up: propose Reported to Confirmed with a dated update line when an independent source or registry action appears | 8 | Not started | |
 | 10 | 2 | Company Page reshare reminder (pulled forward by the owner, 26 Dec: no Community Management API without a legal entity), Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | #193 (reminder only) |
-| 11 | 3 | Glossary pages linked from first use of each term, each with a static "Where this appears" list | 2 | In review | #197 |
+| 11 | 3 | Glossary pages linked from first use of each term, each with a static "Where this appears" list | 2 | Done | #197 |
 | 12 | 3 | Campaign pages kept current, starting with the Shai-Hulud family | 8 | Not started | |
 | 13 | 3 | Article structured data; Telegram channel alert for each new page | - | Not started | |
 | 14 | 3 | Metrics: hours from primary report to our page (target 24), misses per week | 6, 8 | Not started | |
@@ -65,8 +65,8 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 19 | 3 | Rotate the Mac's private logs `prompt_trace.jsonl` and `llm_usage.jsonl` (keep 90 days); receipts, the ledger and training examples stay append-only | - | Not started | |
 | 20 | 3 | Count a week of Telegram messages by source; the owner then decides whether routine notices move into one daily digest | - | Not started | |
 | 21 | 3 | Quarterly editorial-humanize audit of 10 recent briefs and notes, as a scheduled task that reports findings (no code change) | - | Not started | |
-| 22 | 1 | Fail-closed gate for daily briefs: statements the second model flags as unsupported are removed, an item it flags as contradicted is held out of the brief, and the brief records what was removed and why; when no checker answers, today's label stays (owner may choose facts-only instead) | - | In review | #200 |
-| 23 | 1 | Claim-level evidence in briefs: each summary claim carries an exact quote from a collected source (as Sentinel 8a does); code drops a claim whose quote is not in the source text; quotes kept in the brief's record | 22 | Not started | |
+| 22 | 1 | Fail-closed gate for daily briefs: statements the second model flags as unsupported are removed, an item it flags as contradicted is held out of the brief, and the brief records what was removed and why; when no checker answers, today's label stays (owner may choose facts-only instead) | - | Done | #200 |
+| 23 | 1 | Claim-level evidence in briefs: each summary claim carries an exact quote from a collected source (as Sentinel 8a does); code drops a claim whose quote is not in the source text; quotes kept in the brief's record | 22 | In review | |
 | 24 | 2 | Annotated evaluation set: a frozen set of real brief items with the correct claims and labels, including adversarial cases (lab demo versus production exploitation, a poisoned feed); scored on every prompt or rule change | 22 | Not started | |
 | 25 | 2 | "Observed exploitation" label for first-hand incident-response or telemetry evidence from research teams, between confirmed and reported; confirmed rules unchanged | 23 | Not started | |
 | 26 | 2 | Sigma rules only where a source names the log events, with a syntax check in CI | 23 | Not started | |
