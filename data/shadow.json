@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:40:30+00:00",
+ "updated": "2026-12-31T03:20:30+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -321,10 +321,11 @@
      "MAL-2026-22514",
      "MAL-2026-22521",
      "MAL-2026-22389",
-     "MAL-2026-22520"
+     "MAL-2026-22520",
+     "MAL-2026-22500"
     ],
     "by_ecosystem": {
-     "PyPI": 13
+     "PyPI": 14
     },
     "samples": []
    }
@@ -4535,5 +4536,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798684830
+ "hn_last": 1798687230
 }
