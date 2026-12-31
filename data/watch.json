@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:20:32+00:00",
+ "updated": "2026-12-31T17:20:21+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
@@ -11,6 +11,45 @@
   "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
+  {
+   "id": "CVE-2026-160777",
+   "kind": "KEV",
+   "title": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "summary": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as t",
+   "source": "CISA KEV",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+   "published": "2026-12-31",
+   "cves": [
+    "CVE-2026-160777"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0145,
+    "percentile": 0.749
+   },
+   "poc": 2,
+   "kev_due": "2027-01-03",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-31T17:20:21+00:00",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discon",
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Halo Service Solutions HaloPSA"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-142746",
    "kind": "ADVISORY",

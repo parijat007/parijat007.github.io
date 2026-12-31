@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:20:32+00:00",
+ "updated": "2026-12-31T17:20:21+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (126)"
+  "OSV Malicious Packages": "ok (123)"
  },
  "items": [
   {
@@ -2433,6 +2433,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51135041",
+   "title": "How \"reverse game theory\" could keep AI agents in check",
+   "hn_url": "https://news.ycombinator.com/item?id=51135041",
+   "url": "https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/",
+   "created": "2026-12-31T16:30:39Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T17:20:21+00:00"
+  },
+  {
    "hn_id": "51134738",
    "title": "Show HN: MCP Bridge – Let AI agents use Chrome, only on sites you allow",
    "hn_url": "https://news.ycombinator.com/item?id=51134738",
@@ -4784,5 +4796,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798734032
+ "hn_last": 1798737621
 }
