@@ -33558,7 +33558,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151871"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-31",
+     "score": 0.0024
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-151871 - Missing authorization in the kernel-internal supervisor calls in the Arm Cortex-R82 MPU port in FreeRTOS-Kernel"
@@ -33579,7 +33584,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156608"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-31",
+     "score": 0.0028
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-156608 - Improper verification of a communication endpoint in web experience auto-discovery in the Amazon Q Business browser extension"
@@ -33600,7 +33610,12 @@
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156607"
     }
    },
-   "epss": [],
+   "epss": [
+    {
+     "date": "2026-12-31",
+     "score": 0.0041
+    }
+   ],
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-156607 - Document-Level Security bypass via aggregations in the OpenSearch Security Plugin"
@@ -33786,5 +33801,5 @@
   }
  },
  "detections_checked": "2026-12-31",
- "updated": "2026-12-31T14:20:28+00:00"
+ "updated": "2026-12-31T15:05:21+00:00"
 }

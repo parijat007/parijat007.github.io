@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:20:28+00:00",
+ "updated": "2026-12-31T15:05:21+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (133)"
+  "OSV Malicious Packages": "ok (126)"
  },
  "items": [
   {
@@ -335,10 +335,11 @@
      "MAL-2026-22456",
      "MAL-2026-22353",
      "MAL-2026-22537",
-     "MAL-2026-22513"
+     "MAL-2026-22513",
+     "MAL-2026-22538"
     ],
     "by_ecosystem": {
-     "PyPI": 20,
+     "PyPI": 21,
      "npm": 7
     },
     "samples": []
@@ -2429,6 +2430,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51133678",
+   "title": "Show HN: Neuro-symbolic MCP microkernel – 100% compliance on a local 14B LLM",
+   "hn_url": "https://news.ycombinator.com/item?id=51133678",
+   "url": "https://github.com/1timnightingale/neuroSymbolic",
+   "created": "2026-12-31T15:01:48Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T15:05:21+00:00"
+  },
   {
    "hn_id": "51132611",
    "title": "Show HN: Spark – A self-hosted workshop for humans and AI agents",
@@ -4756,5 +4769,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798726828
+ "hn_last": 1798729521
 }
