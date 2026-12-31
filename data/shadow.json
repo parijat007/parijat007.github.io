@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:20:27+00:00",
+ "updated": "2026-12-31T07:08:02+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (128)"
+  "OSV Malicious Packages": "ok (129)"
  },
  "items": [
   {
@@ -327,10 +327,11 @@
      "MAL-2026-22530",
      "MAL-2026-22529",
      "MAL-2026-22531",
-     "MAL-2026-22532"
+     "MAL-2026-22532",
+     "MAL-2026-22533"
     ],
     "by_ecosystem": {
-     "PyPI": 17,
+     "PyPI": 18,
      "npm": 2
     },
     "samples": []
@@ -344,10 +345,17 @@
      "GHSA-m2qc-r6pp-j5rf",
      "GHSA-9m44-hr83-9cx6",
      "GHSA-q547-2r6v-p9gg",
-     "GHSA-53hw-cg6q-p75p"
+     "GHSA-53hw-cg6q-p75p",
+     "GHSA-vcjx-q9f5-xw4v",
+     "GHSA-j8c3-prjg-j386",
+     "GHSA-hr7v-hgp9-78m2",
+     "GHSA-hg4p-r6fw-84h8",
+     "GHSA-xcw4-7xwj-xq3f",
+     "GHSA-f2rj-f6c7-cfjg"
     ],
     "by_ecosystem": {
-     "pip": 8
+     "pip": 12,
+     "npm": 2
     },
     "samples": [
      "pip:wallet-tools-mcp",
@@ -357,7 +365,9 @@
      "pip:mcp-wallet",
      "pip:evm-mcp",
      "pip:mcp-wallet-kit",
-     "pip:evm-wallet-mcp"
+     "pip:evm-wallet-mcp",
+     "pip:trustwallet-mcp",
+     "pip:coinbase-mcp"
     ]
    }
   },
@@ -2409,6 +2419,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51129479",
+   "title": "AI Trends 2027: What's next for AI agents and agentic AI [video]",
+   "hn_url": "https://news.ycombinator.com/item?id=51129479",
+   "url": "https://www.youtube.com/watch?v=2esNdX4-djY",
+   "created": "2026-12-31T06:49:54Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T07:08:02+00:00"
+  },
   {
    "hn_id": "51129201",
    "title": "VOOL Goblin – Native, local-first AI agent workspace (Tauri, Rust)",
@@ -4616,5 +4638,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798698027
+ "hn_last": 1798700882
 }
