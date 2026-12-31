@@ -1,0 +1,336 @@
+{
+ "run_date": "2026-12-31",
+ "quiet_day": false,
+ "executive_pulse": "CISA added eight flaws to its KEV catalog, including Trellix HX Console auth bypass chains and VMware vCenter command injection. SOCRadar detailed rapid mass exploitation targeting NetScaler CVE-2026-19490, while Microsoft issued guidance on threat intelligence for AI-driven attacks.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "CISA KEV Adds VMware vCenter Authenticated Sendmail Command Injection",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "VMware"
+   ],
+   "target": "Broadcom VMware vCenter",
+   "identifiers": [
+    "CVE-2026-149566",
+    "CWE-78"
+   ],
+   "kev_due_date": "2027-01-02",
+   "summary": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow allowing authenticated attackers with administrative access to execute arbitrary system commands.",
+   "action": "Apply Broadcom security advisories for vCenter in accordance with CISA BOD 26-04 instructions.",
+   "hunt": "vCenter server logs: inspect sendmail workflow execution and anomalous child process creation from vCenter service accounts.",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+   "corroborating_sources": [
+    "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+    "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0126,
+     "percentile": 0.714
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "partial"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "Citrix NetScaler CVE-2026-19490 Exploited in Rapid Mass Scanning Campaign",
+   "category": "ACTIVE_ATTACK",
+   "severity": "CRITICAL",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "Citrix"
+   ],
+   "target": "Citrix NetScaler endpoints",
+   "identifiers": [
+    "CVE-2026-19490"
+   ],
+   "kev_due_date": "2026-09-12",
+   "summary": null,
+   "action": "Apply vendor security patches to NetScaler instances and terminate unauthorized active user sessions.",
+   "hunt": "NetScaler access logs: monitor for anomalous spikes in authenticated session creation within short timeframes.",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.7424,
+     "percentile": 0.995
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "PaperCut NG/MF Flaws Added to CISA KEV Catalog for Active Exploitation",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "PaperCut PaperCut NG/MF",
+   "identifiers": [
+    "CVE-2026-94182",
+    "CVE-2026-160619",
+    "CVE-2026-160616",
+    "CVE-2026-160618",
+    "CWE-1390",
+    "CWE-502"
+   ],
+   "kev_due_date": "2027-01-02",
+   "summary": "CISA listed PaperCut flaws including Release Station XML-RPC weak authentication and Java deserialization vulnerabilities that allow remote arbitrary code execution.",
+   "action": "Apply PaperCut Security Bulletins released for NG/MF systems immediately.",
+   "hunt": "PaperCut server logs: query XML-RPC endpoint access and monitor for unexpected file drops in application server directories.",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+   "corroborating_sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
+   ],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Unsafe deserialization",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Block or filter untrusted network access to the affected endpoint (WAF rule or network ACL)",
+     "Run the service with least privilege and no outbound internet access where possible"
+    ],
+    "verify": "Hunt for unexpected child processes spawned by the application server process",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0148,
+     "percentile": 0.755
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "partial"
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "headline": "Microsoft Releases Threat Intelligence Guidance on Emerging AI-Powered Attacks",
+   "category": "AI_THREAT",
+   "severity": "HIGH",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "AI-powered environments & Defender platform",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "Microsoft operationalized recent threat intelligence detailing detection and agentic defense strategies against active AI-assisted threat actors within Defender and Perception products.",
+   "action": "Review Microsoft Security guidance and implement updated Defender agentic defense rules.",
+   "hunt": "Microsoft Defender XDR: audit logs for anomalous prompt injection patterns and unauthorized AI agent workflow invocations.",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "research"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "kkmookhey/outpace: Incident Response Toolkit for AI Agents and Responders",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "Claude Code and Codex AI agents",
+   "identifiers": [
+    "kkmookhey/outpace"
+   ],
+   "kev_due_date": null,
+   "summary": "An incident response toolkit providing Claude Code and Codex agent skills, offline scanners, and threat indicator feeds (Sigma, STIX) to investigate EDR, cloud, and identity breaches.",
+   "action": "Evaluate in isolated security laboratory before deploying skills in production IR environments.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/kkmookhey/outpace",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2026-12-31T11:25:24+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.2",
+  "model": "gemini-3.5-flash (free tier)",
+  "provider": "gemini",
+  "window_start": "2026-12-30 05:25 UTC",
+  "window_end": "2026-12-31 11:25 UTC",
+  "items_screened": 40,
+  "reserved_slot": {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+   "topics": [
+    "ai_agent"
+   ],
+   "kept": true
+  },
+  "dropped": [
+   "summary: removed a sentence with 9300 (not in inputs): Citrix NetScaler CVE-2026-19490 Exploited in "
+  ],
+  "sources": {
+   "CISA KEV": "ok (8 new)",
+   "NVD": "ok (19)",
+   "GitHub Advisory": "ok (23)",
+   "GitHub": "ok (16)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (2)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (3)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (9)",
+   "The Hacker News": "ok (10)",
+   "SecurityWeek": "ok (9)",
+   "The Record": "ok (5)",
+   "Krebs on Security": "ok (0)"
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 6,
+   "flagged": [],
+   "removed": [
+    {
+     "rank": 3,
+     "headline": "CISA Adds Chained Trellix HX Console Authentication Bypass Flaws to KEV Catalog",
+     "field": "summary",
+     "statement": "Trellix HX Console vulnerabilities involving Host header spoofing, alternate path auth bypass, and SSRF in PDF generation can be chained for remote unauthenticated arbitrary command execution."
+    }
+   ],
+   "held": [
+    {
+     "rank": 3,
+     "headline": "CISA Adds Chained Trellix HX Console Authentication Bypass Flaws to KEV Catalog",
+     "reason": "nothing supported left in the summary",
+     "statements": [
+      "Trellix HX Console vulnerabilities involving Host header spoofing, alternate path auth bypass, and SSRF in PDF generation can be chained for remote unauthenticated arbitrary command execution."
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 17.6,
+   "llm_s": 286.0,
+   "total_s": 303.6,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-20b",
+     "attempt": 1,
+     "seconds": 2.3,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-20b",
+     "attempt": 2,
+     "seconds": 1.6,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "cloudflare",
+     "model": "@cf/openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 22.6,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "cloudflare",
+     "model": "@cf/openai/gpt-oss-120b",
+     "attempt": 2,
+     "seconds": 18.7,
+     "ok": false,
+     "error": "under-reported"
+    },
+    {
+     "provider": "gemini",
+     "model": "gemini-3.5-flash",
+     "attempt": 1,
+     "seconds": 107.3,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
