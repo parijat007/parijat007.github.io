@@ -33267,7 +33267,9 @@
      "score": 0.0126
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-31"
+   ],
    "detections": [],
    "title": "Broadcom VMware vCenter OS Command Injection Vulnerability"
   },
@@ -33390,7 +33392,9 @@
      "score": 0.0076
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-31"
+   ],
    "detections": [],
    "title": "PaperCut NG/MF Weak Authentication Vulnerability"
   },
@@ -33431,7 +33435,9 @@
      "score": 0.0054
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-31"
+   ],
    "detections": [],
    "title": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability"
   },
@@ -33462,7 +33468,9 @@
      "score": 0.0061
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-31"
+   ],
    "detections": [],
    "title": "PaperCut NG/MF: PaperCut MF External Control of File Name or Path Vulnerability"
   },
@@ -33498,7 +33506,9 @@
      "score": 0.0148
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2026-12-31"
+   ],
    "detections": [],
    "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability"
   },
@@ -33744,8 +33754,37 @@
    "briefs": [],
    "detections": [],
    "title": "CVE-2026-145337 Remote Desktop Client Spoofing Vulnerability"
+  },
+  "CVE-2026-19490": {
+   "cve": "CVE-2026-19490",
+   "events": {
+    "watchfloor_first": {
+     "date": "2026-12-31"
+    },
+    "kev_added": {
+     "date": "2026-09-09",
+     "due": "2026-09-12",
+     "ransomware": "Unknown",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    "published": {
+     "date": "2026-08-19",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19490"
+    }
+   },
+   "epss": [
+    {
+     "date": "2026-12-31",
+     "score": 0.7424
+    }
+   ],
+   "briefs": [
+    "2026-12-31"
+   ],
+   "detections": [],
+   "title": "Citrix NetScaler CVE-2026-19490 Exploited in Rapid Mass Scanning Campaign"
   }
  },
  "detections_checked": "2026-12-31",
- "updated": "2026-12-31T11:20:28+00:00"
+ "updated": "2026-12-31T12:20:24+00:00"
 }

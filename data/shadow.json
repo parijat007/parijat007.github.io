@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:20:28+00:00",
+ "updated": "2026-12-31T12:20:24+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (132)"
+  "OSV Malicious Packages": "ok (133)"
  },
  "items": [
   {
@@ -332,11 +332,12 @@
      "MAL-2026-22536",
      "MAL-2026-22534",
      "MAL-2026-22535",
-     "MAL-2026-22456"
+     "MAL-2026-22456",
+     "MAL-2026-22353"
     ],
     "by_ecosystem": {
      "PyPI": 18,
-     "npm": 6
+     "npm": 7
     },
     "samples": []
    },
@@ -2426,6 +2427,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51131673",
+   "title": "Show HN: Build a website in Blood or C++ in one file (with an AI agent)",
+   "hn_url": "https://news.ycombinator.com/item?id=51131673",
+   "url": "https://github.com/skprasad-korture/blood-cpp-website-kit",
+   "created": "2026-12-31T12:02:21Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T12:20:24+00:00"
+  },
   {
    "hn_id": "51130920",
    "title": "Show HN: Afield, an MCP that lets your agents access your Safari tabs",
@@ -4705,5 +4718,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798716028
+ "hn_last": 1798719624
 }
