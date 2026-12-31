@@ -36,7 +36,7 @@ from . import llm
 from . import drafts_store
 from .config import load_config
 from .post_judge import tokens
-from .render import CAN_CONFIRM, clean_title, ground_facts, note_url, parse_json
+from .render import CAN_CONFIRM, SERIES_PREFIX, clean_title, ground_facts, note_url, parse_json, series_for
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUTS = ROOT / "state" / "inputs"
@@ -466,6 +466,25 @@ def press_cleared(slug: str, text: str) -> None:
                          f"python -m digest.run editorial review {slug}")
 
 
+def clean_series(text: str, slug: str) -> str:
+    """Front matter of a note written before 30 Dec 2026 (or by a model that still adds it): take the series name
+    out of the title, the series tag and the image kicker, so a draft from the old code publishes clean. Only those
+    lines change, so the rest of the note is byte for byte what the owner approved."""
+    head, sep, rest = text.partition("\n---\n")
+    out, series = [], series_for(slug)
+    for ln in head.split("\n"):
+        m = re.match(r"^title:\s*(['\"]?)(.*)\1\s*$", ln)
+        if m and SERIES_PREFIX.match(m.group(2)):
+            t = clean_title(m.group(2).replace("''", "'"))
+            ln = "title: " + (t if re.fullmatch(r"[A-Za-z0-9][^:#'\"]*", t) else json.dumps(t, ensure_ascii=False))
+        elif re.match(r"^\s+kicker:\s*AI Security (Daily|Spotlight|Topics?)\s*$", ln):
+            ln = re.sub(r"AI Security (Daily|Spotlight|Topics?)", series, ln)
+        elif re.match(r"^- AI Security (Daily|Spotlight|Topics?)\s*$", ln):
+            continue
+        out.append(ln)
+    return "\n".join(out) + sep + rest
+
+
 def publish(slug: str) -> str:
     """Move an approved draft into data/notes/ and push it (tools/publish.sh records it in the ledger)."""
     if not SLUG_RE.fullmatch(slug):
@@ -484,6 +503,7 @@ def publish(slug: str) -> str:
     # YAML folds long front-matter lines, so the phrase can be split across a line break and an indent (7 Dec: a
     # desk draft went live still saying "awaiting the owner's approval"); match it across that whitespace
     text = re.sub(r"\s+".join(map(re.escape, PENDING.split())), "approved by the owner", text, count=1)
+    text = clean_series(text, slug)                  # drafts from before 30 Dec carried the series in the title
     dest.write_text(text.replace("\nverdict_status: proposed\n", "\nverdict_status: approved\n", 1))
     venv = ROOT / ".venv" / "bin" / "python"                # the Mac's venv; the cloud desk runs its own Python
     env = {**os.environ, "PYTHON": str(venv if venv.exists() else sys.executable), "PUBLISH_PREFER": "ours"}

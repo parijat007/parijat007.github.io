@@ -1078,24 +1078,35 @@ def test_openrouter_discovery_accepts_switchable_reasoning_models(monkeypatch):
     llm._DISCOVERED.clear()
 
 
-def test_published_notes_name_their_series_once_above_the_title_never_in_it():
+def test_notes_name_their_series_once_above_the_title_never_in_it(tmp_path, monkeypatch):
     """30 Dec 2026: "AI Security Topics: System Prompt Leakage" repeated the series label, which the page already
-    shows above the title, in the title, the tags, the image kicker, the hashtags and the channel post."""
+    shows above the title, in the title, the tags, the image kicker, the hashtags and the channel post. A draft
+    written before that fix is cleaned when it is published (31 Dec: one was, and it must not block a deploy)."""
+    from digest import ai_notes as A
     from digest.render import clean_title, series_for
-    bad = []
-    for f in sorted((ROOT / "data" / "notes").glob("*.md")):
-        raw = f.read_text()
-        fm = yaml.safe_load(raw.split("---", 2)[1]) or {}
-        found = [k for k, v in (("title", fm.get("title")), ("kicker", (fm.get("visual") or {}).get("kicker")),
-                                ("tags", " ".join(map(str, fm.get("tags") or []))))
-                 if re.search(r"AI Security (Daily|Spotlight|Topics?)\b", str(v or ""))]
-        if found:
-            bad.append(f"{f.name}: {', '.join(found)}")
-    assert not bad, bad
     assert clean_title("AI Security Topics: System Prompt Leakage") == "System Prompt Leakage"
     assert clean_title("ai security spotlight: when the tool lies") == "When the tool lies"
     assert clean_title("ARTEX and NemesIIS: Patching Ends the Exposure") == "ARTEX and NemesIIS: Patching Ends the Exposure"
     assert series_for("2026-12-30-ai-topic-system-prompt-leakage") == "AI Topic"
+    old = ("---\ntitle: 'AI Security Topics: Full AI Model Access'\ndate: '2026-12-31'\ntags:\n- AI Security Topics\n"
+           "- AI security\n- MITRE ATLAS\nvisual:\n  kicker: AI Security Topics\n  title: Full access\n---\n\nBody: kept.\n")
+    out = A.clean_series(old, "2026-12-31-ai-topic-full-ai-model-access")
+    fm = yaml.safe_load(out.split("---", 2)[1])
+    assert fm["title"] == "Full AI Model Access" and fm["tags"] == ["AI security", "MITRE ATLAS"]
+    assert fm["visual"] == {"kicker": "AI Topic", "title": "Full access"} and out.endswith("---\n\nBody: kept.\n")
+    clean = "---\ntitle: 'ARTEX and NemesIIS: Patching'\ntags:\n- AI security\n---\n\nB\n"
+    assert A.clean_series(clean, "2026-12-21-ai-spotlight-artex") == clean          # nothing else is touched
+    slug = "2026-12-31-ai-topic-full-ai-model-access"                                  # and publish applies it
+    drafts, repo = tmp_path / "drafts", tmp_path / "repo"
+    drafts.mkdir(); (repo / "data" / "notes").mkdir(parents=True)
+    (drafts / f"{slug}.md").write_text(old)
+    monkeypatch.setattr(A, "DRAFTS", drafts)
+    monkeypatch.setattr(A, "ROOT", repo)
+    monkeypatch.setenv("WF_RECEIPTS", str(tmp_path / "r.jsonl"))
+    monkeypatch.setattr(A.subprocess, "run", lambda *a, **k: type("P", (), {"returncode": 1, "stderr": "stop here", "stdout": ""})())
+    with pytest.raises(SystemExit, match="stop here"):                                 # stops at the push
+        A.publish(slug)
+    assert yaml.safe_load((repo / "data" / "notes" / f"{slug}.md").read_text().split("---", 2)[1])["title"] == "Full AI Model Access"
 
 
 def _channel_site(tmp_path):

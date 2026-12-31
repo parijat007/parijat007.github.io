@@ -1,18 +1,17 @@
 ---
-title: 'AI Security Topics: Full AI Model Access'
+title: Full AI Model Access
 date: '2026-12-31'
 summary: Adversaries obtain complete internal knowledge of an AI model, including its architecture and parameters.
   This allows them to craft undetectable attacks offline, bypassing live defenses.
 tlp: CLEAR
 tags:
-- AI Security Topics
 - AI security
 - MITRE ATLAS
 - AML.T0044
 topic_id: atlas-aml-t0044
 framework: MITRE ATLAS AML.T0044
 visual:
-  kicker: AI Security Topics
+  kicker: AI Topic
   title: Full Model Access Attack Flow
   steps:
   - Adversary gains access to model architecture and parameters.
