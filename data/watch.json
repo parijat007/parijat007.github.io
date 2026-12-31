@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31T17:20:21+00:00",
+ "updated": "2026-12-31T18:48:56+00:00",
  "sources": {
   "CISA KEV": "ok",
   "GitHub Advisory": "ok",
-  "CISA Advisories": "ok (1)",
+  "CISA Advisories": "ok (2)",
   "Microsoft MSRC": "ok (2)",
   "Palo Alto PSIRT": "ok (0)",
   "Fortinet PSIRT": "ok (0)",
@@ -11,6 +11,45 @@
   "AWS Security Bulletins": "ok (3)"
  },
  "entries": [
+  {
+   "id": "/node/26034",
+   "kind": "ADVISORY",
+   "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+   "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability i",
+   "source": "CISA Advisories",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "published": "2026-12-31T12:00:00+00:00",
+   "cves": [
+    "CVE-2026-160777"
+   ],
+   "cvss": null,
+   "epss": {
+    "score": 0.0145,
+    "percentile": 0.749
+   },
+   "poc": 2,
+   "kev_due": "2027-01-03",
+   "ransomware": "Unknown",
+   "stack_match": [],
+   "first_seen": "2026-12-31T18:48:56+00:00",
+   "required_action": null,
+   "fix": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event"
+   },
+   "affected": [
+    {
+     "category": "other",
+     "label": "Other",
+     "product": "Halo Service Solutions HaloPSA"
+    }
+   ]
+  },
   {
    "id": "CVE-2026-160777",
    "kind": "KEV",

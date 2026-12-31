@@ -1,19 +1,31 @@
 {
- "updated": "2026-12-31T17:20:21+00:00",
+ "updated": "2026-12-31T18:48:56+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
   "StepSecurity": "ok (2)",
   "Snyk": "ok (1)",
   "Wiz": "ok (0)",
-  "ReversingLabs": "ok (1)",
+  "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (4)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (123)"
+  "OSV Malicious Packages": "ok (110)"
  },
  "items": [
+  {
+   "id": "https://www.reversinglabs.com/blog/cyberattacks-and-trends-that-defined-2026",
+   "title": "2026 Wrapped: The cyberattacks and trends that defined the year",
+   "url": "https://www.reversinglabs.com/blog/cyberattacks-and-trends-that-defined-2026",
+   "source": "ReversingLabs",
+   "tier": "research",
+   "published": "2027-01-04T14:00:00+00:00",
+   "first_seen": "2026-12-31T18:48:56+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
   {
    "id": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
    "title": "ByteDance MCP Filesystem Server: A Cloned Git Repo Can Read SSH Keys and Overwrite .zshrc",
@@ -364,10 +376,11 @@
      "GHSA-87f7-68j2-gv7m",
      "GHSA-x42f-7gwh-f257",
      "GHSA-fpj9-hv6c-jw74",
-     "GHSA-pcjx-77x6-2f4g"
+     "GHSA-pcjx-77x6-2f4g",
+     "GHSA-2h3w-8pjc-7fc8"
     ],
     "by_ecosystem": {
-     "pip": 14,
+     "pip": 15,
      "npm": 5
     },
     "samples": [
@@ -2432,6 +2445,54 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51135972",
+   "title": "Show HN: Helios ADE, all your coding agents in single chat, across machines",
+   "hn_url": "https://news.ycombinator.com/item?id=51135972",
+   "url": "https://github.com/viditvidit/helios-ade",
+   "created": "2026-12-31T17:36:35Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T18:48:56+00:00"
+  },
+  {
+   "hn_id": "51136936",
+   "title": "Show HN: Zero-dependency tool to audit sites for AI crawlers, MCP, SEO and GEO",
+   "hn_url": "https://news.ycombinator.com/item?id=51136936",
+   "url": "https://github.com/fritzpaz/agent-web-ranker",
+   "created": "2026-12-31T18:38:48Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T18:48:56+00:00"
+  },
+  {
+   "hn_id": "51136144",
+   "title": "Show HN: Genealogy MCP to search and retrieve 1.4B historical records",
+   "hn_url": "https://news.ycombinator.com/item?id=51136144",
+   "url": "https://novag3.com/",
+   "created": "2026-12-31T17:48:04Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T18:48:56+00:00"
+  },
+  {
+   "hn_id": "51135741",
+   "title": "Show HN: Igotchu – Evidence-gated security and SEO audits for AI coding agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51135741",
+   "url": "https://abhijeeth12.github.io/igotchu/",
+   "created": "2026-12-31T17:21:17Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T18:48:56+00:00"
+  },
   {
    "hn_id": "51135041",
    "title": "How \"reverse game theory\" could keep AI agents in check",
@@ -4796,5 +4857,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798737621
+ "hn_last": 1798742936
 }

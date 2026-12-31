@@ -33819,6 +33819,11 @@
     "published": {
      "date": "2026-12-28",
      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+    },
+    "vendor_advisory": {
+     "date": "2026-12-31",
+     "source": "CISA Advisories",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
     }
    },
    "epss": [
@@ -33833,5 +33838,5 @@
   }
  },
  "detections_checked": "2026-12-31",
- "updated": "2026-12-31T17:20:21+00:00"
+ "updated": "2026-12-31T18:48:56+00:00"
 }
