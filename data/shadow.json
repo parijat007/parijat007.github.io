@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:20:24+00:00",
+ "updated": "2026-12-31T13:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -2428,6 +2428,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51132029",
+   "title": "MCP Toolbox for Databases",
+   "hn_url": "https://news.ycombinator.com/item?id=51132029",
+   "url": "https://github.com/googleapis/mcp-toolbox",
+   "created": "2026-12-31T12:43:23Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T13:20:29+00:00"
+  },
+  {
    "hn_id": "51131673",
    "title": "Show HN: Build a website in Blood or C++ in one file (with an AI agent)",
    "hn_url": "https://news.ycombinator.com/item?id=51131673",
@@ -4718,5 +4730,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798719624
+ "hn_last": 1798723229
 }
