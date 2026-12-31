@@ -98,3 +98,19 @@ def test_the_eval_runs_the_real_cases_and_the_workflow_runs_on_rule_changes():
     wf = (HERE.parent / ".github" / "workflows" / "eval.yml").read_text()
     for path in ("digest/render.py", "digest/claims.py", "digest/prompt.md", "evals/**"):
         assert f'"{path}"' in wf, path
+
+
+def test_eval_run_counts_cases_passing_after_the_rules(monkeypatch):
+    """31 Dec: the first live run showed "After code rules 0/28" because the summary never counted them."""
+    from digest import llm
+    from digest.config import load_config
+    t = _tool()
+    cases = REAL["cases"][:2]
+    answers = iter([json.dumps(cases[0]["reference"]), json.dumps({**cases[1]["reference"], "items": [
+        {k: v for k, v in cases[1]["reference"]["items"][0].items() if k != "evidence"}]})])   # no quotes: held
+    monkeypatch.setattr(llm, "complete", lambda *a, **k: next(answers))
+    monkeypatch.setattr(t.time, "sleep", lambda s: None)
+    r = t.run_provider("cloudflare", load_config(), cases, 0)
+    assert r["summary"]["passed"] == 2 and r["summary"]["passed_after_rules"] == 1
+    text = t.report([r])
+    assert "| 2/2 | 1/2 |" in text and "after the code rules" in text and "R02" in text.split("after the code rules")[1]

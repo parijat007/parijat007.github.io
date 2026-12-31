@@ -203,6 +203,7 @@ def run_provider(name: str, cfg: dict, cases: list[dict], pause: float) -> dict:
         time.sleep(max(pause, PAUSE.get(name, 0)))
     done = [x for x in res["cases"] if x["status"] != "error"]
     res["summary"] = {"cases": len(cases), "answered": len(done), "passed": sum(x["status"] == "pass" for x in done),
+                      "passed_after_rules": sum(not x.get("failed_after_rules") for x in done),
                       "checks": sum(x["checks"] for x in done),
                       "checks_passed": sum(x["checks"] - len(x["failed"]) for x in done),
                       "interventions": sum(len(x["interventions"]) for x in done),
@@ -226,6 +227,10 @@ def report(results: list[dict]) -> str:
             lines += ["", f"### {r['label']}: what went wrong"]
             for c in bad:
                 lines.append(f"- **{c['id']}**: " + (c.get("error") or "; ".join(c["failed"])))
+        after = [c for c in r["cases"] if c.get("failed_after_rules")]
+        if after:
+            lines += ["", f"### {r['label']}: after the code rules"]
+            lines += [f"- **{c['id']}**: " + "; ".join(c["failed_after_rules"]) for c in after]
     return "\n".join(lines)
 
 
