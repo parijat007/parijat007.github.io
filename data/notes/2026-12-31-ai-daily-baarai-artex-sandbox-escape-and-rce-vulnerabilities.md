@@ -1,15 +1,14 @@
 ---
-title: 'AI Security Daily: BaaRai ARTEX sandbox escape and RCE vulnerabilities'
+title: 'BaaRai ARTEX sandbox escape and RCE vulnerabilities'
 date: '2026-12-31'
 summary: BaaRai ARTEX 0.7.2 contains two flaws that let attackers run code on the server by abusing shared‑browser
   tools. An AI‑assisted abuse of HaloPSA’s ticket API shows how quickly AI can be weaponized. Defenders must patch
   and check for exploitation signs.
 tlp: CLEAR
 tags:
-- AI Security Daily
 - AI security
 visual:
-  kicker: AI Security Daily
+  kicker: AI Daily
   title: BaaRai ARTEX vulnerability flow
   figures:
   - value: 0.7.2

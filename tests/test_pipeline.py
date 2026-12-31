@@ -1098,6 +1098,21 @@ def test_published_notes_name_their_series_once_above_the_title_never_in_it():
     assert series_for("2026-12-30-ai-topic-system-prompt-leakage") == "AI Topic"
 
 
+def test_publishing_a_draft_from_before_the_fix_drops_the_series_prefix():
+    """31 Dec 2026: four drafts made before #210 were published after it, still titled "AI Security Daily: ..."
+    and tagged "AI Security Topics", and the series check above failed the deploy."""
+    from digest.ai_notes import drop_series_prefix
+    old = ("---\ntitle: 'AI Security Topics: Full AI Model Access'\ndate: '2026-12-31'\ntags:\n- AI Security Topics\n"
+           "- AI security\nvisual:\n  kicker: AI Security Topics\n  title: Flow\n---\nAI Security Topics: body stays.\n")
+    new = drop_series_prefix(old)
+    fm = yaml.safe_load(new.split("---", 2)[1])
+    assert fm["title"] == "Full AI Model Access" and fm["tags"] == ["AI security"] and fm["visual"]["kicker"] == "AI Topic"
+    assert new.endswith("---\nAI Security Topics: body stays.\n")
+    daily = drop_series_prefix("---\ntitle: 'AI Security Daily: x y'\nvisual:\n  kicker: AI Security Daily\n---\nb")
+    assert "title: 'X y'" in daily and "kicker: AI Daily" in daily
+    assert drop_series_prefix(new) == new
+
+
 def _channel_site(tmp_path):
     (tmp_path / "data" / "notes").mkdir(parents=True)
     (tmp_path / "data" / "briefs").mkdir(parents=True)

@@ -1,19 +1,18 @@
 ---
-title: 'AI Security Topics: AI-Enabled Product or Service'
+title: 'AI-Enabled Product or Service'
 date: '2026-12-31'
 summary: Adversaries exploit AI-enabled products to indirectly access underlying models, potentially leaking sensitive
   model details or inferences through logs. Defenders must implement strict telemetry logging to detect these indirect
   access attempts and mitigate data exposure risks.
 tlp: CLEAR
 tags:
-- AI Security Topics
 - AI security
 - MITRE ATLAS
 - AML.T0047
 topic_id: atlas-aml-t0047
 framework: MITRE ATLAS AML.T0047
 visual:
-  kicker: AI Security Topics
+  kicker: AI Topic
   title: AI Product Exploitation
   steps:
   - Adversary interacts with AI-enabled product
