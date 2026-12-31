@@ -6,11 +6,10 @@ summary: Microsoft directly observed the agentic framework ARTEX in many NemesII
   end the access, hunt, and contain at machine speed.
 tlp: CLEAR
 tags:
-- AI Security Spotlight
 - AI security
 - Incident response
 visual:
-  kicker: AI Security Spotlight
+  kicker: AI Spotlight
   title: Patching ends the exposure, not the access
   steps:
   - One crafted request runs code on an unpatched IIS server

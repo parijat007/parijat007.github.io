@@ -1,19 +1,18 @@
 ---
-title: 'AI Security Topics: Prompt Injection'
+title: Prompt Injection
 date: '2026-11-27'
 summary: Prompt injection occurs when manipulated inputs alter a large language model's intended behavior or output.
   Defenders must implement robust architecture controls because techniques like RAG and fine-tuning fail to fully
   prevent these stochastic vulnerabilities.
 tlp: CLEAR
 tags:
-- AI Security Topics
 - AI security
 - OWASP Top 10 for LLM Applications 2025
 - LLM01
 topic_id: owasp-llm01
 framework: OWASP Top 10 for LLM Applications 2025 LLM01:2025
 visual:
-  kicker: AI Security Topics
+  kicker: AI Topic
   title: Indirect Prompt Injection Attack Flow
   steps:
   - Attacker embeds hidden malicious instructions into a webpage or document.

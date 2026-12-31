@@ -6,11 +6,10 @@ summary: A Shai-Hulud-family campaign reported by AIR Research Lab skips npm and
   Check the machine before revoking tokens, rotate from a clean device, and review agent config like code.
 tlp: CLEAR
 tags:
-- AI Security Spotlight
 - AI security
 - Supply chain
 visual:
-  kicker: AI Security Spotlight
+  kicker: AI Spotlight
   title: The repo now attacks the agent that opens it
   steps:
   - A stolen GitHub token commits agent config files to the victim's own repos

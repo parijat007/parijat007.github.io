@@ -1,18 +1,17 @@
 ---
-title: 'AI Security Topics: AI Model Inference API Access'
+title: AI Model Inference API Access
 date: '2026-12-29'
 summary: Attackers exploit valid API access to learn about AI models, test for weaknesses, or manipulate outputs.
   Defenders must secure these entry points and monitor all model interactions.
 tlp: CLEAR
 tags:
-- AI Security Topics
 - AI security
 - MITRE ATLAS
 - AML.T0040
 topic_id: atlas-aml-t0040
 framework: MITRE ATLAS AML.T0040
 visual:
-  kicker: AI Security Topics
+  kicker: AI Topic
   title: API Attack Sequence
   steps:
   - Adversary authenticates to the inference API.

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import requests
 
-from .render import EXPLOIT_LABEL, note_url
+from .render import EXPLOIT_LABEL, clean_title, note_url, series_for
 
 log = logging.getLogger(__name__)
 MAX = 3500
@@ -39,8 +39,7 @@ def message(digest: dict, run_date: str, base: str) -> str:
 
 
 def note_message(note: dict, base: str) -> str:
-    kind = "AI Security Spotlight" if "AI Security Spotlight" in (note.get("tags") or []) else "Analyst note"
-    title = str(note.get("title", "")).removeprefix("AI Security Spotlight: ").strip()
+    kind, title = series_for(note["slug"]), clean_title(note.get("title", ""))
     text = f"{kind}: {title}\n\n{' '.join(str(note.get('summary', '')).split())}\n\nRead it: {note_url(base, note['slug'])}"
     return text if len(text) <= MAX else text[:MAX - 1] + "…"
 

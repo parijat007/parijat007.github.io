@@ -5,7 +5,7 @@ written with the note, or (without one) its title, summary and status claims. No
 so the image can't introduce a fact the post's checks didn't see.
 
   visual:
-    kicker: AI Security Spotlight
+    kicker: AI Spotlight
     title: When the tool tells the agent what to do
     steps:                       # a real sequence only (an attack chain, a timeline); drawn as a numbered flow
       - The agent reads text an attacker can influence
