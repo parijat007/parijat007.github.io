@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:20:27+00:00",
+ "updated": "2026-12-31T21:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (101)"
+  "OSV Malicious Packages": "ok (97)"
  },
  "items": [
   {
@@ -2447,6 +2447,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51138812",
+   "title": "AI Agents Are Destroying Online Privacy in New Ways",
+   "hn_url": "https://news.ycombinator.com/item?id=51138812",
+   "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+   "created": "2026-12-31T21:09:39Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T21:20:28+00:00"
+  },
+  {
    "hn_id": "51137191",
    "title": "AI-OFFICE, where a coding agent needs an exit code to say done",
    "hn_url": "https://news.ycombinator.com/item?id=51137191",
@@ -4870,5 +4882,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798748427
+ "hn_last": 1798752028
 }
