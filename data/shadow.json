@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:20:25+00:00",
+ "updated": "2026-12-31T06:07:53+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (126)"
+  "OSV Malicious Packages": "ok (128)"
  },
  "items": [
   {
@@ -325,10 +325,13 @@
      "MAL-2026-22500",
      "MAL-2026-22528",
      "MAL-2026-22530",
-     "MAL-2026-22529"
+     "MAL-2026-22529",
+     "MAL-2026-22531",
+     "MAL-2026-22532"
     ],
     "by_ecosystem": {
-     "PyPI": 17
+     "PyPI": 17,
+     "npm": 2
     },
     "samples": []
    },
@@ -2406,6 +2409,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51129201",
+   "title": "VOOL Goblin – Native, local-first AI agent workspace (Tauri, Rust)",
+   "hn_url": "https://news.ycombinator.com/item?id=51129201",
+   "url": "https://github.com/Parad0x-Labs/vool",
+   "created": "2026-12-31T06:06:30Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T06:07:53+00:00"
+  },
   {
    "hn_id": "51128904",
    "title": "Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
@@ -4601,5 +4616,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798694425
+ "hn_last": 1798697273
 }
