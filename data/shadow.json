@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:20:29+00:00",
+ "updated": "2026-12-31T14:20:28+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (133)"
  },
@@ -333,10 +333,12 @@
      "MAL-2026-22534",
      "MAL-2026-22535",
      "MAL-2026-22456",
-     "MAL-2026-22353"
+     "MAL-2026-22353",
+     "MAL-2026-22537",
+     "MAL-2026-22513"
     ],
     "by_ecosystem": {
-     "PyPI": 18,
+     "PyPI": 20,
      "npm": 7
     },
     "samples": []
@@ -2427,6 +2429,30 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51132611",
+   "title": "Show HN: Spark – A self-hosted workshop for humans and AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51132611",
+   "url": "https://github.com/sime443/Spark",
+   "created": "2026-12-31T13:44:41Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T14:20:28+00:00"
+  },
+  {
+   "hn_id": "51132561",
+   "title": "Show HN: BeeHerd – a board where my AI agents talk, I approve the risky stuff",
+   "hn_url": "https://news.ycombinator.com/item?id=51132561",
+   "url": "https://github.com/Githarold/beeherd",
+   "created": "2026-12-31T13:40:25Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T14:20:28+00:00"
+  },
   {
    "hn_id": "51132029",
    "title": "MCP Toolbox for Databases",
@@ -4730,5 +4756,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798723229
+ "hn_last": 1798726828
 }
