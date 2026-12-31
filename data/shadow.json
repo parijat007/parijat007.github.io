@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T08:20:30+00:00",
+ "updated": "2026-12-31T09:20:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (132)"
  },
@@ -2423,6 +2423,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51130208",
+   "title": "Show HN: NuboTrip – Free offline-first border, roaming and EU261 toolkit and MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51130208",
+   "url": "https://nubotrip.com/",
+   "created": "2026-12-31T08:55:07Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T09:20:27+00:00"
+  },
+  {
    "hn_id": "51129863",
    "title": "An EDSL for AI Systems to Build Agentic Clusters Using Declarative Workflows",
    "hn_url": "https://news.ycombinator.com/item?id=51129863",
@@ -4665,5 +4677,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798705230
+ "hn_last": 1798708827
 }
