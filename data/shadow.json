@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:20:30+00:00",
+ "updated": "2026-12-31T04:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (125)"
+  "OSV Malicious Packages": "ok (126)"
  },
  "items": [
   {
@@ -322,12 +322,40 @@
      "MAL-2026-22521",
      "MAL-2026-22389",
      "MAL-2026-22520",
-     "MAL-2026-22500"
+     "MAL-2026-22500",
+     "MAL-2026-22528",
+     "MAL-2026-22530",
+     "MAL-2026-22529"
     ],
     "by_ecosystem": {
-     "PyPI": 14
+     "PyPI": 17
     },
     "samples": []
+   },
+   "GitHub Malware Advisories": {
+    "ids": [
+     "GHSA-vrcv-w96g-8f64",
+     "GHSA-r53j-qcc5-9h4m",
+     "GHSA-32x4-4m5w-r3h5",
+     "GHSA-xg47-5m9c-w7m2",
+     "GHSA-m2qc-r6pp-j5rf",
+     "GHSA-9m44-hr83-9cx6",
+     "GHSA-q547-2r6v-p9gg",
+     "GHSA-53hw-cg6q-p75p"
+    ],
+    "by_ecosystem": {
+     "pip": 8
+    },
+    "samples": [
+     "pip:wallet-tools-mcp",
+     "pip:phantom-wallet-mcp",
+     "pip:okx-wallet-mcp",
+     "pip:metamask-wallet-mcp",
+     "pip:mcp-wallet",
+     "pip:evm-mcp",
+     "pip:mcp-wallet-kit",
+     "pip:evm-wallet-mcp"
+    ]
    }
   },
   "2026-12-30": {
@@ -2378,6 +2406,31 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51128500",
+   "title": "Show HN: Realdetector MCP – Reality check and injection firewall for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51128500",
+   "url": "https://realdetector.ai/agents",
+   "created": "2026-12-31T04:04:47Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent",
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T04:20:31+00:00"
+  },
+  {
+   "hn_id": "51128367",
+   "title": "Show HN: Prometheus.md – bring Robert Anton Wilson's eight circuits to AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51128367",
+   "url": "https://github.com/eliyastein/prometheus.md",
+   "created": "2026-12-31T03:46:33Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2026-12-31T04:20:31+00:00"
+  },
   {
    "hn_id": "51127412",
    "title": "GitHub Actions degraded overnight due to emergency security fix",
@@ -4536,5 +4589,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798687230
+ "hn_last": 1798690831
 }
