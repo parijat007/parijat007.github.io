@@ -72,12 +72,15 @@ def full_brief(name: str, cfg: dict, items: list[dict], ctx: dict) -> dict:
     try:
         raw, _ = call_llm(one, items, ctx)
         digest, problems = validate(parse_json(raw), items, sources_by_name(cfg))
+        from . import claims  # noqa: PLC0415
+        total = sum(len(claims.sentences(e.get("summary", ""))) for e in digest["items"])
+        ev = claims.apply(digest, items)               # Sentinel item 23: how many sentences carry a real quote
         kev = must_report(items[: cfg["llm"]["providers"][name].get("max_items", 40)])
         blob = json.dumps(digest["items"]).upper()
         return {"result": "pass", "seconds": round(time.monotonic() - t, 1),
                 "model": cfg["llm"]["providers"][name].get("_used_model"),
                 "items": len(digest["items"]), "kev_covered": f"{sum(c in blob for c in kev)}/{len(kev)}",
-                "fixes": len(problems)}
+                "fixes": len(problems), "quoted": f"{total - len(ev['dropped'])}/{total}", "held": len(ev["held"])}
     except Exception as e:  # noqa: BLE001
         return {"result": f"fail: {str(e)[:160]}", "seconds": round(time.monotonic() - t, 1)}
 
@@ -140,15 +143,15 @@ def main() -> int:
                "WINDOW_END": now.strftime("%Y-%m-%d %H:%M UTC"),
                "STACK_WATCHLIST": ", ".join(cfg["stack_watchlist"]), "PREVIOUSLY_REPORTED_IDS": "none"}
         out += ["", "## Full brief per provider (validated, not published)", "",
-                "| Provider | Result | Model used | Items | KEV covered | Auto-fixes | Seconds |",
-                "|---|---|---|---|---|---|---|"]
+                "| Provider | Result | Model used | Items | KEV covered | Auto-fixes | Quoted sentences | Held | Seconds |",
+                "|---|---|---|---|---|---|---|---|---|"]
         for name in chain:
             if name == "local" and not llm.local_up(cfg["llm"]):
                 continue
             r = full_brief(name, cfg, items, ctx)
             any_pass |= r["result"] == "pass"
             out.append(f"| {name} | {r['result']} | `{r.get('model') or '—'}` | {r.get('items', '—')} | "
-                       f"{r.get('kev_covered', '—')} | {r.get('fixes', '—')} | {r['seconds']} |")
+                       f"{r.get('kev_covered', '—')} | {r.get('fixes', '—')} | {r.get('quoted', '—')} | {r.get('held', '—')} | {r['seconds']} |")
             time.sleep(5)
 
     out += ["", "## Delivery", "", f"- Telegram: {telegram()}",

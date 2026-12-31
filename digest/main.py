@@ -18,6 +18,7 @@ from pathlib import Path
 
 import yaml
 
+from . import claims
 from . import collectors as C
 from . import novelty
 from .config import load_config
@@ -74,7 +75,7 @@ def collect(cfg: dict, since: datetime, until: datetime) -> tuple[list[dict], di
     return novelty.rank(items, C.prerank(items), cov, cfg.get("max_items_to_llm", 60), slot_by), status
 
 
-PROMPT_VERSION = "v2.2"
+PROMPT_VERSION = "v2.3"
 
 
 def must_report(items: list[dict]) -> set[str]:
@@ -160,6 +161,7 @@ def call_llm(cfg: dict, items: list[dict], ctx: dict) -> tuple[str, str]:
                 if not isinstance(parsed.get("items"), list):
                     raise ValueError("no items array")
                 check_coverage(parsed, required)
+                claims.require(parsed)       # Sentinel item 23: no quotes at all means the prompt was ignored
                 PERF.append({"provider": name, "model": pc.get("_used_model"), "attempt": attempt,
                              "seconds": round(time.monotonic() - t0, 1), "ok": True})
                 return text, name
@@ -354,10 +356,12 @@ def run(args) -> int:
         except Exception as e:  # noqa: BLE001
             log.error("analyst models unavailable (%s); publishing facts-only brief", e)
             mode, provider = "fallback", None
-    verification = None
-    if digest is not None and provider and not args.llm_fixture:   # a different model checks the prose
+    verification = evidence = None
+    if digest is not None and provider and not args.llm_fixture:
+        evidence = claims.apply(digest, items)          # a sentence without a quote from its sources is dropped
         from .verify import verify
-        verification = verify(digest, items, cfg, provider)
+        verification = verify(digest, items, cfg, provider)   # a different model checks the prose
+        claims.prune(digest)
     t_llm = time.monotonic()
     if digest is None:
         digest, problems = validate(fallback_digest(items, run_date), items, sources_by_name(cfg))
@@ -376,7 +380,7 @@ def run(args) -> int:
             "model": writer_model if mode == "analyst" else None,
             "provider": provider,
             "window_start": ctx["WINDOW_START"], "window_end": ctx["WINDOW_END"],
-            "items_screened": len(items), "reserved_slot": novelty.slot_report(items, digest), "dropped": problems, "sources": status, "verification": verification,
+            "items_screened": len(items), "reserved_slot": novelty.slot_report(items, digest), "dropped": problems, "sources": status, "evidence": evidence, "verification": verification,
             "perf": {"collect_s": round(t_collected - t_start, 1), "llm_s": round(t_llm - t_collected, 1),
                      "total_s": round(time.monotonic() - t_start, 1), "attempts": PERF,
                      "runner": "github" if os.environ.get("GITHUB_ACTIONS") else "mac",

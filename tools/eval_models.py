@@ -127,6 +127,14 @@ def score(case: dict, out: dict | None, raw: str) -> list[tuple[str, bool]]:
 
 # ---------------- running ----------------
 
+def quote_stats(digest: dict, items: list[dict]) -> dict:
+    """Sentinel item 23: summary sentences whose quote code finds in the cited sources, and items held for none."""
+    from digest import claims  # noqa: PLC0415
+    total = sum(len(claims.sentences(e.get("summary", ""))) for e in digest.get("items", []))
+    ev = claims.apply(digest, items)
+    return {"quoted": total - len(ev["dropped"]), "sentences": total, "held": len(ev["held"])}
+
+
 def system_prompt(cfg: dict, case: dict) -> str:
     s = (ROOT / "digest" / "prompt.md").read_text()
     ctx = {"RUN_DATE": case["run_date"], "WINDOW_START": f"{case['run_date']} 00:00 UTC",
@@ -177,30 +185,34 @@ def run_provider(name: str, cfg: dict, cases: list[dict], pause: float) -> dict:
         except Exception:  # noqa: BLE001
             out = None
         checks = score(c, out, raw)
-        fixes = []
+        fixes, quotes = [], {}
         if out is not None and isinstance(out.get("items"), list):
-            _, fixes = validate(json.loads(json.dumps(out)), c["items"], tiers)
+            checked, fixes = validate(json.loads(json.dumps(out)), c["items"], tiers)
+            quotes = quote_stats(checked, c["items"])
         failed = [n for n, ok in checks if not ok]
         res["cases"].append({"id": c["id"], "status": "pass" if not failed else "fail", "seconds": secs,
                              "model": pc.get("_used_model"), "checks": len(checks), "failed": failed,
-                             "interventions": fixes})
+                             "interventions": fixes, **quotes})
         time.sleep(max(pause, PAUSE.get(name, 0)))
     done = [x for x in res["cases"] if x["status"] != "error"]
     res["summary"] = {"cases": len(cases), "answered": len(done), "passed": sum(x["status"] == "pass" for x in done),
                       "checks": sum(x["checks"] for x in done),
                       "checks_passed": sum(x["checks"] - len(x["failed"]) for x in done),
                       "interventions": sum(len(x["interventions"]) for x in done),
+                      "quoted": sum(x.get("quoted", 0) for x in done), "sentences": sum(x.get("sentences", 0) for x in done),
+                      "held": sum(x.get("held", 0) for x in done),
                       "median_seconds": sorted(x["seconds"] for x in done)[len(done) // 2] if done else None}
     return res
 
 
 def report(results: list[dict]) -> str:
-    lines = ["## Model evaluation", "", "| Model | Cases passed | Checks passed | Guardrail fixes | Median time |",
-             "| --- | --- | --- | --- | --- |"]
+    lines = ["## Model evaluation", "", "| Model | Cases passed | Checks passed | Guardrail fixes | Quoted sentences | Held items | Median time |",
+             "| --- | --- | --- | --- | --- | --- | --- |"]
     for r in results:
         s = r["summary"]
         lines.append(f"| {r['label']} | {s['passed']}/{s['answered']}" + (f" ({s['cases'] - s['answered']} errors)" if s['answered'] < s['cases'] else "") +
-                     f" | {s['checks_passed']}/{s['checks']} | {s['interventions']} | {s['median_seconds']} s |")
+                     f" | {s['checks_passed']}/{s['checks']} | {s['interventions']} | {s.get('quoted', 0)}/{s.get('sentences', 0)}"
+                     f" | {s.get('held', 0)} | {s['median_seconds']} s |")
     for r in results:
         bad = [c for c in r["cases"] if c["status"] != "pass"]
         if bad:

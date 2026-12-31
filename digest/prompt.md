@@ -46,6 +46,7 @@ You are a Principal Cyber Threat Intelligence Analyst writing a daily digest for
 - Action = one concrete step: fixed version, mitigation/config change, a hunting focus (log source + field/behavior), or how to evaluate a repo.
 - hunt: one detection/hunting focus naming the log source and the behavior or field (e.g., "Entra ID sign-in logs: token issued to new device without MFA claim"). Do not write full queries. Use null for repos or when the source gives no behavioral detail.
 - fixed_versions: the fixed or patched version(s) exactly as written in the item text (e.g. "FortiOS 7.4.5, 7.2.10"). Copy only versions that appear in the input; if the input names none, use null. Never infer a version. Compensating controls are added by code, so do not write them.
+- evidence: for EVERY sentence of the summary, one entry {"claim": "<that sentence, copied exactly>", "quote": "<4 to 30 words copied exactly, character for character, from the text of the item's primary_source or a corroborating source>"}. Code removes any summary sentence whose quote is not found word for word in those sources, so write only sentences a source states, one claim per sentence.
 - summary under 300 characters; action under 200 characters; hunt under 160 characters; headline under 90 characters.
 
 # Output
@@ -68,6 +69,7 @@ Return ONE JSON object and nothing else (no prose, no code fences):
       "identifiers": ["CVE-...", "GHSA-...", "T1190", "owner/repo"],
       "kev_due_date": null,
       "summary": "...",
+      "evidence": [{"claim": "one summary sentence, exactly as written", "quote": "exact words from a cited source"}],
       "action": "...",
       "hunt": "log source: behavior, or null",
       "fixed_versions": "versions exactly as stated in the input, or null",
