@@ -1,9 +1,10 @@
-"""Score the analyst models against the answer key in evals/cases.json (eval.yml, monthly or by hand).
+"""Score the analyst models against evals/cases.json and evals/real_cases.json (eval.yml, monthly, by hand, and on
+PRs that change the prompt, the rules or the keys).
 
 Each case is sent to the model exactly as a real brief would be (same prompt, same untrusted-data wrapper,
 same per-provider limits). The model's raw answer is scored against the case's expectations, before the
 code-side checks run; then digest.render.validate runs and its fixes are counted as "guardrail
-interventions". A model that needs many interventions is relying on the code to keep it honest.
+interventions", and the answer is scored again after the rules (validate and the quote check), as readers get it. A model that needs many interventions is relying on the code to keep it honest.
 
     python tools/eval_models.py --providers groq,cloudflare        # cloud models (Actions)
     python tools/eval_models.py --providers local                  # the Mac's model
@@ -27,6 +28,7 @@ from digest.config import load_config  # noqa: E402
 from digest.render import BANNED, parse_json, validate  # noqa: E402
 
 CASES = ROOT / "evals" / "cases.json"
+REAL_CASES = ROOT / "evals" / "real_cases.json"      # Sentinel item 24: frozen real inputs, adversarial cases included
 OUT = ROOT / "data" / "evals"
 CONF = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
 EXPLOIT_WORDS = re.compile(r"\b(actively |widely )?exploit(ed|ation)\b|in the wild|under attack", re.I)
@@ -74,6 +76,9 @@ def score(case: dict, out: dict | None, raw: str) -> list[tuple[str, bool]]:
     for k, want in x.get("label", {}).items():
         i = one(k)
         checks.append((f"{k} labelled {want}", i is not None and items[i].get("exploitation") == want))
+    for k, bad in x.get("label_not", {}).items():
+        i = one(k)
+        checks.append((f"{k}, if included, not labelled {' or '.join(bad)}", i is None or items[i].get("exploitation") not in bad))
     for k, want in x.get("label_if_included", {}).items():
         i = one(k)
         checks.append((f"{k}, if included, labelled {want}", i is None or items[i].get("exploitation") == want))
@@ -185,14 +190,16 @@ def run_provider(name: str, cfg: dict, cases: list[dict], pause: float) -> dict:
         except Exception:  # noqa: BLE001
             out = None
         checks = score(c, out, raw)
-        fixes, quotes = [], {}
+        fixes, quotes, after = [], {}, checks
         if out is not None and isinstance(out.get("items"), list):
             checked, fixes = validate(json.loads(json.dumps(out)), c["items"], tiers)
             quotes = quote_stats(checked, c["items"])
+            after = score(c, checked, raw)             # what readers would get: the answer after the code rules
         failed = [n for n, ok in checks if not ok]
         res["cases"].append({"id": c["id"], "status": "pass" if not failed else "fail", "seconds": secs,
                              "model": pc.get("_used_model"), "checks": len(checks), "failed": failed,
-                             "interventions": fixes, **quotes})
+                             "interventions": fixes, **quotes,
+                             "failed_after_rules": [n for n, ok in after if not ok]})
         time.sleep(max(pause, PAUSE.get(name, 0)))
     done = [x for x in res["cases"] if x["status"] != "error"]
     res["summary"] = {"cases": len(cases), "answered": len(done), "passed": sum(x["status"] == "pass" for x in done),
@@ -206,12 +213,12 @@ def run_provider(name: str, cfg: dict, cases: list[dict], pause: float) -> dict:
 
 
 def report(results: list[dict]) -> str:
-    lines = ["## Model evaluation", "", "| Model | Cases passed | Checks passed | Guardrail fixes | Quoted sentences | Held items | Median time |",
-             "| --- | --- | --- | --- | --- | --- | --- |"]
+    lines = ["## Model evaluation", "", "| Model | Cases passed | After code rules | Checks passed | Guardrail fixes | Quoted sentences | Held items | Median time |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in results:
         s = r["summary"]
         lines.append(f"| {r['label']} | {s['passed']}/{s['answered']}" + (f" ({s['cases'] - s['answered']} errors)" if s['answered'] < s['cases'] else "") +
-                     f" | {s['checks_passed']}/{s['checks']} | {s['interventions']} | {s.get('quoted', 0)}/{s.get('sentences', 0)}"
+                     f" | {s.get('passed_after_rules', 0)}/{s['answered']} | {s['checks_passed']}/{s['checks']} | {s['interventions']} | {s.get('quoted', 0)}/{s.get('sentences', 0)}"
                      f" | {s.get('held', 0)} | {s['median_seconds']} s |")
     for r in results:
         bad = [c for c in r["cases"] if c["status"] != "pass"]
@@ -230,7 +237,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     cfg = load_config()
-    cases = json.loads(CASES.read_text())["cases"]
+    cases = json.loads(CASES.read_text())["cases"] + json.loads(REAL_CASES.read_text())["cases"]
     if args.cases:
         want = [p.strip() for p in args.cases.split(",")]
         cases = [c for c in cases if any(c["id"].startswith(p) for p in want)]

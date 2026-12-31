@@ -158,5 +158,6 @@ def test_model_eval_counts_quoted_sentences_and_holds():
                    _item("Nothing here.", [], rank=2)]}
     assert t.quote_stats(d, SRC) == {"quoted": 1, "sentences": 3, "held": 1}
     r = [{"label": "M", "provider": "m", "cases": [], "summary": {"cases": 1, "answered": 1, "passed": 1, "checks": 2,
-          "checks_passed": 2, "interventions": 0, "quoted": 1, "sentences": 3, "held": 1, "median_seconds": 3}}]
-    assert "| M | 1/1 | 2/2 | 0 | 1/3 | 1 | 3 s |" in t.report(r)
+          "checks_passed": 2, "interventions": 0, "quoted": 1, "sentences": 3, "held": 1, "median_seconds": 3,
+          "passed_after_rules": 1}}]
+    assert "| M | 1/1 | 1/1 | 2/2 | 0 | 1/3 | 1 | 3 s |" in t.report(r)

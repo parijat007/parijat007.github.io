@@ -1,13 +1,14 @@
 name: Model evaluation
 
-# Scores the analyst models against the answer key in evals/cases.json (20 cases, synthetic inputs).
+# Scores the analyst models against the answer keys in evals/cases.json (20 cases, synthetic inputs) and
+# evals/real_cases.json (8 frozen real inputs, adversarial cases included).
 # Monthly, after the morning brief, and by hand. Gemini is left out by default: its free tier allows 20
 # requests a day per model, which the brief needs. Results: the run's Summary page and data/evals/.
 on:
   schedule:
     - cron: "17 15 1 * *"    # 1st of each month, 15:17 UTC
-  pull_request:                # baseline when the answer key or the scorer changes (dry run, two models)
-    paths: ["evals/**", "!evals/agent_cases.json", "tools/eval_models.py", "digest/prompt.md", ".github/workflows/eval.yml"]
+  pull_request:                # when the answer key, scorer, prompt or rules change (dry run, two models)
+    paths: ["evals/**", "!evals/agent_cases.json", "tools/eval_models.py", "digest/prompt.md", "digest/render.py", "digest/claims.py", ".github/workflows/eval.yml"]
   workflow_dispatch:
     inputs:
       providers:
