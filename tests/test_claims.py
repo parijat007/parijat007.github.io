@@ -147,3 +147,16 @@ def test_brief_run_drops_unquoted_sentences_before_the_second_check_and_records_
     assert brief["items"][0]["evidence"][0]["quote"] == "Auth bypass in management interface"
     assert brief["meta"]["evidence"]["dropped"][0]["claim"] == extra
     assert brief["meta"]["prompt_version"] == "v2.3"
+
+
+def test_model_eval_counts_quoted_sentences_and_holds():
+    spec = importlib.util.spec_from_file_location("eval_models_claims", HERE.parent / "tools" / "eval_models.py")
+    t = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(t)
+    ok = "Version 7.2.9 fixes the issue."
+    d = {"items": [_item(f"{ok} Unquoted.", [{"claim": ok, "quote": "Version 7.2.9 fixes the issue"}]),
+                   _item("Nothing here.", [], rank=2)]}
+    assert t.quote_stats(d, SRC) == {"quoted": 1, "sentences": 3, "held": 1}
+    r = [{"label": "M", "provider": "m", "cases": [], "summary": {"cases": 1, "answered": 1, "passed": 1, "checks": 2,
+          "checks_passed": 2, "interventions": 0, "quoted": 1, "sentences": 3, "held": 1, "median_seconds": 3}}]
+    assert "| M | 1/1 | 2/2 | 0 | 1/3 | 1 | 3 s |" in t.report(r)
