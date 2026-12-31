@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:20:25+00:00",
+ "updated": "2026-12-31T02:20:31+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (116)"
+  "OSV Malicious Packages": "ok (125)"
  },
  "items": [
   {
@@ -306,6 +306,29 @@
   }
  ],
  "malware": {
+  "2026-12-31": {
+   "OSV Malicious Packages": {
+    "ids": [
+     "MAL-2026-22526",
+     "MAL-2026-22525",
+     "MAL-2026-22527",
+     "MAL-2026-22524",
+     "MAL-2026-22515",
+     "MAL-2026-22517",
+     "MAL-2026-22516",
+     "MAL-2026-22522",
+     "MAL-2026-22523",
+     "MAL-2026-22514",
+     "MAL-2026-22521",
+     "MAL-2026-22389",
+     "MAL-2026-22520"
+    ],
+    "by_ecosystem": {
+     "PyPI": 13
+    },
+    "samples": []
+   }
+  },
   "2026-12-30": {
    "GitHub Malware Advisories": {
     "ids": [
@@ -2354,6 +2377,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51127412",
+   "title": "GitHub Actions degraded overnight due to emergency security fix",
+   "hn_url": "https://news.ycombinator.com/item?id=51127412",
+   "url": "https://twitter.com/Vlad_GitHub/status/2138433630821396500",
+   "created": "2026-12-31T01:43:46Z",
+   "query": "GitHub Actions",
+   "topics": [
+    "github_actions"
+   ],
+   "first_seen": "2026-12-31T02:20:31+00:00"
+  },
   {
    "hn_id": "51125479",
    "title": "Show HN: Free zero-auth MCP server for live US bank, mortgage and auto rates",
@@ -4500,5 +4535,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798680025
+ "hn_last": 1798683631
 }
