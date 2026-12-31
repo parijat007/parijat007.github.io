@@ -1,6 +1,7 @@
 name: Model evaluation
 
-# Scores the analyst models against the answer key in evals/cases.json (20 cases, synthetic inputs).
+# Scores the analyst models against the answer keys in evals/cases.json (20 cases, synthetic inputs) and
+# evals/annotated.json (6 cases, real items, Sentinel item 24; its code-side rules are scored in every PR's tests).
 # Monthly, after the morning brief, and by hand. Gemini is left out by default: its free tier allows 20
 # requests a day per model, which the brief needs. Results: the run's Summary page and data/evals/.
 on:
@@ -15,7 +16,7 @@ on:
         type: string
         default: "groq,cloudflare,openrouter"
       cases:
-        description: "Case id prefixes, e.g. C01,C11 (blank = all 20)"
+        description: "Case id prefixes, e.g. C01,C11 (blank = all 26)"
         type: string
         default: ""
       save:

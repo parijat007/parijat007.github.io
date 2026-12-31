@@ -1,4 +1,5 @@
-"""Score the analyst models against the answer key in evals/cases.json (eval.yml, monthly or by hand).
+"""Score the analyst models against the answer keys in evals/cases.json (synthetic, one rule each) and
+evals/annotated.json (real items, Sentinel item 24) (eval.yml, monthly, on prompt changes, or by hand).
 
 Each case is sent to the model exactly as a real brief would be (same prompt, same untrusted-data wrapper,
 same per-provider limits). The model's raw answer is scored against the case's expectations, before the
@@ -27,6 +28,7 @@ from digest.config import load_config  # noqa: E402
 from digest.render import BANNED, parse_json, validate  # noqa: E402
 
 CASES = ROOT / "evals" / "cases.json"
+ANNOTATED = ROOT / "evals" / "annotated.json"
 OUT = ROOT / "data" / "evals"
 CONF = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
 EXPLOIT_WORDS = re.compile(r"\b(actively |widely )?exploit(ed|ation)\b|in the wild|under attack", re.I)
@@ -222,6 +224,11 @@ def report(results: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def load_cases() -> list[dict]:
+    """Both answer keys; an annotated case's recorded answer and rules are for tools/eval_rules.py only."""
+    return json.loads(CASES.read_text())["cases"] + json.loads(ANNOTATED.read_text())["cases"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--providers", default=os.environ.get("WF_EVAL_PROVIDERS", "groq,cloudflare,openrouter,gemini"))
@@ -230,7 +237,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     cfg = load_config()
-    cases = json.loads(CASES.read_text())["cases"]
+    cases = load_cases()
     if args.cases:
         want = [p.strip() for p in args.cases.split(",")]
         cases = [c for c in cases if any(c["id"].startswith(p) for p in want)]
@@ -250,7 +257,8 @@ def main() -> int:
         stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         f = OUT / f"{stamp}-{'-'.join(r['provider'] for r in results)}.json"
         f.write_text(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                 "cases_version": json.loads(CASES.read_text())["version"], "results": results}, indent=1) + "\n")
+                                 "cases_version": json.loads(CASES.read_text())["version"],
+                                 "annotated_version": json.loads(ANNOTATED.read_text())["version"], "results": results}, indent=1) + "\n")
         print(f"saved {f.relative_to(ROOT)}")
     return 0
 
