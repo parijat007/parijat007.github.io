@@ -1,19 +1,18 @@
 ---
-title: 'AI Security Topics: Vector and Embedding Weaknesses'
+title: 'Vector and Embedding Weaknesses'
 date: '2026-12-31'
 summary: This topic covers how attackers can exploit weaknesses in vector and embedding systems used by AI applications
   to leak data, manipulate outputs, or inject harmful instructions. Defenders must secure these systems to protect
   sensitive information and ensure AI behavior remains safe and accurate.
 tlp: CLEAR
 tags:
-- AI Security Topics
 - AI security
 - OWASP Top 10 for LLM Applications 2025
 - LLM08
 topic_id: owasp-llm08
 framework: OWASP Top 10 for LLM Applications 2025 LLM08:2025
 visual:
-  kicker: AI Security Topics
+  kicker: AI Topic
   title: Vector Attack Sequence
   steps:
   - Attacker submits a poisoned document with hidden instructions.

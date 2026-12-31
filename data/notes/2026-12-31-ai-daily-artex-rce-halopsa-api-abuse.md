@@ -1,14 +1,13 @@
 ---
-title: 'AI Security Daily: ARTEX RCE & HaloPSA API Abuse'
+title: 'ARTEX RCE & HaloPSA API Abuse'
 date: '2026-12-31'
 summary: BaaRai ARTEX 0.7.2 has critical flaws allowing remote code execution via unfiltered Playwright tools. Separately,
   AI agents abused HaloPSA APIs before the Halo2Shell vulnerability was known.
 tlp: CLEAR
 tags:
-- AI Security Daily
 - AI security
 visual:
-  kicker: AI Security Daily
+  kicker: AI Daily
   title: ARTEX Sandbox Escape Flow
   steps:
   - Attacker injects malicious content into the agent's view.

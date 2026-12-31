@@ -466,6 +466,16 @@ def press_cleared(slug: str, text: str) -> None:
                          f"python -m digest.run editorial review {slug}")
 
 
+def drop_series_prefix(text: str) -> str:
+    """A draft made before 31 Dec still names its series in the title, tags and kicker; the page shows it once."""
+    head, sep, body = text.partition("\n---\n")
+    head = re.sub(r"(?m)^title: (['\"]?)(.*)$", lambda m: f"title: {m[1]}{clean_title(m[2])}", head, count=1)
+    head = re.sub(r"(?m)^- AI Security (?:Daily|Spotlight|Topics?)\n", "", head)
+    head = re.sub(r"(?m)^(  kicker: )AI Security (Daily|Spotlight|Topics?)$",
+                  lambda m: m[1] + {"daily": "AI Daily", "spotlight": "AI Spotlight"}.get(m[2].lower(), "AI Topic"), head)
+    return head + sep + body
+
+
 def publish(slug: str) -> str:
     """Move an approved draft into data/notes/ and push it (tools/publish.sh records it in the ledger)."""
     if not SLUG_RE.fullmatch(slug):
@@ -479,6 +489,7 @@ def publish(slug: str) -> str:
     # An editorial's proposed verdict is approved by this very step: the owner saw it in full before tapping.
     text = src.read_text()
     press_cleared(slug, text)
+    text = drop_series_prefix(text)
     # Draft metadata said "awaiting the owner's approval" (v4.9 decision: no false approval in a draft); this step
     # is the approval, so it is recorded here and nowhere earlier.
     # YAML folds long front-matter lines, so the phrase can be split across a line break and an indent (7 Dec: a
