@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:07:40+00:00",
+ "updated": "2026-12-31T05:20:25+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (1)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (100)",
   "OSV Malicious Packages": "ok (126)"
  },
@@ -2407,6 +2407,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51128904",
+   "title": "Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+   "hn_url": "https://news.ycombinator.com/item?id=51128904",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+   "created": "2026-12-31T05:10:27Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-31T05:20:25+00:00"
+  },
+  {
    "hn_id": "51128500",
    "title": "Show HN: Realdetector MCP – Reality check and injection firewall for AI agents",
    "hn_url": "https://news.ycombinator.com/item?id=51128500",
@@ -4589,5 +4601,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798693660
+ "hn_last": 1798694425
 }
