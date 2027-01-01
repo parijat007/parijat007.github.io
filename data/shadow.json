@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:23:52+00:00",
+ "updated": "2027-01-01T18:20:26+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (66)",
-  "OSV Malicious Packages": "ok (50)"
+  "OSV Malicious Packages": "ok (51)"
  },
  "items": [
   {
@@ -2515,6 +2515,42 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51149578",
+   "title": "Rustotube – 4.3 MB Rust browser with a low-token MCP server and Human Handoff",
+   "hn_url": "https://news.ycombinator.com/item?id=51149578",
+   "url": "https://github.com/lahudra/Rustotube",
+   "created": "2027-01-01T17:52:07Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T18:20:26+00:00"
+  },
+  {
+   "hn_id": "51149316",
+   "title": "Show HN: Assay – Zero-network Rust spec-to-code verifier and read-only MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51149316",
+   "url": "https://github.com/qira-dev/assay",
+   "created": "2027-01-01T17:35:13Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T18:20:26+00:00"
+  },
+  {
+   "hn_id": "51149298",
+   "title": "AI Agents Can All Pass Their Checks and Still Be Compromised Together",
+   "hn_url": "https://news.ycombinator.com/item?id=51149298",
+   "url": "https://www.anuclei.com/blog/how-does-a-swarm-know-when-it-is-wrong",
+   "created": "2027-01-01T17:33:42Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T18:20:26+00:00"
+  },
   {
    "hn_id": "51147458",
    "title": "Catching AI agent failures before the first line of code",
@@ -5168,5 +5204,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798824232
+ "hn_last": 1798827626
 }
