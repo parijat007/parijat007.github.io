@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:20:24+00:00",
+ "updated": "2027-01-01T14:20:25+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (66)",
-  "OSV Malicious Packages": "ok (55)"
+  "OSV Malicious Packages": "ok (51)"
  },
  "items": [
   {
@@ -2511,6 +2511,43 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51146525",
+   "title": "Malicious MCP packages on PyPI and NPM steal crypto wallets and secrets",
+   "hn_url": "https://news.ycombinator.com/item?id=51146525",
+   "url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+   "created": "2027-01-01T13:25:16Z",
+   "query": "MCP",
+   "topics": [
+    "mcp",
+    "npm_pypi"
+   ],
+   "first_seen": "2027-01-01T14:20:25+00:00"
+  },
+  {
+   "hn_id": "51146976",
+   "title": "Horos: Specializing Query Engines with AI Agents Under Assumption Contracts",
+   "hn_url": "https://news.ycombinator.com/item?id=51146976",
+   "url": "https://arxiv.org/abs/2612.26905",
+   "created": "2027-01-01T14:09:17Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T14:20:25+00:00"
+  },
+  {
+   "hn_id": "51146879",
+   "title": "State of Finance AI Agent Tools: 2026 in Data",
+   "hn_url": "https://news.ycombinator.com/item?id=51146879",
+   "url": "https://tradingaihub.com/blog/finance-ai-agent-tools-2026-in-data/",
+   "created": "2027-01-01T14:01:21Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T14:20:25+00:00"
+  },
   {
    "hn_id": "51144952",
    "title": "VOOL Goblin – A 68K SLOC native AI workstation with zero NPM dependencies",
@@ -5103,5 +5140,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798809624
+ "hn_last": 1798813225
 }
