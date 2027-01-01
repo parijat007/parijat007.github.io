@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:20:26+00:00",
+ "updated": "2027-01-01T04:20:25+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (61)",
-  "OSV Malicious Packages": "ok (60)"
+  "Hacker News": "ok (0)",
+  "GitHub Malware Advisories": "ok (65)",
+  "OSV Malicious Packages": "ok (59)"
  },
  "items": [
   {
@@ -327,6 +327,24 @@
      "npm": 1
     },
     "samples": []
+   },
+   "GitHub Malware Advisories": {
+    "ids": [
+     "GHSA-h7f5-hmcx-h4rr",
+     "GHSA-4v6v-5m99-57gj",
+     "GHSA-752f-g3mq-7vrg",
+     "GHSA-9r7x-wxr2-3pch"
+    ],
+    "by_ecosystem": {
+     "npm": 3,
+     "pip": 1
+    },
+    "samples": [
+     "npm:@kestiro/cli-linux-arm64",
+     "pip:nb-micromamba-kernels",
+     "npm:vite-plugin-asset-stamp",
+     "npm:ssrce-pkgpub-probe-cec9d9"
+    ]
    }
   },
   "2026-12-31": {
@@ -4942,5 +4960,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798773626
+ "hn_last": 1798777225
 }
