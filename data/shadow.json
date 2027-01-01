@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31T23:20:26+00:00",
+ "updated": "2027-01-01T00:20:24+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
   "StepSecurity": "ok (2)",
-  "Snyk": "ok (1)",
+  "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
-  "GitHub Malware Advisories": "ok (100)",
-  "OSV Malicious Packages": "ok (68)"
+  "Hacker News": "ok (1)",
+  "GitHub Malware Advisories": "ok (61)",
+  "OSV Malicious Packages": "ok (67)"
  },
  "items": [
   {
@@ -2448,6 +2448,18 @@
  },
  "triggers": [
   {
+   "hn_id": "51140342",
+   "title": "Automating Planning Research with AI Agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51140342",
+   "url": "https://arxiv.org/abs/2612.48240",
+   "created": "2026-12-31T23:42:34Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T00:20:24+00:00"
+  },
+  {
    "hn_id": "51138812",
    "title": "AI Agents Are Destroying Online Privacy in New Ways",
    "hn_url": "https://news.ycombinator.com/item?id=51138812",
@@ -4883,5 +4895,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798759226
+ "hn_last": 1798762824
 }
