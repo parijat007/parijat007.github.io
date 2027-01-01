@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T02:20:27+00:00",
+ "updated": "2027-01-01T03:20:26+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -2458,6 +2458,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51142195",
+   "title": "Show HN: ZeroBloc MCP: Offline textures, sprites, audio, vision QA for web games",
+   "hn_url": "https://news.ycombinator.com/item?id=51142195",
+   "url": "https://github.com/GeoffreyKnobloch/zerobloc-mcp",
+   "created": "2027-01-01T02:53:16Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T03:20:26+00:00"
+  },
   {
    "hn_id": "51141737",
    "title": "Show HN: SilentDiff – audit what your AI coding agent changed vs. what you asked",
@@ -4930,5 +4942,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798770027
+ "hn_last": 1798773626
 }
