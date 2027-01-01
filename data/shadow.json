@@ -1,19 +1,31 @@
 {
- "updated": "2027-01-01T05:20:23+00:00",
+ "updated": "2027-01-01T06:16:33+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (2)",
+  "StepSecurity": "ok (3)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (66)",
   "OSV Malicious Packages": "ok (63)"
  },
  "items": [
+  {
+   "id": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+   "title": "ProjectDiscovery GitHub Repositories Hit by CI Credential Exposure (Ongoing)",
+   "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+   "source": "StepSecurity",
+   "tier": "research",
+   "published": "2027-01-01T06:12:03+00:00",
+   "first_seen": "2027-01-01T06:16:33+00:00",
+   "score": 0,
+   "topics": [],
+   "covered": false
+  },
   {
    "id": "https://www.reversinglabs.com/blog/cyberattacks-and-trends-that-defined-2026",
    "title": "2026 Wrapped: The cyberattacks and trends that defined the year",
@@ -325,10 +337,11 @@
      "MAL-2027-4",
      "MAL-2027-2",
      "MAL-2027-1",
-     "MAL-2027-3"
+     "MAL-2027-3",
+     "MAL-2027-5"
     ],
     "by_ecosystem": {
-     "npm": 4,
+     "npm": 5,
      "PyPI": 1
     },
     "samples": []
@@ -2483,6 +2496,42 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51143365",
+   "title": "Show HN: AgentHire – 119 skills your AI agent can buy per call with USDC (x402)",
+   "hn_url": "https://news.ycombinator.com/item?id=51143365",
+   "url": "https://agenthire.cc",
+   "created": "2027-01-01T05:48:28Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T06:16:33+00:00"
+  },
+  {
+   "hn_id": "51143289",
+   "title": "Show HN: Board MCP connects an AI assistant to one group chat",
+   "hn_url": "https://news.ycombinator.com/item?id=51143289",
+   "url": "https://aithatsee.com/docs/board-mcp",
+   "created": "2027-01-01T05:32:56Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T06:16:33+00:00"
+  },
+  {
+   "hn_id": "51143486",
+   "title": "Ask HN: What AI agent infrastructure are you using in 2026?",
+   "hn_url": "https://news.ycombinator.com/item?id=51143486",
+   "url": "https://news.ycombinator.com/item?id=51143486",
+   "created": "2027-01-01T06:06:33Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T06:16:33+00:00"
+  },
   {
    "hn_id": "51143019",
    "title": "Ask HN: Are AI agents living among us?",
@@ -4979,5 +5028,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798780823
+ "hn_last": 1798784193
 }
