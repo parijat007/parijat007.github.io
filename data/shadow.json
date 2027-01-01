@@ -1,17 +1,17 @@
 {
- "updated": "2027-01-01T20:20:25+00:00",
+ "updated": "2027-01-01T21:20:22+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (4)",
+  "StepSecurity": "ok (3)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
+  "Hacker News": "ok (3)",
   "GitHub Malware Advisories": "ok (72)",
-  "OSV Malicious Packages": "ok (42)"
+  "OSV Malicious Packages": "ok (44)"
  },
  "items": [
   {
@@ -357,10 +357,12 @@
      "MAL-2027-7",
      "MAL-2027-6",
      "MAL-2027-8",
-     "MAL-2027-9"
+     "MAL-2027-9",
+     "MAL-2027-10",
+     "MAL-2027-11"
     ],
     "by_ecosystem": {
-     "npm": 7,
+     "npm": 9,
      "PyPI": 3
     },
     "samples": []
@@ -2526,6 +2528,43 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51151927",
+   "title": "OKR MCP Server – Connect AI Agents to Your OKRs",
+   "hn_url": "https://news.ycombinator.com/item?id=51151927",
+   "url": "https://simpleokr.com/mcp",
+   "created": "2027-01-01T20:45:25Z",
+   "query": "MCP",
+   "topics": [
+    "ai_agent",
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T21:20:22+00:00"
+  },
+  {
+   "hn_id": "51152171",
+   "title": "Show HN: Pivot Bench – Give your AI agent a puzzle with a known optimal solution",
+   "hn_url": "https://news.ycombinator.com/item?id=51152171",
+   "url": "https://pivotthegame.com/bench/",
+   "created": "2027-01-01T21:04:46Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T21:20:22+00:00"
+  },
+  {
+   "hn_id": "51152134",
+   "title": "How Many Scientific Discoveries Are Our AI Agents Missing?",
+   "hn_url": "https://news.ycombinator.com/item?id=51152134",
+   "url": "https://arxiv.org/abs/2612.50532",
+   "created": "2027-01-01T21:01:31Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T21:20:22+00:00"
+  },
   {
    "hn_id": "51151373",
    "title": "MCP Security Risks: Why \"Requires Approval\" Isn't a Control",
@@ -5275,5 +5314,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798834825
+ "hn_last": 1798838422
 }
