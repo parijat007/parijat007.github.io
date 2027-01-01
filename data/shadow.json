@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:24:48+00:00",
+ "updated": "2027-01-01T07:20:23+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (66)",
-  "OSV Malicious Packages": "ok (63)"
+  "OSV Malicious Packages": "ok (56)"
  },
  "items": [
   {
@@ -2496,6 +2496,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51143657",
+   "title": "Show HN: Delvy – local MCP gate for test integrity and review before agent PRs",
+   "hn_url": "https://news.ycombinator.com/item?id=51143657",
+   "url": "https://github.com/anshghone44-dotcom/Delvy-demo",
+   "created": "2027-01-01T06:38:31Z",
+   "query": "worm",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T07:20:23+00:00"
+  },
   {
    "hn_id": "51143572",
    "title": "Zero-Auth USD Pricing and SSRF Guardrails in an AI Video MCP Server (v0.3.1)",
@@ -5040,5 +5052,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798784688
+ "hn_last": 1798788023
 }
