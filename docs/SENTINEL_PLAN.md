@@ -56,7 +56,7 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 10 | 2 | Company Page reshare reminder (pulled forward by the owner, 26 Dec: no Community Management API without a legal entity), Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | #193 (reminder only) |
 | 11 | 3 | Glossary pages linked from first use of each term, each with a static "Where this appears" list | 2 | Done | #197 |
 | 12 | 3 | Campaign pages kept current, starting with the Shai-Hulud family | 8 | Not started | |
-| 13 | 3 | Article structured data; Telegram channel alert for each new page | - | Not started | |
+| 13 | 3 | Article structured data; Telegram channel alert for each new page (the alert already ships in `digest/channel.py`) | - | In review | |
 | 14 | 3 | Metrics: hours from primary report to our page (target 24), misses per week | 6, 8 | Not started | |
 | 15 | 3 | Kill switch for Sentinel agents; check that every source and provider stays free | 8 | Not started | |
 | 16 | 1 | Builder: weekday scheduled session that builds the next item here as a held PR | - | Done | this file |
@@ -67,7 +67,7 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 21 | 3 | Quarterly editorial-humanize audit of 10 recent briefs and notes, as a scheduled task that reports findings (no code change) | - | Not started | |
 | 22 | 1 | Fail-closed gate for daily briefs: statements the second model flags as unsupported are removed, an item it flags as contradicted is held out of the brief, and the brief records what was removed and why; when no checker answers, today's label stays (owner may choose facts-only instead) | - | Done | #200 |
 | 23 | 1 | Claim-level evidence in briefs: each summary claim carries an exact quote from a collected source (as Sentinel 8a does); code drops a claim whose quote is not in the source text; quotes kept in the brief's record | 22 | Done | #214 |
-| 24 | 2 | Annotated evaluation set: a frozen set of real brief items with the correct claims and labels, including adversarial cases (lab demo versus production exploitation, a poisoned feed); scored on every prompt or rule change | 22 | In review | |
+| 24 | 2 | Annotated evaluation set: a frozen set of real brief items with the correct claims and labels, including adversarial cases (lab demo versus production exploitation, a poisoned feed); scored on every prompt or rule change | 22 | Done | #216 |
 | 25 | 2 | "Observed exploitation" label for first-hand incident-response or telemetry evidence from research teams, between confirmed and reported; confirmed rules unchanged | 23 | Not started | |
 | 26 | 2 | Sigma rules only where a source names the log events, with a syntax check in CI | 23 | Not started | |
 | 27 | 3 | Evaluate candidate sources against the admission criteria: CERT/CC, Cisco Talos, Google Project Zero, Shadowserver, national CERTs | - | Not started | |

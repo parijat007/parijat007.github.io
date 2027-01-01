@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% from "macros.html" import share, comments %}
 {% block title %}{{ n.title }} — {% if n.kind == "press" %}Press{% else %}Expert Zone{% endif %} — {{ p.brand }}{% endblock %}
 {% block desc %}{{ n.summary }}{% endblock %}
+{% block head %}{% if article_ld %}<script type="application/ld+json">{{ article_ld }}</script>{% endif %}{% endblock %}
 {% block csp_style %}{% if cfg_comments and cfg_comments.category_id %} https://giscus.app{% endif %}{% endblock %}
 {% block csp_script %}{% if cfg_comments and cfg_comments.category_id %} https://giscus.app{% endif %}{% endblock %}
 {% block csp_frame %}{% if cfg_comments and cfg_comments.category_id %}https://giscus.app{% else %}'none'{% endif %}{% endblock %}
