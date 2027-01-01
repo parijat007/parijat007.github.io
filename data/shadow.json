@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:20:25+00:00",
+ "updated": "2027-01-01T20:20:25+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (4)",
-  "GitHub Malware Advisories": "ok (70)",
-  "OSV Malicious Packages": "ok (51)"
+  "Hacker News": "ok (1)",
+  "GitHub Malware Advisories": "ok (72)",
+  "OSV Malicious Packages": "ok (42)"
  },
  "items": [
   {
@@ -375,10 +375,12 @@
      "GHSA-q29r-8qfc-7xgx",
      "GHSA-5x3p-5cg6-hx63",
      "GHSA-6xp9-h779-vrww",
-     "GHSA-rm9m-qgwq-m8jg"
+     "GHSA-rm9m-qgwq-m8jg",
+     "GHSA-pjvj-x52f-32rw",
+     "GHSA-mf6g-8rv3-cwp4"
     ],
     "by_ecosystem": {
-     "npm": 6,
+     "npm": 8,
      "pip": 3
     },
     "samples": [
@@ -390,7 +392,8 @@
      "pip:voidx-helper",
      "npm:kryptonia",
      "npm:cryptonia",
-     "pip:cryptonia"
+     "pip:cryptonia",
+     "npm:@gpzhang2001/sharpkit-tools-darwin-arm64"
     ]
    }
   },
@@ -2523,6 +2526,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51151373",
+   "title": "MCP Security Risks: Why \"Requires Approval\" Isn't a Control",
+   "hn_url": "https://news.ycombinator.com/item?id=51151373",
+   "url": "https://www.opsinsecurity.com/blog/mcp-security-risks-why-requires-approval-isnt-a-control",
+   "created": "2027-01-01T19:55:45Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T20:20:25+00:00"
+  },
   {
    "hn_id": "51150652",
    "title": "Show HN: Local Link – Portable AI Agents (MIT/Apache)",
@@ -5260,5 +5275,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798831225
+ "hn_last": 1798834825
 }
