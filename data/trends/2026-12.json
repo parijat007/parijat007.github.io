@@ -1,10 +1,10 @@
 {
  "month": "2026-12",
- "partial": true,
- "through": "2026-12-31",
- "generated_at": "2026-12-31T14:53:11+00:00",
+ "partial": false,
+ "through": null,
+ "generated_at": "2027-01-01T15:21:39+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
- "total": 72,
+ "total": 73,
  "previous_month": 44,
  "avg_12m": 28.8,
  "vendors": [
@@ -99,7 +99,7 @@
   [
    "other",
    "Other",
-   13
+   14
   ],
   [
    "network",
@@ -145,11 +145,11 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "15 of this month's entries reach their federal due date within a week (first: CVE-2026-139968, Six Apart Movable Type, due 2026-12-31)."
+   "text": "13 of this month's entries reach their federal due date within a week (first: CVE-2026-152070, Acronis Acronis Backup, due 2027-01-01)."
   },
   {
    "verb": "Inventory",
-   "text": "Check exposure to Mitel first: 8 of 72 entries this month."
+   "text": "Check exposure to Mitel first: 8 of 73 entries this month."
   },
   {
    "verb": "Inventory",
@@ -1103,6 +1103,19 @@
     "CWE-1390"
    ],
    "category": "itops"
+  },
+  {
+   "cve": "CVE-2026-160777",
+   "vendor": "Halo Service Solutions",
+   "product": "HaloPSA",
+   "name": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "added": "2026-12-31",
+   "due": "2027-01-03",
+   "ransomware": false,
+   "cwes": [
+    "CWE-288"
+   ],
+   "category": "other"
   }
  ]
 }
