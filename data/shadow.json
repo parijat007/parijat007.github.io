@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:20:25+00:00",
+ "updated": "2027-01-01T05:20:23+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,9 +9,9 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
-  "GitHub Malware Advisories": "ok (65)",
-  "OSV Malicious Packages": "ok (59)"
+  "Hacker News": "ok (1)",
+  "GitHub Malware Advisories": "ok (66)",
+  "OSV Malicious Packages": "ok (63)"
  },
  "items": [
   {
@@ -321,10 +321,15 @@
   "2027-01-01": {
    "OSV Malicious Packages": {
     "ids": [
-     "MAL-2026-22214"
+     "MAL-2026-22214",
+     "MAL-2027-4",
+     "MAL-2027-2",
+     "MAL-2027-1",
+     "MAL-2027-3"
     ],
     "by_ecosystem": {
-     "npm": 1
+     "npm": 4,
+     "PyPI": 1
     },
     "samples": []
    },
@@ -333,17 +338,19 @@
      "GHSA-h7f5-hmcx-h4rr",
      "GHSA-4v6v-5m99-57gj",
      "GHSA-752f-g3mq-7vrg",
-     "GHSA-9r7x-wxr2-3pch"
+     "GHSA-9r7x-wxr2-3pch",
+     "GHSA-2jcw-6jv3-39qf"
     ],
     "by_ecosystem": {
-     "npm": 3,
+     "npm": 4,
      "pip": 1
     },
     "samples": [
      "npm:@kestiro/cli-linux-arm64",
      "pip:nb-micromamba-kernels",
      "npm:vite-plugin-asset-stamp",
-     "npm:ssrce-pkgpub-probe-cec9d9"
+     "npm:ssrce-pkgpub-probe-cec9d9",
+     "npm:chatly-sdk"
     ]
    }
   },
@@ -2476,6 +2483,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51143019",
+   "title": "Ask HN: Are AI agents living among us?",
+   "hn_url": "https://news.ycombinator.com/item?id=51143019",
+   "url": "https://news.ycombinator.com/item?id=51143019",
+   "created": "2027-01-01T04:49:43Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T05:20:23+00:00"
+  },
   {
    "hn_id": "51142195",
    "title": "Show HN: ZeroBloc MCP: Offline textures, sprites, audio, vision QA for web games",
@@ -4960,5 +4979,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798777225
+ "hn_last": 1798780823
 }
