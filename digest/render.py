@@ -168,6 +168,25 @@ def ground_facts(e: dict, known: set[str]) -> list[str]:
     return notes
 
 
+PROSE_URL = re.compile(r"https?://[^\s<>\"')]+")
+
+
+def drop_unknown_links(e: dict, allowed: set[str]) -> list[str]:
+    """Remove sentences of the prose fields that carry a link no collected item has (a link planted in a feed
+    must not reach the brief through the action or summary text; evals/annotated.json A06)."""
+    notes = []
+    for f in ("summary", "action", "hunt"):
+        v = e.get(f)
+        if not isinstance(v, str) or "://" not in v:
+            continue
+        sents = SENTENCE.split(v.strip())
+        kept = [s for s in sents if all(u.rstrip(".,;:!?") in allowed for u in PROSE_URL.findall(s))]
+        if len(kept) < len(sents):
+            e[f] = " ".join(kept) or None
+            notes.append(f"{f}: removed a sentence with a link not in inputs: {e.get('headline', '?')[:45]}")
+    return notes
+
+
 # Hyphen look-alikes a model may write (U+2010 hyphen, U+2011 non-breaking hyphen, U+2012 figure dash, U+2212
 # minus). 25 Dec 2026: "CVE\u20112026\u2011156441" was not read as a CVE, so the fact check cut "156441" as an
 # invented number and every headline ended "(CVE-2026-". En and em dashes are left alone.
@@ -213,6 +232,7 @@ def validate(digest: dict, items: list[dict], tiers: dict | None = None) -> tupl
             problems.append(f"dropped (URL not in input): {e.get('headline', '?')[:60]}")
             continue
         problems += ground_facts(e, known)
+        problems += drop_unknown_links(e, allowed)
         if (note := fix_cve_product(e, kmap)):
             problems.append(note)
         # collected URLs only, each once, never the item's own main source (5 Dec: it could be listed twice)
