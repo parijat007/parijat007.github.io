@@ -33476,6 +33476,10 @@
      "date": "2022-03-14",
      "count": 1,
      "url": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-149358.json"
+    },
+    "published": {
+     "date": "2027-01-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
     }
    },
    "epss": [],
@@ -33952,7 +33956,8 @@
     }
    ],
    "briefs": [
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
    ],
    "detections": [],
    "title": "Broadcom VMware vCenter OS Command Injection Vulnerability"
@@ -34594,11 +34599,31 @@
      "score": 0.0145
     }
    ],
-   "briefs": [],
+   "briefs": [
+    "2027-01-01"
+   ],
    "detections": [],
    "title": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+  },
+  "CVE-2026-163464": {
+   "cve": "CVE-2026-163464",
+   "events": {
+    "watchfloor_first": {
+     "date": "2027-01-01"
+    },
+    "published": {
+     "date": "2026-12-31",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163464"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2027-01-01"
+   ],
+   "detections": [],
+   "title": "Guaardvark <3.6.0 missing authentication allows unauthenticated POST /api/swarm/launch"
   }
  },
  "detections_checked": "2027-01-01",
- "updated": "2027-01-01T11:20:21+00:00"
+ "updated": "2027-01-01T12:20:25+00:00"
 }
