@@ -5470,14 +5470,15 @@ def test_w49b_claims_are_all_covered_by_their_cited_evidence():
     assert {c["status"] for c in C.claim_coverage(D.claim_rows(secs["Claims"]), recs)} == {"covered"}
 
 
-def test_page_publication_date_is_kept_apart_from_feed_and_retrieval_dates(monkeypatch):
+def test_page_publication_date_is_kept_apart_from_feed_and_retrieval_dates(monkeypatch, freeze):
     from digest import primary
+    freeze(primary, "2026-12-15T12:00")           # retrieval time is the clock's: pinned so New Year cannot fail it
     page = ADVISORY.replace(b"<head>", b'<head><meta property="article:published_time" content="2026-11-30T12:00:00Z">')
     monkeypatch.setattr(primary.requests, "get", lambda *a, **k: _Resp(body=page))
     out = primary.enrich([{"id": "E1", "role": "anchor", "source_tier": "authority", "url": "https://www.cisa.gov/a",
                            "text": "short", "published": "2026-12-01"}], {"editorial": {"primary_hosts": HOSTS}})[0]
     assert out["page_published"] == "2026-11-30" and out["published"] == "2026-12-01"
-    assert out["retrieved_at"][:4] == "2026" and out["retrieved_at"] != out["page_published"]
+    assert out["retrieved_at"] == "2026-12-15T12:00:00+00:00"
     assert primary.page_date("", "Bulletin ID: 2026-209-AWS Publication Date: 12/03/2026 12:00 PM PST") == "2026-12-03"
 
 
