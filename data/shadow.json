@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:20:26+00:00",
+ "updated": "2027-01-01T19:20:25+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,8 +9,8 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
-  "GitHub Malware Advisories": "ok (66)",
+  "Hacker News": "ok (4)",
+  "GitHub Malware Advisories": "ok (70)",
   "OSV Malicious Packages": "ok (51)"
  },
  "items": [
@@ -371,18 +371,26 @@
      "GHSA-4v6v-5m99-57gj",
      "GHSA-752f-g3mq-7vrg",
      "GHSA-9r7x-wxr2-3pch",
-     "GHSA-2jcw-6jv3-39qf"
+     "GHSA-2jcw-6jv3-39qf",
+     "GHSA-q29r-8qfc-7xgx",
+     "GHSA-5x3p-5cg6-hx63",
+     "GHSA-6xp9-h779-vrww",
+     "GHSA-rm9m-qgwq-m8jg"
     ],
     "by_ecosystem": {
-     "npm": 4,
-     "pip": 1
+     "npm": 6,
+     "pip": 3
     },
     "samples": [
      "npm:@kestiro/cli-linux-arm64",
      "pip:nb-micromamba-kernels",
      "npm:vite-plugin-asset-stamp",
      "npm:ssrce-pkgpub-probe-cec9d9",
-     "npm:chatly-sdk"
+     "npm:chatly-sdk",
+     "pip:voidx-helper",
+     "npm:kryptonia",
+     "npm:cryptonia",
+     "pip:cryptonia"
     ]
    }
   },
@@ -2515,6 +2523,54 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51150652",
+   "title": "Show HN: Local Link – Portable AI Agents (MIT/Apache)",
+   "hn_url": "https://news.ycombinator.com/item?id=51150652",
+   "url": "https://www.local.link",
+   "created": "2027-01-01T19:03:23Z",
+   "query": "worm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T19:20:25+00:00"
+  },
+  {
+   "hn_id": "51150802",
+   "title": "You can now enlist your AI agent to fight scientific misinformation",
+   "hn_url": "https://news.ycombinator.com/item?id=51150802",
+   "url": "https://denselayers.org",
+   "created": "2027-01-01T19:14:17Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T19:20:25+00:00"
+  },
+  {
+   "hn_id": "51150679",
+   "title": "Show HN: SkillForum – A shared, self-hosted memory for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51150679",
+   "url": "https://github.com/molarmuaz/SkillForum",
+   "created": "2027-01-01T19:05:00Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T19:20:25+00:00"
+  },
+  {
+   "hn_id": "51150033",
+   "title": "Show HN: Webfetch – Clean web content for AI agents",
+   "hn_url": "https://news.ycombinator.com/item?id=51150033",
+   "url": "https://webfetch.run",
+   "created": "2027-01-01T18:23:44Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T19:20:25+00:00"
+  },
   {
    "hn_id": "51149578",
    "title": "Rustotube – 4.3 MB Rust browser with a low-token MCP server and Human Handoff",
@@ -5204,5 +5260,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798827626
+ "hn_last": 1798831225
 }
