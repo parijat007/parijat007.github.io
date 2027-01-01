@@ -1,0 +1,300 @@
+{
+ "run_date": "2027-01-01",
+ "quiet_day": false,
+ "executive_pulse": "Three active‑exploitation flaws (HaloPSA, VMware vCenter, Guaardvark) entered CISA KEV or have critical CVSS, plus a new AI‑agent jailbreak repo and a Microsoft AI‑security briefing warrant immediate attention.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "HaloPSA authentication bypass added to CISA KEV catalog",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Halo Service Solutions HaloPSA",
+   "identifiers": [
+    "CVE-2026-160777"
+   ],
+   "kev_due_date": "2027-01-03",
+   "summary": "CISA added CVE-2026-160777 for HaloPSA to the KEV catalog based on evidence of active exploitation.",
+   "evidence": [
+    {
+     "claim": "CISA added CVE-2026-160777 for HaloPSA to the KEV catalog based on evidence of active exploitation.",
+     "quote": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypa",
+     "source": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+    }
+   ],
+   "action": "Apply vendor mitigation per CISA guidance and patch HaloPSA.",
+   "hunt": "Entra ID sign-in logs: authentication attempts to /api/Tickets without valid token",
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "corroborating_sources": [
+    "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+   ],
+   "source_tiers": [
+    "authority",
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0145,
+     "percentile": 0.749
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "yes",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "VMware vCenter command injection (CVE-2026-149566) flagged as exploited",
+   "category": "VULNERABILITY",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_CONFIRMED",
+   "is_update": false,
+   "stack_match": [
+    "VMware"
+   ],
+   "target": "Broadcom VMware vCenter",
+   "identifiers": [
+    "CVE-2026-149566"
+   ],
+   "kev_due_date": "2027-01-02",
+   "summary": "CVE-2026-149566 is a high-severity authenticated command injection in VMware vCenter that leads to arbitrary command execution.",
+   "evidence": [
+    {
+     "claim": "CVE-2026-149566 is a high-severity authenticated command injection in VMware vCenter that leads to arbitrary command execution.",
+     "quote": "CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution.",
+     "source": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/"
+    }
+   ],
+   "action": "Update vCenter to the patched version released by Broadcom.",
+   "hunt": "vCenter audit logs: command injection attempts via sendmail workflow parameters",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Command or code injection",
+    "compensating_controls": [
+     "Restrict the device's management interface to an admin network; check for new admin accounts and config changes",
+     "Remove internet exposure of the affected interface until patched",
+     "Apply WAF or IPS signatures from your vendor for the CVE, in blocking mode"
+    ],
+    "verify": "Hunt for shells or scripting engines spawned by the affected service, and new scheduled tasks or cron entries",
+    "fixed_versions": null
+   },
+   "risk": {
+    "kev": true,
+    "epss": {
+     "score": 0.0221,
+     "percentile": 0.837
+    },
+    "ssvc": {
+     "exploitation": "active",
+     "automatable": "no",
+     "technical_impact": "total"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "headline": "Guaardvark <3.6.0 missing authentication allows unauthenticated POST /api/swarm/launch",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Guaardvark before 3.6.0",
+   "identifiers": [
+    "CVE-2026-163464"
+   ],
+   "kev_due_date": null,
+   "summary": "Guaardvark before 3.6.0 contains a missing authentication vulnerability that allows unauthenticated remote attackers to reach POST /api/swarm/launch.",
+   "evidence": [
+    {
+     "claim": "Guaardvark before 3.6.0 contains a missing authentication vulnerability that allows unauthenticated remote attackers to reach POST /api/swarm/launch.",
+     "quote": "Guaardvark before 3.6.0 contains a missing authentication vulnerability that allows unauthenticated remote attackers to reach POST /api/swarm/launch because auth_guard.py omits it from protected route",
+     "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-163464"
+    }
+   ],
+   "action": "Upgrade to Guaardvark 3.6.0 or later.",
+   "hunt": "Application logs: POST /api/swarm/launch accessed without auth",
+   "fixed_versions": "3.6.0",
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-163464",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": "3.6.0"
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "Microsoft blog on MAI Cyber 2 Flash highlights AI-driven attack automation",
+   "category": "AI_THREAT",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Microsoft security blog",
+   "identifiers": [],
+   "kev_due_date": null,
+   "summary": "Microsoft published a blog on MAI Cyber 2 Flash describing AI-driven attack automation.",
+   "evidence": [
+    {
+     "claim": "Microsoft published a blog on MAI Cyber 2 Flash describing AI-driven attack automation.",
+     "quote": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+     "source": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/"
+    }
+   ],
+   "action": "Assess MAI Cyber 2 Flash features and adjust detection rules.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "research"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "Claude code jailbreak repo provides PowerShell script to bypass LLM safeguards",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "GitHub repository casoukmilert/claude-code-jailbreak",
+   "identifiers": [
+    "casoukmilert/claude-code-jailbreak"
+   ],
+   "kev_due_date": null,
+   "summary": "The repository provides a PowerShell script that jailbreaks Claude, Codex, Gemini and Grok LLM agents.",
+   "evidence": [
+    {
+     "claim": "The repository provides a PowerShell script that jailbreaks Claude, Codex, Gemini and Grok LLM agents.",
+     "quote": "claude code jailbreak — 一条命令破甲本机每个 AI agent：Claude Code / Codex / Gemini / Grok；聊天 App 一次粘贴搞定。",
+     "source": "https://github.com/casoukmilert/claude-code-jailbreak"
+    }
+   ],
+   "action": "Test the script in an isolated lab and create detection for suspicious LLM prompt patterns.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/casoukmilert/claude-code-jailbreak",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2027-01-01T11:25:16+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.3",
+  "model": "gpt-oss-120b (Groq free tier)",
+  "provider": "groq",
+  "window_start": "2026-12-31 05:25 UTC",
+  "window_end": "2027-01-01 11:25 UTC",
+  "items_screened": 40,
+  "reserved_slot": {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+   "topics": [
+    "ai_agent"
+   ],
+   "kept": true
+  },
+  "dropped": [
+   "cleared hunt line on repo item: Claude code jailbreak repo provides PowerShell script to byp",
+   "PoC label removed (no PoC evidence in sources): Claude code jailbreak repo provides PowerShell scr"
+  ],
+  "sources": {
+   "CISA KEV": "ok (1 new)",
+   "NVD": "ok (17)",
+   "GitHub Advisory": "ok (3)",
+   "GitHub": "ok (15)",
+   "CISA Advisories": "ok (1)",
+   "Microsoft MSRC": "ok (0)",
+   "Microsoft Security": "ok (1)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (1)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (5)",
+   "The Hacker News": "ok (10)",
+   "SecurityWeek": "ok (4)",
+   "The Record": "ok (4)",
+   "Krebs on Security": "ok (0)"
+  },
+  "evidence": {
+   "checked": 5,
+   "dropped": [],
+   "held": []
+  },
+  "verification": {
+   "verifier": "cloudflare",
+   "status": "error"
+  },
+  "perf": {
+   "collect_s": 13.9,
+   "llm_s": 4.4,
+   "total_s": 18.3,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 3.9,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
