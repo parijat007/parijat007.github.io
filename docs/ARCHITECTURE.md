@@ -106,6 +106,8 @@ flowchart LR
   skips that provider (traced as `context`). The charter and method are never truncated.
 - **Trace.** One private row per call: run ID, role, channel, provider, model, asset IDs, versions and hashes, system
   hash and size, user size, estimated and actual tokens, outcome and reason. No prompt text, output or keys.
+  Each Monday the Mac's morning run sends Telegram the week's calls, skipped calls (by reason) and timed-out calls
+  per job, counts only (`digest/trace_report.py`, Sentinel item 18).
 - **Changes** to an instruction are a PR that edits the asset and bumps the skill version; the hash change shows in
   every later trace row.
 

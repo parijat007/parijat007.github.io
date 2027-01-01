@@ -142,7 +142,7 @@ def _chain(role: str, user: str, cfg: dict, run_id: str, accept, names: list[str
             try:
                 out = llm.complete(name, lc, system, u)
             except Exception as e:
-                R.trace(r | {"outcome": "error", "reason": type(e).__name__})
+                R.trace(r | {"outcome": "error", "reason": "timeout" if "Timeout" in str(e) else type(e).__name__})
                 raise
             got = pc.get("_last_usage") or {}
             R.trace(r | {"model": pc.get("_used_model"), "outcome": "ok", "tokens_in": got.get("prompt_tokens"),

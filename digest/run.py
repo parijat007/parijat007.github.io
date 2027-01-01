@@ -9,6 +9,7 @@
     python -m digest.run model up|down                           # the local model (digest/localmodel.py)
     python -m digest.run sentinel                                # Sentinel Researcher, shadow (plan item 8a)
     python -m digest.run fence                                   # before publishing: is today's brief still ours to publish?
+    python -m digest.run trace-report                            # Monday: skipped and timed-out model calls per job
 
 It reads mac/brief.env (without overriding what is already set), loads from the Keychain only the keys the job's
 models need (never printed or written anywhere), sets the job's model order (WF_JOB), and for drafting jobs starts
@@ -227,6 +228,12 @@ def main() -> None:
         return
     if len(sys.argv) >= 2 and sys.argv[1] == "cloud-covered":
         sys.exit(0 if brief_runner() == "github" else 1)
+    if len(sys.argv) >= 2 and sys.argv[1] == "trace-report":
+        from . import trace_report  # noqa: PLC0415
+        load_env_file(REPO / "mac" / "brief.env")
+        load_keys(TELEGRAM)
+        trace_report.main()
+        return
     if len(sys.argv) >= 2 and sys.argv[1] == "doctor":
         from . import doctor  # noqa: PLC0415
         os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
