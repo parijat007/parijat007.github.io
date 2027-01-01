@@ -101,6 +101,8 @@ else
   git checkout -q -- data state 2>/dev/null || true
   git clean -fdq -- data state 2>/dev/null || true
 fi
+# Monday report (Sentinel item 18): the week's skipped and timed-out model calls per job, counts only. Once a week.
+"$REPO_DIR/.venv/bin/python" -m digest.run trace-report || true
 [[ -n "$HC_URL" ]] && curl -fsS -m 10 "$HC_URL" >/dev/null || true
 echo "=== $(date '+%F %T') brief run done ==="
 [[ "${WF_FORCE:-}" == 1 ]] && exit 0      # the morning run already drafted today's note and topic

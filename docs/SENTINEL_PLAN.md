@@ -56,12 +56,12 @@ shadow cards first); a dependency on 8 means 8a-8d all Done.
 | 10 | 2 | Company Page reshare reminder (pulled forward by the owner, 26 Dec: no Community Management API without a legal entity), Buffer free-plan pilot (after the owner sets it up), public corrections log | 8 | Not started | #193 (reminder only) |
 | 11 | 3 | Glossary pages linked from first use of each term, each with a static "Where this appears" list | 2 | Done | #197 |
 | 12 | 3 | Campaign pages kept current, starting with the Shai-Hulud family | 8 | Not started | |
-| 13 | 3 | Article structured data; Telegram channel alert for each new page (the alert already ships in `digest/channel.py`) | - | In review | |
+| 13 | 3 | Article structured data; Telegram channel alert for each new page (the alert already ships in `digest/channel.py`) | - | Done | #219 |
 | 14 | 3 | Metrics: hours from primary report to our page (target 24), misses per week | 6, 8 | Not started | |
 | 15 | 3 | Kill switch for Sentinel agents; check that every source and provider stays free | 8 | Not started | |
 | 16 | 1 | Builder: weekday scheduled session that builds the next item here as a held PR | - | Done | this file |
 | 17 | 3 | Stage 2 autonomy for confirmed-only pages (needs the owner's decision and item 14's numbers) | 14 | Not started | |
-| 18 | 3 | Monday report: the week's skipped and timed-out model calls per job, from the private prompt trace (counts only) | - | Not started | |
+| 18 | 3 | Monday report: the week's skipped and timed-out model calls per job, from the private prompt trace (counts only) | - | In review | |
 | 19 | 3 | Rotate the Mac's private logs `prompt_trace.jsonl` and `llm_usage.jsonl` (keep 90 days); receipts, the ledger and training examples stay append-only | - | Not started | |
 | 20 | 3 | Count a week of Telegram messages by source; the owner then decides whether routine notices move into one daily digest | - | Not started | |
 | 21 | 3 | Quarterly editorial-humanize audit of 10 recent briefs and notes, as a scheduled task that reports findings (no code change) | - | Not started | |
