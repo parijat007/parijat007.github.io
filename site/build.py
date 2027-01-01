@@ -364,6 +364,21 @@ CHECK_FILES = (("check.sh", "macOS and Linux (Terminal)", "bash check.sh ~/code"
                ("check.ps1", "Windows (PowerShell)", "powershell -ExecutionPolicy Bypass -File check.ps1 C:\\code"))
 
 
+def article_ld(n: dict, p: dict, path: str, og_image: str) -> Markup:
+    """Sentinel item 13: schema.org Article for a note page, from the note's own front matter. The author is the
+    owner only for `authorship: owner`; an AI-drafted, owner-approved note names the site, matching its byline."""
+    base = p.get("site_url") or ""
+    owner = {"@type": "Person", "name": p["name"], **({"url": base + "/"} if base else {})}
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": str(n["title"])[:110],
+          "description": " ".join(str(n.get("summary") or "").split()),
+          "datePublished": str(n["date"])[:10], "dateModified": str(n.get("updated") or n["date"])[:10],
+          "author": owner if n.get("authorship") == "owner" else {"@type": "Organization", "name": p["brand"]},
+          "keywords": [str(t) for t in n.get("tags") or []], "inLanguage": "en", "isAccessibleForFree": True}
+    if base:
+        ld |= {"url": f"{base}/{path}", "mainEntityOfPage": f"{base}/{path}", "image": f"{base}/{og_image}"}
+    return Markup(json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+
+
 def load_checks(slug: str) -> list[dict]:
     """Read-only self-check scripts for a note (data/checks/<slug>/): shown in full on the page, offered as a
     download, with a SHA-256 so a reader can confirm the file matches what they read."""
@@ -603,7 +618,8 @@ def build(out: Path) -> None:
     for n in press:
         card(out / "og" / f"note-{n['slug']}.png", "Press · Opinion", n["title"], n.get("summary", ""), accent=TOOLING)
         page("note.html", f"{PRESS_DIR}/{n['slug']}/", f"{PRESS_DIR}/", lastmod=str(n["date"]), og_type="article",
-             n=n, og_image=f"og/note-{n['slug']}.png")
+             n=n, og_image=f"og/note-{n['slug']}.png",
+             article_ld=article_ld(n, p, f"{PRESS_DIR}/{n['slug']}/", f"og/note-{n['slug']}.png"))
     zone = f"{NOTES_DIR}/"
     series = {}                                   # series slug -> {"name", "notes"}, notes newest first
     for n in notes:
@@ -615,7 +631,7 @@ def build(out: Path) -> None:
     for n in notes:
         card(out / "og" / f"note-{n['slug']}.png", "Expert Zone", n["title"], n.get("summary", ""), accent=TOOLING)
         page("note.html", f"{zone}{n['slug']}/", zone, lastmod=str(n["date"]), og_type="article", n=n,
-             og_image=f"og/note-{n['slug']}.png")
+             og_image=f"og/note-{n['slug']}.png", article_ld=article_ld(n, p, f"{zone}{n['slug']}/", f"og/note-{n['slug']}.png"))
         for c in n.get("checks") or []:              # downloadable copies, byte-identical to what the page shows
             (out / zone / n["slug"] / c["name"]).write_text(c["body"])
     # Old /notes/ addresses keep working: a stub at each one sends readers on (left out of the sitemap).
