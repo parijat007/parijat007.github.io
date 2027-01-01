@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:16:33+00:00",
+ "updated": "2027-01-01T06:24:48+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (66)",
   "OSV Malicious Packages": "ok (63)"
  },
@@ -2496,6 +2496,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51143572",
+   "title": "Zero-Auth USD Pricing and SSRF Guardrails in an AI Video MCP Server (v0.3.1)",
+   "hn_url": "https://news.ycombinator.com/item?id=51143572",
+   "url": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/",
+   "created": "2027-01-01T06:21:58Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-01T06:24:48+00:00"
+  },
   {
    "hn_id": "51143365",
    "title": "Show HN: AgentHire – 119 skills your AI agent can buy per call with USDC (x402)",
@@ -5028,5 +5040,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798784193
+ "hn_last": 1798784688
 }
