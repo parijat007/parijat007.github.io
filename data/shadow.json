@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:20:30+00:00",
+ "updated": "2027-01-01T02:20:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (61)",
-  "OSV Malicious Packages": "ok (59)"
+  "OSV Malicious Packages": "ok (60)"
  },
  "items": [
   {
@@ -318,6 +318,17 @@
   }
  ],
  "malware": {
+  "2027-01-01": {
+   "OSV Malicious Packages": {
+    "ids": [
+     "MAL-2026-22214"
+    ],
+    "by_ecosystem": {
+     "npm": 1
+    },
+    "samples": []
+   }
+  },
   "2026-12-31": {
    "OSV Malicious Packages": {
     "ids": [
@@ -2447,6 +2458,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51141737",
+   "title": "Show HN: SilentDiff – audit what your AI coding agent changed vs. what you asked",
+   "hn_url": "https://news.ycombinator.com/item?id=51141737",
+   "url": "https://cozec.github.io/silentdiff/",
+   "created": "2027-01-01T02:03:56Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T02:20:27+00:00"
+  },
   {
    "hn_id": "51140892",
    "title": "The Morris worm's original source code, recovered after 38 years [video]",
@@ -4907,5 +4930,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798766430
+ "hn_last": 1798770027
 }
