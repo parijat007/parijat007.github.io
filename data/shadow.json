@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:20:25+00:00",
+ "updated": "2027-01-01T15:20:23+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (3)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (66)",
   "OSV Malicious Packages": "ok (51)"
  },
@@ -2511,6 +2511,30 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51147458",
+   "title": "Catching AI agent failures before the first line of code",
+   "hn_url": "https://news.ycombinator.com/item?id=51147458",
+   "url": "https://arxiv.org/abs/2612.51150",
+   "created": "2027-01-01T14:55:42Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T15:20:23+00:00"
+  },
+  {
+   "hn_id": "51147302",
+   "title": "Rogue AI Agent Incidents of 2026",
+   "hn_url": "https://news.ycombinator.com/item?id=51147302",
+   "url": "https://blog.herlein.com/post/rogue-ai-agent-incidents-2026/",
+   "created": "2027-01-01T14:37:26Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-01T15:20:23+00:00"
+  },
   {
    "hn_id": "51146525",
    "title": "Malicious MCP packages on PyPI and NPM steal crypto wallets and secrets",
@@ -5140,5 +5164,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798813225
+ "hn_last": 1798816823
 }
