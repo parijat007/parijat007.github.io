@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:20:25+00:00",
+ "updated": "2027-01-01T17:23:52+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (66)",
-  "OSV Malicious Packages": "ok (52)"
+  "OSV Malicious Packages": "ok (50)"
  },
  "items": [
   {
@@ -5168,5 +5168,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798824025
+ "hn_last": 1798824232
 }
