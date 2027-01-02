@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:20:22+00:00",
+ "updated": "2027-01-02T13:20:24+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,8 +9,8 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
-  "GitHub Malware Advisories": "ok (36)",
+  "Hacker News": "ok (0)",
+  "GitHub Malware Advisories": "ok (38)",
   "OSV Malicious Packages": "ok (27)"
  },
  "items": [
@@ -358,10 +358,11 @@
      "MAL-2027-14",
      "MAL-2027-16",
      "MAL-2027-15",
-     "MAL-2027-17"
+     "MAL-2027-17",
+     "MAL-2027-18"
     ],
     "by_ecosystem": {
-     "npm": 8,
+     "npm": 9,
      "PyPI": 3
     },
     "samples": []
@@ -372,17 +373,21 @@
      "GHSA-xrjw-c58g-ffw8",
      "GHSA-xm43-j2fh-4g33",
      "GHSA-fjq5-g6qj-vprw",
-     "GHSA-h7fr-6pxx-9gw4"
+     "GHSA-h7fr-6pxx-9gw4",
+     "GHSA-2qmm-v4vp-7gfh",
+     "GHSA-3xxx-p3vx-c49m"
     ],
     "by_ecosystem": {
-     "npm": 5
+     "npm": 7
     },
     "samples": [
      "npm:amazon-payment-services",
      "npm:@devtools-hub/fmt-lite",
      "npm:fmt-lite",
      "npm:@mantitup/repro-win32-x64",
-     "npm:jeobts"
+     "npm:jeobts",
+     "npm:pdf-fontmatrix-sample-7f3a",
+     "npm:dentsuxyz"
     ]
    }
   },
@@ -5547,5 +5552,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798892422
+ "hn_last": 1798896024
 }
