@@ -1,17 +1,17 @@
 {
- "updated": "2027-01-02T10:20:27+00:00",
+ "updated": "2027-01-02T11:20:22+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
-  "StepSecurity": "ok (3)",
+  "StepSecurity": "ok (2)",
   "Snyk": "ok (0)",
   "Wiz": "ok (0)",
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (34)",
-  "OSV Malicious Packages": "ok (25)"
+  "Hacker News": "ok (0)",
+  "GitHub Malware Advisories": "ok (35)",
+  "OSV Malicious Packages": "ok (27)"
  },
  "items": [
   {
@@ -355,10 +355,12 @@
      "MAL-2026-22389",
      "MAL-2026-22539",
      "MAL-2026-22538",
-     "MAL-2027-14"
+     "MAL-2027-14",
+     "MAL-2027-16",
+     "MAL-2027-15"
     ],
     "by_ecosystem": {
-     "npm": 5,
+     "npm": 7,
      "PyPI": 3
     },
     "samples": []
@@ -367,15 +369,17 @@
     "ids": [
      "GHSA-wrw6-6gfp-69c6",
      "GHSA-xrjw-c58g-ffw8",
-     "GHSA-xm43-j2fh-4g33"
+     "GHSA-xm43-j2fh-4g33",
+     "GHSA-fjq5-g6qj-vprw"
     ],
     "by_ecosystem": {
-     "npm": 3
+     "npm": 4
     },
     "samples": [
      "npm:amazon-payment-services",
      "npm:@devtools-hub/fmt-lite",
-     "npm:fmt-lite"
+     "npm:fmt-lite",
+     "npm:@mantitup/repro-win32-x64"
     ]
    }
   },
@@ -5516,5 +5520,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798885227
+ "hn_last": 1798888822
 }
