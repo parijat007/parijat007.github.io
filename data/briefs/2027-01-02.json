@@ -1,0 +1,382 @@
+{
+ "run_date": "2027-01-02",
+ "quiet_day": false,
+ "executive_pulse": "Active iOS exploit kit d0wnp0ur targets iPhone Safari; multiple high‑severity vulnerabilities disclosed across SaaS, CI/CD and IoT components.",
+ "items": [
+  {
+   "rank": 1,
+   "headline": "iOS 27 exploit kit d0wnp0ur actively steals Safari session cookies",
+   "category": "ACTIVE_ATTACK",
+   "severity": "HIGH",
+   "exploitation": "EXPLOITED_REPORTED",
+   "is_update": false,
+   "stack_match": [],
+   "target": "iOS 27 Safari browser",
+   "identifiers": [
+    "CVE-2026-132519"
+   ],
+   "kev_due_date": null,
+   "summary": "The d0wnp0ur exploit kit targets iOS 27 Safari to steal session cookies and hijack accounts.",
+   "evidence": [
+    {
+     "claim": "The d0wnp0ur exploit kit targets iOS 27 Safari to steal session cookies and hijack accounts.",
+     "quote": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts.",
+     "source": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+    }
+   ],
+   "action": "Update iOS devices to the latest version; block unknown JavaScript in Safari via MDM policies.",
+   "hunt": "Network logs: outbound connections from Safari to unknown domains with suspicious query strings.",
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+   "corroborating_sources": [
+    "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+   ],
+   "source_tiers": [
+    "press"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": {
+    "epss": {
+     "score": 0.0083,
+     "percentile": 0.596
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "headline": "Data-Analysis-Agent RCE (CVE-2026-163973) allows unauthenticated code execution",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Data-Analysis-Agent < 1.7.2",
+   "identifiers": [
+    "CVE-2026-163973"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated attackers can launch arbitrary code via POST /api/mcp/servers on Data-Analysis-Agent before 1.7.2.",
+   "evidence": [
+    {
+     "claim": "Unauthenticated attackers can launch arbitrary code via POST /api/mcp/servers on Data-Analysis-Agent before 1.7.2.",
+     "quote": "Data-Analysis-Agent before 1.7.2 contains an unauthenticated remote code execution vulnerability that allows network attackers to launch stdio MCP servers via POST /api/mcp/servers without credentials.",
+     "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-163973"
+    }
+   ],
+   "action": "Upgrade to Data-Analysis-Agent 1.7.2 or later.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-163973",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 3,
+   "headline": "TranslatePress plugin leaks sensitive information (CVE-2026-156503)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "TranslatePress ≤ 3.4.3 (WordPress)",
+   "identifiers": [
+    "CVE-2026-156503"
+   ],
+   "kev_due_date": null,
+   "summary": "The TranslatePress plugin exposes password reset emails via the 'language' parameter in trp-ajax.php.",
+   "evidence": [
+    {
+     "claim": "The TranslatePress plugin exposes password reset emails via the 'language' parameter in trp-ajax.php.",
+     "quote": "The TranslatePress – Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.4.3 via the 'language' parameter of trp-ajax.php.",
+     "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-156503"
+    }
+   ],
+   "action": "Update TranslatePress to version >3.4.3; audit trp-ajax.php usage.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-156503",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Vulnerability",
+    "compensating_controls": [
+     "Reduce exposure: remove internet access to the affected service or interface until patched",
+     "Apply vendor-provided mitigations or IPS/WAF signatures where published"
+    ],
+    "verify": "Confirm the installed version on every instance after patching",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 4,
+   "headline": "NocoBase auth bypass (CVE-2026-163905) lets users access unauthorized collections",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "NocoBase < 2.2.59",
+   "identifiers": [
+    "CVE-2026-163905"
+   ],
+   "kev_due_date": null,
+   "summary": "Authenticated users can override targetCollection to read unauthorized data in NocoBase before 2.2.59.",
+   "evidence": [
+    {
+     "claim": "Authenticated users can override targetCollection to read unauthorized data in NocoBase before 2.2.59.",
+     "quote": "NocoBase before 2.2.59 contains an incorrect authorization vulnerability in the @nocobase/database Repository that allows authenticated users to access unauthorized collections by supplying a targetCollection or values.__collection override.",
+     "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-163905"
+    }
+   ],
+   "action": "Upgrade NocoBase to 2.2.59 or later.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-163905",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 5,
+   "headline": "Cozy-Nest file read/delete via unauthenticated image handlers (CVE-2027-26730)",
+   "category": "VULNERABILITY",
+   "severity": "CRITICAL",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [],
+   "target": "Cozy-Nest ≤ 2.4.4",
+   "identifiers": [
+    "CVE-2027-26730"
+   ],
+   "kev_due_date": null,
+   "summary": "Unauthenticated attackers can read or delete arbitrary files via GET/DELETE on /cozy-nest/image.",
+   "evidence": [
+    {
+     "claim": "Unauthenticated attackers can read or delete arbitrary files via GET/DELETE on /cozy-nest/image.",
+     "quote": "Cozy-Nest through 2.4.4 contains a missing authentication vulnerability in the get_image and delete_image handlers that allows unauthenticated attackers to read and delete arbitrary files via the path parameter.",
+     "source": "https://nvd.nist.gov/vuln/detail/CVE-2027-26730"
+    }
+   ],
+   "action": "Patch Cozy-Nest to version >2.4.4.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://nvd.nist.gov/vuln/detail/CVE-2027-26730",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "authority"
+   ],
+   "remediation": {
+    "weakness": "Authentication bypass",
+    "compensating_controls": [
+     "Restrict management and admin interfaces to a dedicated admin network or VPN; block them from the internet",
+     "Require phishing-resistant MFA for administrative access where the product supports it",
+     "Rotate admin credentials and API keys, and remove unknown admin accounts"
+    ],
+    "verify": "Review admin and auth logs since the disclosure date for logins without a matching MFA or SSO event",
+    "fixed_versions": null
+   },
+   "risk": null
+  },
+  {
+   "rank": 6,
+   "headline": "hilligy262/ai-secret-guard – CLI scanner for AI API keys and secrets",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "NO_KNOWN_EXPLOIT",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "CI/CD pipelines, Git repos",
+   "identifiers": [
+    "hilligy262/ai-secret-guard"
+   ],
+   "kev_due_date": null,
+   "summary": "Fast CLI tool scans code and commits for leaked AI API keys, LLM tokens, and high-entropy secrets.",
+   "evidence": [
+    {
+     "claim": "Fast CLI tool scans code and commits for leaked AI API keys, LLM tokens, and high-entropy secrets.",
+     "quote": "🔐 Ultra-fast CLI and Git pre-commit scanner that prevents AI API keys, LLM tokens, and high-entropy secrets from leaking into repositories and CI/CD pipelines.",
+     "source": "https://github.com/hilligy262/ai-secret-guard"
+    }
+   ],
+   "action": "Integrate ai-secret-guard into pre-commit hooks and CI pipelines.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "HIGH",
+   "primary_source": "https://github.com/hilligy262/ai-secret-guard",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  },
+  {
+   "rank": 7,
+   "headline": "AI2ROOT/ai2root-mcp – CISA KEV mapping for AI-stack components",
+   "category": "GITHUB_REPO",
+   "severity": "INFO",
+   "exploitation": "N/A",
+   "is_update": false,
+   "stack_match": [
+    "LLM"
+   ],
+   "target": "AI agents, Claude, Cursor, VS Code",
+   "identifiers": [
+    "AI2ROOT/ai2root-mcp"
+   ],
+   "kev_due_date": null,
+   "summary": "Read-only JavaScript library provides CISA KEV, EPSS, and patch state data for AI-stack components.",
+   "evidence": [
+    {
+     "claim": "Read-only JavaScript library provides CISA KEV, EPSS, and patch state data for AI-stack components.",
+     "quote": "CVE MCP server for AI-stack components: CISA KEV, EPSS, patch state and component mapping. Read-only, no API key, works in Claude, Cursor and VS Code.",
+     "source": "https://github.com/AI2ROOT/ai2root-mcp"
+    }
+   ],
+   "action": "Consume library in CI to flag vulnerable AI components.",
+   "hunt": null,
+   "fixed_versions": null,
+   "confidence": "MEDIUM",
+   "primary_source": "https://github.com/AI2ROOT/ai2root-mcp",
+   "corroborating_sources": [],
+   "source_tiers": [
+    "data"
+   ],
+   "risk": null
+  }
+ ],
+ "notes": "",
+ "meta": {
+  "generated_at": "2027-01-02T11:25:17+00:00",
+  "mode": "analyst",
+  "prompt_version": "v2.3",
+  "model": "gpt-oss-120b (free allocation)",
+  "provider": "cloudflare",
+  "window_start": "2027-01-01 05:25 UTC",
+  "window_end": "2027-01-02 11:25 UTC",
+  "items_screened": 36,
+  "reserved_slot": null,
+  "dropped": [
+   "cleared hunt line on repo item: valvo2999/claude-jailbreak – LLM jailbreak guide and PoC",
+   "PoC label removed (no PoC evidence in sources): valvo2999/claude-jailbreak – LLM jailbreak guide a",
+   "PoC label removed (no PoC evidence in sources): hilligy262/ai-secret-guard – CLI scanner for AI AP"
+  ],
+  "sources": {
+   "CISA KEV": "ok (0 new)",
+   "NVD": "ok (14)",
+   "GitHub Advisory": "ok (0)",
+   "GitHub": "ok (14)",
+   "CISA Advisories": "ok (0)",
+   "Microsoft MSRC": "ok (0)",
+   "Microsoft Security": "ok (0)",
+   "Palo Alto PSIRT": "ok (0)",
+   "Fortinet PSIRT": "ok (0)",
+   "Cisco PSIRT": "ok (0)",
+   "AWS Security Bulletins": "ok (0)",
+   "Unit 42": "ok (0)",
+   "Google Threat Intel": "ok (0)",
+   "BleepingComputer": "ok (1)",
+   "The Hacker News": "ok (7)",
+   "SecurityWeek": "ok (0)",
+   "The Record": "ok (0)",
+   "Krebs on Security": "ok (0)"
+  },
+  "evidence": {
+   "checked": 8,
+   "dropped": [],
+   "held": []
+  },
+  "verification": {
+   "verifier": "gpt-oss-120b (Groq free tier)",
+   "status": "checked",
+   "items": 8,
+   "flagged": [],
+   "removed": [],
+   "held": [
+    {
+     "rank": 6,
+     "headline": "valvo2999/claude-jailbreak – LLM jailbreak guide and PoC",
+     "reason": "unsupported statement in the headline",
+     "statements": [
+      "valvo2999/claude-jailbreak – LLM jailbreak guide and PoC",
+      "Repository provides a guide and PoC for Claude jailbreaks, prompt injection, and AI red-team techniques."
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "collect_s": 13.9,
+   "llm_s": 48.3,
+   "total_s": 62.2,
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": null,
+     "attempt": 1,
+     "seconds": 14.6,
+     "ok": false,
+     "error": "truncated"
+    },
+    {
+     "provider": "groq",
+     "model": null,
+     "attempt": 2,
+     "seconds": 0.3,
+     "ok": false,
+     "error": "HTTP 429"
+    },
+    {
+     "provider": "cloudflare",
+     "model": "@cf/openai/gpt-oss-120b",
+     "attempt": 1,
+     "seconds": 32.4,
+     "ok": true
+    }
+   ],
+   "runner": "github",
+   "schedule_delay_min": null
+  }
+ }
+}
