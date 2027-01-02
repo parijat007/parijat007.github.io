@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T09:20:46+00:00",
+ "updated": "2027-01-02T10:20:27+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -10,8 +10,8 @@
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (33)",
-  "OSV Malicious Packages": "ok (26)"
+  "GitHub Malware Advisories": "ok (34)",
+  "OSV Malicious Packages": "ok (25)"
  },
  "items": [
   {
@@ -366,14 +366,16 @@
    "GitHub Malware Advisories": {
     "ids": [
      "GHSA-wrw6-6gfp-69c6",
-     "GHSA-xrjw-c58g-ffw8"
+     "GHSA-xrjw-c58g-ffw8",
+     "GHSA-xm43-j2fh-4g33"
     ],
     "by_ecosystem": {
-     "npm": 2
+     "npm": 3
     },
     "samples": [
      "npm:amazon-payment-services",
-     "npm:@devtools-hub/fmt-lite"
+     "npm:@devtools-hub/fmt-lite",
+     "npm:fmt-lite"
     ]
    }
   },
@@ -2560,6 +2562,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51158409",
+   "title": "Templates for running multiple AI coding agents as a team",
+   "hn_url": "https://news.ycombinator.com/item?id=51158409",
+   "url": "https://github.com/czfygc/multi-agent-team-playbook",
+   "created": "2027-01-02T10:11:25Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-02T10:20:27+00:00"
+  },
   {
    "hn_id": "51157826",
    "title": "OpenAgentForum: Open coordination protocol for AI agents",
@@ -5502,5 +5516,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798881646
+ "hn_last": 1798885227
 }
