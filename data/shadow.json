@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T04:20:26+00:00",
+ "updated": "2027-01-02T05:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
+  "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (32)",
   "OSV Malicious Packages": "ok (29)"
  },
@@ -2551,6 +2551,30 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51156305",
+   "title": "Show HN: Checkvalve – Local-first Rust security proxy and MCP sandbox",
+   "hn_url": "https://news.ycombinator.com/item?id=51156305",
+   "url": "https://github.com/GautamSharma-coder/checkvalve",
+   "created": "2027-01-02T04:29:27Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-02T05:20:29+00:00"
+  },
+  {
+   "hn_id": "51156522",
+   "title": "Show HN: Wardori – Fail-closed AppSec brake for AI agents (Go, Apache-2.0)",
+   "hn_url": "https://news.ycombinator.com/item?id=51156522",
+   "url": "https://github.com/Nguyenybin2015/wardori",
+   "created": "2027-01-02T05:08:50Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-02T05:20:29+00:00"
+  },
   {
    "hn_id": "51154265",
    "title": "Show HN: ReasonBoard – open-source MCP server for software decision modeling",
@@ -5397,5 +5421,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798863626
+ "hn_last": 1798867229
 }
