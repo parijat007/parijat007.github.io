@@ -2,7 +2,7 @@
  "month": "2026-12",
  "partial": false,
  "through": null,
- "generated_at": "2027-01-01T15:21:39+00:00",
+ "generated_at": "2027-01-02T14:01:41+00:00",
  "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  "total": 73,
  "previous_month": 44,
@@ -145,7 +145,7 @@
  "actions": [
   {
    "verb": "Patch",
-   "text": "13 of this month's entries reach their federal due date within a week (first: CVE-2026-152070, Acronis Acronis Backup, due 2027-01-01)."
+   "text": "7 of this month's entries reach their federal due date within a week (first: CVE-2026-107101, Trellix Trellix HX Console, due 2027-01-02)."
   },
   {
    "verb": "Inventory",
