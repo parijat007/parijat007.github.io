@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:20:26+00:00",
+ "updated": "2027-01-02T03:20:26+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -348,10 +348,11 @@
   "2027-01-02": {
    "OSV Malicious Packages": {
     "ids": [
-     "MAL-2026-20296"
+     "MAL-2026-20296",
+     "MAL-2027-12"
     ],
     "by_ecosystem": {
-     "npm": 1
+     "npm": 2
     },
     "samples": []
    }
@@ -5385,5 +5386,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798856426
+ "hn_last": 1798860026
 }
