@@ -35383,8 +35383,103 @@
    ],
    "detections": [],
    "title": "Guaardvark <3.6.0 missing authentication allows unauthenticated POST /api/swarm/launch"
+  },
+  "CVE-2026-132519": {
+   "cve": "CVE-2026-132519",
+   "events": {
+    "watchfloor_first": {
+     "date": "2027-01-02"
+    },
+    "published": {
+     "date": "2026-12-14",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132519"
+    }
+   },
+   "epss": [
+    {
+     "date": "2027-01-02",
+     "score": 0.0083
+    }
+   ],
+   "briefs": [
+    "2027-01-02"
+   ],
+   "detections": [],
+   "title": "iOS 27 exploit kit d0wnp0ur actively steals Safari session cookies"
+  },
+  "CVE-2026-163973": {
+   "cve": "CVE-2026-163973",
+   "events": {
+    "watchfloor_first": {
+     "date": "2027-01-02"
+    },
+    "published": {
+     "date": "2027-01-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163973"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2027-01-02"
+   ],
+   "detections": [],
+   "title": "Data-Analysis-Agent RCE (CVE-2026-163973) allows unauthenticated code execution"
+  },
+  "CVE-2026-156503": {
+   "cve": "CVE-2026-156503",
+   "events": {
+    "watchfloor_first": {
+     "date": "2027-01-02"
+    },
+    "published": {
+     "date": "2027-01-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156503"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2027-01-02"
+   ],
+   "detections": [],
+   "title": "TranslatePress plugin leaks sensitive information (CVE-2026-156503)"
+  },
+  "CVE-2026-163905": {
+   "cve": "CVE-2026-163905",
+   "events": {
+    "watchfloor_first": {
+     "date": "2027-01-02"
+    },
+    "published": {
+     "date": "2027-01-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163905"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2027-01-02"
+   ],
+   "detections": [],
+   "title": "NocoBase auth bypass (CVE-2026-163905) lets users access unauthorized collections"
+  },
+  "CVE-2027-26730": {
+   "cve": "CVE-2027-26730",
+   "events": {
+    "watchfloor_first": {
+     "date": "2027-01-02"
+    },
+    "published": {
+     "date": "2027-01-01",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26730"
+    }
+   },
+   "epss": [],
+   "briefs": [
+    "2027-01-02"
+   ],
+   "detections": [],
+   "title": "Cozy-Nest file read/delete via unauthenticated image handlers (CVE-2027-26730)"
   }
  },
  "detections_checked": "2027-01-02",
- "updated": "2027-01-02T11:20:22+00:00"
+ "updated": "2027-01-02T12:20:22+00:00"
 }

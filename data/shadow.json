@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:20:22+00:00",
+ "updated": "2027-01-02T12:20:22+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,8 +9,8 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (0)",
-  "GitHub Malware Advisories": "ok (35)",
+  "Hacker News": "ok (2)",
+  "GitHub Malware Advisories": "ok (36)",
   "OSV Malicious Packages": "ok (27)"
  },
  "items": [
@@ -357,10 +357,11 @@
      "MAL-2026-22538",
      "MAL-2027-14",
      "MAL-2027-16",
-     "MAL-2027-15"
+     "MAL-2027-15",
+     "MAL-2027-17"
     ],
     "by_ecosystem": {
-     "npm": 7,
+     "npm": 8,
      "PyPI": 3
     },
     "samples": []
@@ -370,16 +371,18 @@
      "GHSA-wrw6-6gfp-69c6",
      "GHSA-xrjw-c58g-ffw8",
      "GHSA-xm43-j2fh-4g33",
-     "GHSA-fjq5-g6qj-vprw"
+     "GHSA-fjq5-g6qj-vprw",
+     "GHSA-h7fr-6pxx-9gw4"
     ],
     "by_ecosystem": {
-     "npm": 4
+     "npm": 5
     },
     "samples": [
      "npm:amazon-payment-services",
      "npm:@devtools-hub/fmt-lite",
      "npm:fmt-lite",
-     "npm:@mantitup/repro-win32-x64"
+     "npm:@mantitup/repro-win32-x64",
+     "npm:jeobts"
     ]
    }
   },
@@ -2566,6 +2569,30 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51159075",
+   "title": "DockChronicle – Read-Only Docker Incident Analysis MCP and JSON CLI",
+   "hn_url": "https://news.ycombinator.com/item?id=51159075",
+   "url": "https://github.com/M009988/dockchronicle",
+   "created": "2027-01-02T11:50:00Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-02T12:20:22+00:00"
+  },
+  {
+   "hn_id": "51159069",
+   "title": "Teaching Novice Computing and Programming in the Agentic AI Era",
+   "hn_url": "https://news.ycombinator.com/item?id=51159069",
+   "url": "https://cacm.acm.org/opinion/teaching-novice-computing-and-programming-in-the-agentic-ai-era/",
+   "created": "2027-01-02T11:48:35Z",
+   "query": "npm",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-02T12:20:22+00:00"
+  },
   {
    "hn_id": "51158409",
    "title": "Templates for running multiple AI coding agents as a team",
@@ -5520,5 +5547,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798888822
+ "hn_last": 1798892422
 }
