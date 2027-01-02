@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:20:40+00:00",
+ "updated": "2027-01-02T02:20:26+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (0)",
   "GitHub Malware Advisories": "ok (31)",
-  "OSV Malicious Packages": "ok (34)"
+  "OSV Malicious Packages": "ok (31)"
  },
  "items": [
   {
@@ -345,6 +345,17 @@
   }
  ],
  "malware": {
+  "2027-01-02": {
+   "OSV Malicious Packages": {
+    "ids": [
+     "MAL-2026-20296"
+    ],
+    "by_ecosystem": {
+     "npm": 1
+    },
+    "samples": []
+   }
+  },
   "2027-01-01": {
    "OSV Malicious Packages": {
     "ids": [
@@ -5374,5 +5385,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798852840
+ "hn_last": 1798856426
 }
