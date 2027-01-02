@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T05:20:29+00:00",
+ "updated": "2027-01-02T06:07:53+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -11,7 +11,7 @@
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (2)",
   "GitHub Malware Advisories": "ok (32)",
-  "OSV Malicious Packages": "ok (29)"
+  "OSV Malicious Packages": "ok (28)"
  },
  "items": [
   {
@@ -349,10 +349,16 @@
    "OSV Malicious Packages": {
     "ids": [
      "MAL-2026-20296",
-     "MAL-2027-12"
+     "MAL-2027-12",
+     "MAL-2026-22231",
+     "MAL-2027-13",
+     "MAL-2026-22389",
+     "MAL-2026-22539",
+     "MAL-2026-22538"
     ],
     "by_ecosystem": {
-     "npm": 2
+     "npm": 4,
+     "PyPI": 3
     },
     "samples": []
    },
@@ -2551,6 +2557,30 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51156885",
+   "title": "Show HN: NoirFate – Local VSOP87 ephemeris, true solar BaZi, 3D Tarot, and MCP",
+   "hn_url": "https://news.ycombinator.com/item?id=51156885",
+   "url": "https://noirfate.com/?lang=en&utm_source=hn",
+   "created": "2027-01-02T06:06:19Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-02T06:07:53+00:00"
+  },
+  {
+   "hn_id": "51156897",
+   "title": "Show HN: Anti-Slop, Rules for AI coding agents to filter low-quality UI and code",
+   "hn_url": "https://news.ycombinator.com/item?id=51156897",
+   "url": "https://github.com/miqdadbadjuber/anti-slop",
+   "created": "2027-01-02T06:07:33Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-02T06:07:53+00:00"
+  },
   {
    "hn_id": "51156305",
    "title": "Show HN: Checkvalve – Local-first Rust security proxy and MCP sandbox",
@@ -5421,5 +5451,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798867229
+ "hn_last": 1798870073
 }
