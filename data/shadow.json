@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T06:07:53+00:00",
+ "updated": "2027-01-02T06:20:25+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -9,7 +9,7 @@
   "ReversingLabs": "ok (2)",
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
-  "Hacker News": "ok (2)",
+  "Hacker News": "ok (1)",
   "GitHub Malware Advisories": "ok (32)",
   "OSV Malicious Packages": "ok (28)"
  },
@@ -2557,6 +2557,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51156914",
+   "title": "ProjectDiscovery's AI agents shipped a signed credential stealer in 3 hours",
+   "hn_url": "https://news.ycombinator.com/item?id=51156914",
+   "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+   "created": "2027-01-02T06:09:53Z",
+   "query": "AI agent",
+   "topics": [
+    "ai_agent"
+   ],
+   "first_seen": "2027-01-02T06:20:25+00:00"
+  },
   {
    "hn_id": "51156885",
    "title": "Show HN: NoirFate – Local VSOP87 ephemeris, true solar BaZi, 3D Tarot, and MCP",
@@ -5451,5 +5463,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798870073
+ "hn_last": 1798870825
 }
