@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T06:20:25+00:00",
+ "updated": "2027-01-02T07:20:29+00:00",
  "note": "Shadow sources: collected for comparison only, not published as claims.",
  "status": {
   "Socket": "ok (0)",
@@ -10,8 +10,8 @@
   "AIR Research Lab": "ok (36, 0 new)",
   "HiddenLayer": "ok (144, 0 new)",
   "Hacker News": "ok (1)",
-  "GitHub Malware Advisories": "ok (32)",
-  "OSV Malicious Packages": "ok (28)"
+  "GitHub Malware Advisories": "ok (33)",
+  "OSV Malicious Packages": "ok (25)"
  },
  "items": [
   {
@@ -364,13 +364,15 @@
    },
    "GitHub Malware Advisories": {
     "ids": [
-     "GHSA-wrw6-6gfp-69c6"
+     "GHSA-wrw6-6gfp-69c6",
+     "GHSA-xrjw-c58g-ffw8"
     ],
     "by_ecosystem": {
-     "npm": 1
+     "npm": 2
     },
     "samples": [
-     "npm:amazon-payment-services"
+     "npm:amazon-payment-services",
+     "npm:@devtools-hub/fmt-lite"
     ]
    }
   },
@@ -2557,6 +2559,18 @@
   ]
  },
  "triggers": [
+  {
+   "hn_id": "51156999",
+   "title": "Hew – OSS 3D Modeler with MCP support",
+   "hn_url": "https://news.ycombinator.com/item?id=51156999",
+   "url": "https://github.com/hew3d/hew",
+   "created": "2027-01-02T06:23:08Z",
+   "query": "MCP",
+   "topics": [
+    "mcp"
+   ],
+   "first_seen": "2027-01-02T07:20:29+00:00"
+  },
   {
    "hn_id": "51156914",
    "title": "ProjectDiscovery's AI agents shipped a signed credential stealer in 3 hours",
@@ -5463,5 +5477,5 @@
    "first_seen": "2026-12-25T21:20:29+00:00"
   }
  ],
- "hn_last": 1798870825
+ "hn_last": 1798874429
 }
